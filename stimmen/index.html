@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stimmen vergleichen</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../app/stil.css">
+<style>
+body{padding:max(20px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) 32px max(20px,env(safe-area-inset-left));height:auto;max-width:900px;margin:0 auto}
+h1{font:600 30px/1.1 var(--serif);margin:0 0 8px}h2{font:600 21px/1.2 var(--serif);margin:26px 0 10px}p{margin:6px 0;max-width:60ch}
+.feld{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}.feld button,#alle{min-height:72px;font-size:19px;text-align:left}.breit{width:100%;margin:14px 0 0}
+button small{display:block;font-size:14px;color:var(--leise)}button.an{background:var(--glut);color:#2a1204}button.an small{color:inherit}
+</style>
+</head>
+<body>
+<h1>Welche Stimme soll vorlesen?</h1>
+<p>Tippe eine Nummer an. Jede Stimme liest denselben Probetext, etwa 25 Sekunden. Er gehört zu keinem Abenteuer.</p>
+<button id="alle" class="haupt breit">Alle nacheinander</button>
+<h2>Tiefe Stimmen</h2><div class="feld" id="tief"></div>
+<h2>Hohe Stimmen</h2><div class="feld" id="hoch"></div>
+<h2>Mit verteilten Rollen</h2>
+<p>So könnte es klingen, wenn Erzähler und Figuren eigene Stimmen haben: Erzähler, alte Frau, Wirt und Kind.</p>
+<div class="feld"><button data-nr="rollen">Rollenprobe</button></div>
+<h2>Technikprobe</h2>
+<p>Prüft, ob dein iPhone nach so einer Aufnahme noch zuhört. Tippe nacheinander beide Knöpfe an und sag nach der Stimme einen kurzen Satz.</p>
+<div class="reihe"><button data-probe="spieler">Probe A</button><button data-probe="web">Probe B</button></div>
+<p id="info" role="status"></p>
+<p class="klein">Stimmen: 1 bis 10 aus Supertonic 3 (OpenRAIL-M), Thorsten (CC0), Miro und Dii von OpenVoiceOS (CC BY-NC-SA 4.0).</p>
+<audio id="ton" preload="none"></audio>
+<script type="module">
+import { Ohr } from '../app/stimme.js';
+const $ = (id) => document.getElementById(id), ton = $('ton'), ohr = new Ohr();
+const STIMMEN = [[1, "Supertonic", "tief"], [2, "Supertonic", "tief"], [3, "Supertonic", "tief"], [4, "Supertonic", "tief"], [5, "Supertonic", "tief"], [6, "Supertonic", "hoch"], [7, "Supertonic", "hoch"], [8, "Supertonic", "hoch"], [9, "Supertonic", "hoch"], [10, "Supertonic", "hoch"], [11, "Miro", "tief"], [12, "Thorsten", "tief"], [13, "Dii", "hoch"]];
+let reihe = [];
+const markiere = (n) => document.querySelectorAll('[data-nr]').forEach((b) => b.classList.toggle('an', b.dataset.nr === String(n)));
+const spiele = (n) => { ton.src = `${n}.mp3`; markiere(n); return ton.play().catch((e) => { $('info').textContent = `Wiedergabe geht nicht: ${e.message}`; }); };
+const halt = () => { reihe = []; ton.pause(); markiere(0); };
+for (const [n, name, lage] of STIMMEN) {
+  const b = document.createElement('button'); b.dataset.nr = n; b.append(`Stimme ${n}`, Object.assign(document.createElement('small'), { textContent: name }));
+  $(lage).append(b);
+}
+for (const b of document.querySelectorAll('[data-nr]')) b.onclick = () => { const lief = b.classList.contains('an'); halt(); if (!lief) spiele(b.dataset.nr); };
+$('alle').onclick = () => { const lief = reihe.length || !ton.paused; halt(); if (!lief) { reihe = STIMMEN.map((s) => s[0]).slice(1); spiele(STIMMEN[0][0]); } };
+ton.onended = () => { markiere(0); if (reihe.length) spiele(reihe.shift()); else ton.dispatchEvent(new Event('fertig')); };
+// A spielt über den normalen Audiospieler, B über Web Audio. Einer der Wege kann die Spracherkennung auf manchen iPhones lahmlegen.
+let werk;
+for (const b of document.querySelectorAll('[data-probe]')) b.onclick = async () => {
+  halt(); const wie = b.textContent; $('info').textContent = `${wie}: Hör kurz zu …`;
+  try {
+    if (b.dataset.probe === 'spieler') await new Promise((f) => { ton.addEventListener('fertig', f, { once: true }); ton.src = 'probe.mp3'; ton.play(); });
+    else { werk ??= new (window.AudioContext || window.webkitAudioContext)(); werk.resume(); const d = await werk.decodeAudioData(await (await fetch('probe.mp3')).arrayBuffer()), q = werk.createBufferSource(); q.buffer = d; q.connect(werk.destination); await new Promise((f) => { q.onended = f; q.start(); }); }
+    $('info').textContent = `${wie}: Sag jetzt einen kurzen Satz.`;
+    const e = await ohr.hoere((t) => { $('info').textContent = `${wie}: Ich höre „${t}“`; });
+    $('info').textContent = e.texte ? `${wie} geht. Verstanden: „${e.texte[0]}“` : `${wie} geht nicht: ${e.code || e.fehler || 'nichts gehört'}`;
+  } catch (e) { $('info').textContent = `${wie} geht nicht: ${e.message}`; }
+};
+</script>
+</body>
+</html>

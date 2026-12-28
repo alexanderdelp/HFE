@@ -153,6 +153,15 @@ Ausführlich in [REVIEW.md](REVIEW.md), A01 bis A07. Vieles geht schon mit Varia
 - **Tageszeiten** und andere Zustände, die Orte verändern
 - **Pausen, Stimmen und Geräusche** gezielt einsetzen
 
+### Bessere Stimmen (in Arbeit, noch nicht gebaut)
+
+Hörproben liegen unter `stimmen/`. Noch offen sind die Wahl der Stimme und die Frage, ob das iPhone nach einer Aufnahme zuverlässig weiter zuhört (Technikprobe auf derselben Seite).
+
+- **Aufnahmen vorab erzeugen oder auf dem iPhone sprechen lassen:** Empfohlen sind fertige Aufnahmen, die die App im Voraus lädt. Dann gibt es keine Wartezeit, und das iPhone muss kein Sprachmodell im Speicher halten. Sätze mit wechselnden Zahlen brauchen eine eigene Lösung. Fehlt eine Aufnahme, spricht die eingebaute Stimme.
+- **Eigene Stimme je Figur:** Eine Figur bekommt Angaben zu Geschlecht und Alter, auf Wunsch auch zum Wesen. Daraus ergibt sich die Gruppe passender Stimmen. Welche davon sie bekommt und wie Höhe und Tempo leicht abweichen, wird fest aus ihrer ID berechnet. Dieselbe Figur klingt so in jedem Modul und nach jedem Neustart gleich.
+- **Vorrang:** Der Autor kann eine Stimme fest vorgeben. Der Prüfer meldet Figuren ohne Geschlecht und Figuren im selben Raum, die gleich klingen.
+- **Wer spricht:** Nur wörtliche Rede in „…“ bekommt die Stimme der Figur, alles andere spricht der Erzähler. Sprechen mehrere in einer Szene, muss der Text sagen, wer dran ist.
+
 ### Kampf mit Karten statt Würfeln
 
 Zurückgestellt, weil es in der Tiefe komplex ist und viel Feinabstimmung braucht. Die Idee: ein erweitertes Stein-Schere-Papier mit Karten, die zufällig gezogen werden, und einem Deck, das nach und nach wächst. Ganz entfernt angelehnt an Slay the Spire. Erste Überlegungen dazu:
