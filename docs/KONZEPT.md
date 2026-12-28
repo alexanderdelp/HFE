@@ -1,6 +1,8 @@
 # HFE – High Fantasy Engine: Konzept
 
-Stand: Entwurf, noch nicht freigegeben. Dieses Dokument verrät nichts über die Geschichte.
+Stand: Entwurf, noch nicht freigegeben.
+
+**Abgrenzung:** Hier entstehen nur die Engine und die Anleitungen. Welt, Geschichte und Abenteuer schreiben später andere Agenten.
 
 ## 1. Was es wird
 
@@ -55,7 +57,8 @@ Im Repository liegen Markdown-Dateien, mit denen ein Agent ohne Rückfragen ein 
 
 - **Einstieg:** Arbeitsablauf und Regeln.
 - **Format:** alle Felder mit Beispielen.
-- **Weltbibel:** Regeln der Welt, Karte, Figuren, Tonfall.
+- **Weltbibel:** eine leere Vorlage für Regeln der Welt, Karte, Figuren und Tonfall. Die Story-Agenten füllen sie und halten sie aktuell.
+- **Aufbau eines Abenteuers:** Umfang planen (Richtwert zwei Stunden), Aufhänger setzen, offene Reihenfolge, keine Sackgassen, faire Gefahren.
 - **Schreibregeln fürs Hören:** kurze Sätze, gut erkennbare Namen, keine ähnlich klingenden Namen am selben Ort.
 
 Der Prüfer warnt unter anderem bei toten Verweisen, Sackgassen, unerreichbaren Orten und verwechselbaren Namen. Ein Testspieler-Programm spielt jedes Abenteuer automatisch durch.
@@ -69,19 +72,20 @@ Der Prüfer warnt unter anderem bei toten Verweisen, Sackgassen, unerreichbaren 
 
 ## 8. Umfang der ersten Version
 
-1. Engine mit Sprachsteuerung
-2. Weltmodul mit Stadt und Umland
-3. Ein Hauptabenteuer mit rund zwei Stunden Spielzeit
-4. Ein kurzes zweites Abenteuer als Beweis, dass Module und Aufhänger funktionieren
-5. Anleitungen für Agenten, Prüfer und automatische Tests
+1. Engine mit Sprachsteuerung und Web-App
+2. Dateiformat für Welt- und Abenteuermodule
+3. Anleitungen für die Story-Agenten
+4. Prüfer, Testspieler-Programm und automatische Tests
+5. Ein winziges technisches Testmodul („Raum A“, „Schalter B“), nur um die Engine zu prüfen und die Sprachsteuerung auf dem iPhone auszuprobieren
+
+**Nicht dabei:** Welt, Geschichte, Figuren und spielbare Abenteuer.
 
 ## 9. Offene Entscheidungen
 
 | Nr. | Frage | Vorschlag |
 |---|---|---|
 | 1 | Wie laufen Kämpfe ab? | Kurz, mit Würfeln, zwei bis vier Runden. Die Engine würfelt und rechnet. |
-| 2 | Wer ist der Held? | Am Anfang eine Frage zur Herkunft, die Stärken und Startausrüstung bestimmt. |
-| 3 | Welcher Ton? | Abenteuerlich und geheimnisvoll, mit etwas Humor, nicht grausam. |
+| 2 | Wie entsteht der Held? | Die Engine unterstützt eine Frage zur Herkunft am Anfang, die Stärken und Startausrüstung bestimmt. Die Inhalte liefert das Weltmodul. |
 
 ## 10. Risiko
 
