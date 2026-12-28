@@ -14,6 +14,7 @@ const path = require('node:path');
     p.on('pageerror', (e) => fehler.push(e.message)); p.on('console', (m) => m.type() === 'error' && fehler.push(m.text()));
     await p.addInitScript(() => {
       window.gesagt = []; window.hoerer = null;
+      Date.now = () => 7; // feste Würfel, sonst stört gelegentlich ein zufälliges Angebot
       const s = { speaking: false, pending: false, getVoices: () => [], addEventListener() {}, cancel() {}, speak(u) { window.gesagt.push(u.text); setTimeout(() => u.onend?.(), 5); } };
       Object.defineProperty(window, 'speechSynthesis', { value: s });
       window.SpeechSynthesisUtterance = class { constructor(t) { this.text = t; } };
