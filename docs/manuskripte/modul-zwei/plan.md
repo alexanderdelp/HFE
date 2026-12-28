@@ -1,6 +1,6 @@
 # modul-zwei — Plan
 
-**Stand: Schritt 3 abgeschlossen; weiter mit Schritt 4 (unabhängiges Manuskriptlektorat).**
+**Stand: Schritt 4; Manuskriptlektorat Runde 1 abgeschlossen, Befunde überarbeitet; weiter mit Runde 2.**
 
 > Nur für die Arbeitsrollen. Nicht dem Spieler zeigen.
 
