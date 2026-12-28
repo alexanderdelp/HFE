@@ -1,0 +1,97 @@
+orte:
+  startplatz:
+    name: Startplatz
+    hin: zum Startplatz
+    synonyme: [start, anfang]
+    typ: ort
+    lager: true
+    merkmale: [stadt]
+    text: |
+      Du stehst auf dem Startplatz. Hier prüfst du die Auswahl per Stimme.
+
+      Dieser zweite Absatz prüft die Pause zwischen zwei Absätzen. Hast du sie gehört, ist alles in Ordnung.
+    kurz: Du bist wieder auf dem Startplatz.
+    wege:
+      - {nach: laden}
+      - {nach: brunnen}
+      - {nach: raum_a, name: in das Testgebäude, synonyme: [gebäude, haus, dungeon]}
+
+  laden:
+    name: Laden
+    hin: in den Laden
+    synonyme: [geschäft, händler]
+    typ: ort
+    merkmale: [taverne]
+    text: Der Laden prüft Gespräche und den Handel.
+    wege:
+      - {nach: startplatz}
+
+  brunnen:
+    name: Brunnen
+    hin: zum Brunnen
+    typ: ort
+    text: Der Brunnen prüft eine Probe mit Würfeln.
+    optionen:
+      - text: über den Brunnenrand springen
+        worte: [springen, sprung]
+        probe: {wert: geschick, schwer: 8, hilft: trittsicher, gelungen: sprung_gut, misslungen: sprung_schlecht}
+    wege:
+      - {nach: startplatz}
+
+  raum_a:
+    name: Raum A
+    typ: raum
+    text: |
+      Du bist in Raum A. Hier bewegst du dich frei. An der Wand ist ein Hebel, daneben steht eine Kiste.
+    kurz: Raum A, mit Hebel und Kiste.
+    wege:
+      - {nach: startplatz, richtung: raus}
+      - {nach: raum_b, richtung: norden}
+      - nach: raum_c
+        richtung: osten
+        wenn: schalter_an
+        sonst: Die Tür nach Osten ist zu. Vielleicht hilft der Hebel.
+    dinge:
+      hebel:
+        name: Hebel
+        synonyme: [schalter]
+        text:
+          - {wenn: schalter_an, text: Der Hebel ist umgelegt., sonst: Ein Hebel zum Ziehen.}
+        aktionen:
+          - verb: [ziehen, druecken]
+            wenn: nicht schalter_an
+            text: Es klackt. Im Osten geht eine Tür auf.
+            tut: [{setze: {schalter_an: true}}]
+            sonst: Der Hebel ist schon umgelegt.
+      kiste:
+        name: Kiste
+        synonyme: [truhe]
+        text: Eine einfache Kiste mit Schloss.
+        aktionen:
+          - verb: oeffnen
+            mit: schluessel
+            einmal: true
+            text: Der Schlüssel passt.
+            tut: [{gib: schutzweste}]
+            sonst: Die Kiste ist abgeschlossen. Du brauchst einen Schlüssel.
+
+  raum_b:
+    name: Raum B
+    typ: raum
+    text: Raum B prüft einen leichten Kampf und das Aufheben.
+    kurz: Du bist in Raum B.
+    gegenstaende: [schluessel]
+    gegner: [{gegner: puppe}]
+    wege:
+      - {nach: raum_a, richtung: sueden}
+
+  raum_c:
+    name: Raum C
+    typ: raum
+    gefahr: 2
+    warnung: Hinter dieser Tür wartet ein stärkerer Testgegner.
+    text: Raum C prüft einen großen Kampf.
+    kurz: Du bist in Raum C.
+    gegner: [{gegner: automat}]
+    wege:
+      - {nach: raum_a, richtung: westen}

@@ -1,0 +1,73 @@
+gegenstaende:
+  feuerklinge: {name: Feuerklinge, text: Eine Klinge mit der Eigenschaft Feuer., platz: nahkampf, bonus: 2, eigenschaft: feuer, preis: 20}
+  testring: {name: Testring, synonyme: [ring], text: Ein Ring für besseres Ausweichen., platz: schmuck, passiv: {ausweichen: 10, werte: {geschick: 1}}, preis: 12}
+  schutzweste: {name: Schutzweste, synonyme: [weste], text: Eine gefütterte Weste., platz: ruestung, bonus: 1}
+  heiltrank: {name: Heiltrank, synonyme: [trank], text: Heilt zehn Leben., heilt: 10, preis: 5}
+  schluessel: {name: Schlüssel, text: Ein kleiner Schlüssel. Er passt bestimmt zu einer Kiste.}
+  zahnrad: {name: Zahnrad, text: Lässt sich im Laden verkaufen., beute: true, preis: 6}
+
+faehigkeiten:
+  lebenslicht:
+    name: Lebenslicht
+    text: Heilt dich einmal pro Kampf.
+    ab_stufe: 2
+    kampf: {heilt: 8, text: Warmes Licht hüllt dich ein.}
+  schildhaltung:
+    name: Schildhaltung
+    text: Du wehrst im Nahkampf öfter Schläge ab. Wirkt von selbst.
+    ab_stufe: 2
+    passiv: {abwehr: 20}
+
+gegner:
+  puppe:
+    name: Übungspuppe
+    artikel: die
+    rang: anfang
+    stufe: 1
+    leben: 14
+    staerke: 0
+    ep: 6
+    text: Eine Übungspuppe rollt auf dich zu.
+  automat:
+    name: Testautomat
+    artikel: der
+    rang: gross
+    stufe: 2
+    leben: 42
+    staerke: 5
+    schutz: 1
+    schwaeche: [feuer]
+    ep: 14
+    gold: 10
+    beute: [zahnrad]
+    text: Ein Testautomat klappert heran.
+    hinweis: Er sieht aus, als könnte er Feuer nicht leiden.
+
+figuren:
+  verkaeufer:
+    name: Verkäufer
+    mit: dem Verkäufer
+    ort: laden
+    geruechte: true
+    gespraech: verkaeufer
+    waren: [heiltrank, testring, feuerklinge]
+
+szenen:
+  verkaeufer:
+    text: Der Verkäufer nickt dir zu. Was möchtest du?
+    optionen:
+      - text: handeln
+        worte: [kaufen, verkaufen, waren, einkaufen]
+        tut: [{handel: verkaeufer}]
+      - text: nach dem Weg fragen
+        worte: [weg, frage]
+        antwort: Er sagt, das Testgebäude liegt am Startplatz.
+        bleib: true
+        einmal: true
+      - text: wieder gehen
+        worte: [tschüss, nichts, ende]
+  sprung_gut:
+    text: Du landest sicher auf der anderen Seite.
+    tut: [{ep: 2}]
+  sprung_schlecht:
+    text: Du rutschst ab und stehst mit nassen Füßen da. Sonst ist nichts passiert.

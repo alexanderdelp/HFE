@@ -1,0 +1,15 @@
+# Technisches Testmodul: prüft die Engine und die Sprachsteuerung. Enthält absichtlich keine Geschichte.
+modul:
+  id: technik
+  titel: Techniktest Welt
+  typ: welt
+  braucht: [weitgrund]
+  start:
+    ort: startplatz
+    vorspann: |
+      Dies ist der Techniktest. Er prüft nur die Sprachsteuerung und erzählt keine Geschichte.
+
+      Zuerst erschaffst du deinen Helden.
+
+variablen:
+  schalter_an: false

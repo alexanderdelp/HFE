@@ -1,0 +1,17 @@
+# Weltmodul. Grundlage: docs/WELTBAU.md
+# Bisher enthält es nur, was die Charaktererstellung braucht. Orte, Figuren und Geschichte ergänzen die Story-Agenten.
+modul:
+  id: weitgrund
+  titel: Weitgrund
+  typ: welt
+
+phrasen:
+  treffer:
+    magie:
+      - Du zeichnest ein Zeichen in die Luft, und der Nachklang antwortet.
+      - Du atmest aus, und die Kraft folgt deinem Atem.
+      - Dein Fokus wird warm. Die Wirkung trifft.
+  stark:
+    magie:
+      - Der Nachklang antwortet mit voller Wucht!
+      - Das Zeichen gelingt vollkommen. Die Luft bebt!

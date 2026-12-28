@@ -1,0 +1,86 @@
+# Charaktererstellung. Alle Herkünfte sind gleichwertig, alle Klassen starten gleich stark.
+# Herkunft gibt eine Fähigkeit für Hinweise und Proben. Sie ist nie Pflicht und später für alle erlernbar.
+herkuenfte:
+  feldlaeufer:
+    name: Feldläufer
+    synonyme: [feld, läufer, kornsaum]
+    text: Du bist zwischen Feldern und Handelswegen aufgewachsen. Du hast ein gutes Auge für ungewöhnliche Spuren am Wegesrand.
+    faehigkeiten: [spurenblick]
+  berggeboren:
+    name: Berggeboren
+    synonyme: [berg, berge, gebirge, schiefergrat]
+    text: Du kennst steile Hänge und steinige Pfade. Schwieriges Gelände bringt dich nicht so schnell aus der Ruhe.
+    faehigkeiten: [trittsicher]
+  hainwanderer:
+    name: Hainwanderer
+    synonyme: [hain, wald, wanderer, nebelhain]
+    text: Seit deiner Kindheit kennst du stille Wälder und verborgene Pfade. Auch abseits breiter Straßen findest du dich gut zurecht.
+    faehigkeiten: [waldsinn]
+  kuestenkind:
+    name: Küstenkind
+    synonyme: [küste, meer, wasser, salzbogen]
+    text: Du bist am Wasser und mit wechselndem Wetter groß geworden. Du kannst natürliche Warnzeichen oft früh erkennen.
+    faehigkeiten: [wettersinn]
+
+klassen:
+  eisenwacht:
+    name: Eisenwacht
+    synonyme: [eisen, wache, schwert, nahkampf, krieger, kämpfer]
+    text: Du hast gelernt, im Nahkampf ruhig zu bleiben und dich gegen Hiebe zu behaupten. Du beginnst mit einem Schwert.
+    werte: {kraft: 2}
+    gegenstaende: [kurzschwert, reisekleidung]
+    faehigkeiten: [wuchtstoss]
+  pfadschuetze:
+    name: Pfadschütze
+    synonyme: [schütze, bogen, fernkampf, jäger]
+    text: Du bist geübt darin, Ziele aus der Entfernung zu treffen. Zu deiner Ausrüstung gehört ein Bogen.
+    werte: {geschick: 2}
+    gegenstaende: [einfacher_bogen, reisekleidung]
+    faehigkeiten: [zielschuss]
+  zeichenkundiger:
+    name: Zeichenkundiger
+    synonyme: [zeichen, zeichenkundige, magie, magier, zauberer]
+    text: Du kennst einige seltene Zeichen und kannst ihre Kraft mit einem einfachen Fokus lenken. Mit Übung wird deine Kunst vielseitiger.
+    werte: {geist: 2}
+    gegenstaende: [fokusstein, reisekleidung]
+    faehigkeiten: [druckwelle]
+
+gegenstaende:
+  kurzschwert: {name: Kurzschwert, synonyme: [schwert, klinge], text: Ein kurzes Schwert mit schlichtem Griff. Es liegt gut in der Hand., platz: nahkampf, bonus: 1, preis: 8}
+  einfacher_bogen: {name: Einfacher Bogen, synonyme: [bogen], text: Ein einfacher Bogen aus biegsamem Holz., platz: fernkampf, bonus: 1, preis: 8}
+  fokusstein: {name: Fokusstein, synonyme: [stein, fokus], text: "Ein glatter Stein. Er hilft dir, die Kraft eines Zeichens zu lenken.", platz: fokus, bonus: 1, preis: 8}
+  reisekleidung: {name: Reisekleidung, synonyme: [kleidung], text: Feste Kleidung aus dickem Stoff und Leder. Sie hält Wetter ab und den einen oder anderen Hieb., platz: ruestung, bonus: 1, preis: 6}
+
+faehigkeiten:
+  spurenblick:
+    name: Spurenblick
+    text: Kleine Unstimmigkeiten auf Wegen fallen dir schneller auf als anderen.
+    ohne_wirkung: Du siehst genau hin, aber hier fällt dir nichts Besonderes auf.
+  trittsicher:
+    name: Trittsicherheit
+    synonyme: [trittsicher, klettern]
+    text: Auf schwierigem Untergrund findest du leichter einen guten Weg.
+    ohne_wirkung: Der Boden ist hier kein Hindernis für dich.
+  waldsinn:
+    name: Waldsinn
+    text: In dichtem Bewuchs behältst du die Orientierung.
+    ohne_wirkung: Hier hilft dir das nicht weiter.
+  wettersinn:
+    name: Wettersinn
+    text: Du bemerkst früh, wenn sich Wind, Wetter oder Wasser verändern.
+    ohne_wirkung: Du prüfst die Luft, aber nichts deutet auf eine Veränderung hin.
+  wuchtstoss:
+    name: Wuchtstoß
+    synonyme: [wucht, stoß]
+    text: Ein kontrollierter, kräftiger Hieb. Er gelingt dir einmal pro Kampf.
+    kampf: {art: nahkampf, schaden: 4, text: Du gehst in den Stand und legst dein ganzes Gewicht in den Hieb.}
+  zielschuss:
+    name: Zielschuss
+    synonyme: [gezielter schuss]
+    text: Ein sorgfältig gesetzter Schuss. Er gelingt dir einmal pro Kampf.
+    kampf: {art: fernkampf, schaden: 4, text: Du hältst den Atem an, zielst und lässt los.}
+  druckwelle:
+    name: Druckwelle
+    synonyme: [druck, welle]
+    text: Ein kurzer Stoß aus reiner Kraft. Er gelingt dir einmal pro Kampf.
+    kampf: {art: magie, schaden: 4, text: Du vollendest das Zeichen, und die Luft stößt nach vorn.}

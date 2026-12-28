@@ -1,0 +1,260 @@
+// Darstellung: verbindet den Kern (engine/) mit Bildschirm, Stimme und Mikrofon.
+import yaml from '../vendor/js-yaml.mjs';
+import { baueWelt } from '../engine/lader.js';
+import { Spiel, neuerZustand, STAND_VERSION } from '../engine/spiel.js';
+import { falte } from '../engine/wortschatz.js';
+import { Stimme, Ohr } from './stimme.js';
+
+const $ = (id) => document.getElementById(id);
+const speicher = {
+  lies(k) { try { return JSON.parse(localStorage.getItem('hfe:' + k)); } catch { return null; } },
+  schreib(k, v) { try { localStorage.setItem('hfe:' + k, JSON.stringify(v)); return true; } catch { return false; } },
+};
+const einst = { vorlesen: true, freihand: true, haeppchen: false, ton: true, tempo: 1, pause: 0.75, stimme: '', ...speicher.lies('einstellungen') };
+const stimme = new Stimme(einst), ohr = new Ohr();
+let spiel = null, aktuell = null, warteschlange = [], lage = 'still', leer = 0, neuBestaetigen = false, tonwerk = null, wach = null;
+
+// ---------- Laden ----------
+async function hole(pfad) {
+  const a = await fetch(pfad);
+  if (!a.ok) throw new Error(`${pfad}: ${a.status}`);
+  return a.text();
+}
+async function ladeWelt(s) {
+  const dateien = self.HFE.dateien;
+  const module = await Promise.all(s.module.map(async (m) => ({
+    id: m,
+    dokumente: await Promise.all(dateien.filter((d) => d.startsWith(`content/${m}/`) && d.endsWith('.yaml')).map(async (d) => ({ datei: d, inhalt: yaml.load(await hole(d)) }))),
+  })));
+  const welt = baueWelt(module);
+  if (welt.fehler.length) console.warn(welt.fehler);
+  return welt;
+}
+async function start() {
+  $('version').textContent = 'Version ' + self.HFE.version;
+  try {
+    const { spiele } = yaml.load(await hole('content/spiele.yaml'));
+    $('startinfo').textContent = spiele.length > 1 ? 'Was möchtest du spielen?' : spiele[0].titel;
+    $('spiele').replaceChildren(...spiele.flatMap((s) => {
+      const alt = stand(s), k = (text, neu, haupt) => { const b = document.createElement('button'); b.textContent = text; if (haupt) b.className = 'haupt'; b.onclick = () => los(s, neu); return b; };
+      const name = spiele.length > 1 ? s.titel + ': ' : '';
+      return alt ? [k(name + 'Weiterspielen', false, true)] : [k(name + 'Spiel beginnen', true, true)];
+    }));
+  } catch (e) {
+    $('startinfo').textContent = 'Das Spiel konnte nicht geladen werden. Prüfe die Verbindung und öffne die Seite neu.';
+    console.error(e);
+  }
+}
+const stand = (s) => { const z = speicher.lies('stand:' + s.id); return z?.version === STAND_VERSION ? z : null; };
+
+async function los(s, neu) {
+  // Muss vor dem ersten await stehen, sonst bleibt iOS stumm.
+  stimme.entsperre();
+  try { tonwerk ??= new (globalThis.AudioContext || globalThis.webkitAudioContext)(); tonwerk.resume(); } catch { /* ohne Ton */ }
+  $('startinfo').textContent = 'Einen Moment …';
+  aktuell = s;
+  const welt = await ladeWelt(s), z = neu ? null : stand(s);
+  spiel = new Spiel(welt, z || neuerZustand(welt));
+  $('start').hidden = true;
+  $('spiel').hidden = false;
+  $('verlauf').replaceChildren();
+  bleibWach();
+  navigator.storage?.persist?.().catch(() => {});
+  zeige(z ? spiel.setzeFort() : spiel.beginne());
+}
+
+// ---------- Eingaben ----------
+// roh: Text oder Liste von Hör-Alternativen
+function eingabe(roh) {
+  const texte = [].concat(roh).filter((t) => t.trim());
+  if (!texte.length || !spiel) return;
+  leer = 0;
+  $('gehoert').textContent = `„${texte[0]}“`;
+  if (appBefehl(texte[0])) return;
+  const rest = warteschlange;
+  warteschlange = [];
+  if (rest.length && /^(weiter|ja|okay|ok|und|mehr)$/.test(falte(texte[0]))) return lies(rest);
+  ich(texte[0]);
+  zeige(spiel.eingabe(texte));
+}
+function tue(aktion, label) { if (label) ich(label); warteschlange = []; zeige(spiel.tue(aktion)); }
+
+// Befehle, die nur die Bedienung betreffen.
+function appBefehl(t) {
+  const f = falte(t);
+  if (neuBestaetigen) { neuBestaetigen = false; if (/^(ja|klar|sicher)\b/.test(f)) { neuesSpiel(); return true; } meldung('Gut, alles bleibt, wie es ist.'); return true; }
+  if (/^(stopp|stop|pause|ruhe|sei still|moment|warte)( mal)?( bitte)?$/.test(f)) { ruhe(); $('gehoert').textContent = 'Pause. Tippe auf Sprechen, wenn es weitergeht.'; return true; }
+  if (/^(sprich |lies )?(bitte )?(etwas )?(langsamer|schneller)( bitte)?$/.test(f)) { stelle('tempo', Math.min(1.5, Math.max(0.7, einst.tempo + (f.includes('schneller') ? 0.1 : -0.1)))); meldung(f.includes('schneller') ? 'Ich spreche schneller.' : 'Ich spreche langsamer.'); return true; }
+  if (/^haeppchen (an|aus)$/.test(f)) { stelle('haeppchen', f.endsWith('an')); meldung(`Häppchen sind ${f.endsWith('an') ? 'an' : 'aus'}.`); return true; }
+  if (/^(neues spiel|neu starten|von vorn(e)?( anfangen)?)$/.test(f)) { neuBestaetigen = true; meldung('Willst du wirklich von vorn beginnen? Dein Spielstand geht verloren. Sag ja oder nein.'); return true; }
+  return false;
+}
+function meldung(text) { schreibe(text); lies([{ text }]); }
+function neuesSpiel() { ruhe(); spiel = new Spiel(spiel.welt, neuerZustand(spiel.welt)); $('verlauf').replaceChildren(); zeige(spiel.beginne()); }
+
+// ---------- Anzeigen ----------
+function schreibe(text, klasse) {
+  const p = document.createElement('p');
+  p.textContent = text;
+  if (klasse) p.className = klasse;
+  $('verlauf').append(p);
+  return p;
+}
+function ich(text) {
+  for (const p of $('verlauf').querySelectorAll('p:not(.ich)')) p.classList.add('alt');
+  const v = $('verlauf');
+  while (v.children.length > 120) v.firstChild.remove();
+  schreibe(text, 'ich');
+}
+const ZAHL = ['', 'Eins', 'Zwei', 'Drei', 'Vier', 'Fünf', 'Sechs', 'Sieben', 'Acht', 'Neun', 'Zehn', 'Elf', 'Zwölf'];
+function zeige(aus) {
+  speicher.schreib('stand:' + aktuell.id, spiel.z);
+  const a = spiel.ansicht(), stuecke = [];
+  let erster = null;
+  for (const x of aus) {
+    if (x.art === 'ort') { if (x.bild) bild(a); stuecke.push({ text: x.text + '.', pause: 0.3 }); continue; }
+    if (x.art === 'kampf') continue;
+    if (x.art === 'optionen') { stuecke.push({ text: x.liste.map((o) => `${ZAHL[o.nr] || o.nr}: ${o.text}.`).join(' ') + (x.mehr ? ' Oder sag: mehr.' : ''), wahl: true }); continue; }
+    const p = schreibe(x.text);
+    erster ??= p;
+    stuecke.push({ text: x.text, p, pause: x.art === 'text' ? einst.pause : 0.2, wahl: x.art !== 'text' });
+  }
+  $('ort').textContent = a.kampf ? `Kampf: ${a.kampf.name}` : a.ort.name;
+  $('leben').textContent = `${a.held.leben} von ${a.held.max} Leben, Stufe ${a.held.stufe}`;
+  waehlbar(aus.find((x) => x.art === 'optionen'), a);
+  (erster || $('verlauf').lastElementChild)?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  lies(stuecke);
+}
+function waehlbar(o, a) {
+  const knopf = (label, aktion, nr) => {
+    const b = document.createElement('button');
+    if (nr) { b.className = 'nr'; const n = document.createElement('b'); n.textContent = nr; b.append(n, label); } else { b.className = 'leise'; b.textContent = label; }
+    b.onclick = () => tue(aktion, label);
+    return b;
+  };
+  $('wahl').replaceChildren(...a.optionen.map((x) => knopf(x.label, x.aktion, x.nr)), ...a.tippen.map((x) => knopf(x.label, x.aktion)));
+  $('wahl').scrollTop = 0;
+}
+function bild(a) {
+  const f = document.createElement('figure'), i = document.createElement('img');
+  i.src = `content/${a.ort.modul}/${a.ort.bild}`;
+  i.alt = a.ort.name;
+  f.append(i, ...a.ort.bereiche.map((b) => {
+    const k = document.createElement('button'), [x, y, w, h] = b.form;
+    Object.assign(k.style, { left: x + '%', top: y + '%', width: w + '%', height: h + '%' });
+    k.setAttribute('aria-label', b.label);
+    k.onclick = () => tue(b.aktion, b.label);
+    return k;
+  }));
+  $('verlauf').append(f);
+}
+
+// ---------- Vorlesen und Zuhören ----------
+function setzeLage(l) {
+  lage = l;
+  $('mikro').dataset.lage = l;
+  $('mikrotext').textContent = { still: ohr.geht ? 'Sprechen' : 'Eingeben', spricht: 'Unterbrechen', hoert: 'Ich höre zu', weiter: 'Weiter' }[l];
+}
+async function lies(stuecke) {
+  ohr.stopp();
+  // Häppchen: nach jedem Absatz warten, die Auswahl am Ende gehört zum letzten Absatz.
+  let teil = stuecke;
+  warteschlange = [];
+  if (einst.haeppchen) {
+    const i = stuecke.findIndex((s) => s.p && !s.wahl);
+    if (i >= 0 && stuecke.slice(i + 1).some((s) => !s.wahl)) { teil = stuecke.slice(0, i + 1); warteschlange = stuecke.slice(i + 1); }
+  }
+  if (einst.vorlesen && stimme.geht) {
+    setzeLage('spricht');
+    const ganz = await stimme.sprich(teil, (i) => {
+      document.querySelector('.jetzt')?.classList.remove('jetzt');
+      teil[i].p?.classList.add('jetzt');
+      if (i > 0) teil[i].p?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    });
+    if (!ganz) return;
+    document.querySelector('.jetzt')?.classList.remove('jetzt');
+  }
+  setzeLage(warteschlange.length ? 'weiter' : 'still');
+  if (warteschlange.length) $('gehoert').textContent = 'Sag „weiter“, wenn du bereit bist.';
+  if (einst.vorlesen && einst.freihand && ohr.geht && !document.hidden && !$('menue').open && $('zeile').hidden) hoere();
+}
+async function hoere() {
+  stimme.stopp();
+  document.querySelector('.jetzt')?.classList.remove('jetzt');
+  if (!ohr.geht) return tippen(true);
+  if (einst.ton) piep();
+  setzeLage('hoert');
+  const e = await ohr.hoere((t) => { $('gehoert').textContent = t; });
+  if (e.aus) return;
+  setzeLage(warteschlange.length ? 'weiter' : 'still');
+  if (e.texte) return eingabe(e.texte);
+  if (e.nichts) {
+    // Unterwegs braucht man Zeit zum Nachdenken: ein paar Mal neu ansetzen, dann Ruhe geben.
+    if (einst.freihand && ++leer < 6 && !document.hidden) return setTimeout(() => { if (lage !== 'spricht' && lage !== 'hoert') hoere(); }, 250);
+    leer = 0;
+    $('gehoert').textContent = 'Ich höre gerade nicht zu. Tippe auf Sprechen.';
+    return;
+  }
+  $('gehoert').textContent = e.fehler + ' Du kannst tippen oder das Mikrofon der Tastatur benutzen.';
+  if (e.dauerhaft) { ohr.geht = false; ohr.grund = e.fehler + ' In Safari findest du die Erlaubnis unter Website-Einstellungen. Auf dem Homescreen geht sie auf manchen Geräten gar nicht, dann hilft der normale Safari-Tab.'; setzeLage('still'); }
+}
+function ruhe() { stimme.stopp(); ohr.stopp(); document.querySelector('.jetzt')?.classList.remove('jetzt'); setzeLage(warteschlange.length ? 'weiter' : 'still'); }
+function piep() {
+  if (!tonwerk || tonwerk.state !== 'running') return;
+  const o = tonwerk.createOscillator(), g = tonwerk.createGain(), t = tonwerk.currentTime;
+  o.frequency.value = 660;
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.12, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.16);
+  o.connect(g).connect(tonwerk.destination);
+  o.start(t); o.stop(t + 0.18);
+}
+async function bleibWach() { try { wach = await navigator.wakeLock?.request('screen'); } catch { /* nicht erlaubt */ } }
+
+$('mikro').onclick = () => {
+  leer = 0;
+  if (lage === 'hoert') return ruhe();
+  if (lage === 'weiter') return lies(warteschlange);
+  hoere();
+};
+$('nochmal').onclick = () => { warteschlange = []; zeige(spiel.tue({ typ: 'meta', name: 'nochmal' })); };
+function tippen(auf = $('zeile').hidden) { $('zeile').hidden = !auf; if (auf) { ruhe(); $('text').focus(); } else $('text').blur(); }
+$('tippen').onclick = () => tippen();
+$('zeile').onsubmit = (e) => { e.preventDefault(); const t = $('text').value; $('text').value = ''; eingabe(t); };
+document.addEventListener('visibilitychange', () => { if (!spiel) return; if (document.hidden) ruhe(); else bleibWach(); });
+
+// ---------- Menü ----------
+function stelle(k, v) { einst[k] = v; speicher.schreib('einstellungen', einst); zeigeEinstellungen(); }
+function zeigeEinstellungen() {
+  for (const k of ['vorlesen', 'freihand', 'haeppchen', 'ton']) $('e-' + k).checked = einst[k];
+  $('e-tempo').value = einst.tempo; $('a-tempo').textContent = Math.round(einst.tempo * 100) + ' %';
+  $('e-pause').value = einst.pause; $('a-pause').textContent = String(einst.pause).replace('.', ',') + ' s';
+  const s = stimme.stimmen();
+  $('e-stimme').replaceChildren(...(s.length ? s : [{ name: 'Standardstimme', voiceURI: '' }]).map((x) => new Option(x.name, x.voiceURI, false, x.voiceURI === einst.stimme)));
+  $('mikroinfo').textContent = ohr.geht ? '' : ohr.grund + ' Tippen und das Mikrofon der Tastatur gehen trotzdem.';
+}
+for (const k of ['vorlesen', 'freihand', 'haeppchen', 'ton']) $('e-' + k).onchange = (e) => stelle(k, e.target.checked);
+for (const k of ['tempo', 'pause']) $('e-' + k).oninput = (e) => stelle(k, Number(e.target.value));
+$('e-stimme').onchange = (e) => { stelle('stimme', e.target.value); stimme.sprich([{ text: 'So klinge ich.' }]); };
+if (stimme.geht) speechSynthesis.addEventListener?.('voiceschanged', zeigeEinstellungen);
+$('menueauf').onclick = () => { ruhe(); zeigeEinstellungen(); $('stand').value = btoa(unescape(encodeURIComponent(JSON.stringify(spiel.z)))); $('standinfo').textContent = ''; $('neu').textContent = 'Neues Spiel'; $('menue').showModal(); };
+$('zu').onclick = () => $('menue').close();
+$('menue').onclose = () => stimme.stopp();
+$('neu').onclick = (e) => { if (e.target.textContent !== 'Wirklich neu?') { e.target.textContent = 'Wirklich neu?'; return; } $('menue').close(); neuesSpiel(); };
+$('standkopieren').onclick = async () => { try { await navigator.clipboard.writeText($('stand').value); $('standinfo').textContent = 'Kopiert.'; } catch { $('stand').select(); $('standinfo').textContent = 'Bitte von Hand kopieren.'; } };
+$('standladen').onclick = () => {
+  try {
+    const z = JSON.parse(decodeURIComponent(escape(atob($('stand').value.trim()))));
+    if (z.version !== STAND_VERSION || !z.held) throw new Error('fremd');
+    spiel = new Spiel(spiel.welt, z);
+    $('menue').close(); $('verlauf').replaceChildren(); zeige(spiel.setzeFort());
+  } catch { $('standinfo').textContent = 'Das ist kein gültiger Spielstand.'; }
+};
+
+if ('serviceWorker' in navigator) {
+  const hatte = Boolean(navigator.serviceWorker.controller);
+  navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(() => {});
+  // Neue Version: vor Spielbeginn sofort übernehmen, sonst beim nächsten Start.
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (hatte && !spiel) location.reload(); });
+}
+zeigeEinstellungen();
+setzeLage('still');
+start();

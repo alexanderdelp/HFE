@@ -9,10 +9,24 @@ export const P = {
   keinWeg: 'Dort geht es nicht weiter.',
   ohnmacht: 'Dir wird schwarz vor Augen.\n\nAls du wieder zu dir kommst, liegst du am letzten Lagerplatz. Jemand hat dich hergebracht und zugedeckt. Du hast nichts verloren.',
   ausgeruht: 'Du ruhst dich aus, bis die Müdigkeit aus den Knochen ist. Deine Lebenskraft ist wieder voll.',
-  heldTrifft: ['Dein Hieb sitzt.', 'Du triffst.', 'Du findest eine Lücke und schlägst zu.', 'Ein sauberer Treffer.'],
-  heldStark: ['Ein mächtiger Schlag!', 'Du legst alle Kraft hinein, und es kracht.', 'Volltreffer!'],
-  feindTrifft: ['{Der} trifft dich.', '{Der} erwischt dich.', '{Der} schlägt zurück und trifft.'],
-  feindDaneben: ['{Der} verfehlt dich.', 'Du weichst {dem} aus.', 'Du bist schneller, der Gegenschlag geht ins Leere.'],
+  leichterSieg: ['Das ist kein Gegner für dich. Ein Zug, und {der} ist besiegt.', 'Du brauchst nur einen Augenblick, dann ist {der} besiegt.'],
+  treffer: {
+    nahkampf: ['Dein Hieb sitzt.', 'Du findest eine Lücke und schlägst zu.', 'Ein sauberer Treffer.'],
+    fernkampf: ['Dein Schuss trifft.', 'Du zielst kurz und triffst.', 'Der Schuss sitzt.'],
+    magie: ['Deine Magie trifft.', 'Ein Funke löst sich aus deiner Hand und trifft.', 'Du rufst die Kraft, und sie gehorcht.'],
+  },
+  stark: {
+    nahkampf: ['Ein mächtiger Schlag!', 'Du legst alle Kraft hinein, und es kracht.'],
+    fernkampf: ['Ein Meisterschuss!', 'Der Schuss trifft genau die richtige Stelle!'],
+    magie: ['Die Magie bricht mit voller Wucht hervor!', 'Ein greller Blitz, ein Volltreffer!'],
+  },
+  zustand: [['{Der} steht noch sicher.', '{Der} steckt das weg.'], ['{Der} ist angeschlagen.', '{Der} wankt.'], ['{Der} kann sich kaum noch halten.', 'Lange hält {der} nicht mehr durch.']],
+  gegner: {
+    trifft: ['Dann wirst du selbst getroffen.', 'Der Gegenschlag trifft dich.', 'Du musst einen Treffer einstecken.'],
+    verfehlt: ['Dem Gegenschlag weichst du aus.', 'Der Gegenschlag geht ins Leere.'],
+    abgewehrt: ['Den Gegenschlag wehrst du zum Teil ab.', 'Du lenkst den Gegenschlag halb zur Seite.'],
+    betaeubt: ['Zum Gegenschlag kommt es nicht.'], zuweit: ['Noch ist genug Abstand zwischen euch.'],
+  },
   flucht: ['Du reißt dich los und rennst.', 'Du brichst den Kampf ab und bringst dich in Sicherheit.'],
   gewinn: ['{Der} ist besiegt.', 'Der Kampf ist vorbei. {Der} rührt sich nicht mehr.'],
 };

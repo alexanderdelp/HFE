@@ -3,18 +3,21 @@
 import { auswerten } from './ausdruck.js';
 import { finde } from './lader.js';
 import { P, beuge } from './phrasen.js';
+import * as K from './kampf.js';
 import { falte, vergleiche, zahl, richtung, verb, VERBNAMEN, RICHTUNGSNAMEN } from './wortschatz.js';
 
 export const STAND_VERSION = 1;
 export const SEITE = 3;
 const EP_JE_STUFE = 10;
 const WERTE = { kraft: 'Kraft', geschick: 'Geschick', geist: 'Geist' };
+const WERTHILFE = { kraft: 'für den Nahkampf', geschick: 'für Fernkampf und Ausweichen', geist: 'für Magie und Heilung' };
+export const PLAETZE = { nahkampf: 'Nahkampf', fernkampf: 'Fernkampf', fokus: 'Magie', ruestung: 'Rüstung', schmuck: 'Schmuck' };
 
 export function neuerZustand(welt, saat = Date.now() % 2147483647) {
   return {
     version: STAND_VERSION, saat, ort: welt.start.ort, vorher: null, lager: welt.start.ort,
-    held: { leben: 20, max: 20, kraft: 1, geschick: 1, geist: 1, stufe: 1, ep: 0, gold: 10 },
-    vars: {}, inventar: {}, waffe: null, ruestung: null, kann: [], besuche: {}, boden: {}, besiegt: {}, getan: {}, gesehen: {}, gewarnt: {},
+    held: { leben: K.START.leben, max: K.START.leben, kraft: 1, geschick: 1, geist: 1, stufe: 1, ep: 0, gold: 10, herkunft: null, klasse: null },
+    vars: {}, inventar: {}, ausruestung: {}, kann: [], besuche: {}, boden: {}, besiegt: {}, getan: {}, gesehen: {}, gewarnt: {},
     auftraege: {}, chronik: [], haken: {}, abenteuer: {}, szene: null, kampf: null, frage: null, handel: null, seite: 0, unklar: 0, zuege: 0, letzte: [],
   };
 }
@@ -24,6 +27,9 @@ export class Spiel {
     this.welt = welt;
     this.z = zustand || neuerZustand(welt);
     this.aus = [];
+    // Das Weltmodul darf Sätze der Engine durch eigene ersetzen.
+    this.P = { ...P };
+    for (const [k, v] of Object.entries(welt.phrasen)) this.P[k] = Array.isArray(v) || typeof v === 'string' ? v : { ...P[k], ...v };
     this.repariere();
   }
 
@@ -37,8 +43,7 @@ export class Spiel {
     if (z.kampf && !w.gegner[z.kampf.gegner]) z.kampf = null;
     if (z.handel && !w.figuren[z.handel]) z.handel = null;
     for (const i of Object.keys(z.inventar)) if (!w.gegenstaende[i]) delete z.inventar[i];
-    if (!w.gegenstaende[z.waffe]) z.waffe = null;
-    if (!w.gegenstaende[z.ruestung]) z.ruestung = null;
+    for (const [p, i] of Object.entries(z.ausruestung)) if (!w.gegenstaende[i]) delete z.ausruestung[p];
     z.kann = z.kann.filter((f) => w.faehigkeiten[f]);
   }
 
@@ -55,7 +60,7 @@ export class Spiel {
   get ort() { return this.welt.orte[this.z.ort]; }
 
   variable(name, m) {
-    if (name in WERTE) return this.z.held[name];
+    if (name in WERTE) return this.wert(name);
     if (['stufe', 'gold', 'leben'].includes(name)) return this.z.held[name];
     const v = this.finde('variablen', name, m);
     return v ? (v in this.z.vars ? this.z.vars[v] : this.welt.variablen[v]) : false;
@@ -71,6 +76,8 @@ export class Spiel {
       case 'erledigt': return z.auftraege[this.finde('auftraege', a, m)] === 'erledigt';
       case 'begonnen': return Boolean(z.abenteuer[a]);
       case 'fertig': return z.abenteuer[a] === 'fertig';
+      case 'herkunft': return z.held.herkunft === this.finde('herkuenfte', a, m);
+      case 'klasse': return z.held.klasse === this.finde('klassen', a, m);
       default: throw new Error(`Unbekannte Funktion ${name}`);
     }
   }
@@ -78,6 +85,13 @@ export class Spiel {
     if (bedingung === undefined || bedingung === null) return sonst;
     if (typeof bedingung === 'boolean') return bedingung;
     return Boolean(auswerten(bedingung, { variable: (n) => this.variable(n, m), funktion: (n, a) => this.funktion(n, a, m) }));
+  }
+
+  // Grundwert plus alles, was Ausrüstung und passive Fähigkeiten beitragen.
+  wert(name) { return this.z.held[name] + this.passive().reduce((n, x) => n + (x.werte?.[name] || 0), 0); }
+  passive() {
+    const g = Object.values(this.z.ausruestung).map((i) => this.welt.gegenstaende[i]), f = this.z.kann.map((i) => this.welt.faehigkeiten[i]);
+    return [...g, ...f].map((x) => x?.passiv).filter(Boolean);
   }
 
   // Text: Zeichenkette oder Liste aus Zeichenketten und { wenn, text, sonst }.
@@ -97,16 +111,46 @@ export class Spiel {
   // ---------- Einstieg ----------
   beginne() {
     this.aus = [];
-    if (this.welt.start.szene) this.szene(this.welt.start.szene);
-    else this.betritt(this.z.ort);
+    if (this.welt.start.vorspann) this.sag(this.welt.start.vorspann, this.welt.start.ort.split(':')[0]);
+    this.erschaffe();
     return this.schluss();
+  }
+  // Heldenerschaffung: erst Herkunft, dann Klasse, dann los. Ohne Einträge im Weltmodul entfällt die Frage.
+  erschaffe() {
+    const z = this.z;
+    for (const [art, feld, frage] of [['herkuenfte', 'herkunft', 'Woher kommst du?'], ['klassen', 'klasse', 'Was hast du gelernt?']]) {
+      const l = Object.values(this.welt[art]).filter((x) => this.wahr(x.wenn, x._m));
+      if (z.held[feld] || !l.length) continue;
+      z.frage = { text: frage, fest: true, optionen: l.map((x) => ({ text: x.name, hilfe: this.text(x.text, x._m), worte: x.synonyme || [], aktion: { typ: 'erschaffen', art, feld, id: x.id } })) };
+      return;
+    }
+    z.held.leben = z.held.max;
+    const s = z.startszene !== undefined ? z.startszene : this.welt.start.szene;
+    if (s) this.szene(s);
+    else this.betritt(z.ort);
+  }
+  praege({ art, feld, id }) {
+    const x = this.welt[art][id], z = this.z, h = z.held;
+    h[feld] = id;
+    // Eine Herkunft darf einen eigenen Startort haben, sonst gilt der Start des Weltmoduls.
+    if (x.start) {
+      z.ort = z.lager = this.finde('orte', x.start.ort, x._m);
+      z.startszene = x.start.szene ? this.finde('szenen', x.start.szene, x._m) : null;
+    }
+    for (const [w, n] of Object.entries(x.werte || {})) if (w === 'leben') h.max += n; else h[w] += n;
+    if (x.gold) h.gold += x.gold;
+    for (const g of x.gegenstaende || []) this.erhalte(this.finde('gegenstaende', g, x._m), true);
+    for (const f of x.faehigkeiten || []) this.lerne(this.finde('faehigkeiten', f, x._m));
+    if (x.gegenstaende?.length) this.sag(`Du hast bei dir: ${x.gegenstaende.map((g) => this.welt.gegenstaende[this.finde('gegenstaende', g, x._m)].name).join(', ')}.`);
+    this.effekte(x.tut);
+    this.erschaffe();
   }
   // Nach dem Laden eines Spielstands.
   setzeFort() {
     this.aus = [];
     this.sag('Willkommen zurück.');
     if (this.z.chronik.length) this.sag('Zuletzt: ' + this.z.chronik.at(-1));
-    if (this.z.kampf || this.z.szene) for (const t of this.z.letzte) this.aus.push({ art: 'text', text: t });
+    if (this.z.kampf || this.z.szene || this.z.handel || this.z.frage?.fest) for (const t of this.z.letzte) this.aus.push({ art: 'text', text: t });
     else this.beschreibe(true);
     return this.schluss(false);
   }
@@ -121,8 +165,8 @@ export class Spiel {
     }
     if (beste) return this.tue(beste.aktion);
     const n = this.z.unklar++;
-    this.sag(this.eines(P.unklar));
-    if (n % 3 === 1) this.sag(P.hilfeKurz);
+    this.sag(this.eines(this.P.unklar));
+    if (n % 3 === 1) this.sag(this.P.hilfeKurz);
     return this.schluss(false);
   }
 
@@ -131,7 +175,12 @@ export class Spiel {
     const z = this.z, merken = aktion.typ !== 'meta';
     z.unklar = 0;
     if (merken) { z.zuege++; z.seite = 0; }
-    if (z.frage && aktion.typ !== 'antwort' && merken) z.frage = null;
+    if (z.frage && aktion.typ !== 'antwort' && merken) { if (z.frage.fest) return this.schluss(false); z.frage = null; }
+    this.fuehre(aktion);
+    return this.schluss(merken && aktion.typ !== 'rueckfrage');
+  }
+  fuehre(aktion) {
+    const z = this.z;
     switch (aktion.typ) {
       case 'antwort': this.antworte(aktion); break;
       case 'meta': this.meta(aktion.name); break;
@@ -148,30 +197,45 @@ export class Spiel {
       case 'verkaufen': this.verkaufe(); break;
       case 'handelsende': z.handel = null; this.sag('Ihr verabschiedet euch.'); break;
       case 'hinweis': this.sag(aktion.text); break;
+      case 'rueckfrage': z.frage = { text: 'Was meinst du?', optionen: aktion.optionen }; break;
+      case 'erschaffen': this.praege(aktion); break;
+      case 'stufe':
+        if (aktion.wert) { z.held[aktion.wert]++; this.sag(`${WERTE[aktion.wert]} ist jetzt ${this.wert(aktion.wert)}.`); } else this.lerne(aktion.faehigkeit);
+        break;
       default: throw new Error(`Unbekannte Aktion ${aktion.typ}`);
     }
-    return this.schluss(merken);
   }
 
   // Nach jedem Zug: Stufenaufstieg, Möglichkeiten anhängen, für "nochmal" merken.
   schluss(merken = true) {
     const z = this.z;
     if (!z.kampf && !z.szene && !z.frage && !z.handel && z.held.ep >= z.held.stufe * EP_JE_STUFE) {
-      z.held.ep -= z.held.stufe * EP_JE_STUFE;
-      z.held.stufe++;
-      z.held.max += 5;
-      z.held.leben = z.held.max;
-      this.sag(`Du spürst, wie du gewachsen bist. Du bist jetzt Stufe ${z.held.stufe}.`);
-      z.frage = { text: 'Was soll stärker werden?', optionen: [
-        { text: 'Kraft, für härtere Schläge', worte: ['kraft', 'stärke'], aktion: { typ: 'stufe', wert: 'kraft' } },
-        { text: 'Geschick, zum Ausweichen und Klettern', worte: ['geschick', 'schnell'], aktion: { typ: 'stufe', wert: 'geschick' } },
-        { text: 'Geist, für Klänge und Klugheit', worte: ['geist', 'klugheit', 'magie'], aktion: { typ: 'stufe', wert: 'geist' } }] };
+      this.steigeAuf();
     }
     if (merken) z.letzte = this.aus.filter((a) => a.art === 'text' || a.art === 'ort').map((a) => a.text);
     this.angebot();
     const aus = this.aus;
     this.aus = [];
     return aus;
+  }
+
+  // Drei Verbesserungen zur Wahl: Werte und, wenn es welche gibt, passende Fähigkeiten.
+  steigeAuf() {
+    const z = this.z, h = z.held;
+    h.ep -= h.stufe * EP_JE_STUFE;
+    h.stufe++;
+    h.max += K.START.lebenJeStufe;
+    h.leben = h.max;
+    this.sag(`Du spürst, wie du gewachsen bist. Du bist jetzt Stufe ${h.stufe}, und deine Lebenskraft ist wieder voll.`);
+    const lernbar = Object.values(this.welt.faehigkeiten).filter((f) => f.ab_stufe && f.ab_stufe <= h.stufe && !z.kann.includes(f.id) && this.wahr(f.wenn, f._m));
+    // Fähigkeiten zur stärksten Kampfart zuerst, sonst zufällig.
+    const stark = Object.keys(K.KAMPFARTEN).sort((a, b) => h[K.KAMPFARTEN[b]] - h[K.KAMPFARTEN[a]])[0];
+    const rang = new Map(lernbar.map((f) => [f, this.zufall() + (f.kampf?.art === stark || f.passiv?.schaden?.[stark] ? 0.6 : 0)]));
+    const faehig = lernbar.sort((a, b) => rang.get(b) - rang.get(a)).slice(0, 2);
+    const werte = Object.keys(WERTE).sort((a, b) => h[b] - h[a]).slice(0, SEITE - faehig.length);
+    z.frage = { text: 'Was willst du verbessern?', fest: true, optionen: [
+      ...werte.map((w) => ({ text: `${WERTE[w]}, ${WERTHILFE[w]}`, worte: [WERTE[w]], aktion: { typ: 'stufe', wert: w } })),
+      ...faehig.map((f) => ({ text: `${f.name}, ${this.text(f.kurz || f.text, f._m).replace(/[.!]$/, '')}`, worte: [f.name, ...(f.synonyme || [])], aktion: { typ: 'stufe', faehigkeit: f.id } }))] };
   }
 
   // ---------- Möglichkeiten ----------
@@ -213,14 +277,16 @@ export class Spiel {
 
   angebot() {
     const z = this.z;
-    if (z.frage) this.aus.push({ art: 'frage', text: z.frage.text });
     const alle = this.optionen();
     if (alle.length) {
       if (z.seite * SEITE >= alle.length) z.seite = 0;
       const ab = z.seite * SEITE, teil = alle.slice(ab, ab + SEITE);
       const rest = alle.length > ab + SEITE;
-      // Genau eine Option mehr als eine Seite: gleich mitnennen statt "mehr".
-      this.aus.push({ art: 'optionen', ab, liste: teil.map((o, i) => ({ nr: ab + i + 1, text: o.label })), mehr: rest, alle: alle.map((o, i) => ({ nr: i + 1, text: o.label, aktion: o.aktion })) });
+      if (z.frage) {
+        for (const o of z.frage.optionen.slice(ab, ab + SEITE)) if (o.hilfe) this.sag(`${o.text}. ${o.hilfe}`);
+        this.aus.push({ art: 'frage', text: z.frage.text });
+      }
+      this.aus.push({ art: 'optionen', ab, liste: teil.map((o, i) => ({ nr: ab + i + 1, text: o.label })), mehr: rest || ab > 0, alle: alle.map((o, i) => ({ nr: i + 1, text: o.label, aktion: o.aktion })) });
     } else if (this.ort.typ !== 'ort') {
       const wege = this.wege().map(({ w }) => (w.richtung ? RICHTUNGSNAMEN[w.richtung] : this.wegname(w)));
       this.aus.push({ art: 'ausgaenge', liste: wege, text: wege.length === 1 ? `Ausgang: ${wege[0]}.` : `Ausgänge: ${wege.slice(0, -1).join(', ')} und ${wege.at(-1)}.` });
@@ -245,7 +311,20 @@ export class Spiel {
         else for (const a of this.dingaktionen(k)) tippen.push({ gruppe: 'ding', ziel: k, ...a });
       }
     }
-    return { ort: { id: z.ort, name: o.name, typ: o.typ, bild: o.bild || null, bereiche: o.bereiche || [], modul: o._m }, optionen: this.optionen().map((x, i) => ({ nr: i + 1, label: x.label, aktion: x.aktion })), tippen, held: { ...z.held }, kampf: z.kampf ? { name: this.welt.gegner[z.kampf.gegner].name, leben: z.kampf.leben, max: this.welt.gegner[z.kampf.gegner].leben, bild: this.welt.gegner[z.kampf.gegner].bild || null } : null };
+    return { ort: { id: z.ort, name: o.name, typ: o.typ, bild: o.bild || null, bereiche: frei ? this.bereiche() : [], modul: o._m }, optionen: this.optionen().map((x, i) => ({ nr: i + 1, label: x.label, aktion: x.aktion })), tippen, held: { ...z.held }, kampf: z.kampf ? { name: this.welt.gegner[z.kampf.gegner].name, leben: z.kampf.leben, max: this.welt.gegner[z.kampf.gegner].leben, bild: this.welt.gegner[z.kampf.gegner].bild || null } : null };
+  }
+  // Klickbare Flächen eines Ortsbilds lösen dieselben Aktionen aus wie Sprache und Text.
+  bereiche() {
+    const o = this.ort, boden = this.boden();
+    return (o.bereiche || []).filter((b) => this.wahr(b.wenn, b._m)).map((b) => {
+      const m = b._m ?? o._m, w = this.wege().find(({ w }) => this.finde('orte', w.nach, w._m) === this.finde('orte', b.ziel, m) && this.finde('orte', b.ziel, m));
+      const f = this.figuren().find((x) => x.id === this.finde('figuren', b.ziel, m)), g = this.finde('gegenstaende', b.ziel, m);
+      if (this.dinge().some((d) => d.k === b.ziel)) return { form: b.form, label: o.dinge[b.ziel].name, aktion: { typ: 'ding', ding: b.ziel, verb: b.verb || 'untersuchen' } };
+      if (w) return { form: b.form, label: this.wegname(w.w), aktion: { typ: 'gehen', weg: w.i } };
+      if (f) return { form: b.form, label: f.name, aktion: { typ: 'reden', figur: f.id } };
+      if (boden.includes(g)) return { form: b.form, label: this.welt.gegenstaende[g].name, aktion: { typ: 'nehmen', gegenstand: g } };
+      return null;
+    }).filter(Boolean);
   }
   dingaktionen(k) {
     const d = this.ort.dinge[k], z = this.z, l = [];
@@ -272,7 +351,7 @@ export class Spiel {
   // ---------- Bewegung ----------
   gehe(i, sicher) {
     const w = this.ort.wege[i], z = this.z;
-    if (!this.wahr(w.wenn, w._m)) { this.sag(w.sonst || P.keinWeg, w._m); return; }
+    if (!this.wahr(w.wenn, w._m)) { this.sag(w.sonst || this.P.keinWeg, w._m); return; }
     const ziel = this.finde('orte', w.nach, w._m), o = this.welt.orte[ziel];
     if (o.gefahr > z.held.stufe && !z.gewarnt[ziel] && !sicher) {
       this.sag(o.warnung || 'Du spürst, dass es dort gefährlich ist, vielleicht zu gefährlich für dich.', o._m);
@@ -368,8 +447,9 @@ export class Spiel {
     this.sag(o.antwort, o._m);
     let nach = o.nach;
     if (o.probe) {
-      const p = o.probe, wurf = this.w6() + this.w6(), summe = wurf + z.held[p.wert], gut = summe >= p.schwer;
-      this.aus.push({ art: 'text', text: `Probe auf ${WERTE[p.wert]}: Du würfelst ${wurf}, macht zusammen ${summe}. ${gut ? 'Geschafft!' : `Du hättest ${p.schwer} gebraucht.`}` });
+      const p = o.probe, hilfe = p.hilft && this.finde('faehigkeiten', p.hilft, o._m), hilft = hilfe && z.kann.includes(hilfe);
+      const wurf = this.w6() + this.w6(), summe = wurf + this.wert(p.wert) + (hilft ? 2 : 0), gut = summe >= p.schwer;
+      this.aus.push({ art: 'text', text: `Probe auf ${WERTE[p.wert]}: Du würfelst ${wurf}, macht zusammen ${summe}.${hilft ? ` ${this.welt.faehigkeiten[hilfe].name} hat geholfen.` : ''} ${gut ? 'Geschafft!' : `Du hättest ${p.schwer} gebraucht.`}` });
       nach = gut ? p.gelungen : p.misslungen;
     }
     const vorOrt = z.ort;
@@ -403,8 +483,7 @@ export class Spiel {
         case 'schade': h.leben = Math.max(1, h.leben - wert); this.sag(`Das kostet dich Kraft. Du hast noch ${h.leben} Leben.`); break;
         case 'staerke': h[wert]++; this.sag(`${WERTE[wert]} steigt auf ${h[wert]}.`); break;
         case 'lerne': {
-          const f = this.finde('faehigkeiten', wert, m);
-          if (!z.kann.includes(f)) { z.kann.push(f); this.sag(`Neue Fähigkeit: ${this.welt.faehigkeiten[f].name}.`); this.sag(this.welt.faehigkeiten[f].text, this.welt.faehigkeiten[f]._m); }
+          this.lerne(this.finde('faehigkeiten', wert, m));
           break;
         }
         case 'auftrag': { const a = this.finde('auftraege', wert, m); if (!z.auftraege[a]) { z.auftraege[a] = 'offen'; this.sag(`Neuer Auftrag: ${this.welt.auftraege[a].name}.`); } break; }
@@ -427,18 +506,47 @@ export class Spiel {
   }
 
   // ---------- Gegenstände und Dinge ----------
-  erhalte(id) {
+  erhalte(id, still = false) {
     const g = this.welt.gegenstaende[id], z = this.z;
     z.inventar[id] = (z.inventar[id] || 0) + 1;
-    this.sag(`Eingesteckt: ${g.name}.`);
-    for (const typ of ['waffe', 'ruestung']) {
-      if (g.typ === typ && (g.bonus || 0) > (this.welt.gegenstaende[z[typ]]?.bonus || 0)) { z[typ] = id; this.sag(typ === 'waffe' ? 'Das ist besser als deine alte Waffe, du nimmst es gleich zur Hand.' : 'Das schützt besser als vorher, du legst es gleich an.'); }
+    if (!still) this.sag(`Eingesteckt: ${g.name}.`);
+    // Besseres wird sofort angelegt, damit man unterwegs nichts verwalten muss.
+    if (g.platz && this.guete(g) > this.guete(this.welt.gegenstaende[z.ausruestung[g.platz]])) {
+      const vorher = z.ausruestung[g.platz];
+      this.ruesteAus(id);
+      if (!still) this.sag(vorher ? `Das ist besser als vorher, du nimmst es gleich statt ${this.welt.gegenstaende[vorher].name}.` : 'Du legst es gleich an.');
     }
+  }
+  guete(g) {
+    if (!g) return -1;
+    const p = g.passiv || {};
+    return (g.bonus || 0) + (g.eigenschaft ? 0.5 : 0) + (g.schutz_gegen ? 0.5 : 0) + Object.values({ ...p.werte, ...p.schaden }).reduce((a, b) => a + b, 0) + ((p.abwehr || 0) + (p.ausweichen || 0)) / 10 + (p.leben || 0) / 5 + (p.schutz || 0) + (p.erstschuss || 0) / 2;
+  }
+  ruesteAus(id) {
+    const z = this.z, g = this.welt.gegenstaende[id], leben = (x) => this.welt.gegenstaende[x]?.passiv?.leben || 0;
+    z.held.max += leben(id) - leben(z.ausruestung[g.platz]);
+    z.ausruestung[g.platz] = id;
+    z.held.leben = Math.min(z.held.leben, z.held.max);
+  }
+  lerne(id) {
+    const f = this.welt.faehigkeiten[id];
+    if (!f || this.z.kann.includes(id)) return;
+    this.z.kann.push(id);
+    if (f.passiv?.leben) { this.z.held.max += f.passiv.leben; this.z.held.leben += f.passiv.leben; }
+    this.sag(`Neue Fähigkeit: ${f.name}. ${this.text(f.text, f._m)}`);
   }
   verliere(id) {
     const z = this.z;
-    if (z.inventar[id] > 1) z.inventar[id]--; else delete z.inventar[id];
-    for (const t of ['waffe', 'ruestung']) if (z[t] === id && !z.inventar[id]) z[t] = null;
+    if (z.inventar[id] > 1) { z.inventar[id]--; return; }
+    delete z.inventar[id];
+    for (const [p, i] of Object.entries(z.ausruestung)) {
+      if (i !== id) continue;
+      z.held.max -= this.welt.gegenstaende[id].passiv?.leben || 0;
+      z.held.leben = Math.min(z.held.leben, z.held.max);
+      delete z.ausruestung[p];
+      const ersatz = Object.keys(z.inventar).filter((x) => this.welt.gegenstaende[x].platz === p).sort((a, b) => this.guete(this.welt.gegenstaende[b]) - this.guete(this.welt.gegenstaende[a]))[0];
+      if (ersatz) this.ruesteAus(ersatz);
+    }
   }
   nimm(id) {
     const b = this.boden();
@@ -461,7 +569,7 @@ export class Spiel {
     if (v === 'untersuchen' && !mit) {
       const erstmals = !z.gesehen[z.ort + '|' + k];
       z.gesehen[z.ort + '|' + k] = 1;
-      this.sag(d.text || (wahl.length ? '' : P.nichtsBesonderes), d._m);
+      this.sag(d.text || (wahl.length ? '' : this.P.nichtsBesonderes), d._m);
       const t = wahl.find(({ a }) => this.wahr(a.wenn, a._m));
       if (t) this.fuehreAus(t);
       else if (erstmals && z.ort) {
@@ -482,7 +590,7 @@ export class Spiel {
     if (zu) return this.sag(zu.a.sonst, zu.a._m);
     const verlangt = !mit && alle.find(({ a }) => a.mit && a.sonst && [].concat(a.verb || 'benutzen').includes(v));
     if (verlangt) return this.sag(verlangt.a.sonst, verlangt.a._m);
-    this.sag(v === 'nehmen' ? P.nichtMitnehmen : this.eines(P.nichts));
+    this.sag(v === 'nehmen' ? this.P.nichtMitnehmen : this.eines(this.P.nichts));
   }
   fuehreAus({ a, s }) { this.z.getan[s] = 1; this.sag(a.text, a._m); this.effekte(a.tut); }
   // Gegenstand oder Fähigkeit ohne genanntes Ziel: Passt hier etwas dazu?
@@ -495,122 +603,135 @@ export class Spiel {
   gebrauche(id, v = 'benutzen') {
     const g = this.welt.gegenstaende[id], z = this.z;
     if (!z.inventar[id]) return this.sag(`Du hast das nicht: ${g.name}.`);
-    if (v === 'untersuchen' || (v === 'lesen' && !g.benutzen)) return this.sag(g.text || P.nichtsBesonderes, g._m);
+    if (v === 'untersuchen' || (v === 'lesen' && !g.benutzen)) return this.sag(g.text || this.P.nichtsBesonderes, g._m);
     if (g.heilt) {
       if (z.held.leben >= z.held.max) return this.sag('Du bist unverletzt. Heb es dir lieber auf.');
       z.held.leben = Math.min(z.held.max, z.held.leben + g.heilt);
       this.verliere(id);
       return this.sag(`${this.text(g.wirkung, g._m) || 'Das tut gut.'} Du hast jetzt ${z.held.leben} Leben.`);
     }
-    if (g.typ === 'waffe' || g.typ === 'ruestung') { z[g.typ] = id; return this.sag(g.typ === 'waffe' ? `Deine Waffe ist jetzt: ${g.name}.` : `Du trägst jetzt: ${g.name}.`); }
     const ziel = this.passendesDing(id);
     if (ziel) return this.behandle(ziel, 'benutzen', id);
+    if (g.platz) { this.ruesteAus(id); return this.sag(`Angelegt für ${PLAETZE[g.platz]}: ${g.name}.`); }
     if (g.benutzen) {
-      if (!this.wahr(g.benutzen.wenn, g._m)) return this.sag(g.benutzen.sonst || this.eines(P.nichts), g._m);
+      if (!this.wahr(g.benutzen.wenn, g._m)) return this.sag(g.benutzen.sonst || this.eines(this.P.nichts), g._m);
       this.sag(g.benutzen.text, g._m);
       return this.effekte(g.benutzen.tut);
     }
-    this.sag(this.eines(P.nichts));
+    this.sag(this.eines(this.P.nichts));
   }
   wirke(id) {
     const f = this.welt.faehigkeiten[id], ziel = this.passendesDing(id);
     if (ziel) return this.behandle(ziel, 'benutzen', id);
-    this.sag(f.ohne_wirkung || this.eines(P.nichts), f._m);
+    this.sag(f.ohne_wirkung || this.eines(this.P.nichts), f._m);
   }
   raste() {
     if (!this.ort.lager) return this.sag('Hier ist kein guter Platz zum Rasten.');
     this.z.held.leben = this.z.held.max;
     this.z.lager = this.z.ort;
-    this.sag(this.ort.rast || P.ausgeruht, this.ort._m);
+    this.sag(this.ort.rast || this.P.ausgeruht, this.ort._m);
   }
 
-  // ---------- Kampf ----------
-  angriff() { return this.z.held.kraft + (this.welt.gegenstaende[this.z.waffe]?.bonus || 0); }
-  schutz() { return this.welt.gegenstaende[this.z.ruestung]?.bonus || 0; }
+  // ---------- Kampf (Regeln in kampf.js) ----------
+  profil(g) {
+    const z = this.z, w = this.welt, ding = (p) => w.gegenstaende[z.ausruestung[p]];
+    const passiv = { schaden: {}, abwehr: 0, ausweichen: 0, erstschuss: 0, schutz: 0 };
+    for (const p of this.passive()) {
+      for (const [a, n] of Object.entries(p.schaden || {})) passiv.schaden[a] = (passiv.schaden[a] || 0) + n;
+      for (const k of ['abwehr', 'ausweichen', 'erstschuss', 'schutz']) passiv[k] += p[k] || 0;
+    }
+    const waffe = (p) => ding(p) && { bonus: ding(p).bonus || 0, eigenschaft: ding(p).eigenschaft };
+    const id = (b) => this.finde('gegenstaende', b.mit, g._m) || this.finde('faehigkeiten', b.mit, g._m);
+    return {
+      leben: z.held.leben, max: z.held.max, werte: { kraft: this.wert('kraft'), geschick: this.wert('geschick'), geist: this.wert('geist') },
+      waffen: { nahkampf: waffe('nahkampf') || { bonus: 0 }, fernkampf: waffe('fernkampf'), magie: waffe('fokus') },
+      schutz: (ding('ruestung')?.bonus || 0) + passiv.schutz, passiv,
+      schutzGegen: Object.values(z.ausruestung).flatMap((i) => w.gegenstaende[i].schutz_gegen || []),
+      besondere: (g.besonders || []).map((b) => ({ ...b, id: id(b) })).filter((b) => z.inventar[b.id] || z.kann.includes(b.id)),
+      aktive: z.kann.map((i) => w.faehigkeiten[i]).filter((f) => f.kampf && !(g.besonders || []).some((b) => id(b) === f.id)).map((f) => ({ id: f.id, art: 'magie', ...f.kampf })),
+      traenke: Object.entries(z.inventar).filter(([i]) => w.gegenstaende[i].heilt).map(([i, anzahl]) => ({ id: i, heilt: w.gegenstaende[i].heilt, anzahl })),
+    };
+  }
   kaempfe(id, mehr = {}) {
-    const g = this.welt.gegner[id], z = this.z;
-    z.kampf = { gegner: id, leben: g.leben, runde: 0, benutzt: [], ...mehr };
+    const g = this.welt.gegner[id], z = this.z, p = this.profil(g);
+    z.kampf = { ...K.neuerKampf(p, g), gegner: id, ...mehr };
     this.aus.push({ art: 'kampf', text: g.name, bild: g.bild || null });
     this.sag(g.text, g._m);
-    const runden = g.leben / Math.max(1, 3.5 + this.angriff() - (g.schutz || 0));
-    const einbusse = runden * Math.max(0.5, 3.5 + g.staerke - this.schutz()) * (1 - this.ausweichen());
-    if (einbusse > z.held.leben * 0.9) this.sag(beuge('Vorsicht: {Der} ist dir im Moment überlegen. Du kannst jederzeit fliehen.', g));
+    if (K.unterlegen(p, g)) {
+      this.sag(beuge(this.eines(this.P.leichterSieg), g));
+      return this.gewonnen(g, z.kampf, true);
+    }
+    if (K.siegchance(p, g, 80).chance < 0.5) this.sag(beuge('Vorsicht: {Der} ist dir im Moment überlegen. Du kannst jederzeit fliehen.', g));
     this.sag(g.hinweis, g._m);
   }
-  ausweichen() { return Math.min(0.5, 0.08 * this.z.held.geschick); }
   kampfoptionen() {
-    const z = this.z, k = z.kampf, g = this.welt.gegner[k.gegner];
-    const l = [{ label: 'angreifen', namen: ['angreifen', 'zuschlagen', 'schlag zu', 'kämpfen', 'angriff'], aktion: { typ: 'kampf', zug: 'angriff' } }];
-    const faehig = z.kann.map((f) => this.welt.faehigkeiten[f]).filter((f) => f.kampf && !k.benutzt.includes(f.id));
-    faehig.sort((a, b) => Boolean(this.schwaeche(g, b.id)) - Boolean(this.schwaeche(g, a.id)));
-    const f = faehig.map((x) => ({ label: x.name, namen: [x.name, ...(x.synonyme || [])], aktion: { typ: 'kampf', zug: 'faehigkeit', id: x.id } }));
-    const s = Object.keys(z.inventar).filter((i) => this.schwaeche(g, i) && !k.benutzt.includes(i)).map((i) => ({ label: `${this.welt.gegenstaende[i].name} einsetzen`, namen: [this.welt.gegenstaende[i].name], aktion: { typ: 'kampf', zug: 'gegenstand', id: i } }));
-    const h = z.held.leben <= z.held.max * 0.6 ? Object.keys(z.inventar).filter((i) => this.welt.gegenstaende[i].heilt).slice(0, 1).map((i) => ({ label: `${this.welt.gegenstaende[i].name} nehmen`, namen: [this.welt.gegenstaende[i].name, 'heilen', 'trinken'], aktion: { typ: 'kampf', zug: 'heilen', id: i } })) : [];
+    const k = this.z.kampf, g = this.welt.gegner[k.gegner], p = this.profil(g), w = this.welt;
+    const namen = (x) => [x.name, ...(x.synonyme || [])];
+    const sonder = K.sonderzuege(p, g, k).map(({ zug, id }) => {
+      const x = w.gegenstaende[id] || w.faehigkeiten[id];
+      return { label: x.name, namen: zug === 'heilen' ? [...namen(x), 'heilen', 'trinken'] : namen(x), aktion: { typ: 'kampf', zug, id } };
+    });
     const flucht = { label: 'fliehen', namen: ['fliehen', 'flucht', 'weglaufen', 'rückzug', 'abhauen'], aktion: { typ: 'kampf', zug: 'flucht' } };
-    const mitte = [...s, ...h, ...f];
-    return [l[0], ...mitte.slice(0, 1), flucht, ...mitte.slice(1)];
+    return [{ label: 'angreifen', namen: ['angreifen', 'zuschlagen', 'schlag zu', 'kämpfen', 'angriff'], aktion: { typ: 'kampf', zug: 'angriff' } }, ...sonder.slice(0, 1), flucht, ...sonder.slice(1)];
   }
-  schwaeche(g, id) {
-    return (g.schwaeche || []).find((s) => this.finde('gegenstaende', s.mit, g._m) === id || this.finde('faehigkeiten', s.mit, g._m) === id);
+  // "Mit dem Bogen", "Nahkampf", "schieß": eine bestimmte Kampfart statt der automatischen.
+  kampfart(f) {
+    const p = this.profil(this.welt.gegner[this.z.kampf.gegner]);
+    const l = K.verfuegbar(p).map((art) => {
+      const d = this.welt.gegenstaende[this.z.ausruestung[K.PLATZ[art]]];
+      return { art, namen: [...ARTWORTE[art], ...(d ? [d.name, ...(d.synonyme || [])] : [])] };
+    });
+    const v = vergleiche(f, l)[0];
+    return v && v.punkte >= 0.6 ? { aktion: { typ: 'kampf', zug: 'angriff', art: v.k.art }, punkte: v.punkte } : null;
   }
-  kampfzug({ zug, id }) {
+  kampfzug({ zug, id, art }) {
     const z = this.z, k = z.kampf, g = this.welt.gegner[k.gegner];
     if (zug === 'flucht') {
       z.kampf = null;
-      this.sag(g.flucht || this.eines(P.flucht), g._m);
+      this.sag(g.flucht || this.eines(this.P.flucht), g._m);
       if (k.flucht) this.szene(k.flucht);
       else if (k.platz) this.betritt(z.vorher && z.vorher !== z.ort ? z.vorher : z.lager, true);
       return;
     }
-    k.runde++;
-    let schaden = 0;
-    if (zug === 'heilen') {
-      this.gebrauche(id);
-    } else {
-      const wurf = this.w6(), s = id && this.schwaeche(g, id);
-      if (zug === 'angriff') {
-        schaden = Math.max(1, wurf + this.angriff() - (g.schutz || 0));
-        this.sag(wurf >= 5 ? this.eines(P.heldStark) : this.eines(g.treffer || P.heldTrifft), g._m);
-      } else {
-        k.benutzt.push(id);
-        const f = this.welt.faehigkeiten[id];
-        if (f?.kampf?.heilt) { z.held.leben = Math.min(z.held.max, z.held.leben + f.kampf.heilt + z.held.geist); }
-        if (f?.kampf?.schaden) schaden = f.kampf.schaden + z.held.geist + Math.ceil(wurf / 2);
-        if (s) schaden = Math.max(schaden * 2, s.schaden || 0);
-        this.sag(s?.text || f?.kampf?.text || 'Es wirkt.', s?.text ? g._m : f?._m);
-      }
+    const p = this.profil(g), e = K.runde(k, p, g, { zug, id, art }, () => this.zufall());
+    if (zug === 'heilen') this.verliere(id);
+    z.held.leben = Math.max(0, k.held);
+    const x = this.welt.gegenstaende[id] || this.welt.faehigkeiten[id], satz = [];
+    if (zug === 'heilen') satz.push(this.text(x.wirkung, x._m) || 'Das tut gut.');
+    else if (zug === 'besonders') satz.push(this.text(p.besondere.find((b) => b.id === id).text, g._m) || 'Das wirkt!');
+    else if (zug === 'faehigkeit') satz.push(this.text(x.kampf.text, x._m) || `${x.name}!`);
+    else satz.push(this.eines(e.stark ? this.P.stark[e.art] : this.P.treffer[e.art]));
+    if (e.faktor > 1) satz.push('Das trifft einen wunden Punkt!');
+    else if (e.faktor < 1) satz.push('Es richtet wenig aus.');
+    if (!e.tot) {
+      if (e.schaden) satz.push(beuge(this.eines(this.P.zustand[k.leben / g.leben > 0.66 ? 0 : k.leben / g.leben > 0.33 ? 1 : 2]), g));
+      satz.push(beuge(this.eines(e.gegner === 'trifft' && g.angriff ? [].concat(g.angriff) : this.P.gegner[e.gegner]), g));
+      if (e.einbusse || e.heilung) satz.push(`Du hast ${Math.max(0, z.held.leben)} Leben.`);
     }
-    k.leben -= schaden;
-    if (k.leben <= 0) return this.gewonnen(g, k);
-    const betaeubt = id && this.schwaeche(g, id)?.betaeubt;
-    if (!betaeubt) {
-      const trifft = this.zufall() >= this.ausweichen(), weh = Math.max(1, Math.ceil(this.w6() * 0.8) + g.staerke - this.schutz());
-      if (trifft) {
-        z.held.leben -= weh;
-        this.sag(beuge(this.eines(g.angriff || P.feindTrifft), g), g._m);
-      } else this.sag(beuge(this.eines(P.feindDaneben), g));
-    }
+    this.sag(satz.join(' '), g._m);
+    if (e.tot) return this.gewonnen(g, k);
     if (z.held.leben <= 0) {
       z.kampf = null;
       z.held.leben = z.held.max;
-      this.sag(P.ohnmacht);
+      this.sag(this.P.ohnmacht);
       this.betritt(z.lager, true);
       return;
     }
     if (g.runden?.[k.runde - 1]) this.sag(g.runden[k.runde - 1], g._m);
-    const teil = k.leben / g.leben;
-    this.sag(beuge(`{Der} ${teil > 0.66 ? 'steht noch sicher' : teil > 0.33 ? 'ist angeschlagen' : 'kann sich kaum noch halten'}. Du hast ${z.held.leben} Leben.`, g));
   }
-  gewonnen(g, k) {
-    const z = this.z;
+  gewonnen(g, k, leicht = false) {
+    const z = this.z, h = z.held;
     z.kampf = null;
     z.besiegt[g.id] = 1;
     if (k.platz) z.besiegt[k.platz] = 1;
-    this.sag(g.sieg || beuge(this.eines(P.gewinn), g), g._m);
-    z.held.ep += g.ep || 0;
+    if (g.sieg || !leicht) this.sag(g.sieg || beuge(this.eines(this.P.gewinn), g), g._m);
+    h.ep += g.ep || 0;
     if (g.gold) this.effekte([{ gold: g.gold }]);
     for (const b of g.beute || []) this.erhalte(this.finde('gegenstaende', b, g._m));
-    this.sag(`Du hast ${z.held.leben} von ${z.held.max} Leben.`);
+    if (h.leben < h.max) {
+      h.leben = Math.min(h.max, h.leben + Math.ceil(h.max * K.START.erholung));
+      this.sag(`Du verschnaufst und hast ${h.leben} von ${h.max} Leben.`);
+    }
     if (k.sieg) this.szene(k.sieg);
     else if (k.platz) this.geschehen();
   }
@@ -621,7 +742,7 @@ export class Spiel {
     const f = this.welt.figuren[this.z.handel], l = [];
     for (const w of f.waren || []) {
       const id = this.finde('gegenstaende', w, f._m), g = this.welt.gegenstaende[id];
-      if (this.z.inventar[id] && !g.heilt) continue;
+      if ((this.z.inventar[id] && !g.heilt) || !this.wahr(g.verkauf_wenn, g._m)) continue;
       l.push({ label: `${g.name}, ${g.preis} Gold`, namen: [g.name, ...(g.synonyme || [])], aktion: { typ: 'kaufen', gegenstand: id } });
     }
     const summe = this.beute().reduce((a, [i, n]) => a + n * this.welt.gegenstaende[i].preis, 0);
@@ -649,17 +770,7 @@ export class Spiel {
     const a = this.z.frage?.optionen[i]?.aktion;
     this.z.frage = null;
     if (!a) return;
-    if (a.typ === 'stufe') {
-      this.z.held[a.wert]++;
-      this.sag(`${WERTE[a.wert]} ist jetzt ${this.z.held[a.wert]}.`);
-      return;
-    }
-    if (a.typ === 'gehen') return this.gehe(a.weg, a.sicher);
-    if (a.typ === 'hinweis') return this.sag(a.text);
-    // Rückfrage "Meinst du A oder B?"
-    const davor = this.aus;
-    const danach = this.tue(a);
-    this.aus = [...davor, ...danach.filter((x) => !['optionen', 'ausgaenge', 'frage'].includes(x.art))];
+    this.fuehre(a);
   }
 
   // ---------- Auskünfte ----------
@@ -680,9 +791,9 @@ export class Spiel {
         break;
       }
       case 'werte':
-        this.sag(`Du bist Stufe ${h.stufe} und hast ${h.leben} von ${h.max} Leben. Kraft ${h.kraft}, Geschick ${h.geschick}, Geist ${h.geist}.`);
-        if (z.waffe) this.sag(`Waffe: ${this.welt.gegenstaende[z.waffe].name}.`);
-        if (z.ruestung) this.sag(`Rüstung: ${this.welt.gegenstaende[z.ruestung].name}.`);
+        if (h.herkunft || h.klasse) this.sag([this.welt.klassen[h.klasse]?.name, this.welt.herkuenfte[h.herkunft]?.name].filter(Boolean).join(', ') + '.');
+        this.sag(`Du bist Stufe ${h.stufe} und hast ${h.leben} von ${h.max} Leben. Kraft ${this.wert('kraft')}, Geschick ${this.wert('geschick')}, Geist ${this.wert('geist')}.`);
+        for (const [p, name] of Object.entries(PLAETZE)) if (z.ausruestung[p]) this.sag(`${name}: ${this.welt.gegenstaende[z.ausruestung[p]].name}.`);
         if (z.kann.length) this.sag(`Fähigkeiten: ${z.kann.map((f) => this.welt.faehigkeiten[f].name).join(', ')}.`);
         break;
       case 'auftrag': {
@@ -697,8 +808,8 @@ export class Spiel {
         break;
       }
       case 'rueckblick': this.sag(z.chronik.length ? 'Was bisher geschah.\n\n' + z.chronik.slice(-6).join('\n\n') : 'Deine Geschichte fängt gerade erst an.'); break;
-      case 'anleitung': this.sag(P.anleitung); break;
-      default: this.sag(P.hilfeKurz);
+      case 'anleitung': this.sag(this.P.anleitung); break;
+      default: this.sag(this.P.hilfeKurz);
     }
   }
   offene() { return Object.entries(this.z.auftraege).filter(([, s]) => s === 'offen').map(([a]) => this.welt.auftraege[a]).filter(Boolean).reverse(); }
@@ -724,6 +835,8 @@ export class Spiel {
     if (genau) return treffer({ typ: 'meta', name: genau[1] }, 0.97);
     if (/^(weiter|ja|okay|ok|genau|mach das)$/.test(f) && opt.length === 1) return treffer(opt[0].aktion, 0.9);
     if (z.kampf) {
+      const a = this.kampfart(f);
+      if (a && a.punkte > (oPunkte[0]?.punkte || 0)) return a;
       if (v.verb === 'angreifen' || v.verb === 'schlagen') return treffer(opt[0].aktion, 0.9);
       if (v.verb === 'fliehen') return treffer({ typ: 'kampf', zug: 'flucht' }, 0.9);
     }
@@ -743,9 +856,9 @@ export class Spiel {
   // Knapp beieinander: nachfragen statt raten.
   eindeutig(p, schwelle) {
     if (!p.length || p[0].punkte < schwelle) return null;
-    if (p[1] && p[0].punkte < 0.9 && p[0].punkte - p[1].punkte < 0.06 && JSON.stringify(p[0].k.aktion) !== JSON.stringify(p[1].k.aktion)) {
-      if (this.z.frage || this.z.szene || this.z.kampf || this.z.handel) return null;
-      return { aktion: { typ: 'meta', name: 'rueckfrage' }, punkte: p[0].punkte - 0.1, rueckfrage: [p[0].k, p[1].k], get _() { return null; } };
+    if (p[1] && p[0].punkte < 0.9 && p[0].punkte - p[1].punkte < 0.06) {
+      if (this.z.frage) return null;
+      return { aktion: { typ: 'rueckfrage', optionen: [p[0].k, p[1].k].map((k) => ({ text: k.label, worte: k.namen, aktion: k.aktion })) }, punkte: p[0].punkte - 0.1 };
     }
     return { aktion: p[0].k.aktion, punkte: Math.min(0.94, p[0].punkte) };
   }
@@ -760,7 +873,7 @@ export class Spiel {
       const w = this.wege().find(({ w }) => this.finde('orte', w.nach, w._m) === z.vorher);
       if (w) return { aktion: { typ: 'gehen', weg: w.i }, punkte: 0.9 };
     }
-    if (r && this.ort.typ !== 'ort' && (v.verb === 'gehen' || f.split(' ').length <= 3) ) return { aktion: { typ: 'hinweis', text: P.keinWeg }, punkte: 0.5 };
+    if (r && this.ort.typ !== 'ort' && (v.verb === 'gehen' || f.split(' ').length <= 3) ) return { aktion: { typ: 'hinweis', text: this.P.keinWeg }, punkte: 0.5 };
     for (const { w, i } of this.wege()) k.push({ ...this.alsWeg(w, i), art: 'weg' });
     for (const g of this.figuren()) k.push({ namen: [g.name, ...(g.synonyme || [])], art: 'figur', aktion: { typ: 'reden', figur: g.id } });
     for (const { k: ding, d } of this.dinge()) k.push({ namen: [d.name, ...(d.synonyme || [])], art: 'ding', ding, label: d.name });
@@ -782,14 +895,14 @@ export class Spiel {
     const zweiter = p[1];
     if (zweiter && zweiter.roh >= 0.5 && bester.punkte - zweiter.punkte < 0.04 && bester.k.label && zweiter.k.label && bester.k.label !== zweiter.k.label && bester.k.art === zweiter.k.art) {
       const o = [bester.k, zweiter.k].map((x) => ({ text: x.label, worte: x.namen, aktion: this.zuAktion(x, v.verb) }));
-      return { aktion: { typ: 'meta', name: 'frage', frage: { text: 'Was meinst du?', optionen: o } }, punkte: 0.6 };
+      return { aktion: { typ: 'rueckfrage', optionen: o }, punkte: 0.6 };
     }
     return { aktion: this.zuAktion(bester.k, v.verb), punkte: Math.min(0.96, 0.4 + bester.roh * 0.55) };
   }
   zuAktion(k, v) {
     switch (k.art) {
       case 'ding': return { typ: 'ding', ding: k.ding, verb: v || 'untersuchen' };
-      case 'boden': return v === 'untersuchen' ? { typ: 'hinweis', text: this.text(this.welt.gegenstaende[k.g].text, this.welt.gegenstaende[k.g]._m) || P.nichtsBesonderes } : { typ: 'nehmen', gegenstand: k.g };
+      case 'boden': return v === 'untersuchen' ? { typ: 'hinweis', text: this.text(this.welt.gegenstaende[k.g].text, this.welt.gegenstaende[k.g]._m) || this.P.nichtsBesonderes } : { typ: 'nehmen', gegenstand: k.g };
       case 'inventar': return { typ: 'gegenstand', gegenstand: k.g, verb: v || 'untersuchen' };
       case 'faehigkeit': return { typ: 'faehigkeit', faehigkeit: k.g };
       default: return k.aktion;
@@ -797,6 +910,10 @@ export class Spiel {
   }
 }
 
+const ARTWORTE = {
+  nahkampf: ['nahkampf', 'im nahkampf', 'schwert', 'zuschlagen', 'mit der faust'], fernkampf: ['fernkampf', 'schießen', 'schieß', 'bogen', 'pfeil'],
+  magie: ['magie', 'zauber', 'zaubern', 'mit magie'],
+};
 const META = [
   [/^(bitte )?(noch ?mal|noch einmal|wiederhol\w*|wie bitte|was hast du gesagt|wie war das)( bitte)?$/, 'nochmal'],
   [/^(nochmal |noch einmal |wiederhole )?(die )?(optionen|auswahl|moeglichkeiten)( bitte)?$/, 'optionen'],

@@ -1,6 +1,6 @@
 // Bedingungen in Abenteuerdateien: "hat(seil) und nicht tor_offen und stufe >= 2"
 const zwischenspeicher = new Map();
-const MUSTER = /\s*(>=|<=|==|!=|>|<|\(|\)|,|"[^"]*"|-?\d+|[A-Za-zÄÖÜäöüß_][\wÄÖÜäöüß:]*)/y;
+const MUSTER = /\s*(>=|<=|==|!=|>|<|\(|\)|,|"[^"]*"|-?\d+|[A-Za-zÄÖÜäöüß_](?:[\wÄÖÜäöüß:]|-(?=[A-Za-z]))*)/y;
 
 export function parse(quelle) {
   const text = String(quelle).trim();

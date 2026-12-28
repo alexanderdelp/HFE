@@ -1,0 +1,57 @@
+// Prüft die Web-App in Chromium mit nachgebautem Mikrofon und Vorlesen: node test/browser.cjs [ordner-für-bilder]
+const { chromium, devices } = require('playwright');
+const { spawn } = require('node:child_process');
+const assert = require('node:assert/strict');
+const path = require('node:path');
+(async () => {
+  const port = 8123, bilder = process.argv[2];
+  const server = spawn('node', [path.join(__dirname, '../tools/server.mjs')], { env: { ...process.env, PORT: port } });
+  await new Promise((r) => server.stdout.once('data', r));
+  const b = await chromium.launch();
+  try {
+    const { defaultBrowserType, ...iphone } = devices['iPhone 14'];
+    const c = await b.newContext({ ...iphone, reducedMotion: 'reduce' }), p = await c.newPage(), fehler = [];
+    p.on('pageerror', (e) => fehler.push(e.message)); p.on('console', (m) => m.type() === 'error' && fehler.push(m.text()));
+    await p.addInitScript(() => {
+      window.gesagt = []; window.hoerer = null;
+      const s = { speaking: false, pending: false, getVoices: () => [], addEventListener() {}, cancel() {}, speak(u) { window.gesagt.push(u.text); setTimeout(() => u.onend?.(), 5); } };
+      Object.defineProperty(window, 'speechSynthesis', { value: s });
+      window.SpeechSynthesisUtterance = class { constructor(t) { this.text = t; } };
+      window.webkitSpeechRecognition = window.SpeechRecognition = class { start() { window.hoerer = this; } stop() {} abort() { if (window.hoerer === this) window.hoerer = null; } };
+      window.sage = (...t) => { const h = window.hoerer; window.hoerer = null; const r = t.map((x) => ({ transcript: x })); r.isFinal = true; h.onresult({ results: [r] }); };
+      window.stille = () => { const h = window.hoerer; window.hoerer = null; h.onend(); };
+    });
+    const bild = async (n) => bilder && p.screenshot({ path: path.join(bilder, n + '.png') });
+    const hoert = () => p.waitForFunction(() => window.hoerer, null, { timeout: 15000 });
+    const sage = async (...t) => { await hoert(); await p.evaluate((x) => window.sage(...x), t); };
+    const ort = (n) => p.waitForFunction((x) => document.getElementById('ort').textContent === x, n);
+    await p.goto(`http://localhost:${port}/`);
+    await p.getByRole('button', { name: 'Spiel beginnen' }).waitFor(); await bild('1-start');
+    await p.getByRole('button', { name: 'Spiel beginnen' }).click();
+    await hoert(); await bild('2-herkunft');
+    await sage('mehr'); await sage('Küstenkind'); await sage('Eisenwacht'); await ort('Startplatz');
+    await hoert(); await p.evaluate(() => window.stille()); // Stille: hört von selbst wieder zu
+    await sage('zum Brummen', 'zum Brunnen'); await ort('Brunnen');
+    await sage('zurück'); await ort('Startplatz'); await sage('ins Testgebäude'); await ort('Raum A'); await hoert(); await bild('3-raum');
+    await sage('nach Norden'); await ort('Kampf: Übungspuppe'); await hoert(); await bild('4-kampf');
+    await sage('fliehen'); await ort('Raum A');
+    assert.ok((await p.evaluate(() => window.gesagt)).some((t) => /Eins: angreifen/.test(t)), 'Auswahl wird vorgelesen');
+    // Häppchen
+    await sage('Häppchen an'); await sage('raus'); await sage('wo bin ich'); await hoert();
+    assert.equal(await p.textContent('#mikrotext'), 'Ich höre zu'); assert.match(await p.textContent('#gehoert'), /weiter/);
+    await sage('weiter'); await sage('weiter'); await sage('Häppchen aus');
+    // Tippen, Menü, Neustart mit Spielstand
+    await hoert(); await p.click('#tippen'); await p.fill('#text', 'zum Laden'); await p.press('#text', 'Enter'); await ort('Laden'); await bild('5-tippen');
+    await p.click('#menueauf'); await bild('6-menue'); await p.click('#zu');
+    assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'nichts ragt seitlich heraus');
+    await p.waitForFunction(() => navigator.serviceWorker.controller || navigator.serviceWorker.ready);
+    await p.evaluate(() => navigator.serviceWorker.ready); await p.waitForTimeout(500);
+    server.kill(); await p.reload(); // offline
+    await p.getByRole('button', { name: 'Weiterspielen' }).click(); await ort('Laden');
+    // Ohne Mikrofon-Erlaubnis bleibt das Spiel bedienbar
+    await hoert(); await p.evaluate(() => window.hoerer.onerror({ error: 'service-not-allowed' }));
+    assert.match(await p.textContent('#gehoert'), /tippen/); await p.click('#wahl button >> nth=1'); await ort('Startplatz');
+    assert.deepEqual(fehler, []);
+    console.log('Browsertest bestanden');
+  } finally { await b.close(); server.kill(); }
+})().catch((e) => { console.error(e); process.exit(1); });

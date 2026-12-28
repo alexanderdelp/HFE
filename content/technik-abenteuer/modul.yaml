@@ -1,0 +1,78 @@
+# Zweites Testmodul: prüft Aufhänger, Erweiterungen der Welt und Abenteuerende.
+modul:
+  id: technik-abenteuer
+  titel: Techniktest Abenteuer
+  typ: abenteuer
+  braucht: [technik]
+
+variablen:
+  knopf_gedrueckt: false
+
+aufhaenger:
+  geruecht:
+    art: geruecht
+    merkmale: [taverne]
+    szene: angebot
+    wiederholen: true
+
+auftraege:
+  knopf:
+    name: Der Testknopf
+    text:
+      - {wenn: knopf_gedrueckt, text: Der Knopf ist gedrückt. Geh zurück zum Verkäufer., sonst: Drücke den Knopf im Keller unter dem Brunnen.}
+    tipp: Am Brunnen gibt es jetzt einen Weg nach unten.
+
+szenen:
+  angebot:
+    text: |
+      Der Verkäufer beugt sich vor. Unter dem Brunnen gibt es einen Testknopf, sagt er. Den müsste jemand drücken.
+    optionen:
+      - text: den Auftrag annehmen
+        worte: [ja, annehmen, mache ich]
+        tut:
+          - beginne: technik-abenteuer
+          - auftrag: knopf
+          - chronik: Du hast den Auftrag mit dem Testknopf angenommen.
+      - text: ablehnen
+        worte: [nein, später]
+        antwort: Vielleicht später, sagt er.
+  belohnung:
+    text: Der Verkäufer freut sich. Damit funktioniert auch das Ende eines Abenteuers.
+    tut:
+      - erledigt: knopf
+      - gold: 15
+      - ep: 10
+      - beende: technik-abenteuer
+      - chronik: Du hast den Testknopf gedrückt und eine Belohnung bekommen.
+
+orte:
+  keller:
+    name: Keller
+    typ: raum
+    text: Ein leerer Keller. In der Mitte ist ein Knopf.
+    dinge:
+      knopf:
+        name: Knopf
+        text: Ein großer Knopf.
+        aktionen:
+          - verb: druecken
+            einmal: true
+            text: Der Knopf macht klick.
+            tut: [{setze: {knopf_gedrueckt: true}}]
+    wege:
+      - {nach: brunnen, richtung: hoch}
+
+erweitert:
+  orte:
+    brunnen:
+      zusatz:
+        - {wenn: auftrag(knopf), text: Eine Luke im Boden steht offen.}
+      wege:
+        - {nach: keller, name: hinunter in den Keller, richtung: runter, sichtbar: begonnen(technik-abenteuer)}
+  szenen:
+    verkaeufer:
+      optionen:
+        - text: vom Knopf berichten
+          worte: [knopf, berichten, erledigt]
+          wenn: auftrag(knopf) und knopf_gedrueckt
+          nach: belohnung

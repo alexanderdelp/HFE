@@ -1,0 +1,7 @@
+# Welche Spiele die App anbietet. Jedes Spiel lädt eine Liste von Modulordnern.
+# Gibt es nur eines, startet die App es ohne Auswahl.
+# Das echte Spiel kommt hier dazu, sobald das Modul weitgrund Orte und einen Start hat.
+spiele:
+  - id: technik
+    titel: Techniktest
+    module: [weitgrund, technik, technik-abenteuer]

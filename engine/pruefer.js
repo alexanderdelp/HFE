@@ -1,0 +1,322 @@
+// Prüft eine geladene Welt. Liefert { fehler, warnungen, hinweise }. Fehler verhindern die Veröffentlichung.
+import { besuche } from './ausdruck.js';
+import { finde } from './lader.js';
+import { falte, klang, abstand, VERBEN, RICHTUNGSNAMEN } from './wortschatz.js';
+import * as K from './kampf.js';
+import { PLAETZE, Spiel, neuerZustand } from './spiel.js';
+import { P } from './phrasen.js';
+
+const FELDER = {
+  modul: 'id titel typ braucht start beschreibung autor version',
+  ort: 'id name hin synonyme typ region merkmale text kurz zusatz bild bereiche wege dinge gegenstaende gegner ereignisse optionen lager rast gefahr warnung',
+  weg: 'nach richtung name synonyme wenn sonst sichtbar text tut',
+  ding: 'name synonyme text wenn versteckt aktionen bild',
+  aktion: 'verb mit wenn text sonst tut einmal geheim',
+  gegenstand: 'id name synonyme text platz bonus eigenschaft passiv schutz_gegen heilt wirkung preis beute benutzen beim_nehmen verkauf_wenn bild',
+  gegner: 'id name artikel text hinweis leben staerke schutz fliegend schwaeche resistenz angriffsart besonders rang stufe ep gold beute sieg flucht angriff runden bild',
+  figur: 'id name mit synonyme ort wenn hier gespraech sagt geruechte waren bild stimme',
+  szene: 'id text tut optionen nach bild',
+  option: 'text worte wenn einmal antwort tut nach bleib probe',
+  faehigkeit: 'id name synonyme text kurz kampf passiv ab_stufe wenn ohne_wirkung',
+  auftrag: 'id name text tipp',
+  haken: 'id orte merkmale wenn chance art szene wiederholen',
+  herkunft: 'id name synonyme text wenn werte gold gegenstaende faehigkeiten tut start',
+  ereignis: 'name wenn einmal text tut',
+};
+const EFFEKTE = 'text setze plus gib nimm gold ep heile schade staerke lerne auftrag erledigt chronik beginne beende gehe szene handel kampf'.split(' ');
+const FUNKTIONEN = { hat: 'gegenstaende', gelernt: 'faehigkeiten', besucht: 'orte', besiegt: 'gegner', auftrag: 'auftraege', erledigt: 'auftraege', begonnen: null, fertig: null, herkunft: 'herkuenfte', klasse: 'klassen' };
+const EINGEBAUT = ['stufe', 'gold', 'leben', 'kraft', 'geschick', 'geist'];
+const MAX_ABSATZ = 70;
+
+export function pruefe(welt) {
+  const fehler = [...welt.fehler], warnungen = [], hinweise = [];
+  const F = (wo, was) => fehler.push(`${wo}: ${was}`), W = (wo, was) => warnungen.push(`${wo}: ${was}`);
+  const offen = [];
+  const benutzt = new Set(), gesetzt = new Set(), gelesen = new Set(), erhaeltlich = new Set();
+  const ref = (art, r, m, wo) => {
+    const id = finde(welt, art, r, m);
+    if (!id) F(wo, `verweist auf ${art}.${r}, das gibt es nicht`);
+    else benutzt.add(art + '|' + id);
+    return id;
+  };
+  const felder = (o, art, wo) => { for (const k of Object.keys(o)) if (!k.startsWith('_') && !FELDER[art].split(' ').includes(k)) F(wo, `unbekanntes Feld "${k}" (erlaubt: ${FELDER[art].replace('id ', '')})`); };
+  const liste = (x, wo, feld) => { if (x === undefined) return []; if (!Array.isArray(x)) { F(wo, `"${feld}" muss eine Liste sein`); return []; } return x; };
+  const bedingung = (b, m, wo) => {
+    if (b === undefined || typeof b === 'boolean') return;
+    try {
+      besuche(b, (k) => {
+        if (k.art === 'variable' && !EINGEBAUT.includes(k.name)) {
+          const v = finde(welt, 'variablen', k.name, m);
+          if (v) gelesen.add(v); else F(wo, `Variable "${k.name}" ist nicht unter "variablen" angelegt`);
+        }
+        if (k.art === 'funktion') {
+          if (!(k.name in FUNKTIONEN)) F(wo, `Funktion "${k.name}" gibt es nicht`);
+          else if (FUNKTIONEN[k.name]) ref(FUNKTIONEN[k.name], k.args[0], m, wo);
+          else if (!welt.module[k.args[0]]) W(wo, `Modul "${k.args[0]}" ist nicht geladen`);
+        }
+      });
+    } catch (e) { F(wo, e.message); }
+  };
+  const text = (t, m, wo) => {
+    if (t === undefined || t === null) return;
+    if (Array.isArray(t)) return t.forEach((x) => text(x, x?._m ?? m, wo));
+    if (typeof t === 'object') { bedingung(t.wenn, t._m ?? m, wo); text(t.text, t._m ?? m, wo); return text(t.sonst, t._m ?? m, wo); }
+    if (typeof t !== 'string') return F(wo, `Text erwartet, gefunden: ${JSON.stringify(t)} (in Anführungszeichen setzen)`);
+    for (const [, n] of t.matchAll(/\{(\w+)\}/g)) if (!EINGEBAUT.includes(n) && !finde(welt, 'variablen', n, m)) F(wo, `Platzhalter {${n}} ist unbekannt`);
+    for (const a of t.split(/\n\s*\n/)) { const n = a.trim().split(/\s+/).length; if (n > MAX_ABSATZ) W(wo, `Absatz mit ${n} Wörtern, zum Hören zu lang (höchstens ${MAX_ABSATZ})`); }
+    if (/[*#_`<>[\]]|https?:/.test(t)) W(wo, 'Text enthält Zeichen, die beim Vorlesen stören');
+  };
+  const effekte = (l, m, wo) => {
+    for (const e of liste(l, wo, 'tut')) {
+      if (!e || typeof e !== 'object') { F(wo, `Effekt "${e}" ist unlesbar`); continue; }
+      if ('wenn' in e) { bedingung(e.wenn, m, wo); effekte(e.dann, m, wo); effekte(e.sonst, m, wo); continue; }
+      const k = Object.keys(e);
+      if (k.length !== 1) { F(wo, `je Listenpunkt nur ein Effekt, gefunden: ${k.join(', ')}`); continue; }
+      const [n] = k, w = e[n];
+      if (!EFFEKTE.includes(n)) { F(wo, `Effekt "${n}" gibt es nicht (erlaubt: ${EFFEKTE.join(' ')})`); continue; }
+      if (n === 'text' || n === 'chronik') text(w, m, wo);
+      if (n === 'setze' || n === 'plus') for (const v of Object.keys(w || {})) { const id = finde(welt, 'variablen', v, m); if (id) gesetzt.add(id); else F(wo, `Variable "${v}" ist nicht angelegt`); }
+      if (n === 'gib') for (const g of [].concat(w)) erhaeltlich.add(ref('gegenstaende', g, m, wo));
+      if (n === 'nimm') for (const g of [].concat(w)) ref('gegenstaende', g, m, wo);
+      if (n === 'lerne') erhaeltlich.add(ref('faehigkeiten', w, m, wo));
+      if (n === 'auftrag' || n === 'erledigt') ref('auftraege', w, m, wo);
+      if (n === 'gehe') ref('orte', w, m, wo);
+      if (n === 'szene') ref('szenen', w, m, wo);
+      if (n === 'handel') { const f = ref('figuren', w, m, wo); if (f && !welt.figuren[f].waren) F(wo, `${w} hat keine "waren"`); }
+      if (n === 'staerke' && !['kraft', 'geschick', 'geist'].includes(w)) F(wo, `unbekannter Wert "${w}"`);
+      if ((n === 'beginne' || n === 'beende') && !welt.module[w]) F(wo, `Modul "${w}" gibt es nicht`);
+      if (n === 'kampf') { const x = typeof w === 'string' ? { gegner: w } : w; ref('gegner', x.gegner, m, wo); if (x.sieg) ref('szenen', x.sieg, m, wo); if (x.flucht) ref('szenen', x.flucht, m, wo); }
+    }
+  };
+  const optionen = (l, m0, wo, proben) => {
+    const o = liste(l, wo, 'optionen');
+    for (const [i, x] of o.entries()) {
+      const m = x._m ?? m0, w = `${wo}, Option ${i + 1}`;
+      felder(x, 'option', w);
+      if (!x.text) F(w, '"text" fehlt');
+      if (x.text && x.text.split(/\s+/).length > 12) W(w, 'Option ist zum Merken zu lang (höchstens 12 Wörter)');
+      text(x.text, m, w); text(x.antwort, m, w); bedingung(x.wenn, m, w); effekte(x.tut, m, w);
+      if (x.nach) ref('szenen', x.nach, m, w);
+      if (x.probe) {
+        for (const k of ['wert', 'schwer', 'gelungen', 'misslungen']) if (!(k in x.probe)) F(w, `probe.${k} fehlt`);
+        for (const k of ['gelungen', 'misslungen']) if (x.probe[k]) ref('szenen', x.probe[k], m, w);
+        if (x.probe.hilft) ref('faehigkeiten', x.probe.hilft, m, w);
+        if (x.probe.schwer > 13) W(w, `Probe mit ${x.probe.schwer} ist für Anfänger kaum zu schaffen`);
+      }
+    }
+    if (proben && o.length && o.every((x) => x.wenn || x.einmal || x.probe)) W(wo, 'jede Option hat eine Bedingung. Bleibt keine übrig, endet die Szene still');
+    if (o.length > 5) W(wo, `${o.length} Optionen, vorgelesen werden immer nur drei auf einmal`);
+    verwechselbar(o.filter((x) => x.text).map((x) => ({ n: x.text })), wo, true);
+  };
+  const verwechselbar = (l, wo, saetze) => {
+    for (let i = 0; i < l.length; i++) for (let j = i + 1; j < l.length; j++) {
+      const a = falte(l[i].n), b = falte(l[j].n);
+      if (a === b) W(wo, `"${l[i].n}" kommt doppelt vor`);
+      else if (!saetze && a.length > 3 && (klang(a) === klang(b) || abstand(a, b) <= Math.floor(Math.min(a.length, b.length) / 4))) W(wo, `"${l[i].n}" und "${l[j].n}" klingen zum Verwechseln ähnlich`);
+    }
+  };
+
+  for (const [id, m] of Object.entries(welt.module)) {
+    felder(m, 'modul', id);
+    if (!['welt', 'abenteuer'].includes(m.typ)) F(id, 'modul.typ muss "welt" oder "abenteuer" sein');
+    for (const b of m.braucht || []) if (!welt.module[b]) F(id, `braucht Modul "${b}", das nicht geladen ist`);
+    if (m.typ === 'abenteuer') {
+      if (!Object.values(welt.aufhaenger).some((h) => h._m === id)) F(id, 'Abenteuer ohne Aufhänger, niemand würde es finden');
+      const alles = JSON.stringify([welt.szenen, welt.orte].map((t) => Object.values(t).filter((x) => x._m === id)));
+      if (!alles.includes(`"beginne":"${id}"`)) F(id, `Effekt "beginne: ${id}" fehlt`);
+      if (!alles.includes(`"beende":"${id}"`)) F(id, `Effekt "beende: ${id}" fehlt`);
+    }
+    text(m.start?.vorspann, id, `${id}, Vorspann`);
+  }
+  if (!welt.start) F('Welt', 'kein Modul legt einen Start fest (modul.start.ort)');
+  else if (!welt.orte[welt.start.ort]) F('Welt', `Startort ${welt.start.ort} gibt es nicht`);
+  else {
+    if (!welt.orte[welt.start.ort].lager) F('Welt', 'der Startort muss ein Lagerplatz sein (lager: true)');
+    if (welt.start.szene && !welt.szenen[welt.start.szene]) F('Welt', `Startszene ${welt.start.szene} gibt es nicht`);
+    if (welt.start.szene) benutzt.add('szenen|' + welt.start.szene);
+  }
+
+  for (const o of Object.values(welt.orte)) {
+    const wo = `${o._datei}, Ort ${o.id}`, m = o._m;
+    felder(o, 'ort', wo);
+    if (!o.name) F(wo, '"name" fehlt');
+    if (!o.text) F(wo, '"text" fehlt');
+    if (!['ort', 'raum'].includes(o.typ)) F(wo, 'typ muss "ort" (Auswahl) oder "raum" (freie Bewegung) sein');
+    if (o.typ === 'ort' && !o.hin) W(wo, '"hin" fehlt, zum Beispiel "zum Marktplatz"');
+    if (o.gefahr && !o.warnung) W(wo, 'gefährlicher Ort ohne eigene "warnung"');
+    text(o.text, m, wo); text(o.kurz, m, wo); text(o.zusatz, m, wo); text(o.warnung, m, wo); text(o.rast, m, wo);
+    const wege = liste(o.wege, wo, 'wege'), richtungen = new Set();
+    if (!wege.length && !(o.optionen || []).length) F(wo, 'Sackgasse: kein Weg hinaus');
+    if (wege.length && wege.every((w) => w.wenn || w.sichtbar)) W(wo, 'alle Wege haben Bedingungen, prüfe, ob man festsitzen kann');
+    for (const w of wege) {
+      felder(w, 'weg', wo);
+      const z = ref('orte', w.nach, w._m ?? m, wo);
+      if (w.richtung && !(w.richtung in RICHTUNGSNAMEN)) F(wo, `Richtung "${w.richtung}" gibt es nicht (erlaubt: ${Object.keys(RICHTUNGSNAMEN).join(' ')})`);
+      if (o.typ === 'raum' && !w.richtung && !w.name) W(wo, `Weg nach ${w.nach} braucht "richtung" oder "name"`);
+      if (w.richtung) { if (richtungen.has(w.richtung) && !w.sichtbar) W(wo, `zwei Wege nach ${w.richtung}`); richtungen.add(w.richtung); }
+      if (w.wenn && !w.sonst) F(wo, `gesperrter Weg nach ${w.nach} braucht "sonst" mit einer Erklärung`);
+      bedingung(w.wenn, w._m, wo); bedingung(w.sichtbar, w._m, wo); text(w.text, w._m, wo); text(w.sonst, w._m, wo); effekte(w.tut, w._m, wo);
+      if (z && w.richtung) {
+        const gegen = { norden: 'sueden', sueden: 'norden', osten: 'westen', westen: 'osten', hoch: 'runter', runter: 'hoch', rein: 'raus', raus: 'rein' }[w.richtung];
+        const r = (welt.orte[z].wege || []).find((x) => finde(welt, 'orte', x.nach, x._m) === o.id);
+        if (r?.richtung && r.richtung !== gegen) W(wo, `nach ${w.nach} geht es ${w.richtung}, zurück aber ${r.richtung}`);
+      }
+    }
+    const namen = [];
+    for (const [k, d] of Object.entries(o.dinge || {})) {
+      const w = `${wo}, Ding ${k}`, dm = d._m ?? m;
+      felder(d, 'ding', w);
+      if (!d.name) F(w, '"name" fehlt'); else namen.push({ n: d.name });
+      if (!d.text && !(d.aktionen || []).some((a) => [].concat(a.verb).includes('untersuchen'))) W(w, 'ohne "text", beim Untersuchen passiert nichts');
+      bedingung(d.wenn, dm, w); text(d.text, dm, w);
+      for (const a of liste(d.aktionen, w, 'aktionen')) {
+        felder(a, 'aktion', w);
+        for (const v of [].concat(a.verb || 'benutzen')) if (!(v in VERBEN)) F(w, `Verb "${v}" gibt es nicht (erlaubt: ${Object.keys(VERBEN).join(' ')})`);
+        if (a.mit) { const g = finde(welt, 'gegenstaende', a.mit, dm), f = finde(welt, 'faehigkeiten', a.mit, dm); if (!g && !f) F(w, `mit: ${a.mit} gibt es weder als Gegenstand noch als Fähigkeit`); benutzt.add('gegenstaende|' + g); }
+        if (a.wenn && !a.sonst && !a.geheim) hinweise.push(`${w}: Aktion "${[].concat(a.verb || 'benutzen')[0]}" hat eine Bedingung, aber kein "sonst"`);
+        bedingung(a.wenn, dm, w); text(a.text, dm, w); text(a.sonst, dm, w); effekte(a.tut, dm, w);
+      }
+    }
+    for (const g of liste(o.gegenstaende, wo, 'gegenstaende')) { const id = ref('gegenstaende', g, m, wo); erhaeltlich.add(id); if (id) namen.push({ n: welt.gegenstaende[id].name || '' }); }
+    for (const f of Object.values(welt.figuren)) if (finde(welt, 'orte', f.ort, f._m) === o.id && f.name) namen.push({ n: f.name });
+    if (o.typ === 'ort') for (const w of wege) { const z = welt.orte[finde(welt, 'orte', w.nach, w._m ?? m)]; if (z?.name) namen.push({ n: w.name || z.name }); }
+    verwechselbar(namen, wo);
+    for (const g of liste(o.gegner, wo, 'gegner')) { ref('gegner', g.gegner, g._m ?? m, wo); bedingung(g.wenn, g._m, wo); }
+    for (const e of liste(o.ereignisse, wo, 'ereignisse')) { felder(e, 'ereignis', wo); bedingung(e.wenn, e._m, wo); text(e.text, e._m, wo); effekte(e.tut, e._m, wo); }
+    optionen(o.optionen, m, wo, false);
+    for (const b of liste(o.bereiche, wo, 'bereiche')) if (!Array.isArray(b.form) || b.form.length !== 4 || !b.ziel) F(wo, 'bereiche brauchen "form: [x, y, breite, hoehe]" in Prozent und "ziel"');
+  }
+
+  for (const g of Object.values(welt.gegenstaende)) {
+    const wo = `${g._datei}, Gegenstand ${g.id}`;
+    felder(g, 'gegenstand', wo);
+    if (!g.name) F(wo, '"name" fehlt');
+    if (g.platz && !(g.platz in PLAETZE)) F(wo, `platz "${g.platz}" gibt es nicht (erlaubt: ${Object.keys(PLAETZE).join(' ')})`);
+    if (g.beute && !g.preis) F(wo, 'Beute braucht einen "preis"');
+    if (g.bonus > 6) W(wo, `Bonus ${g.bonus} ist sehr hoch`);
+    passivOk(g.passiv, wo, F);
+    text(g.text, g._m, wo); text(g.wirkung, g._m, wo);
+    if (g.benutzen) { bedingung(g.benutzen.wenn, g._m, wo); text(g.benutzen.text, g._m, wo); text(g.benutzen.sonst, g._m, wo); effekte(g.benutzen.tut, g._m, wo); }
+    effekte(g.beim_nehmen, g._m, wo);
+  }
+  for (const f of Object.values(welt.faehigkeiten)) {
+    const wo = `${f._datei}, Fähigkeit ${f.id}`;
+    felder(f, 'faehigkeit', wo);
+    if (!f.name || !f.text) F(wo, '"name" und "text" sind Pflicht');
+    if (f.kampf) {
+      if (f.kampf.art && !(f.kampf.art in K.KAMPFARTEN)) F(wo, `kampf.art "${f.kampf.art}" gibt es nicht`);
+      if (!f.kampf.schaden && !f.kampf.heilt && !f.kampf.betaeubt) F(wo, 'kampf braucht schaden, heilt oder betaeubt');
+      text(f.kampf.text, f._m, wo);
+    }
+    if (f.ab_stufe) erhaeltlich.add(f.id);
+    passivOk(f.passiv, wo, F); bedingung(f.wenn, f._m, wo); text(f.text, f._m, wo); text(f.ohne_wirkung, f._m, wo);
+  }
+  for (const f of Object.values(welt.figuren)) {
+    const wo = `${f._datei}, Figur ${f.id}`;
+    felder(f, 'figur', wo);
+    if (!f.name) F(wo, '"name" fehlt');
+    ref('orte', f.ort, f._m, wo); bedingung(f.wenn, f._m, wo); text(f.hier, f._m, wo); text(f.sagt, f._m, wo);
+    if (f.gespraech) ref('szenen', f.gespraech, f._m, wo); else if (!f.sagt) W(wo, 'hat weder "gespraech" noch "sagt"');
+    for (const w of f.waren || []) { const id = ref('gegenstaende', w, f._m, wo); erhaeltlich.add(id); if (id && !welt.gegenstaende[id].preis) F(wo, `Ware ${w} hat keinen "preis"`); }
+  }
+  for (const s of Object.values(welt.szenen)) {
+    const wo = `${s._datei}, Szene ${s.id}`;
+    felder(s, 'szene', wo);
+    text(s.text, s._m, wo); effekte(s.tut, s._m, wo); optionen(s.optionen, s._m, wo, !s.nach);
+    if (s.nach) ref('szenen', s.nach, s._m, wo);
+  }
+  for (const a of Object.values(welt.auftraege)) {
+    const wo = `${a._datei}, Auftrag ${a.id}`;
+    felder(a, 'auftrag', wo);
+    if (!a.name || !a.text) F(wo, '"name" und "text" sind Pflicht');
+    if (!a.tipp) W(wo, 'ohne "tipp", wer festhängt, bekommt keine Hilfe');
+    text(a.text, a._m, wo); text(a.tipp, a._m, wo);
+  }
+  for (const h of Object.values(welt.aufhaenger)) {
+    const wo = `${h._datei}, Aufhänger ${h.id}`;
+    felder(h, 'haken', wo);
+    if (h.art && !['betreten', 'geruecht'].includes(h.art)) F(wo, 'art muss "betreten" oder "geruecht" sein');
+    if (!h.orte && !h.merkmale) F(wo, 'braucht "orte" oder "merkmale"');
+    for (const o of h.orte || []) ref('orte', o, h._m, wo);
+    for (const k of h.merkmale || []) if (!Object.values(welt.orte).some((o) => (o.merkmale || []).includes(k))) F(wo, `kein Ort hat das Merkmal "${k}"`);
+    bedingung(h.wenn, h._m, wo); ref('szenen', h.szene, h._m, wo);
+  }
+  for (const art of ['herkuenfte', 'klassen']) {
+    const l = Object.values(welt[art]);
+    for (const h of l) {
+      const wo = `${h._datei}, ${art} ${h.id}`;
+      felder(h, 'herkunft', wo);
+      if (!h.name || !h.text) F(wo, '"name" und "text" sind Pflicht');
+      for (const w of Object.keys(h.werte || {})) if (!['kraft', 'geschick', 'geist', 'leben'].includes(w)) F(wo, `unbekannter Wert "${w}"`);
+      for (const g of h.gegenstaende || []) erhaeltlich.add(ref('gegenstaende', g, h._m, wo));
+      for (const f of h.faehigkeiten || []) erhaeltlich.add(ref('faehigkeiten', f, h._m, wo));
+      if (h.start) { const o = ref('orte', h.start.ort, h._m, wo); if (o) { offen.push(o); if (!welt.orte[o].lager) F(wo, 'der Startort muss ein Lagerplatz sein (lager: true)'); } if (h.start.szene) ref('szenen', h.start.szene, h._m, wo); }
+      text(h.text, h._m, wo); effekte(h.tut, h._m, wo);
+      if (String(h.text).split(/[.!?]+\s/).length > 2) W(wo, 'Text ist länger als zwei Sätze');
+    }
+    verwechselbar(l.map((h) => ({ n: h.name || '' })), art);
+  }
+
+  for (const [k, v] of Object.entries(welt.phrasen)) {
+    if (!(k in P)) { F('phrasen', `"${k}" gibt es nicht (erlaubt: ${Object.keys(P).join(' ')})`); continue; }
+    if (typeof v !== typeof P[k] || Array.isArray(v) !== Array.isArray(P[k])) F('phrasen', `"${k}" hat die falsche Form`);
+    else if (typeof v === 'object' && !Array.isArray(v)) for (const x of Object.keys(v)) if (!(x in P[k])) F('phrasen', `${k}.${x} gibt es nicht`);
+  }
+
+  // Jede Kombination aus Herkunft und Klasse muss mit den Anfangsgegnern zurechtkommen.
+  const helden = [];
+  if (!fehler.length) for (const h of Object.keys(welt.herkuenfte).length ? Object.values(welt.herkuenfte) : [null]) for (const c of Object.keys(welt.klassen).length ? Object.values(welt.klassen) : [null]) {
+    const s = new Spiel(welt, neuerZustand(welt, 1));
+    s.beginne();
+    for (const x of [h, c]) if (x && s.z.frage) s.tue({ typ: 'antwort', i: s.z.frage.optionen.findIndex((o) => o.aktion.id === x.id) });
+    helden.push({ name: [h?.name, c?.name].filter(Boolean).join(' und ') || 'Held', s });
+  }
+
+  for (const g of Object.values(welt.gegner)) {
+    const wo = `${g._datei}, Gegner ${g.id}`;
+    felder(g, 'gegner', wo);
+    for (const k of ['name', 'artikel', 'text', 'leben', 'staerke', 'stufe']) if (g[k] === undefined) F(wo, `"${k}" fehlt`);
+    if (g.artikel && !['der', 'die', 'das', 'plural'].includes(g.artikel)) F(wo, 'artikel muss der, die, das oder plural sein');
+    if (g.rang && !(g.rang in K.RICHTWERT)) F(wo, 'rang muss anfang, normal oder gross sein');
+    for (const b of g.beute || []) erhaeltlich.add(ref('gegenstaende', b, g._m, wo));
+    for (const b of g.besonders || []) if (!finde(welt, 'gegenstaende', b.mit, g._m) && !finde(welt, 'faehigkeiten', b.mit, g._m)) F(wo, `besonders.mit: ${b.mit} gibt es nicht`);
+    text(g.text, g._m, wo); text(g.hinweis, g._m, wo); text(g.sieg, g._m, wo); text(g.flucht, g._m, wo);
+    if (!(g.leben > 0) || g.staerke === undefined || !g.stufe) continue;
+    // Fairness: jede Kampfart muss auf der empfohlenen Stufe eine gute Chance haben.
+    const soll = K.RICHTWERT[g.rang || 'normal'], grenze = g.rang === 'gross' ? 7 : 5;
+    const w = Object.keys(K.KAMPFARTEN).map((a) => ({ a, ...K.siegchance(K.vergleichsheld(g.stufe, a), g) }));
+    for (const x of w) if (x.chance < soll) W(wo, `zu hart auf Stufe ${g.stufe} mit ${x.a}: ${Math.round(x.chance * 100)} % Siegchance, Richtwert ${soll * 100} %`);
+    if (g.rang === 'anfang') for (const h of helden) { const c = K.siegchance(h.s.profil(g), g).chance; if (c < soll) W(wo, `zu hart für den Start mit ${h.name}: ${Math.round(c * 100)} %`); }
+    const mittel = w.reduce((n, x) => n + x.runden, 0) / w.length;
+    if (mittel > grenze) W(wo, `Kampf dauert im Schnitt ${mittel.toFixed(1)} Runden, zu zäh`);
+    if (g.rang === 'gross' && w.every((x) => x.chance > 0.98)) W(wo, 'großer Gegner ohne jede Gefahr');
+    hinweise.push(`${wo}: ${w.map((x) => `${x.a} ${Math.round(x.chance * 100)} %`).join(', ')}, ${mittel.toFixed(1)} Runden`);
+  }
+
+  // Erreichbarkeit
+  const erreicht = new Set();
+  if (welt.start && welt.orte[welt.start.ort]) offen.push(welt.start.ort);
+  const suche = (x, m) => {
+    if (!x || typeof x !== 'object') return;
+    const mm = x._m ?? m;
+    if (typeof x.gehe === 'string') { const o = finde(welt, 'orte', x.gehe, mm); if (o) offen.push(o); }
+    for (const v of Object.values(x)) suche(v, mm);
+  };
+  suche(welt.szenen); suche(welt.orte); suche(welt.gegenstaende);
+  while (offen.length) {
+    const o = offen.pop();
+    if (erreicht.has(o)) continue;
+    erreicht.add(o);
+    for (const w of welt.orte[o].wege || []) { const z = finde(welt, 'orte', w.nach, w._m); if (z) offen.push(z); }
+  }
+  for (const o of Object.keys(welt.orte)) if (!erreicht.has(o)) W(`Ort ${o}`, 'ist nie erreichbar');
+  for (const s of Object.keys(welt.szenen)) if (!benutzt.has('szenen|' + s)) W(`Szene ${s}`, 'wird nie benutzt');
+  for (const g of Object.keys(welt.gegenstaende)) if (!erhaeltlich.has(g)) W(`Gegenstand ${g}`, 'ist nirgends zu bekommen');
+  for (const g of Object.keys(welt.faehigkeiten)) if (!erhaeltlich.has(g)) W(`Fähigkeit ${g}`, 'ist nirgends zu lernen');
+  for (const v of gelesen) if (!gesetzt.has(v)) W(`Variable ${v}`, 'wird abgefragt, aber nie gesetzt');
+  return { fehler, warnungen: [...new Set(warnungen)], hinweise };
+}
+function passivOk(p, wo, F) {
+  for (const k of Object.keys(p || {})) if (!['schaden', 'werte', 'abwehr', 'ausweichen', 'erstschuss', 'schutz', 'leben'].includes(k)) F(wo, `passiv.${k} gibt es nicht`);
+  for (const k of Object.keys(p?.schaden || {})) if (!(k in K.KAMPFARTEN)) F(wo, `passiv.schaden.${k} gibt es nicht`);
+}

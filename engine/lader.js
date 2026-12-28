@@ -1,6 +1,6 @@
 // Baut aus geparsten YAML-Dokumenten aller Module eine zusammenhängende Welt.
 // module: [{ id, dokumente: [{ datei, inhalt }] }]
-export const ARTEN = ['orte', 'gegenstaende', 'gegner', 'figuren', 'szenen', 'faehigkeiten', 'auftraege', 'aufhaenger'];
+export const ARTEN = ['orte', 'gegenstaende', 'gegner', 'figuren', 'szenen', 'faehigkeiten', 'auftraege', 'aufhaenger', 'herkuenfte', 'klassen'];
 const ANFUEGBAR = {
   orte: ['wege', 'zusatz', 'optionen', 'gegenstaende', 'gegner', 'ereignisse', 'merkmale', 'bereiche'],
   szenen: ['optionen'],
@@ -14,7 +14,7 @@ function markiere(o, m) {
 }
 
 export function baueWelt(module) {
-  const welt = { module: {}, variablen: {}, start: null, fehler: [] };
+  const welt = { phrasen: {}, module: {}, variablen: {}, start: null, fehler: [] };
   for (const a of ARTEN) welt[a] = {};
   const erweiterungen = [];
   for (const { id, dokumente } of module) {
@@ -25,7 +25,9 @@ export function baueWelt(module) {
         if (bereich === 'modul') {
           if (wert.id !== id) welt.fehler.push(`${datei}: modul.id "${wert.id}" passt nicht zum Ordner "${id}"`);
           welt.module[id] = wert;
-          if (wert.start) welt.start = { ort: id + ':' + wert.start.ort, szene: wert.start.szene ? id + ':' + wert.start.szene : null };
+          if (wert.start) welt.start = { ort: id + ':' + wert.start.ort, szene: wert.start.szene ? id + ':' + wert.start.szene : null, vorspann: wert.start.vorspann || null };
+        } else if (bereich === 'phrasen') {
+          for (const [k, v] of Object.entries(wert)) welt.phrasen[k] = Array.isArray(v) || typeof v === 'string' ? v : { ...welt.phrasen[k], ...v };
         } else if (bereich === 'variablen') {
           for (const [k, v] of Object.entries(wert || {})) welt.variablen[id + ':' + k] = v;
         } else if (bereich === 'erweitert') erweiterungen.push({ datei, wert, id });

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HFE</title>
+<meta name="description" content="Text-Adventures zum Hören und Sprechen">
+<meta name="theme-color" content="#0f2a2c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="HFE">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="app/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="app/icons/icon-180.png">
+<link rel="stylesheet" href="app/stil.css">
+</head>
+<body>
+<section id="start">
+  <img src="app/icons/icon.svg" alt="" width="132" height="132">
+  <h1>High Fantasy Engine</h1>
+  <p id="startinfo">Wird geladen …</p>
+  <div id="spiele"></div>
+  <p class="klein">Nach dem Antippen liest dir das Spiel vor. Danach kannst du einfach sprechen.</p>
+</section>
+
+<div id="spiel" hidden>
+  <header>
+    <div><strong id="ort"></strong><span id="leben"></span></div>
+    <button id="menueauf" aria-label="Einstellungen">Menü</button>
+  </header>
+  <main id="verlauf" aria-live="off"></main>
+  <footer>
+    <div id="wahl"></div>
+    <p id="gehoert" role="status"></p>
+    <div id="leiste">
+      <button id="nochmal">Nochmal</button>
+      <button id="mikro"><span id="mikrotext">Sprechen</span></button>
+      <button id="tippen">Tippen</button>
+    </div>
+    <form id="zeile" hidden>
+      <input id="text" type="text" autocomplete="off" autocapitalize="off" enterkeyhint="send" placeholder="Was tust du?" aria-label="Eingabe">
+      <button>Los</button>
+    </form>
+  </footer>
+</div>
+
+<dialog id="menue">
+  <h2>Einstellungen</h2>
+  <label class="schalter"><input type="checkbox" id="e-vorlesen"> Texte vorlesen</label>
+  <label class="schalter"><input type="checkbox" id="e-freihand"> Nach dem Vorlesen automatisch zuhören</label>
+  <label class="schalter"><input type="checkbox" id="e-haeppchen"> In Häppchen vorlesen, bis ich „weiter“ sage</label>
+  <label class="schalter"><input type="checkbox" id="e-ton"> Kurzer Ton, wenn das Mikrofon angeht</label>
+  <label>Tempo <output id="a-tempo"></output><input type="range" id="e-tempo" min="0.7" max="1.5" step="0.05"></label>
+  <label>Pause zwischen Absätzen <output id="a-pause"></output><input type="range" id="e-pause" min="0" max="3" step="0.25"></label>
+  <label>Stimme <select id="e-stimme"></select></label>
+  <p id="mikroinfo" class="klein"></p>
+  <details>
+    <summary>Spielstand übertragen</summary>
+    <p class="klein">Safari und die App auf dem Homescreen speichern getrennt. Kopiere den Text hier und füge ihn dort ein.</p>
+    <textarea id="stand" rows="3" aria-label="Spielstand als Text"></textarea>
+    <div class="reihe"><button id="standkopieren">Kopieren</button><button id="standladen">Einfügen und laden</button></div>
+    <p id="standinfo" class="klein" role="status"></p>
+  </details>
+  <div class="reihe"><button id="neu">Neues Spiel</button><button id="zu" class="haupt">Fertig</button></div>
+  <p class="klein" id="version"></p>
+</dialog>
+<script src="dateien.js"></script>
+<script type="module" src="app/app.js"></script>
+</body>
+</html>

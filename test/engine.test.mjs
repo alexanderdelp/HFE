@@ -1,0 +1,179 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { baueWelt } from '../engine/lader.js';
+import { Spiel, neuerZustand } from '../engine/spiel.js';
+import { auswerten } from '../engine/ausdruck.js';
+import { zahl, verb, richtung, klang } from '../engine/wortschatz.js';
+import { pruefe } from '../engine/pruefer.js';
+import { lade, spiele } from '../tools/laden.mjs';
+import { laufe } from '../tools/bot.mjs';
+import yaml from '../vendor/js-yaml.mjs';
+
+const text = (aus) => aus.map((a) => a.text || a.liste?.map((o) => o.text ?? o).join(' | ')).join('\n');
+const technik = () => { const w = lade('technik'); return new Spiel(w, neuerZustand(w, 5)); };
+function held(klasse = 'Eisenwacht') { const s = technik(); s.beginne(); s.eingabe('Berggeboren'); s.eingabe(klasse); return s; }
+const klein = (...quellen) => baueWelt(quellen.map((q) => { const inhalt = yaml.load(q); return { id: inhalt.modul.id, dokumente: [{ datei: 'x.yaml', inhalt }] }; }));
+
+test('Bedingungen', () => {
+  const u = { variable: (n) => ({ a: true, b: false, stufe: 3 })[n], funktion: (n, x) => n === 'hat' && x[0] === 'seil' };
+  for (const [q, soll] of [['a und nicht b', true], ['a und b oder stufe >= 3', true], ['nicht (a oder b)', false], ['hat(seil) und stufe < 3', false], ['stufe == 3', true]]) assert.equal(Boolean(auswerten(q, u)), soll, q);
+  assert.throws(() => auswerten('a und und b', u));
+  assert.throws(() => auswerten('hat(seil', u));
+});
+
+test('Zahlen, Verben, Richtungen, Klang', () => {
+  assert.equal(zahl('Option zwei'), 2); assert.equal(zahl('die erste bitte'), 1); assert.equal(zahl('3.'), 3); assert.equal(zahl('ich nehme die zwo'), 2); assert.equal(zahl('zwei Wölfe angreifen'), null);
+  assert.equal(verb('schau dir die Truhe an').verb, 'untersuchen'); assert.equal(verb('ich mache die Kiste auf').verb, 'oeffnen'); assert.equal(verb('greif den Wolf an').verb, 'angreifen');
+  assert.equal(richtung('geh nach Norden'), 'norden'); assert.equal(richtung('die Treppe hinunter'), 'runter');
+  assert.equal(klang('Klöppel'), klang('Klöpel'));
+});
+
+test('Viele Wege führen zum selben Ziel', () => {
+  for (const satz of ['zwei', '2', 'Option zwei', 'zum Brunnen', 'ich geh zum Brunnen', 'Brunen', 'ich möchte bitte zum Brunnen gehen', 'lass uns zum Brunnen']) {
+    const s = held(); s.eingabe(satz);
+    assert.equal(s.z.ort, 'technik:brunnen', satz);
+  }
+});
+test('Hör-Alternativen: die verständlichste gewinnt', () => {
+  const s = held(); s.eingabe(['zum Brummen Bär Quatsch', 'zum Laden']);
+  assert.equal(s.z.ort, 'technik:laden');
+});
+test('Unverständliches ändert nichts und bietet Hilfe', () => {
+  const s = held(), ort = s.z.ort; s.eingabe('xylophon quark');
+  assert.match(text(s.eingabe('rhabarber')), /nochmal, wo bin ich/);
+  assert.equal(s.z.ort, ort);
+});
+
+test('Alle zwölf Helden lassen sich erschaffen, auch über "mehr"', () => {
+  const w = lade('technik');
+  for (const h of Object.values(w.herkuenfte)) for (const k of Object.values(w.klassen)) {
+    const s = new Spiel(w, neuerZustand(w, 1)); s.beginne();
+    s.eingabe('mehr'); s.eingabe(h.name); s.eingabe(k.name);
+    assert.equal(s.z.held.herkunft, h.id); assert.equal(s.z.held.klasse, k.id);
+    assert.equal(s.z.frage, null); assert.equal(s.z.ort, 'technik:startplatz');
+    assert.equal(s.z.kann.length, 2);
+    assert.equal(s.wert('kraft') + s.wert('geschick') + s.wert('geist'), 5, 'alle gleich stark');
+  }
+});
+test('Heldenfrage lässt sich nicht überspringen', () => {
+  const s = technik(); s.beginne(); s.eingabe('zum Brunnen');
+  assert.ok(s.z.frage); assert.equal(s.z.held.herkunft, null);
+});
+
+test('Raum: Hebel, gesperrter Weg, Schlüssel, Gefahrenwarnung', () => {
+  const s = held(); s.eingabe('ins Testgebäude');
+  assert.match(text(s.eingabe('nach Osten')), /Hebel/);
+  s.eingabe('zieh den Hebel'); assert.equal(s.z.vars['technik:schalter_an'], true);
+  assert.match(text(s.eingabe('öffne die Kiste')), /Schlüssel/);
+  s.z.inventar['technik:schluessel'] = 1;
+  s.eingabe('mach die Truhe mit dem Schlüssel auf'); assert.ok(s.z.inventar['technik:schutzweste']);
+  assert.match(text(s.eingabe('Osten')), /stärkerer/); assert.equal(s.z.ort, 'technik:raum_a');
+  s.eingabe('nein'); assert.equal(s.z.ort, 'technik:raum_a');
+  s.eingabe('Osten'); s.eingabe('ja'); assert.equal(s.z.ort, 'technik:raum_c'); assert.ok(s.z.kampf);
+});
+
+test('Kampf: höchstens drei Vorschläge, Flucht klappt immer, Tod kostet nichts', () => {
+  for (const k of ['Eisenwacht', 'Pfadschütze', 'Zeichenkundiger']) {
+    const s = held(k); s.eingabe('ins Testgebäude'); const aus = s.eingabe('Norden');
+    assert.ok(aus.find((a) => a.art === 'optionen').liste.length <= 3);
+    s.eingabe('fliehen'); assert.equal(s.z.kampf, null); assert.equal(s.z.ort, 'technik:raum_a');
+    s.eingabe('Norden'); s.z.held.leben = 1; s.z.kampf.held = 1;
+    const vorher = JSON.stringify(s.z.inventar);
+    for (let i = 0; i < 30 && s.z.kampf; i++) { s.z.kampf.leben = 99; s.eingabe('angreifen'); }
+    assert.equal(s.z.ort, 'technik:startplatz'); assert.equal(s.z.held.leben, s.z.held.max); assert.equal(JSON.stringify(s.z.inventar), vorher);
+  }
+});
+test('Kampf: Fähigkeit nur einmal, Kampfart beim Namen', () => {
+  const s = held('Pfadschütze'); s.eingabe('ins Testgebäude'); s.eingabe('Norden'); s.z.kampf.leben = 500;
+  s.eingabe('Zielschuss'); assert.ok(s.z.kampf.benutzt.includes('weitgrund:zielschuss'));
+  assert.ok(!s.optionen().some((o) => o.label === 'Zielschuss'));
+  assert.equal(s.deute('mit dem Bogen').aktion.art, 'fernkampf'); assert.equal(s.deute('Nahkampf').aktion.art, 'nahkampf');
+  assert.equal(s.deute('hau ab').aktion.zug, 'flucht');
+});
+test('Bessere Ausrüstung wirkt und wird von selbst angelegt', () => {
+  const s = held(), g = s.welt.gegner['technik:automat'], vorher = s.profil(g);
+  s.erhalte('technik:feuerklinge'); const p = s.profil(g);
+  assert.ok(p.waffen.nahkampf.bonus > vorher.waffen.nahkampf.bonus); assert.equal(p.waffen.nahkampf.eigenschaft, 'feuer');
+  s.verliere('technik:feuerklinge'); assert.equal(s.z.ausruestung.nahkampf, 'weitgrund:kurzschwert');
+});
+test('Stufenaufstieg: drei Verbesserungen zur Wahl', () => {
+  const s = held(); s.z.held.ep = 10; s.eingabe('umsehen');
+  assert.equal(s.z.frage.optionen.length, 3); const vorher = s.z.held.stufe; s.eingabe('eins');
+  assert.equal(s.z.frage, null); assert.equal(vorher, 2);
+});
+
+test('Abenteuer beginnt nahtlos über ein Gerücht und endet', () => {
+  const s = held(); s.eingabe('in den Laden'); s.eingabe('mit dem Verkäufer reden'); s.eingabe('annehmen');
+  assert.equal(s.z.abenteuer['technik-abenteuer'], 'laeuft');
+  assert.match(text(s.eingabe('Auftrag')), /Knopf/); assert.match(text(s.eingabe('Tipp')), /Brunnen/);
+  s.eingabe('zurück'); s.eingabe('zum Brunnen'); s.eingabe('in den Keller'); s.eingabe('drück den Knopf'); s.eingabe('nach oben');
+  s.eingabe('zum Startplatz'); s.eingabe('Laden'); s.eingabe('Verkäufer'); s.eingabe('vom Knopf berichten');
+  assert.equal(s.z.abenteuer['technik-abenteuer'], 'fertig'); assert.equal(s.z.auftraege['technik-abenteuer:knopf'], 'erledigt');
+});
+
+test('Spielstand: speichern, laden, veraltete Inhalte überleben', () => {
+  const s = held(); s.eingabe('ins Testgebäude'); s.eingabe('Norden');
+  const z = JSON.parse(JSON.stringify(s.z)), n = new Spiel(s.welt, z);
+  assert.match(text(n.setzeFort()), /Willkommen zurück/); assert.ok(n.z.kampf);
+  const alt = { ...z, ort: 'weg:da', szene: 'weg:da', inventar: { 'weg:da': 1 }, ausruestung: { schmuck: 'weg:da' }, kann: ['weg:da'] };
+  const m = new Spiel(s.welt, alt); m.setzeFort(); assert.equal(m.z.ort, 'technik:startplatz'); assert.deepEqual(m.z.inventar, {});
+});
+test('Nochmal wiederholt den letzten Text, auch nach einer Auskunft', () => {
+  const s = held(); s.eingabe('zum Brunnen'); s.eingabe('Rucksack');
+  assert.match(text(s.eingabe('nochmal')), /Probe mit Würfeln/);
+});
+
+const MINI = `
+modul: {id: m, titel: M, typ: welt, start: {ort: a}}
+orte:
+  a:
+    name: Halle
+    typ: raum
+    lager: true
+    text: Eine Halle.
+    bild: halle.png
+    bereiche: [{form: [0, 0, 10, 10], ziel: b}, {form: [10, 0, 10, 10], ziel: bild}]
+    dinge: {bild: {name: Gemälde, text: Ein Bild.}}
+    wege: [{nach: b, richtung: norden}]
+  b: {name: Turm, typ: raum, text: Ein Turm., wege: [{nach: a, richtung: sueden}]}
+`;
+test('Bildbereiche lösen dieselben Aktionen aus wie Sprache', () => {
+  const w = klein(MINI), s = new Spiel(w, neuerZustand(w, 1)); s.beginne();
+  const b = s.ansicht().ort.bereiche;
+  assert.deepEqual(b[0].aktion, s.deute('nach Norden').aktion); assert.deepEqual(b[1].aktion, s.deute('untersuche das Gemälde').aktion);
+  assert.equal(pruefe(w).fehler.length, 0, pruefe(w).fehler.join('\n'));
+});
+test('Rückfrage bei Mehrdeutigem', () => {
+  const w = klein(MINI.replace('dinge: {bild: {name: Gemälde, text: Ein Bild.}}', 'dinge: {bild: {name: rote Tür, text: Rot.}, blau: {name: blaue Tür, text: Blau.}}')), s = new Spiel(w, neuerZustand(w, 1)); s.beginne();
+  assert.match(text(s.eingabe('untersuche die Tür')), /Was meinst du/); assert.match(text(s.eingabe('die blaue')), /Blau/);
+});
+test('Prüfer findet typische Fehler', () => {
+  const p = (q) => pruefe(klein(q)).fehler.join('\n');
+  assert.match(p(MINI.replace('nach: b, richtung', 'nach: xx, richtung')), /orte.xx/);
+  assert.match(p(MINI.replace('text: Eine Halle.', 'text: Eine Halle.\n    zusatz: [{wenn: foo, text: x}]')), /"foo" ist nicht/);
+  assert.match(p(MINI.replace('name: Halle', 'name: Halle\n    farbe: rot')), /unbekanntes Feld "farbe"/);
+  assert.match(p(MINI.replace('wege: [{nach: a, richtung: sueden}]', 'wege: []')), /Sackgasse/);
+  assert.match(p(MINI.replace('nach: a, richtung: sueden', 'nach: a, richtung: sueden, wenn: hat(x)')), /sonst/);
+});
+test('Abenteuer dürfen die Welt nicht überschreiben', () => {
+  const w = klein(MINI, `
+modul: {id: n, titel: N, typ: abenteuer, braucht: [m]}
+erweitert: {orte: {a: {name: Neu, zusatz: [Noch etwas.]}}}`);
+  assert.match(w.fehler.join(), /nie überschreiben/); assert.equal(w.orte['m:a'].name, 'Halle'); assert.equal(w.orte['m:a'].zusatz.length, 1);
+});
+
+for (const s of spiele()) {
+  test(`${s.titel}: fehlerfrei und durchspielbar`, () => {
+    const w = lade(s.id); assert.deepEqual(pruefe(w).fehler, []);
+    const r = [1, 2, 3, 4, 5].map((x) => laufe(w, x * 13, 20000));
+    for (const a of r[0].abenteuer) assert.ok(r.some((x) => x.fertigNach[a]), `${a} wurde nie geschafft`);
+  });
+  test(`${s.titel}: Zufallseingaben bringen nichts zum Absturz`, () => {
+    const w = lade(s.id), wort = [...new Set(JSON.stringify([w.orte, w.szenen, w.gegenstaende]).match(/[A-Za-zÄÖÜäöüß]{3,}/g)), 'nimm', 'öffne', 'geh', 'mehr', 'nochmal', 'eins', 'zwei', 'drei', 'ja', 'nein', 'zurück', 'rasten', 'angreifen', 'fliehen', 'norden', 'süden'];
+    let t = 99; const rnd = (n) => (t = (t * 48271) % 2147483647) % n;
+    for (let l = 0; l < 10; l++) {
+      const x = new Spiel(w, neuerZustand(w, l)); x.beginne();
+      for (let i = 0; i < 400; i++) { const aus = x.eingabe(Array.from({ length: 1 + rnd(4) }, () => wort[rnd(wort.length)]).join(' ')); assert.ok(aus.length); assert.ok(x.z.held.leben > 0); }
+    }
+  });
+}
