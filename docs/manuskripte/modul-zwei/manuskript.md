@@ -1,6 +1,6 @@
 # modul-zwei — Manuskript
 
-**Arbeitsstand: in Arbeit, Schritt 3. Noch nicht zur Umsetzung freigegeben.**
+**Arbeitsstand: Schritt 3 fertig. Zur Manuskriptprüfung durch den Lektor, noch nicht zur Umsetzung freigegeben.**
 
 > Nur für Autor, Lektor und Setzer. Vorlesen ausschließlich unkursiv gesetzter Spieltext.
 
@@ -390,6 +390,7 @@ Bent: „Wir holen sie herüber. Aber wir müssen wissen, was trägt.“
 
 *Zielwege erst nach diesem Ereignis wieder wählbar.*
 
+
 ## Ziel A — Wasserweg
 
 *Erst nach E8 und verarbeitetem Rückkehrmeilenstein. Wege vom Schuppen zur Kreidespur und zurück, weiter über Strandpfad, Felsschulter, Bucht, Wasserabsatz, Strandhütte. Sichere Umwege immer zugänglich. Kein zeitabhängiger Wasserstand als Bedingung; Beobachtungen gelten dauerhaft. Nach Zielabschluss sind die Orte frei wiederbesuchbar, aber der Abschluss ist nicht mehr wählbar.*
@@ -522,7 +523,7 @@ Ein flacher Stein reicht hier wie eine breite Stufe bis ans Wasser. Auf seiner O
 *Ding Striche (Marken, Kratzer):* Die zwei Striche kennzeichnen den Platz, an dem die alten Arbeiter einen Fuß neben den anderen auf festen Stein setzen konnten. Von dort gegenüber lässt sich die sichere Liegestelle erreichen.
 *Ding Öffnungen (Felsöffnungen):* Die eine dunkle Öffnung liegt auf der gedachten Linie zur Landseite, die zweite weiter außen. Nur die erste ist mit der alten Sprechstelle auf dieser Seite ausgerichtet.
 
-*Wenn noch nicht A-erledigt, Aktion „Wasserweg mit Hella prüfen“ → A8. Falls Hella im vorher gewählten Weg nicht sichtbar war, kommt sie über Strandpfad.*
+*Wenn A noch nicht erledigt, Aktion „Wasserweg mit Hella prüfen“ → A8. Falls Hella im vorher gewählten Weg nicht sichtbar war, kommt sie über Strandpfad.*
 
 ### A8: Die beiden Öffnungen
 
@@ -568,7 +569,7 @@ Die unteren Stufen sitzen tief im Fels, die oberen sind direkt aus dem Stein ges
 
 *Von Lasttreppe; weiter Werkzeugnische; zurück Lasttreppe; Rast erlaubt. Der nächste eigene Weg ist sicher, nicht der Hakensteg. Figur Bent an seinen Aufgaben in B-Szenen; sonst kein Übergangszwang.*
 
-Der Seilboden ist fast ganz unter einem Felsüberhang gebaut. Große hölzerne Spulen hängen an zwei Balken verteilt, die allein durch ihre Schwere ruhig bleiben. Zwischen den Brettern verteilt liegt feiner Kies. Das gewöhnliche kurze Tau hängt in zwei Bündeln an einer sauberen Stelle. In der Rückwand endet der Boden an einer Nische, deren Tür von einem flachen Deckstein versperrt wird.
+Der Seilboden ist fast ganz unter einem Felsüberhang gebaut. Große hölzerne Spulen hängen an zwei Balken, wo sie ruhig und fest in ihren Haltern liegen. Zwischen den Brettern verteilt liegt feiner Kies. Das gewöhnliche kurze Tau hängt in zwei Bündeln an einer sauberen Stelle. In der Rückwand endet der Boden an einer Nische, deren Tür von einem flachen Deckstein versperrt wird.
 
 *Wiederbesuch:* Am Seilboden liegen die kurzen Sicherungsleinen bereit.
 *Ding Kurze Leinen (Stricke, Taue):* Für die Sicherung einzelner Menschen und für das spätere Anreichen der Vorleine geeignet. Keine ist lang genug, um die Kluft selbst zu überbrücken.
@@ -722,3 +723,792 @@ Bent: „Und die brauchen wir am Sprechloch. Hella hat davon erzählt. Da kommt 
 Das Ersatzseil und die Sicherungsleinen sind bereit. Der alte Brückenzug wird nicht wieder benutzt.
 
 *Danach gilt: B erledigt, Zielzahl +1; einmalige angemessene Zielbelohnung. Rückkehr zur Zentrale, kein erneuter Abschluss. Hella und Klaus können danach an ihrer Zentrale wieder angetroffen werden; Bent ebenfalls.*
+
+
+## Ziel C — Sprechstelle
+
+*Vom Arbeitsschuppen über Geröllpfad und Steintor zur Hallennische. Seitengang und obere Sprechstelle bleiben ebenerdig bzw. sicher; erst nach A/B/C beim gemeinsamen Rückkehrereignis wird die separate untere Stufe tatsächlich betreten. Die Öffnung zur Kluft ist kein Weg auf die äußere Platte. C kann in jeder Reihenfolge als eigenes Ziel erledigt werden. Für den eigentlichen Ruf sind sämtliche Zielabschlüsse und vorherige Rückkehrereignisse notwendig.*
+
+### Ort 19: Geröllpfad
+
+Der Pfad steigt ein kleines Stück an und verläuft dann unter einem langen Felsüberhang. Hier hat das Meer alte, rundgeschliffene Steine zurückgelassen. Zwischen ihnen stehen einzelne dicke Holzstücke, deren Oberflächen vom Wasser beinahe weiß geworden sind. Das Gestrüpp am Rand des Pfades wächst in dichten, flachen Polstern. Dort, wo die Zweige nicht dem Wind ausgesetzt sind, sind sie überraschend grün.
+
+*Wiederbesuch:* Der Geröllpfad führt unter dem Felsüberhang zum Steintor.
+*Wege:* zurück Arbeitsschuppen, weiter Steintor.
+*Für Hainwanderer zusätzlich:* Ein Durchgang im Strauchwerk folgt der natürlichen Linie des Felses; später könnte er dir helfen, den Seitengang wiederzufinden.
+
+### Ort 20: Steintor
+
+*Vom Geröllpfad hierher, zurück oder weiter Hallennische. Rast möglich, keine Gefahr.*
+
+Ein alter Torbogen steht am Eingang des Felsens. Seine Form ist nicht symmetrisch. Eine Seite scheint aus einzelnen Steinen gebaut, die andere geht fast ohne Fugen in den natürlichen Fels über. Unter dem Bogen ist der Boden trocken. Auf einer schmalen Ablage steht eine Tasse, daneben liegen Holzstücke zum Feuermachen. Jemand hat in einer Ecke einen Platz zum Sitzen mit trockenem Gras ausgelegt. Das Dröhnen des Meeres erreicht ihn nur als tiefes Murmeln.
+
+*Wiederbesuch:* Unter dem Steintor kannst du trocken rasten.
+*Ding Ablage (Tasse, Sitzplatz):* Ein einfacher Platz für Menschen, die bei der Arbeit dem Wetter ausweichen wollen. Kein neuer Auftragsgegenstand.
+
+### C1: Werkzeuge
+
+*Einmalig beim ersten Durchgang zur Hallennische, sofern C noch offen. Hella trifft den Helden hier unabhängig von A/B; wo sie vorher war, ist kein Thema.*
+
+Hella wartet hinter dem Bogen und setzt ihren Werkzeugbeutel neben die Ablage.
+
+Hella: „Ein paar Bretter haben sich in den Gang geschoben. Ich möchte nicht, dass wir die ganze Wand lockern, bevor wir wissen, wie sie sitzt. Ein Keil hält uns einen schmalen Spalt offen. Ein Haken zieht etwas aus einem Winkel heraus. Und mit dem Hebel heben wir etwas Schweres an.“
+
+Sie zieht die drei Stücke einzeln aus ihrer Tasche, legt sie nebeneinander und steckt sie wieder ein.
+
+Hella: „Drei einfache Werkzeuge. Für die Hälfte meiner Arbeit brauche ich nichts anderes. Sag Bescheid, wenn du eins davon benötigst.“
+
+Sie rückt den Beutel unter die trockene Bank.
+
+*Danach gilt: Werkzeuge erklärt; wiederholbarer Kurzdialog Hella: „Keil, Haken, Hebel. Das Werkzeug zum Offenhalten einer Spalte ist das dreieckige Stück, das ich dir gezeigt habe.“ Nur im Gespräch vor dem Rätsel und nach Verlassen des Rätsels; nicht als vorgelesene Rätseloption oder -hinweis.*
+ 
+### Ort 21: Hallennische
+
+*Vom Steintor weiter oder zurück. Der Zugang zur oberen Öffnung wird durch ein Holzhindernis versperrt, Seitengang als Alternative. Keine Möglichkeit zum eigentlichen Ruf. Die Halle ist sicher; vor dem Herantreten an das Hindernis Warnung in C2.*
+
+Durch die niedrige Öffnung des Torbogens kommst du in einen Raum, der höher ist, als du von draußen erwarten würdest. Der Boden läuft zunächst geradeaus und hebt sich zur gegenüberliegenden Wand ein Stück an. An den Seiten steigen breite Steinrippen auf, erst einzeln, dann stehen sie dicht nebeneinander. Sie treffen sich hoch oben in einer glatten, länglichen Wölbung. Der ganze Raum erinnert an die Innenseite einer großen Muschel.
+
+An der linken Wand liegt eine Reihe dunkler Flecken, dort, wo die Feuchtigkeit sich immer an der gleichen Stelle sammelt. Es riecht nach feuchtem Gestein. Wenn du über den Boden gehst, kommen deine Schritte einmal von der Wand zurück, dann hörst du sie fast im gleichen Moment noch einmal etwas näher zur Decke hin.
+
+Hella spricht auf der anderen Seite der Halle. Sie muss ihre Stimme kaum heben.
+
+Hella: „Seltsamer Ort, oder? Mein Meister sagte, hier stecke noch etwas Altertümliches in den Wänden. Vielleicht ist es auch einfach nur die Form.“
+
+Am Ende der Nische steckt eine Wand aus Treibholz zwischen zwei Steinrippen. Durch eine Lücke darin kommt kühle Luft.
+
+*Wiederbesuch:* Die Steinrippen der hohen Hallennische tragen jedes Geräusch ein Stück weiter.
+*Ding Steinrippen (Rippen, Wand):* Von unten nach oben werden sie schmaler. Ihre Form bündelt einzelne Geräusche an bestimmten Stellen, andere verschwinden beinahe vollständig.
+*Ding Brettwand (Treibholz, Hindernis):* Solange nicht entfernt: Zwei Bretter sind ineinander verkeilt. Ein drittes, schräges Stück hält sie unter Spannung. Der kleine Spalt muss sicher offen gehalten werden, ehe sich die Wand bewegen lässt. / Danach: Die losen Bretter liegen ordentlich am sicheren Rand des Ganges.
+*Aktion „Brettwand untersuchen“ → C2, nur solange C-Zugang nicht eröffnet. Nach Öffnung Weg zur oberen Sprechstelle frei. Alternative Seitengang bleibt vom Rätsel unabhängig.*
+
+### C2: Das Zwischenstück
+
+Hella hält die Hand seitlich an das untere Brett und drückt es ganz leicht. Das darüberliegende bewegt sich sofort mit.
+
+Hella: „Das bleibt nur in dieser Stellung, solange das untere Brett hier aufliegt. Wenn wir es herausziehen, klappt das andere herunter. Wir brauchen etwas, das wir in den kleinen Spalt dazwischen schieben können, bis es fest sitzt und das obere Brett sicher hält.“
+
+Sie lässt das Holz wieder los.
+
+Hella: „Wir können aber auch die Bretter von ganz oben einzeln abnehmen. Das dauert länger, ist genauso sicher. Oder du schaust dir den Seitengang an. Vielleicht führt er um die ganze Stelle herum.“
+
+Sie hält ihren Werkzeugbeutel geschlossen.
+
+*Auswahl:*
+- das Werkzeug nennen → C3 freie Rätselantwort.
+- Bretter einzeln abnehmen → C4.
+- den Seitengang nehmen → Ort 22.
+
+### C3: Freie Antwort
+
+*Vorgelesene offene Frage, keine vorgegebenen Lösungskandidaten:*
+
+Hella hält das Brett ruhig. Welches Werkzeug soll sie dir aus dem Beutel reichen, damit der schmale Spalt zwischen den Brettern offen bleibt?
+
+*Lösung: Keil. Ebenfalls zulassen: Holzkeil, Spaltkeil, ein Keil, hölzerner Keil, das dreieckige Holzstück; kurze natürlich gesprochene Varianten. Falsche Antwort ohne Folge. Irrtümer und Hilfen wiederholbar; kein Lösungskandidat wird vorgelesen. Zuvor benannt in C1. Das Rätsel kann verlassen werden, danach frei zugänglich, ohne Verlust von Hinweisen. Ersatzweg „Bretter einzeln abnehmen“ → C4, „zurück zur Halle“ → Hallennische.*
+
+*Allgemeine Falschantwort:* Hella schüttelt den Kopf. Das Werkzeug soll im Spalt selbst halten, auch wenn sie ihre Hand wegnimmt.
+*Irrtum „Haken“:* Damit könnten wir ein Brett seitlich herausziehen. Aber das andere würde herunterklappen.
+*Irrtum „Hebel“:* Damit könnten wir die Bretter auseinanderdrücken. Wir wollen jedoch etwas zwischen ihnen liegen lassen, ohne es festhalten zu müssen.
+*Hinweis 1:* Das Stück war aus Holz und kleiner als eine Hand.
+*Hinweis 2:* An einem Ende ist es breit, am anderen sehr schmal.
+*Hinweis 3:* Je weiter das schmale Ende in den Spalt rutscht, desto weiter hält das Stück die Bretter auseinander.
+*Richtige Antwort → C3a.*
+
+### C3a: Die Wand gibt nach
+
+Hella holt das passende Stück Holz aus ihrem Beutel und drückt es mit dem Handballen in die Lücke. Danach nimmt sie die Hand vom Brett. Das obere bleibt an seiner Stelle. Gemeinsam zieht ihr das lose untere Brett nach vorn, bis es nicht mehr zwischen den Felsrippen steckt. Ein ganzes Stück der Wand lässt sich nun seitlich verschieben.
+
+Hella: „So ist es mir lieber. Das Werkzeug geht zurück in meinen Beutel. Und wir haben noch alle Finger.“
+
+Sie pustet die Holzsplitter von der Handfläche und betrachtet den nun offenen Gang.
+
+*Danach gilt: Brettwand geöffnet, Lösungsweg gelungen. Freier Weg zur oberen Sprechstelle; C noch nicht abgeschlossen. Hella kann bei einer späteren Gelegenheit auf die richtige Lösung eingehen; einmaliger kleiner Ertrag erst bei C-Abschluss.*
+
+### C4: Brett für Brett
+
+Hella stellt sich auf die Seite, an der die Bretter am wenigsten unter Spannung stehen. Du reichst ihr zunächst das kurze Brett oben, dann das zweite. Ihr legt die Teile nicht irgendwo hin, sondern stapelt sie flach am trockenen Rand. Ein alter Metallnagel hat zwei Stücke verbunden; als ihr sie löst, scheppert er auf den Stein.
+
+Hella: „Das hätte ich dir auch ohne Werkzeug zeigen können. Manchmal ist es einfacher, etwas auseinanderzubauen, statt eine schnelle Lösung zu suchen.“
+
+Als das letzte schräge Stück auf dem Boden liegt, kommt aus dem offenen Gang kühlere Luft.
+
+*Danach gilt: Brettwand geöffnet, Alternativarbeit erledigt. Freier Weg zur oberen Sprechstelle; C noch nicht abgeschlossen. Kein erneutes Rätsel, keine geringere Zielbelohnung.*
+
+### Ort 22: Seitengang
+
+*Vom Hallennische; zurück oder zur oberen Sprechstelle nach sicheres Umgehen C5. Der Gang führt seitlich um die Brettwand. Keine Gefahr; Lager nein.*
+
+Links vor der Brettwand öffnet sich ein schmaler Seitengang. In der Mitte ist der Boden mit Sand bedeckt, an seinen Rändern liegen wenige runde Kiesel. Der Gang zieht zunächst vom Meer weg und biegt dann hinter einer niedrigen Steinrippe wieder nach rechts. Weiter hinten ist es hell genug, um die Umrisse der Wände zu sehen. Etwas kühle Luft kommt dir entgegen.
+
+*Wiederbesuch:* Der Seitengang führt um die versperrte Stelle in der Hallennische.
+*Für Hainwanderer zusätzlich:* Der schmale Streifen trockenen Sandes verläuft genau in die Richtung des Luftzugs. Du kannst ihm folgen, ohne den dunklen Seitenwinkel zu betreten.
+*Andere Herkunft:* Wenn du den trockenen Sandstreifen und danach den Luftzug verfolgst, erreichst du das andere Ende.
+*Aktion „dem Seitengang folgen“ → C5.*
+
+### C5: Hinter der Wand
+
+Der schmale Gang macht noch eine Biegung. An der Wand sind kleine ovale Vertiefungen. In manchen steckt noch heller Sand, andere sind leer. Hella fährt mit zwei Fingern über eine davon.
+
+Hella: „Da haben die Leute früher kleine Lampen reingestellt. Sonst hätte man den Gang im Dunkeln wahrscheinlich nie gefunden.“
+
+Kurz darauf wird das Geräusch des Meeres klarer. Du erreichst einen ebenen kleinen Vorplatz. Auf der dir zugewandten Seite siehst du die Rückseite der verkeilten Brettwand. Von hier könnte man sie gefahrlos lösen, ohne zwischen die belasteten Teile zu greifen.
+
+Ihr legt die Bretter in eine leere Mulde.
+
+*Danach gilt: Brettwand von sicherer Rückseite geöffnet, Seitengang bekannt; direkter sicherer Weg zur oberen Sprechstelle. C noch nicht abgeschlossen. Keine Probe nötig. Bei bereits geöffneter Wand nur Kurztext: Der Seitengang führt hinter die Stelle, an der die Bretter lagen.*
+
+### Ort 23: Obere Sprechstelle
+
+*Zugang nach C3a/C4/C5 aus Halle, auch Seitengang. Zurück Hallennische oder Seitengang, weiter Öffnung zur Kluft. Die obere Sprechstelle ist ein ebener Vorplatz VOR der Stufe, nicht der Rufpunkt. Niemand darf vor Abschluss aller Arbeiten hinab. Sicherheitsregel auch nach B allein.*
+
+Hinter der Hallennische wird der Felsgang niedriger. Seine Decke endet unvermittelt. Du stehst auf einem ebenen Vorsprung. Es zieht hier deutlich kälter als in der Halle. Vor dir befindet sich ein Absatz aus blank geriebenem Stein. Darunter fällt die Wand schräg weg, und einen Teil der darunterliegenden Nische kannst du von oben gerade noch erkennen.
+
+*Wiederbesuch:* Die obere Sprechstelle liegt sicher vor der überhängenden Stufe.
+*Ding Stufe (Absatz, Felskante):* Der ebene Standplatz endet an einer schräg abfallenden Wand. Unten liegt eine schmale Nische mit einem alten Sprachloch. Um dort sicher zu stehen, brauchst du die kurze Sicherungsleine und jemanden, der sie oben hält. Die Nische ist nicht mit der äußeren Felsplatte verbunden.
+*Ding Markierung (Strich, Zeichen):* Zwei kurze, verwitterte Kerben weisen vom flachen oberen Platz zum Rufpunkt unter der Stufe.
+*Gesperrter Weg „hinabsteigen“ vor Z3:* Erst wenn die drei Arbeiten erledigt sind, kann Hella den Abstieg sichern und die Menschen auf der anderen Seite an den passenden Rufpunkt weisen. / Nach Z3 und vor Rettung: Die Leute sind bereits verständigt. Die vorbereitete Rettung beginnt am Arbeitsschuppen. / Nach Rettung: Die Sprechstelle wird nicht mehr gebraucht.
+
+### Ort 24: Öffnung zur Kluft
+
+*Von oberer Sprechstelle hin und zurück. Seitliche Aussicht, sichere Stelle auf dem ebenen Vorplatz, kein Rufpunkt, kein eigener Weg auf die Platte. Hella begleitet die abschließende C-Szene. Lager nein.*
+
+Seitlich öffnet sich der Fels als ein schmaler Spalt zur Kluft. Ein hoch stehender Stein schützt dich vor dem offenen Rand. Durch den Spalt ist nur ein Ausschnitt der Platte zu erkennen. Über den gegenüberliegenden Wänden bewegen sich Wolkenschatten. Die betreffende Öffnung gegenüber ist aus diesem Winkel nicht zweifelsfrei zu bestimmen.
+
+*Wenn A bereits abgeschlossen:* Du erkennst die Richtung der hellen Steinlinie vom gegenüberliegenden Absatz.
+*Wenn A noch nicht erledigt:* Von hier aus lässt sich nicht erkennen, zu welchem der beiden niedrigen Absätze die Öffnung drüben gehört.
+
+*Wiederbesuch:* Durch die seitliche Öffnung siehst du einen kleinen Ausschnitt der Platte.
+*Ding Öffnung (Spalt):* Sie reicht bis zum Wind, ist aber für einen Menschen zu eng. Der eigentliche Rufpunkt liegt unten an der Stufe bei der oberen Sprechstelle.
+*Aktion „Sprechstelle mit Hella prüfen“ → C6, falls Ziel noch offen.*
+
+### C6: Der obere Platz
+
+Hella steht am Spalt und dreht erst den Kopf zur Halle, dann zur darunterliegenden Stufe.
+
+Hella: „Hier oben hat man mich früher drüben nicht gehört. Weiter unten in der Nische schon. Wir brauchen eine kurze Sicherung, damit wir den kleinen Rufpunkt erreichen können. Dann muss jemand am Absatz drüben den anderen mit unserem Zeichen zeigen, zu welcher Öffnung sie gehen sollen.“
+
+*Falls A abgeschlossen:* Hella hebt einen Arm in Richtung der hellen Steinlinie. „Den richtigen Absatz kennen wir jetzt.“
+*Falls A noch offen:* Sie zeigt auf den schmalen Ausschnitt. „Welcher Absatz das ist, lässt sich von hier nicht sicher bestimmen. Das finden wir am Wasserweg heraus.“
+
+*Falls B abgeschlossen:* „Bent hat die kurze Sicherungsleine bereitgelegt.“
+*Falls B noch offen:* „Am Zugweg gibt es die Leinen. Ohne die geht hier niemand hinunter.“
+
+Hella wendet sich um. Der Zugang durch die Halle ist frei, und ihr könnt den oberen Platz später erreichen.
+
+*Danach gilt: C vollständig; Zielzahl +1, einmalige Zielbelohnung, kleine Anerkennung für frei gelöstes Rätsel oder Hilfe beim Abtragen/Umgehen jeweils hörbar, keine unterschiedliche EP. Rückkehr zur Zentrale. Das eigentliche Sprachloch bleibt gesperrt, bis alle drei Ziele verarbeitet sind. Keine Stufe, die eine fehlende Aufgabe vorwegnimmt.*
+
+## Meilenstein 3 — Verständigung
+
+### Z3: Die gemeinsame Stellung
+
+*Beim nächsten Eintritt zum Schuppen nach dem dritten Zielabschluss, unabhängig von Zielreihenfolge. Alle bisherigen Rückkehrereignisse müssen abgearbeitet sein; A/B/C vollständig. Das Ereignis besteht aus wenigen zusammenhängenden Szenen, die jederzeit nach Z3a am sicheren Punkt pausiert werden können. Keine Aufgaben können erneut abgeschlossen werden.*
+
+Hella schaut auf die drei Kreidestriche am Tisch und zieht mit dem Handballen den letzten durch.
+
+Hella: „Den Wasserweg kennen wir. Das Ersatzseil ist bereit. Und der Zugang zur Sprechstelle ist frei.“
+
+Bent schließt das Arbeitsbuch.
+
+Bent: „Dann geht jetzt jemand hinunter zu dem Loch. Aber jemand muss von der Bucht aus den Leuten zeigen, wohin sie gehen sollen.“
+
+Klaus nimmt die kurze Sicherungsleine auf.
+
+Klaus: „Ich halte sie. Hella kann sprechen.“
+
+Bent nickt und holt ein breites, helles Tuch aus dem Schuppen. Hella erläutert den alten Arbeitsgruß: Wer die Arme ausgestreckt zur Öffnung bewegt, bittet die Arbeiter, sich dort aufzustellen. Alles andere wird mit Worten geklärt.
+
+*Danach gilt: Meilenstein 3 als vorbereitet; kein Wetterzustand gesetzt. Z3a gemeinsam erreichbar am Landanker, von dort Z3b. Der Spieler kann vorher weggehen, Vorbereitung bleibt. Auftrag und Tipp: jetzt gemeinsam die Verständigung am Landanker beginnen.*
+
+### Ort 25: Landanker
+
+*Nach Z3 neu zugänglich, vom Arbeitsschuppen über sicheren Pfad hin und zurück. Lager nein. Kein selbstständiger Übergang zur Platte.*
+
+Der Landanker liegt auf einer kleinen ebenen Fläche oberhalb der geschützten Bucht. Ein schmaler Pfad führt von hier zur oberen Sprechstelle, ein anderer zum Wasserabsatz. Das steinerne Auge des Hochsteins sitzt oberhalb und etwas seitlich davon. Die unterschiedlichen Höhen sind von hier besonders gut zu erkennen. Zwischen den unteren Absätzen gluckst das Wasser, und über der Kluft spannt sich nur der freie Himmel.
+
+*Wiederbesuch vor Verständigung:* Am Landanker lassen sich die beiden Ufer und der abgesicherte Rufpunkt aufeinander beziehen.
+*Wiederbesuch nach Verständigung:* Am Landanker ist die Vorleine für die Rettung vorbereitet.
+*Ding Sicherungsplatz (Standplatz, Anker):* Die kurze Sicherungsleine für die Sprechstelle wird an einem fest sitzenden alten Ring auf der sicheren Seite gehalten. Die lange Ersatzleine bleibt bis zum gewählten Übergang bereit.
+*Aktion nach Vorbereitung vor Verständigung „Verständigung beginnen“ → Z3a.*
+
+### Z3a: Das Zeichen
+
+Bent ist mit dem hellen Tuch hinunter zum Wasserabsatz gegangen. Durch die seitliche Öffnung der Felswand könnt ihr ihn von oben sehen. Er hebt das Tuch und zeigt mit ausgestreckten Armen zur dunklen Öffnung auf der Platte, die Hella am Wasserweg bestimmt hat.
+
+Drüben erscheinen drei Menschen. Einer hebt kurz die Hand. Die anderen gehen hinter der Felswand entlang, dorthin, wo die helle Linie im Stein endet.
+
+Hella legt sich die Sicherung an. Klaus hält das kurze Tau von der oberen Stufe aus fest und Bent kommt über den sicheren Pfad zurück. Der Standplatz für die Sicherung liegt oben auf festem Stein.
+
+Hella steigt hinab, bis ihre Stimme durch das Loch dringen kann. Du bleibst neben Klaus auf dem ebenen Platz und hörst ihre Worte durch die Öffnung.
+
+*Danach unmittelbar Z3b; keine Auswahl mitten im gesicherten Abstieg.*
+
+### Z3b: Die Antwort
+
+Hella ruft zuerst nur einen Namen.
+
+Hella: „Greta!“
+
+Es dauert einen Moment. Von der anderen Seite ertönt eine tiefe Frauenstimme, deren Worte überraschend klar zu verstehen sind.
+
+Greta: „Hella? Was machst du denn unter der Erde?“
+
+Hella lacht einmal kurz auf.
+
+Hella: „Dich suchen. Wie geht es euch?“
+
+Greta: „Alle drei heil. Marten hat einen neuen Holzlöffel angefangen. Suse droht, ihn ins Meer zu werfen, wenn er wieder krumm wird. Wasser haben wir genug. Aber schön, dass du dich meldest.“
+
+Hella fasst die vorbereiteten Möglichkeiten zusammen. Sie erklärt, dass die alte Bühne vollständig verloren ist. Greta wird die anderen zum richtigen Absatz und später zur höheren Wurfstelle führen.
+
+Klaus hat das Tau ein wenig straffer gefasst. Hella blickt zu ihm hinauf.
+
+Hella: „Greta, eines müssen wir noch wissen. Wo habt ihr gestanden, als die Winde versagte?“
+
+Die Antwort kommt ohne langes Zögern.
+
+*Unmittelbare Fortsetzung Z3c.*
+
+### Z3c: Was Greta gesehen hat
+
+Greta: „Ich war auf der Treppe. Die anderen hatten gerade die Truhe zwischen sich. Auf dem engen Absatz, direkt vor dem freien Ende der Bühne.“
+
+Du siehst, wie Klaus den Kopf zu dem Schlitz wendet.
+
+Greta: „Der Rand kam auf sie zu. Weiter und weiter. Sie konnten den Kasten nicht einfach fallen lassen und seitlich weg, dafür war kein Platz.“
+
+Hella hält ihre Hand ruhig am Fels.
+
+Greta: „Dann kam der Ruck. Die Vorderkante ging zurück. Weg von ihnen, nach unten in die Kluft. Die Truhe war noch zwischen ihnen, als das Holz schon unter der Kante verschwunden war.“
+
+Klaus: „Ich hab die Leine gekappt.“
+
+Greta: „Das weiß ich jetzt. Wenn du es nicht getan hättest, wäre Marten vielleicht zwischen der Bühne und der Mauer eingeklemmt worden. Suse gleich daneben.“
+
+Klaus gibt keine Antwort.
+
+Greta: „Und jetzt sag mir, ob du uns später die Kurbel halten kannst. Deine Hände kennen die Winde.“
+
+An der Sicherung rutscht kein Finger mehr. Klaus nickt, obwohl Greta ihn von dort nicht sehen kann.
+
+Klaus: „Ich kann das. Mit der neuen Bremse.“
+
+Hella beendet den Ruf erst, nachdem ihr alle verstanden habt, wo die Leute beim Übergang stehen sollen. Klaus hilft ihr wieder hinauf auf den festen Platz.
+
+*Danach gilt: Verständigung erfolgreich, Meilenstein 3 abgeschlossen, alle drei auf der Platte heil laut Greta. Klaus wird später an der neuen Winde arbeiten. Die Zeugenaussage und der sichere Abstieg werden nicht erneut gespielt. Chroniksatz: Du hast mit den Menschen auf der Platte gesprochen und erfahren, dass Klaus die alte Leine gekappt hatte, um sie vor der heranschwenkenden Bühne zu schützen.*
+
+### Z3d: Die Vorleine
+
+*Nach Z3c sofort am sicheren Standplatz; transfer zur hohen Wurfposition ist Erzählszene, keine zusätzliche Ortsverbindung. Keine Probe oder zusätzliche notwendige Aufgabe.*
+
+Bent hat die dünne Vorleine bereitgelegt. Klaus nimmt das beschwerte Ende und setzt sich an der breiten, hohen Kante des Landufers in Stellung. Drüben hebt Greta beide Arme; die beiden anderen stehen weit entfernt vom Platz, an dem das Ende landen soll.
+
+Der erste Wurf fällt zu kurz. Klaus zieht die Leine langsam wieder ein. Beim nächsten Mal erreicht das Ende die weite Fläche drüben. Greta wartet, bis es ganz still liegt, und holt es zu sich. Sie hebt die Hand.
+
+Bent winkt zurück.
+
+Bent: „Jetzt haben wir eine Verbindung für die Vorbereitung. Oben für den Lastzug, unten für das Boot. Bevor wir Menschen bewegen, prüfen wir alles.“
+
+Klaus rollt den Teil der Vorleine zusammen, der hier auf dem Boden liegt. Dann tritt er mit Bent vom Rand weg. Niemand hängt an einer Leine. Das große Ersatzseil ist noch unbenutzt.
+
+*Danach gilt: Vorleine herüber, sicher festgelegt. Beide Rettungswege verfügbar, noch kein gewähltes Mittel verbraucht. Freier Rückweg zum Schuppen, Auftrag aktualisiert. Beim nächsten Besuch der Zentrale → F1, wenn Entscheidung noch nicht getroffen bzw. nochmals beraten werden soll.*
+
+
+## Finale: Vorbereitung und Entscheidung
+
+### F1: Die beiden Angebote
+
+*Am Arbeitsschuppen nach Z3d, solange noch keine endgültige Rettung erfolgt ist. Erstbesuch lange Szene, Wiederholung F1a kürzer; freie Wahl, vor Bestätigung jederzeit änderbar. Wenn H1/H2 besucht, jeweilige Ergänzung. Hella, Bent und Klaus sprechen höchstens zu dritt; Greta ist jenseits der Kluft.*
+
+Hella hat auf dem Tisch zwei Modelle zurechtgestellt. Das erste ist kaum zwei Hände breit. Es sieht aus wie ein abgeschnittener Kahn. Das zweite erinnert an einen kleinen hölzernen Bock. Ein Stück Schnur läuft von einem seiner oberen Enden zu einem Knoten an der Tischkante.
+
+Hella: „Wir könnten jetzt das Ersatzlastseil am unteren Absatz drüben befestigen. Meinen flachen Kahn ziehen wir daran entlang. Ich muss die Bordwände abschneiden, sonst bleibt er zwischen den Felsvorsprüngen hängen. Drei Fahrten. Danach ist der Rumpf zu beschädigt für weitere Ladungen.“
+
+Sie hebt das kleine Boot an.
+
+Hella: „An den flachen Anlegern draußen verdienen zwei Gehilfen und ich unser Brot. Dieses Boot ist das einzige, das ich dafür habe. Die anderen sind zu tief. Einen Ersatz bekommen wir hier nicht von heute auf morgen.“
+
+*Falls H1 erlebt:* Hella blickt zu dir. „Du hast die Handschuhe der beiden gesehen. Ich muss ihnen sagen, wenn wir die nächsten Aufträge nicht mehr fahren können.“
+
+Bent zieht das Modell des Bocks zu sich.
+
+Bent: „Oder wir bauen aus unseren langen Rinnenhölzern einen Lastzug. Das Steinauge und der Zugplatz sind heil. Jeweils ein Mensch kann im Korb zu uns kommen. Dafür werden die Hölzer gekürzt und gebohrt. Damit bauen wir keine langen Salzrinnen mehr.“
+
+*Falls H2 erlebt:* Bent hält die Hand genau in der Länge des Modells. „Du kennst meine zwölf Hölzer. Das sind die Stücke, von denen wir gesprochen haben.“
+
+Bent: „Sieben Haushalte werden dann für die nächste Saison weniger Salz gewinnen. Es gibt hier andere Arbeit, aber die bringt weniger ein.“
+
+Hella setzt das Boot wieder ab.
+
+Hella: „Es geht beides. Mir ist wichtig, dass die drei heil herüberkommen. Bent hat von den Familien die Vollmacht, sein Holz zu verwenden. Über mein Boot entscheide ich selbst.“
+
+Bent schaut Hella an, dann dich.
+
+Bent: „Du warst bei allen drei Arbeiten dabei. Wir bitten dich um einen Vorschlag von außen. Wir stimmen dem Vorschlag zu, wenn er sicher ausführbar ist.“
+
+Klaus steht mit der neuen Bremse neben dem Tisch.
+
+Klaus: „Ich arbeite mit. Vielen Dank, dass ihr euch die Zeit genommen habt, genau hinzuhören.“
+
+*Falls E6:* „Auch du. Ich hab gedacht, ich könnte das mit dem Hebel nicht mehr erklären.“
+*Falls E7:* „Beim Kistentragen war ich froh, dass ich nicht alles gleich noch mal erzählen musste.“
+
+Die beiden Modelle stehen nebeneinander. Beide sind ein gangbarer Weg; jedes verlangt einen wirklichen Verlust.
+
+*Auswahl:*
+- Hellas Kahn verwenden → F2 Bootsvorbereitung.
+- Bents Rinnenholz verwenden → F5 Holzvorbereitung.
+- weiter überlegen → Schuppen, F1a erneut zugänglich.
+
+### F1a: Beratung wiederholen
+
+Hella berührt das Bootsmodell.
+
+Hella: „Mit meinem Kahn kommen alle herüber, aber danach ist der Arbeitskahn verloren. Meine zwei Gehilfen und ich haben dann vorerst keine Ladungen.“
+
+Bent berührt das andere Modell.
+
+Bent: „Mit dem Holzlastzug bleibt der Kahn. Uns fehlt danach das lange Rinnenholz für die nächste gute Ernte. Sieben Haushalte merken das im Einkommen.“
+
+Beide warten auf deinen Vorschlag.
+
+*Auswahl wie F1.*
+
+### Ort 26: Rettungsplatz
+
+*Nach Meilenstein 3 und Z3d. Vom Landanker oder Arbeitsschuppen erreichbar, Rückwege immer offen. Der Ort besteht aus zwei über sichere Pfade erreichbaren Arbeitsflächen, unterer Bootsplatz und oberer Lastplatz; im Spiel hier als ein offener Auswahlort umgesetzt. Keine eigenständige Aktivierung der Rettung ohne bestätigten Plan. Figuren entsprechend der gewählten Vorbereitung; vor Wahl nur allgemeine Beschreibung. Die letzte Rettung ist eine einzelne zusammenhängende Gefahrenszene, vor Beginn erneute Sicherheitskontrolle; keine zufällige Niederlage. Alle Vorbereitungsaktionen sind umkehrbar, solange nicht bestätigt. Kein Arbeitsmittel irreversibel verändert, kein Hauptseil dauerhaft an einem Zweig befestigt, vor Bestätigung.*
+
+Am unteren Ende des Platzes liegen flache Steine wie breite Stufen über dem Wasser. Von hier führt der Wind um einen Felsarm herum und verliert einen Teil seiner Kraft. Weiter oben beginnt eine trockene Rampe, die zum alten Zugplatz hinaufführt. Das hohe Steinauge und die beiden Aussparungen im Fels sitzen am oberen Rand. Vom festen Standplatz aus lässt sich die Kluft überblicken, ohne an die Uferkante zu treten.
+
+*Wiederbesuch ohne abgeschlossene Rettung:* Am Rettungsplatz liegen die Werkzeuge für den gewählten Übergang bereit.
+*Nach Bootsausgang:* Auf dem unteren Strand liegen der beschädigte Kahn und die eingerollten Führungsleinen.
+*Nach Holzausgang:* Der obere Lastplatz ist abgebaut; gekürzte Holzstücke liegen unter einem Tuch.
+*Vor Rettung Ding Arbeitsflächen (Bootsplatz, Lastplatz):* Beide Plätze sind sicher erreichbar. Keiner bietet für sich allein einen Übergang; erst die bestätigte gemeinsame Vorbereitung bringt Menschen von der Platte herüber.
+*Nach Rettung Ding Arbeitsflächen:* Alle drei Arbeiter sind bereits am Schuppenhof; weder die Vorleine noch die Rettungsvorrichtung werden zurzeit benutzt.
+*Wahl ohne bestätigte Vorbereitung: bei F1/F1a beraten. Nach F2/F5 → passende nächste Handlung. Alternative jederzeit zurück zum Schuppen, „anderen Rettungsweg beraten“. Nach Bestätigung kein erneuter Start.*
+
+### F2: Der Kahn am Wasser
+
+*Wahlvorschlag Boot erhalten, noch nicht endgültig. Erzählerisch Weg zum unteren Rettungsplatz oder sofortiger Beginn bei dortiger Anwesenheit.*
+
+Hella schiebt den Kahn einige Schritte aus dem Schuppenhof hinaus und setzt ihn auf eine Schlittenunterlage. Weiter unten wartet Klaus mit dem Bündel kurzer Leinen. Er hat die Kurbel daneben gelegt, aber noch nichts befestigt.
+
+Hella: „Das sind die Stellen, an denen ich hinterher sägen muss.“
+
+Sie zieht mit Kreide mehrere Striche entlang der oberen Bordwand und markiert die Stellen, die an den Felsvorsprüngen hängen bleiben würden.
+
+Hella: „Wir schneiden erst, wenn wir sicher sind. Die Seiten bleiben so hoch, dass jede einzelne Person trocken hineinkommt. Der schmale Boden passt zwischen die Felsen. An die Stellen, wo das Holz reibt, kommen feste Leisten.“
+
+Sie legt zwei dünne, flexible Holzleisten auf die Bank. 
+
+Hella: „Die Leisten können wir vorab anhalten, noch ohne einen Nagel einzuschlagen. Wenn sie dabei wegrutschen und brechen, nehmen wir die kürzeren Ersatzstücke. Kein Mensch muss wegen eines Brettchens etwas riskieren.“
+
+*Danach gilt: Boot vorgeschlagen. Vorbereitungsprobe F3 bzw. sichere Alternative F3a zugänglich; Rückkehr zu F1a stets möglich. Zeitpunkt des Abbruchs ist keine irreversible Folge.*
+
+*Auswahl:*
+- die Leisten anpassen → F3 Geschickprobe, mäßig (einmal, wenn nicht zuvor versucht).
+- gemeinsam ausrichten → F3a ohne Probe.
+- Änderung beraten → F1a.
+
+### F3: Die Opferleisten
+
+*Probe Geschick, mäßig; unabhängig von Ausrüstung. Beginnt nur, solange Boot noch nicht bestätigt und Bootsvorbereitung offen. Wenn in F3 schon Erfolg/Fehlschlag, nicht erneut als Probe. Bei erneutem Vorschlag bleibt Vorbereitung gemerkt, Hella erinnert daran mit kurzem Satz.*
+
+*Gelungen:*
+Du schiebst die dünne Leiste entlang der vom Fels gefährdeten Ecke. Ihre Biegung passt sich genau der unteren Kante an. Hella hält das andere Ende hoch, und als du es absetzt, bleiben beide Holzstücke unversehrt. Sie legt sie neben die Kreidestriche.
+
+Hella: „Sauber. Wenn wir sie anbringen, nehmen sie den ersten Stoß auf. Die Ersatzstücke bleiben im Schuppen. Das ist gutes Material.“
+
+*Danach gilt: Bootsvorbereitung abgeschlossen, Zusatzmaterial erhalten. Anerkennung später. Weiter F4.*
+
+*Misslungen:*
+Die dünne Leiste löst sich aus der provisorischen Halterung und der schmale Holzstreifen bricht an einer Stelle. Hella hält das andere Ende fest.
+
+Hella: „Kein Problem. Das ist gerade der Grund, warum wir kein Boot ins Wasser setzen, bevor wir die Teile geprüft haben.“
+
+Sie legt zwei kürzere, bereits zugeschnittene Stücke an die markierten Stellen.
+
+*Danach: vorbereitete Leiste als Verbrauchsmaterial gebrochen; F3a als sichere Alternative. Keine Hauptfolge und kein Goldverlust des Helden.*
+
+### F3a: Die kurzen Stücke
+
+Hella legt die Holzstücke in eine Reihe. Statt einer langen Leiste werden zwei kürzere Stücke an den beiden Stellen verwendet, an denen der Fels den größten Druck ausübt. Du hältst das eine Stück flach an den Bootsboden, während Hella die Form des anderen abzeichnet.
+
+Hella: „So passt es. Dauert nur etwas länger, wenn wir es anbringen. Und wir brauchen eine Verbindung mehr.“
+
+Klaus steckt einige Nägel in seine Tasche, ohne sie einzuschlagen. Der Kahn bleibt unberührt, nur Kreidestriche kennzeichnen die geplanten Schnitte und Stellen für die Leisten.
+
+*Danach gilt: Bootsvorbereitung abgeschlossen. Weiter F4.*
+
+### F4: Hellas Zustimmung
+
+*Am Boot, vor irreversibler Bestätigung. Hella hat die Wasserlage überprüft, unabhängig von früheren Beobachtungen. Die eigentliche Neubewertung wird innerhalb F4b unmittelbar vor Rettung wiederholt, auch bei Weggehen. F4 kann mit kurzem Wiederholungstext erneut erreicht werden.*
+
+Hella steht am Bootsboden und schaut von den Bordwänden zum engen Bogen hinter dem Felsarm.
+
+Hella: „Die drei werden unten einzeln einsteigen. Wir ziehen den Kahn zwischen den beiden Absätzen am Lastseil. Die alte Winde und die verlorene Leine brauchen wir nicht. Klaus hat die neue Bremse geprüft. Wir befestigen die Leinen erst, wenn der Stand des Wassers ruhig genug ist.“
+
+Sie fährt mit der flachen Hand über einen der Kreidestriche.
+
+Hella: „Wenn wir hier sägen, verliere ich meinen Kahn. Kein späteres Ausbessern wird ihn wieder zu unserem Arbeitsboot machen. Bent behält seine langen Hölzer. Das ist der Preis.“
+
+Bent nimmt ihre Hand für einen Moment mit beiden Händen.
+
+Bent: „Wenn du zustimmst, teilen wir hinterher so viel Arbeit mit dir, wie wir können. Einen Ersatz kann ich dir heute nicht versprechen.“
+
+Hella nickt.
+
+Hella: „Ich stimme zu.“
+
+*Auswahl:*
+- Boot endgültig verwenden → F4b, ununterbrochene Rettung.
+- noch einmal beraten → F1a.
+
+### F4b: Die drei Fahrten
+
+*Einzige entscheidende Rettungsszene auf Bootspfad; keine Auswahl mittendrin. Zeichen der erneuten sicheren Lage, beide Methoden exklusiv; nach Text wird gemeinsamer Rettungszustand und Bootsausgang dauerhaft gesetzt. Das folgende F8 am langen Strand ist erst danach erreichbar. Max. 250 Wörter.*
+
+Hella prüft erst noch einmal die Wasserlage. Sie wartet, bis das Wasser hinter dem Felsarm ruhig liegt. Dann setzt sie den Sägestrich an. Du hältst das Holz, während sie die störenden Ränder absägt und die Schutzleisten befestigt.
+
+Drüben zieht Greta mit der Vorleine das vorbereitete Lastseil zum unteren Absatz. Klaus spannt die Führung und prüft die neue Bremse. Das leere Boot gleitet zwischen den Felsen zur Platte.
+
+Marten steigt als Erster hinein. Er hält ein Bündel fest an sich gedrückt. An der engsten Stelle kratzt Holz über Stein. Klaus hält die Führung gleichmäßig, bis Marten den flachen Absatz auf eurer Seite erreicht. 
+
+Das leere Boot wird zurück zur Platte gezogen. Suse kommt als Nächste. Beim Aussteigen sieht sie auf Hellas Hand.
+
+Suse: „Die machen wir morgen wieder sauber.“
+
+Noch einmal geht das leere Boot hinüber. Greta steigt zuletzt ein. Der Kahn hat zwischen den Felsen inzwischen tiefe Scharten im Holz; die Leisten halten gerade noch. Gemeinsam zieht ihr ihn bis auf den trockenen Strand. Greta setzt beide Füße auf die Steine und stellt eine Flasche aus braunem Leder darauf.
+
+Hella streicht einmal über die gerissene Kante des alten Boots. Dann legt sie Greta die Hand auf die Schulter.
+
+Hella: „Da bist du ja.“
+
+*Danach: Alle drei gerettet; Kahn unwiederbringlich unbrauchbar für Ladungen; Rinnenhölzer erhalten. Nur Bootsausgang aktiv. F8 am langen Strand. Keine Wiederholung, keine zweite Materialwahl. Kleine Anerkennung aus F3 erst bei Abschluss; beide materielle Ausgänge gleiche XP/Gold.*
+
+### F5: Der Entwurf aus Holz
+
+*Wahlvorschlag Holz, noch nicht endgültig. Der obere Rettungsplatz ist erreichbar. Bent und Klaus warten dort. Das Holz bleibt ungekürzt. Wer zur Beratung zurückgeht, kann Boot wählen; vorhandene Vorbereitung ist unschädlich.*
+
+Bent hat die Balken aus dem Lager in die Nähe des Zugplatzes getragen. Sie liegen noch in ihrer gesamten Länge auf den niedrigen Stützen. Zwei quer liegende Bretter dienen als Unterlage für das Modell des Lastzugs.
+
+Bent: „Hier sind die Markierungen für die Salzrinnen. Den Bock müssen wir niedriger machen, sonst würde er bei einem seitlichen Zug nach außen kippen. Dafür gehen diese langen Strecken verloren.“
+
+Er legt ein Richtscheit quer über den ersten Balken.
+
+Bent: „Noch wird nicht gesägt. Wir sehen nur nach, wie der Bock in die alten Aussparungen passt. Die neue Bremse soll das Gewicht halten, auch wenn jemand die Kurbel loslässt.“
+
+Klaus stellt die Kurbel neben das Modell.
+
+Klaus: „Und den Korb prüfen wir leer. Kein Mensch hängt am Seil, solange wir es ausprobieren.“
+
+Bent richtet das Modell auf und zeigt dir die kurzen Abstandshalter. 
+
+*Auswahl:*
+- Abstandshalter prüfen → F6 Kraftprobe, mäßig.
+- die Stützen ausrichten → F6a ohne Probe.
+- Änderung beraten → F1a.
+
+### F6: Der trockene Aufbau
+
+*Probe Kraft, mäßig; einmalig. Wenn bereits ausgeführt, nicht erneut anbieten.*
+
+*Gelungen:*
+Du drückst die quer liegenden Stützen so lange gleichmäßig auf die beiden Markierungen, bis Bent den Abstandshalter einschieben kann. Er setzt den Bock zunächst ohne Last zwischen die alten Aussparungen im Stein. Als er die Hände wegnimmt, steht das Modell ruhig.
+
+Bent: „Das passt. Die zusätzlichen Stützen brauchen wir dann nicht zu kürzen. Das ist ein Stück Holz, das der Werkstatt erhalten bleibt.“
+
+*Danach gilt: Holzvorbereitung abgeschlossen, Zusatzmaterial erhalten. Keine bereits gekürzten Hauptbalken. Weiter F7.*
+
+*Misslungen:*
+Eine der provisorischen Stützen verrutscht auf dem ebenen Platz und der dünne Abstandshalter splittert. Bent nimmt die Stützen weg, bevor das Modell kippen kann.
+
+Bent: „Gut, dass wir hier ohne Gewicht prüfen. Wir nehmen die vorbereiteten kleinen Klötze. Die passen zwar nicht so schnell, aber genauer.“
+
+*Danach: Zusatzstück verbraucht, Hauptmaterial unbeschädigt. Weiter F6a. Kein erzwungener Verlust oder Fehlschlag der Rettung.*
+
+### F6a: Ausrichten
+
+Bent setzt vier kleine Holzklötze in die freien Aussparungen. Mit der Hand prüft er, welche Seite besonders fest gegen den Fels liegt. Du hilfst ihm, die beiden vorhandenen Stützen nacheinander an den passenden Stellen anzusetzen.
+
+Bent: „Zuerst muss der Stand stimmen. Das Seil zieht hinterher gerade, die Stützen dürfen sich seitlich nicht bewegen.“
+
+Klaus prüft das Modell mit einem kleinen Sandsack. Der Sack bewegt sich nur, wenn er die Kurbel bewusst dreht. Bent nickt.
+
+Die wichtigsten Schnittstellen sind jetzt angezeichnet. Die langen Balken liegen noch ungekürzt auf den Böcken.
+
+*Danach gilt: Holzvorbereitung abgeschlossen; F7.*
+
+### F7: Bents Zustimmung
+
+*Am oberen Rettungsplatz; wie F4 vor irreversibler Bestätigung. Jederzeit umentscheidbar.*
+
+Bent steht neben den langen Balken, auf denen die alten Maße für die Salzrinnen zu sehen sind.
+
+Bent: „Wenn wir sie jetzt kürzen und bohren, können wir aus diesen langen Stücken keinen neuen Rinnenstrang bauen. Das Holz gehört den Leuten, für die ich die Vorräte verwalte. Ich habe sie gefragt. Sie wollten die Arbeiter wieder zu Hause haben. Ich darf es dafür verwenden.“
+
+Hella stellt sich auf die andere Seite des Bocks.
+
+Hella: „Mein Kahn bleibt dann heil. Ich kann die Familien auf den abgelegenen Wegen weiter bedienen. Wenn wir nach dem Übergang anderes Holz heranbringen, stelle ich einen Teil der Fahrten zur Verfügung.“
+
+Bent streicht über die letzte durchgehende Markierung auf dem Balken.
+
+Bent: „Danke. Die Ernte wird kleiner. Aber wir haben noch Hände und andere Arbeit.“
+
+Klaus setzt die Kurbel probeweise an die neue Bremse.
+
+Klaus: „Wir holen immer nur einen Menschen herüber. Vorher prüfe ich die Führung und die Bremse noch einmal zusammen mit Hella.“
+
+Bent nickt.
+
+Bent: „Ich stimme zu.“
+
+*Auswahl:*
+- Holz endgültig verwenden → F7b, ununterbrochene Rettung.
+- noch einmal beraten → F1a.
+
+### F7b: Der Lastkorb
+
+*Einzige entscheidende Rettungsszene auf Holzpfad, entsprechend F4b. Keine Auswahl mittendrin. Nach Text wird gemeinsamer Rettungszustand und Holzausgang dauerhaft gesetzt. Keine Rettung bei unsicherer aktueller Lage. Max. 250 Wörter.*
+
+Hella prüft das Wetter und die Lage in der Kluft. Erst als beide Ufer ruhig und alle am sicheren Platz sind, beginnen die Arbeiten. Bent kürzt die langen Hölzer. Ihr setzt die Teile in die vorbereiteten Aussparungen. Wo zuvor die Markierung für eine Salzrinne war, entsteht eine Bohrung für den Bock.
+
+Greta zieht mit der Vorleine das Lastseil zu ihrem Steinauge. Hella prüft die Führung, Klaus die neue Bremse. Der leere Korb fährt über die Kluft und zurück.
+
+Als Marten darin sitzt, dreht Klaus langsam die Kurbel. Der Korb reicht knapp an den Rand des oberen Felsens. Hella hält die Seitenführung gerade, bis Marten aussteigen kann.
+
+Suse folgt. Ihr erster Satz auf festem Boden gilt Greta: „Jetzt du.“
+
+Greta steigt zuletzt ein. Am Ende des Weges nimmt sie ihre braune Wasserflasche aus dem Korb und setzt sie auf den Stein neben Klaus.
+
+Greta: „Danke. Das war genau die richtige Geschwindigkeit.“
+
+Klaus hält die Kurbel noch einen Augenblick fest, dann lässt er sie los. Der Korb bleibt sicher stehen.
+
+Bent legt einen der abgeschnittenen Holzreste zu den anderen. Als ihm Marten die Hand hinhält, ergreift er sie.
+
+Bent: „Gut. Dann sind wir wieder vollständig.“
+
+*Danach: alle drei gerettet; langes Rinnenholz unwiederbringlich gekürzt und gebohrt; Kahn erhalten. Nur Holzausgang aktiv. F8 am langen Strand. Keine Wiederholung, kein Umwählen. Kleine Anerkennung F6 erst bei Abschluss; gleiche Belohnung wie Boot.*
+
+### Ort 27: Langer Strand
+
+*Nach F4b/F7b frei zugänglich, über sicheren unteren Pfad vom Rettungsplatz, zurück dorthin, weiter Hof oder Arbeitsschuppen. Auch bei Weggehen vor sozialem Abschluss wieder erreichbar. Keine Gefahr; Rast erlaubt. Die drei Geretteten sind hier nur im einmaligen F8-Moment, anschließend am Schuppenhof. Kein fester NPC an zwei Orten.*
+
+Der Strand verläuft in einem sanften Bogen vor dem Schuppen. An seinem oberen Rand wachsen kleine Gräser, die fast flach auf dem Sand liegen. Die Felswand wirft einen breiten Schatten, aber dort, wo die Sonne zwischen ihr und den Wolken hindurchscheint, sieht der Sand beinahe weiß aus. Die Kluft liegt ein Stück entfernt. Von hier hörst du nur, wie Wasser in kleinen Wellen gegen den unteren Strand läuft.
+
+*Wiederbesuch:* Der lange Strand bietet einen ruhigen Platz abseits der Kluft.
+*Nach Rettung erster Besuch:* F8; falls noch nicht gesehen, soziale Abschlussentscheidung erst nach F8. Wiederholung nicht möglich.*
+
+### F8: Wieder am Land
+
+Marten hat sich auf einen flachen Stein gesetzt. Aus dem Bündel holt er einen fast fertigen hölzernen Löffel. Diesmal verläuft der Stiel tatsächlich gerade.
+
+Marten: „Drei Tage hatte ich Zeit für den hier. Hella wird eine Schüssel dazu brauchen.“
+
+Suse nimmt den Löffel, hält ihn probeweise über die Hand und reicht ihn ihm dann wieder.
+
+Suse: „Du hast nur den Stiel gerade gemacht. Die Schale ist schief.“
+
+Marten lacht und betrachtet das Holz noch einmal.
+
+Greta setzt ihre Flasche neben die beiden und holt von einem zweiten Stein drei kleine Stoffbeutel. 
+
+Greta: „Einer für jeden. Trockenes Brot. Das haben wir oben übrig behalten. Wir können es im Schuppen teilen.“
+
+Sie schaut den Pfad entlang, wo Klaus die Werkzeuge trägt. Dann wendet sie sich an dich.
+
+Greta: „Es ist gut, dass wir alle heil herübergekommen sind. Jetzt möchte ich, dass im Arbeitsbuch steht, was wir auf der Platte gesehen haben. Klaus hat es verdient, dass man genau aufschreibt, was passiert ist.“
+
+Die drei gehen gemeinsam zum Schuppenhof. Marten trägt den Löffel aufrecht vor sich, damit er keinen Sand daran bekommt.
+
+*Danach gilt: Gerettete wechseln dauerhaft vom Strand zum Hof. Auftrag: Zur Klärung und Abschluss auf den Schuppenhof; Tipp: Greta und Klaus wollen den Unfall im Arbeitsbuch festhalten. Rückweg jederzeit möglich.*
+
+### F9: Die Eintragung
+
+*Am Schuppenhof, nach F8, solange Zeugnis nicht schriftlich festgehalten. Einmalig; Hella und Bent treten aus der Gesprächssituation heraus, nur Greta und Klaus sprechen. Der Auftrag bleibt bis zur freiwilligen Wahl offen, die Geretteten sind unabhängig von der Wahl bereits sicher.*
+
+Greta hat das Arbeitsbuch auf die Bank gelegt. Klaus sitzt daneben. Er hält den Stift, wartet aber, bis Greta den ersten Satz gesprochen hat.
+
+Greta: „Schreib, dass Marten und Suse unmittelbar vor der Vorderkante standen. Die Bühne kam beim Anheben auf sie zu.“
+
+Klaus schreibt langsam.
+
+Greta: „Schreib auch, dass sie nach dem Kappen der Leine zurück in die Kluft geschwenkt ist. Das ist alles, was ich selbst gesehen habe.“
+
+Klaus: „Und dass ich die Klinke erst zweimal versucht habe. Das hab ich dir vorhin gesagt.“
+
+Greta: „Dann schreib das als deine Aussage dazu. Das hast du gesehen, ich nicht.“
+
+Er setzt eine weitere Zeile darunter. Beide lesen den Eintrag für sich durch und unterschreiben. Klaus blättert nicht zurück zu den Zahlen der Lohnrechnung. Er schließt das Buch.
+
+Klaus: „Das können die Verantwortlichen nachsehen. Wenn sie noch einmal nach dem Unfall fragen. Nicht jeder muss deshalb das ganze Buch lesen.“
+
+*Danach gilt: intern überprüfbarer Eintrag in jedem Ausgang erstellt. F10 als separate Entscheidung; jederzeit später. Nicht erneut schreiben oder Schuld als Tatsache behaupten.*
+
+### F10: Die Weitergabe
+
+*Am Hof nach Eintragung, vor freier sozialer Wahl. Eindeutige vorherige Zustimmung von Greta und Klaus, nur die Form der Veröffentlichung zu entscheiden. Beide Optionen erhalten eine nach Abschluss bleibende, am Wiederbesuch hörbare Konsequenz. F10a Wiederholung verkürzt.*
+
+Auf dem Hof sind Menschen aus den umliegenden Arbeitsstätten zusammengekommen. Einige haben die Werkzeuge weggeräumt. Andere stehen in kleinen Gruppen und schauen zu dem Tisch, an dem Bent das geschlossene Buch abgelegt hat.
+
+Klaus bleibt neben Greta stehen.
+
+Klaus: „Ich würde gern wissen, was die anderen hören werden.“
+
+Greta: „Ich könnte ihnen erzählen, was ich gesehen habe. Dann müssen wir beide vor allen sprechen. Oder wir hängen einen kurzen Text aus, auf dem steht, warum die Leine gekappt werden musste. Ohne unsere Namen und ohne die persönlichen Einzelheiten.“
+
+Klaus schaut auf den Boden.
+
+Klaus: „Ich würde es vor allen erzählen, wenn es hilft. Aber ich würde auch gern mal einen Abend haben, an dem niemand fragt, ob ich am Hebel etwas falsch gemacht habe.“
+
+Greta: „Der Aushang räumt bestimmt nicht jede Geschichte aus. Das Gespräch könnte das eher. Es reicht, eine Form für heute zu wählen. Bis zur nächsten regulären Arbeitsversammlung belassen wir es bei dieser Form.“
+
+Klaus richtet den Kragen seines Mantels.
+
+Klaus: „Ich bin mit beidem einverstanden.“
+
+Beide bitten dich um einen Vorschlag, wie die Beschäftigten informiert werden sollen.
+
+*Auswahl:*
+- persönliche Aussprache vorschlagen → F11.
+- sachlichen Aushang vorschlagen → F12.
+- später entscheiden → Schuppenhof, F10a wiederholbar.
+
+### F10a: Später noch einmal beraten
+
+Greta zeigt auf das Arbeitsbuch.
+
+Greta: „Das Zeugnis steht darin, egal welche Form wir wählen. Ein persönliches Gespräch räumt Gerüchte besser aus, aber Klaus muss vor vielen Leuten darüber reden. Ein Aushang nennt die Fakten ohne Namen. Wir belassen es für heute bei der gemeinsam gewählten Form.“
+
+*Auswahl wie F10.*
+
+### F11: Bei der Versammlung
+
+Greta und Klaus treten zu der Gruppe auf dem Hof. Greta legt ihre Flasche auf den Tisch und wartet, bis die anderen still sind.
+
+Greta: „Ich erzähle euch, wo wir standen. Nicht, was Klaus gedacht hat. Das kann ich nicht wissen.“
+
+Sie zeigt mit beiden Armen, wie die Vorderkante der Bühne auf den Absatz zu schwenkte und sich nach dem Schnitt wieder davon entfernte. Klaus erläutert, was er am Hebel versucht hat. Als er zum gescheiterten zweiten Versuch kommt, bleibt er kurz mitten im Satz stehen.
+
+Greta wartet. Dann beendet er die Schilderung mit wenigen Worten.
+
+Klaus: „Das habe ich selbst gesehen.“
+
+Eine Weile kommt nur das Geräusch von einer losen Latte am Dach. Bent nimmt die alte beschädigte Klinke und legt sie auf den Tisch. Er schlägt nicht vor, gleich festzustellen, wann sie gebrochen ist.
+
+Die Leute wenden sich nach und nach wieder ihrer Arbeit zu. Einer der Männer reicht Klaus die Kurbel.
+
+Klaus: „Jetzt haben sie es von uns gehört.“
+
+*Danach gilt: soziale Folge öffentlich/namentliche Aussprache, interne Eintragung bleibt. Keine Wiederholung, F13.*
+
+### F12: Das Blatt am Tor
+
+Greta legt ein größeres Stück Papier auf den Tisch. Klaus schreibt einen kurzen Text: Beim Versagen der alten Winde musste die gespannte Leine gekappt werden, damit die beschädigte Bühne von den Menschen am Absatz wegschwenkte. Die drei Arbeiter sind nun wieder an Land.
+
+Greta liest die Worte noch einmal und setzt einen kleinen Strich unter die letzte Zeile.
+
+Greta: „So ist es richtig.“
+
+Gemeinsam bringen sie das Blatt am Schuppentor an. Zwei Arbeiter bleiben vor dem Aushang stehen. Einer liest langsam vor. Der andere blickt kurz zu Klaus, sagt aber nichts.
+
+Klaus zieht den Mantel enger und setzt sich auf die Bank neben dir.
+
+Klaus: „Wenn jemand genau nachlesen muss, steht alles im Buch. Es wird bestimmt noch Fragen geben. Aber heute ist das genug.“
+
+Greta stellt die Wasserflasche zwischen euch. 
+
+*Danach gilt: soziale Folge sachlicher Aushang ohne Namen und persönliche Einzelheiten; interne Eintragung bleibt. Keine Wiederholung, F13.*
+
+### F13: Rückkehr und Ende
+
+*Nur nach genau einem materiellen und einem sozialen Ausgang. Beide ansprechbaren Figuren Hella und Bent; anschließend Schlusschronik und gemeinsame Belohnung, abgeschlossene Aufträge, vier Folgen exklusiv paarweise. Kein zusätzlicher Zwangskampf.*
+
+**Wenn Boot verwendet wurde:**
+
+Hella steht am Rand des Hofs und rollt das feuchte Segeltuch zusammen. Auf dem Strand liegt ihr alter Kahn, nur ein leerer flacher Rumpf. Einer ihrer Gehilfen wird ihr morgen helfen, die noch brauchbaren Teile zu bergen; sie kann ihre üblichen Fahrten damit nicht mehr aufnehmen.
+
+Bent legt ein kleines Stück Rinnenholz auf die Bank, nur ein Modell, kein neu gewonnenes Material.
+
+Bent: „Die langen Hölzer bleiben für die Salzarbeit. Und ich werde Hella morgen mit den Beschäftigten zusammensetzen. Ein Teil der Arbeit kann verteilt werden, bis sie einen anderen Kahn hat.“
+
+Hella zieht das Tuch glatt.
+
+Hella: „Ich bin froh, dass sie wieder zu Hause sind. Und ich werde das Ding da unten vermissen.“
+
+**Wenn Holz verwendet wurde:**
+
+Bent steht am Rand des Hofs und zählt die kurzen Holzreste, die von den langen Balken geblieben sind. Ein Teil wird noch brauchbar sein. Die langen Rinnenmaße lassen sich damit nicht mehr erreichen.
+
+Hella schlägt das Segeltuch ihres unbeschädigten Kahns auf. Die beiden zusammengelegten Paar Handschuhe liegen noch auf der vorderen Bank.
+
+Hella: „Meine Fahrten kann ich wieder aufnehmen. Wenn ihr bei der Ersatzbeschaffung später Hilfe braucht, kommen wir mit dem Kahn so weit, wie er fahren kann.“
+
+Bent legt das Rechenblatt aus dem Arbeitsbuch neben die Reste.
+
+Bent: „Das wird eine kleinere Ernte. Wir finden vor dem Winter andere Arbeit für die Leute. Leicht wird das nicht.“
+
+**In jedem Fall:**
+
+Klaus trägt die neue Kurbel unter das Vordach. Er hängt sie an einen Haken, dessen Sitz er vorher mit beiden Händen prüft. Martens Löffel liegt auf der Bank. Suse schaut ein letztes Mal darauf, nimmt die braune Wasserflasche und füllt sie am Fass. Greta wartet an der Tür, bis alle bereit sind, zum Damm zu gehen.
+
+Hella: „Jetzt gibt es erst einmal etwas Warmes. Das gehört auch zur Arbeit.“
+
+Der Weg zur äußeren Platte bleibt gesperrt. Am Hof stehen aber wieder alle Menschen, die dort hingehören.
+
+*Wenn Aussprache:* Klaus bleibt beim Vorbeigehen stehen. „Heute hat keiner zu Ende geraten, was ich angeblich gemacht habe.“
+*Wenn Aushang:* Klaus bleibt beim Vorbeigehen stehen. „Heute muss ich es nicht noch einmal vor allen erzählen.“
+
+*Abschlusschronik (genau ein Satz, ausgewählte Variante):*
+- Boot/Aussprache: Du hast die drei Arbeiter mithilfe von Hellas aufgegebenem Kahn gerettet, das Rinnenholz erhalten und Greta und Klaus zu einer persönlichen Aussprache ermutigt.
+- Boot/Aushang: Du hast die drei Arbeiter mithilfe von Hellas aufgegebenem Kahn gerettet, das Rinnenholz erhalten und die sachliche Mitteilung ohne persönliche Einzelheiten gewählt.
+- Holz/Aussprache: Du hast die drei Arbeiter mithilfe von Bents verbrauchtem Rinnenholz gerettet, Hellas Kahn erhalten und Greta und Klaus zu einer persönlichen Aussprache ermutigt.
+- Holz/Aushang: Du hast die drei Arbeiter mithilfe von Bents verbrauchtem Rinnenholz gerettet, Hellas Kahn erhalten und die sachliche Mitteilung ohne persönliche Einzelheiten gewählt.
+
+*Danach: gemeinsamer Auftrag erledigt und Modul abgeschlossen; genau eine Folge Boot/Holz und genau eine Folge öffentlich/Buch (Buch bedeutet sachliche Weitergabe, nicht Fehlen eines Eintrags). Erfahrungssoll insgesamt ca. 30, mindestens 23, dieselbe Kernbelohnung für alle Wege. Zusatzbeute/Ertrag aus Proben nur einmal, Gesamtgold inklusive Verkauf unter 120. Reine Materialien gehören nie zum Spielerinventar. Alle sicheren Weltwege und Rastpunkte offen. Abschlussbelohnung ist einmalig. Alle aktiven Questoptionen erlöschen; Schuppenhof, Lager, Uferkante, Landanker, Rettungsplatz, Strand und sichere Erkundungsorte behalten ihre passenden Wiedereinstiege. Die alte Brücke bleibt unbenutzbar. Keine zusätzliche Spielerfrage am Ende.*
+
+## Nach Abschluss: Gespräche und Wiederbesuche
+
+*Kurztexte, keine Wiederholung der langen Handlung. Figuren am Schuppenhof: die drei Geretteten. Hella am Schuppenhof, Bent beim Materiallager, Klaus am Arbeitsschuppen. Nach Abschluss keine Figur gleichzeitig an zwei Orten. Beim Wiederbesuch wird im Text keine neue Rettung suggeriert.*
+
+Hella, wenn Boot: „Ich habe angefangen, die kommenden Fahrten mit den anderen zu verteilen. Wo die großen Kähne nicht hinpassen, fehlt mir der alte.“
+Hella, wenn Holz: „Ich fahre wieder. Wenn neues Holz kommen kann, will ich bei den kleinen Anlegestellen helfen.“
+
+Bent, wenn Boot: „Die langen Stücke sind noch trocken im Lager. Die Salzrinnen kommen wieder hin.“
+Bent, wenn Holz: „Die Stücke für den Bock sind zu kurz für die Rinnen. Wir überlegen, wer über den Winter andere Arbeit übernehmen kann.“
+
+Klaus, wenn Aussprache: „Die Leute sprechen mit mir über die neue Bremse. Über den alten Hebel haben wir schon vor allen geredet.“
+Klaus, wenn Aushang: „Manche haben noch Fragen. Ich zeige ihnen den Aushang. Wer es beruflich wissen muss, kann im Buch nachsehen.“
+
+Greta: „Die Flasche fülle ich heute am Fass. Das ist mir lieber als oben an der Zisterne.“
+Marten: „Der Löffel ist fertig. Welche Schale dazu passt, finden wir noch heraus.“
+Suse: „Momentan benutzt ihn keiner. Das ist die gute Nachricht.“
+
+*Hella/Klaus/Bent vor Abschluss je nach Meilenstein: Hella erklärt nur noch offene Arbeiten; Bent bietet Rückkehr zur Zentrale; Klaus erwähnt nach Z1 den verlorenen Haken, nach Z2 die Sorge um die Winde, nach Z3 die gemeinsame neue Bremse. Vor Z3 kennt niemand Gretas Zeugnis. Nach Rettung nur noch die Abschlussentscheidung; keine Wiederholung. Gespräche enden immer mit Möglichkeit, zum Ort zurückzugehen.*
+
+## Auftrag, Tipp und sichere Rückkehr
+
+*Ein Auftrag, dynamische Wortlaute. Kombinationen der offenen Ziele: nur die aktuell offenen aufzählen, nie einen erledigten Auftragspunkt als offen nennen. Sobald Zielzahl höher als verarbeiteter Meilenstein: Rückkehr hat Vorrang.*
+
+- Vor erster Ankunft am Schuppen: Hilf den Arbeitern an der abgebrochenen Verbindung. Tipp: Der Seitenpfad beginnt bei der hellen Steinpyramide auf den Salzwiesen.
+- Nach E8, alle offen: Bereite Wasserweg, Zugweg und Sprechstelle vor. Tipp: Der Arbeitsschuppen ist der Ausgangspunkt für alle drei Strecken.
+- A offen: Prüfe die Felslinien, die Bucht und den gegenüberliegenden Absatz. Tipp: Der Kreidespur am Schuppen folgen; der trockene Strandpfad bleibt offen.
+- B offen: Berge das Ersatzseil und prüfe die Auflager am Hochstein. Tipp: Am Seilboden führt ein Weg zur Werkzeugkammer, Bent hat Hebel und Stützen.
+- C offen: Erschließe den sicheren Vorplatz der Sprechstelle. Tipp: Hinter dem Steintor blockiert eine Brettwand den Zugang, dir stehen Werkzeuge und der Seitengang zur Verfügung.
+- Nach einem nicht verarbeiteten Zielabschluss: Berichte am Arbeitsschuppen von deiner Vorbereitung. Tipp: Kehre über deinen sicheren Zugangsweg zurück.
+- Nach Z3: Verständige die Menschen auf der Felsplatte. Tipp: Am Landanker bereiten Hella, Bent und Klaus das Zeichen und den abgesicherten Ruf vor.
+- Nach Z3d: Entscheide gemeinsam, welcher Übergang genutzt wird. Tipp: Am Schuppen stehen die zwei Modelle bereit; beide Wege sind sicher vorbereitet, haben aber einen Preis.
+- Bei gewähltem, nicht vorbereitetem Weg: Bereite den vorgeschlagenen Übergang am Rettungsplatz vor. Tipp: Du kannst jederzeit die Arbeit unterbrechen und am Schuppen den anderen Weg beraten.
+- Vorbereitung erledigt: Bestätige gemeinsam den Übergang. Tipp: Die eigentliche Rettung beginnt erst nach letzter Sicherheitskontrolle; eine erneute Beratung bleibt möglich.
+- Nach Rettung: Triff die drei am langen Strand. Tipp: Der sichere untere Pfad führt vom Rettungsplatz am Wasser entlang.
+- Nach F8: Hilf mit, das Zeugnis von Greta und Klaus festzuhalten. Tipp: Sie warten am Schuppenhof mit dem Arbeitsbuch.
+- Nach interner Eintragung: Berate, wie die Beschäftigten über den Unfall informiert werden. Tipp: Greta und Klaus erklären am Hof beide einvernehmlichen Formen.
+- Nach Entscheidung: Höre den Abschluss am Schuppenhof. Tipp: Hella und Bent erzählen, was nach der Rettung für die Arbeit bleibt.
+- Nach F13: Auftrag ist erledigt; keine weitere offene Aufgabe oder erneute Rettung.
+
+*Weitere optionale Kurztexte zu Wegen, wenn an einer Stelle umgekehrt wurde: „Die Arbeit am Schuppen bleibt offen.“ Bei unzugänglichem Übergang immer den nächsten sicheren erreichbaren Ort nennen. Wenn Orte nach der Rettung besucht werden, sind die alten Reparaturaufgaben erledigt, der Rückweg offen. Alle Rastplätze bleiben ohne Kosten nutzbar.*
+
+## Prüfanweisung für die Übergabe
+
+*Alle sechs Permutationen A/B/C, jede Alternative und die beiden Probenfehlschläge, Kampfvermeidung und Flucht, Weggehen vor jedem der drei Rückkehrereignisse, vor Bestätigung beider Wege und nach Rettung vor Zeugnis/Sozialwahl, alle vier Enden einschließlich unverändertem Rückweg. Der Text der wichtigen Ereignisse setzt nie eine Reihenfolge voraus; bedingte Beobachtungen separat setzen. Die alte Windenleine ist stets verloren, die Ersatzleine von ihr unabhängig. Die drei Arbeiten liefern ausschließlich die bekannten bleibenden Voraussetzungen, nicht einen aktuellen Wetterbericht. Die drei Personen stehen am Schluss immer an Land. Keine eigene Niederlagenszene.*
+
