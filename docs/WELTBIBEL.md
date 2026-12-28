@@ -17,6 +17,7 @@ Das gemeinsame Register aller Module. Grundlage ist Teil B von [WELTBAU.md](WELT
 | Modul | Typ | Stufen | Gebiet | Kurzbeschreibung | Konflikt | Auflösung | Stimmung | Besonderheit |
 |---|---|---|---|---|---|---|---|---|
 | weitgrund | Welt | alle | alle | gemeinsame Welt | | | | |
+| modul-eins | Abenteuer | 1–3 | Kornsaum, Rand des Nebelhains | Ermittlung um einen alten Mauthof | Anspruch auf vermutete Werte gegen Verantwortung für einen Schutzraum | Offene Zuflucht oder handwerklich beaufsichtigter Betrieb | Bodenständig, rätselhaft, gastlich | Drei Ermittlungswege, freie Rätselantworten und alte Wegtafeln |
 
 ## Karte
 
