@@ -26,14 +26,45 @@ Zum Spielen braucht es keine KI, keinen API-Key und keinen Server.
 
 ### Kampf mit Würfeln
 
-Entschieden: Kämpfe laufen mit Würfeln. Die Einzelheiten sind ein Vorschlag, bewusst einfach gehalten.
+**Vorgaben:** Nahkampf, Fernkampf und Magie. Neue Fähigkeiten kommen im Lauf des Spiels dazu. Ausrüstung und Fähigkeiten machen einen spürbaren Unterschied. Im Kampf gibt es trotzdem nur wenige Möglichkeiten. Kämpfe gehen flott und sind nicht von Anfang an tödlich.
 
-- **Kurz:** etwa zwei bis vier Runden. Die Engine würfelt und rechnet, du hörst nur das Ergebnis.
-- **Eine Runde:** Du wählst angreifen, eine Fähigkeit oder einen Gegenstand einsetzen, oder fliehen. Danach ist der Gegner dran.
-- **Drei Werte:** Kraft für Treffer, Geschick zum Ausweichen, Geist für Fähigkeiten. Bei jedem Stufenaufstieg wählst du, welcher Wert steigt.
-- **Vorbereitung zählt:** Gegner können Schwächen haben. Der passende Gegenstand oder die passende Fähigkeit macht den Kampf deutlich leichter.
+**Leitgedanke:** Die Tiefe steckt in der Vorbereitung, nicht in der Bedienung. Die Einzelheiten darunter sind ein Vorschlag.
+
+#### Was den Helden ausmacht
+
+| Kampfart | Wert | Besonderheit |
+|---|---|---|
+| Nahkampf | Kraft | Macht den meisten Schaden und kann Schläge abwehren. |
+| Fernkampf | Geschick | Trifft als Erster, bevor der Gegner heran ist. |
+| Magie | Geist | Durchdringt Rüstung und nutzt Schwächen am besten aus. |
+
+- **Mischen ist erlaubt:** Es gibt keine festen Klassen.
+- **Ausrüstung:** je ein Platz für Nahkampfwaffe, Fernkampfwaffe, Zauberfokus, Rüstung und Schmuck. Stücke haben einen Bonus und manche eine Eigenschaft, etwa Feuer oder Schutz vor Gift.
+- **Aktive Fähigkeiten:** starke Aktionen, je einmal pro Kampf. So muss man keine Mana-Punkte im Kopf behalten.
+- **Passive Fähigkeiten:** wirken von selbst, etwa ein zusätzlicher erster Schuss oder besseres Abwehren.
+- **Woher neue Fähigkeiten kommen:** Stufenaufstieg, Lehrmeister, Funde und Belohnungen. Beim Aufstieg wählst du eine von drei Verbesserungen, entweder einen Wert oder eine Fähigkeit.
+
+#### Was du im Kampf sagst
+
+Immer höchstens drei Möglichkeiten:
+
+1. **Angreifen:** Die Engine nimmt die Kampfart, die gegen diesen Gegner am besten passt.
+2. **Die passendste Fähigkeit oder der passendste Gegenstand:** Die Engine schlägt eine Sache vor, bei wenig Leben zum Beispiel den Heiltrank.
+3. **Fliehen.**
+
+Wer mehr will, nennt eine Fähigkeit oder Kampfart einfach beim Namen, etwa „Feuerball“ oder „mit dem Bogen“, oder sagt „mehr“. Nötig ist das nie.
+
+#### Tempo und Fairness
+
+- **Normale Kämpfe** dauern zwei bis vier Runden, große Gegner höchstens etwa sechs. Jede Runde wird in ein bis zwei Sätzen erzählt.
+- **Klar unterlegene Gegner** erledigt der Held in einem Zug, ohne Rundenfolge.
+- **Sanfter Einstieg:** Die ersten Gegner sind auch ohne besondere Ausrüstung gut zu schaffen.
+- **Verschnaufen:** Nach jedem Sieg kommt ein Teil des Lebens zurück.
 - **Faire Warnung:** Ist ein Gegner überlegen, sagt die Engine das vor der ersten Runde.
-- **Austauschbar gebaut:** Das Kampfsystem ist ein eigener Baustein der Engine, damit später ein anderes möglich ist (siehe Abschnitt 11).
+- **Vorbereitung zählt:** Gegner haben Eigenschaften wie gepanzert oder fliegend und oft eine Schwäche, die sich vorher herausfinden lässt.
+- **Automatisch geprüft:** Der Prüfer spielt jeden Kampf viele Male durch und warnt bei zu harten Gegnern. Richtwerte für die Siegchance: Anfangsgegner mindestens 95 Prozent, normale Gegner 85 Prozent, große Gegner 65 Prozent, mit guter Vorbereitung deutlich mehr.
+
+**Austauschbar gebaut:** Das Kampfsystem ist ein eigener Baustein der Engine, damit später ein anderes möglich ist (siehe Abschnitt 11).
 
 ## 3. Sprache
 
@@ -95,7 +126,7 @@ Der Prüfer warnt unter anderem bei toten Verweisen, Sackgassen, unerreichbaren 
 
 | Nr. | Frage | Vorschlag |
 |---|---|---|
-| 1 | Wie entsteht der Held? | Eine Frage zur Herkunft am Anfang bestimmt Stärken und Startausrüstung. Die Inhalte liefert das Weltmodul. |
+| 1 | Wie entsteht der Held? | Eine Frage zur Herkunft am Anfang bestimmt, ob er eher mit Nahkampf, Fernkampf oder Magie beginnt, samt Startausrüstung. Die Inhalte liefert das Weltmodul. |
 
 ## 10. Risiko
 
