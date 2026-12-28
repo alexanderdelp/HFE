@@ -275,6 +275,23 @@ Der Testspieler schätzt die Dauer aus allem, was zum ersten Mal zu hören ist, 
 - **Farbe darf sein:** eine Marotte, ein Gerücht, ein alter Streit, ein komischer Augenblick. Am besten verrät sie etwas über Welt oder Figuren.
 - **Was man zum Handeln braucht, steht am Ende**, nicht in der Mitte eines langen Textes.
 
+### Erzählen ausführlich, entscheiden knapp
+
+**Wunsch des Spielers:** Trenne beides klar. Er hört nur zu und kann sich mehrere Möglichkeiten nicht lange merken.
+
+| | Erzählung | Entscheidung |
+|---|---|---|
+| Wann | etwas passiert, jemand spricht, ein neuer Ort | der Spieler ist dran |
+| Wie | ausführlich, spannend, anschaulich | kurz und nüchtern |
+| Umfang | siehe Tabelle oben | je Möglichkeit drei bis fünf Wörter, höchstens acht |
+
+- **Alles Wissenswerte kommt vorher.** Was hinter einer Möglichkeit steckt, was sie kostet oder wer dafür ist, gehört in die Erzählung. Die Option nennt nur noch die Handlung.
+- **Der letzte Satz vor der Auswahl ist kurz** und sagt, worum es jetzt geht: „Die Brücke hält nicht mehr lange.“ Danach folgt keine Beschreibung mehr.
+- **Zwei bis drei Möglichkeiten sind ideal**, mehr als vier nur, wenn es nicht anders geht. Brauchst du mehr, teile sie auf zwei Entscheidungen auf.
+- **Jede Möglichkeit beginnt anders** und ist ohne die übrigen verständlich: „über die Brücke rennen“, „das Seil kappen“, „umkehren“.
+
+Nicht so: „Du könntest über die alte Brücke gehen, die zwar morsch aussieht, aber schneller ist“ als Option. Sondern vorher erzählen, wie morsch sie ist, und dann: „über die Brücke gehen“.
+
 ### Figuren sprechen lassen
 
 Figuren bekommen eigene Stimmen. **Direkte Rede ist deshalb die erste Wahl**, wenn jemand etwas zu sagen hat: nicht „Er warnt dich vor dem Keller“, sondern „Geh da nicht runter. Mein Bruder ist auch nur kurz gegangen.“
@@ -307,7 +324,7 @@ Nach einer Entscheidung kommt sofort die Antwort der Welt, dann erst die neue La
 - **Keine Frage am Ende des Textes**, wenn danach Optionen kommen. Die Engine fragt selbst.
 - **Dinge nicht wie Gegenstände nennen**, vor allem nicht wie die Startausrüstung (Schwert, Bogen, Stein).
 - **An Orten mit `typ: ort`** werden Dinge nicht vorgelesen, nur auf „was kann ich tun“. Was wichtig ist, legst du dort zusätzlich als Option an.
-- **Optionen** sind kurze Handlungen von höchstens acht Wörtern, die verschieden klingen und Verschiedenes bedeuten: „den Wächter ablenken“, nicht „Ich versuche, den Wächter irgendwie abzulenken“. Keine Verneinungen, die man überhören kann.
+- **Optionen** sind kurze Handlungen von drei bis fünf, höchstens acht Wörtern, die verschieden klingen und Verschiedenes bedeuten: „den Wächter ablenken“, nicht „Ich versuche, den Wächter irgendwie abzulenken“. Keine Verneinungen, die man überhören kann.
 - **Rätsel** lassen sich im Kopf lösen, ohne Zettel. Höchstens drei Teile merken. Lass den Hinweis wiederholen. Für die ein, zwei wichtigsten nimm die freie Antwort (`raetsel` in FORMAT.md): Die Frage zielt auf ein einzelnes Wort, das der Spieler schon gehört hat, und es gibt einen Ersatzweg.
 - **Namen** aus vertrauten deutschen Wörtern, die am selben Ort verschieden klingen. Keine Apostrophe und keine Fantasieschreibweisen.
 - Im Gespräch zuerst sagen, wer spricht, auch wenn die Stimmen verschieden sind.
@@ -322,6 +339,7 @@ Nach einer Entscheidung kommt sofort die Antwort der Welt, dann erst die neue La
 - [ ] `npm run check -- weitgrund --alles`: null Fehler, jede Warnung behoben oder begründet
 - [ ] `npm run bot -- weitgrund`: mindestens drei Viertel der Läufe geschafft, jedes Ende und jede Klasse dabei
 - [ ] Der Testspieler meldet für dein Modul mindestens 60 neue Wörter je Entscheidung, oder du begründest, warum nicht
+- [ ] Jede Auswahl laut gelesen: Man kann alle Möglichkeiten danach aus dem Kopf wiederholen
 - [ ] Unter den Hinweisen von `--alles` steht für dein Modul keine Figur ohne `stimme` und keine wörtliche Rede ohne Sprecher
 - [ ] `npm test` läuft durch
 
