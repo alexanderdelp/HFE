@@ -46,3 +46,14 @@ Damit Schätzungen mit der Zeit genauer werden. Trag dein Modul ein, sobald es f
 20 von 20 Läufen beendet, beide Ausgänge je zehnmal, alle zwölf Kombinationen, jeweils Stufe 3. Die 36 bis 38 EP im Bot schließen die Welt ein. Das Modul vergibt selbst genau 30. Nach einer Flucht sollte eine eigene Ortsoption direkt zur Begegnung zurückführen. So wiederholt sich das Gespräch davor nicht.
 
 Konsolenproben mit Saat 1, 2 und 3 über alle Aufhänger, nach Ablehnung erneut angenommen, Startstufen 1 und 3, alle Klassen, beide Ausgänge, Rückblick, Tipp und Wiederbesuche. Alle sechs Proben auch misslungen, alle sechs Fluchten mit anschließender Umgehung. Kein Pflichtkampf. Niederlage und Hörprobe ohne Bildschirm nicht geprüft.
+
+### Überarbeitung der Erzählung (28.12.2026)
+
+| Modul | Wörter je Entscheidung vorher | nachher | Bot-Dauer |
+|---|---:|---:|---|
+| modul-eins | 32 | 61 | 117 Minuten |
+| weitgrund | 19 | 45 | keine feste Dauer |
+
+**Werkzeug und gespielt:** Eine zwangsläufige Folge lässt sich als Antwort an die vorangegangene Handlung hängen. Die alte Szene bleibt mit ihrer bisherigen Auswahl für gespeicherte Spiele erreichbar, auch wenn sie regulär nicht mehr angesprungen wird. 13 angelegte Altspielstände ließen sich nach der Änderung fortsetzen; die Warnungen über ungenutzte Szenen sind in diesem Fall gewollt. 20 Botläufe und sechs gezielte Konsolenläufe erreichten weiterhin beide Enden.
+
+**Grenze des Messwerts:** In einer frei erkundbaren Welt senken Reiseentscheidungen, Wiederbesuche und kurze Auskünfte den Durchschnitt. Hier stieg der Wert dennoch von 19 auf 45, ohne Kurztexte für Wiederbesuche auszuweiten oder neue Wegentscheidungen einzuführen. Eine echte Hörprobe steht aus.

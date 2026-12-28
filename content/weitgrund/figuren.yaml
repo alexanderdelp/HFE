@@ -5,6 +5,11 @@ figuren:
     hier: Berta schiebt einen Stuhl zurück.
     gespraech: berta
     geruechte: true
+    stimme:
+      geschlecht: weiblich
+      alter: erwachsen
+      klang: tief
+      tempo: lebhaft
   jost:
     name: Jost
     ort: kornmarkt
@@ -19,23 +24,43 @@ figuren:
       - einfacher_bogen
       - fokusstein
       - reisekleidung
+    stimme:
+      geschlecht: maennlich
+      alter: erwachsen
+      klang: mittel
+      tempo: mittel
   mira:
     name: Mira
     ort: karrentor
     hier: Mira pustet Späne von der Rinde.
     gespraech: mira
     geruechte: true
+    stimme:
+      geschlecht: weiblich
+      alter: jung
+      klang: hoch
+      tempo: lebhaft
   arn:
     name: Arn
     ort: weidenweg
     hier: Arn sitzt am Brückenbogen und flickt ein Netz.
     gespraech: arn
+    stimme:
+      geschlecht: maennlich
+      alter: alt
+      klang: tief
+      tempo: ruhig
   runa:
     name: Runa
     ort: herdstube
     hier: Runa schöpft Eintopf.
     gespraech: runa
     geruechte: true
+    stimme:
+      geschlecht: weiblich
+      alter: alt
+      klang: tief
+      tempo: ruhig
   henk:
     name: Henk
     ort: warenstand
@@ -50,23 +75,43 @@ figuren:
       - einfacher_bogen
       - fokusstein
       - reisekleidung
+    stimme:
+      geschlecht: maennlich
+      alter: erwachsen
+      klang: tief
+      tempo: mittel
   ivo:
     name: Ivo
     ort: glockentor
     hier: Ivo zieht an einem Gurt.
     gespraech: ivo
     geruechte: true
+    stimme:
+      geschlecht: maennlich
+      alter: erwachsen
+      klang: mittel
+      tempo: ruhig
   salka:
     name: Salka
     ort: felsbogen
     hier: Salka stapelt Holz am Unterstand.
     gespraech: salka
+    stimme:
+      geschlecht: weiblich
+      alter: erwachsen
+      klang: mittel
+      tempo: ruhig
   fenja:
     name: Fenja
     ort: laubhaus
     hier: Fenja stellt einen Becher hin.
     gespraech: fenja
     geruechte: true
+    stimme:
+      geschlecht: weiblich
+      alter: erwachsen
+      klang: hoch
+      tempo: ruhig
   odo:
     name: Odo
     ort: tauschplatz
@@ -81,23 +126,43 @@ figuren:
       - einfacher_bogen
       - fokusstein
       - reisekleidung
+    stimme:
+      geschlecht: maennlich
+      alter: erwachsen
+      klang: hoch
+      tempo: lebhaft
   lio:
     name: Lio
     ort: flechtzaun
     hier: Lio biegt einen jungen Zweig zurecht. Feine Linien auf seiner Haut schillern im Licht.
     gespraech: lio
     geruechte: true
+    stimme:
+      geschlecht: maennlich
+      alter: jung
+      klang: mittel
+      tempo: lebhaft
   tessa:
     name: Tessa
     ort: moorsteg
     hier: Tessa legt ein Bündel Binsen ab.
     gespraech: tessa
+    stimme:
+      geschlecht: weiblich
+      alter: jung
+      klang: mittel
+      tempo: ruhig
   nele:
     name: Nele
     ort: kajuete
     hier: Nele wischt einen Tisch ab.
     gespraech: nele
     geruechte: true
+    stimme:
+      geschlecht: weiblich
+      alter: erwachsen
+      klang: mittel
+      tempo: lebhaft
   bram:
     name: Bram
     ort: fischplatz
@@ -112,26 +177,41 @@ figuren:
       - einfacher_bogen
       - fokusstein
       - reisekleidung
+    stimme:
+      geschlecht: maennlich
+      alter: alt
+      klang: tief
+      tempo: mittel
   ada:
     name: Ada
     ort: duenengasse
     hier: Ada zieht den Faden straff.
     gespraech: ada
     geruechte: true
+    stimme:
+      geschlecht: weiblich
+      alter: erwachsen
+      klang: tief
+      tempo: mittel
   wim:
     name: Wim
     ort: salzwiesen
     hier: Wim prüft eine Kerbe an einem Holzpfahl.
     gespraech: wim
+    stimme:
+      geschlecht: maennlich
+      alter: alt
+      klang: mittel
+      tempo: ruhig
 szenen:
   berta:
-    text: Berta schiebt einen Stuhl zurück. „Setz dich, wenn deine Beine länger gearbeitet haben als dein Mund.“
+    text: Berta schiebt einen Stuhl zurück. Er wackelt, also steckt sie mit dem Fuß einen Holzkeil darunter. „Setz dich, wenn deine Beine länger gearbeitet haben als dein Mund.“ Sie trägt einen Topf zum anderen Ende des Tisches und stellt ihn mitten zwischen zwei Reisende, die sich über den Wasserstand streiten. „Erst essen. Dann schauen wir, wessen Geschichte höher reicht als das Wasser.“
     optionen:
       - text: nach Neuigkeiten fragen
-        antwort: Berta senkt die Stimme. „Ein Fuhrmann behauptet, die Kerben hier seien älter als die Schenke. Er behauptet auch, er könne bei Rückenwind schneller laufen als sein Pferd.“
+        antwort: Berta senkt die Stimme. „Ein Fuhrmann behauptet, die Kerben hier seien älter als die Schenke. Er behauptet auch, er könne bei Rückenwind schneller laufen als sein Pferd.“ Sie tippt auf den Stein. „Mich wundert nur, dass die Kerben bis heute keiner zugemauert hat.“
         bleib: true
       - text: vom Fluss erzählen lassen
-        antwort: „Wenn das Wasser anschwillt, koche ich doppelt so viel. Die Reisenden bleiben dann eben bei mir. Beschwerden gab es bisher nur über die Zwiebeln.“
+        antwort: Berta wringt ihr Tuch aus. „Wenn das Wasser anschwillt, koche ich doppelt so viel. Die Reisenden bleiben dann eben bei mir. Beschwerden gab es bisher nur über die Zwiebeln. Einer hat sie mir mal einzeln aus dem Teller gezählt. Ich habe ihm nachgeschenkt.“
         bleib: true
       - text: sich verabschieden
         worte:
@@ -140,7 +220,7 @@ szenen:
           - danke
         zuletzt: true
   jost:
-    text: Jost schiebt die Waage beiseite. „Fester Preis, geprüfte Ware. Du kannst alles in Ruhe ansehen.“
+    text: Jost schiebt die Waage beiseite. „Fester Preis, geprüfte Ware. Du kannst alles in Ruhe ansehen.“ Ein Kunde stellt eine Münze zurück auf die Schale. Jost zählt die anderen noch einmal, ohne sich aus dem Takt bringen zu lassen. „Der zu viel. Wenn du wiederkommst, denk daran, dass er dir gehört.“ Dann räumt er den Platz frei und ordnet die Reiseausrüstung nach Material.
     optionen:
       - text: Waren ansehen
         worte:
@@ -150,7 +230,7 @@ szenen:
         tut:
           - handel: jost
       - text: nach den Preisen fragen
-        antwort: „Fünf Gold für einen Trank. Gute Arbeit kostet mehr. Beute nehme ich auch, solange sie nicht lebendig ist.“
+        antwort: Jost zeigt erst auf die Flasche, dann auf die Klingen. „Fünf Gold für einen Trank. Gute Arbeit kostet mehr. Beute nehme ich auch, solange sie nicht lebendig ist.“ Er wiegt einen leeren Beutel. „Für die Hälfte einer Schnalle zahle ich nicht den Preis einer ganzen.“
         bleib: true
       - text: sich verabschieden
         worte:
@@ -159,13 +239,13 @@ szenen:
           - danke
         zuletzt: true
   mira:
-    text: Mira pustet Späne von der Rinde. „Siehst du, wie die Wege auseinanderlaufen? Auf die Karren ist mehr Verlass als auf Wegzeichen.“
+    text: Mira pustet Späne von der Rinde. „Siehst du, wie die Wege auseinanderlaufen? Auf die Karren ist mehr Verlass als auf Wegzeichen.“ Ein Radmacher reicht ihr ein frisches Stück Rinde. Sie legt es neben das alte und zeichnet eine Kurve neu ein. „Der hat mir gestern gesagt, dass der Bach höher steht. Also zeichne ich keine Abkürzung, die heute ins Wasser führt.“
     optionen:
       - text: nach den Landwegen fragen
-        antwort: „Hinter der Brücke geht es bergwärts. Von der Heckenhöhe erreichst du Wald und Küste. Nirgends musst du eine Gebühr zahlen.“
+        antwort: Mira zieht drei Linien mit dem Fingernagel nach. „Hinter der Brücke geht es bergwärts. Von der Heckenhöhe erreichst du Wald und Küste. Nirgends musst du eine Gebühr zahlen.“ Sie zeichnet an der Gabel einen Punkt. „Den merkst du dir. Von dort kannst du weitersehen.“
         bleib: true
       - text: die Rindenkarte betrachten
-        antwort: „Die schiefen Linien sind Hecken, die runden sind Brunnen. Ich zeichne lieber, was ich selbst gesehen habe.“
+        antwort: Mira dreht die Rinde. „Die schiefen Linien sind Hecken, die runden sind Brunnen. Ich zeichne lieber, was ich selbst gesehen habe.“ Sie streicht mit dem Daumen eine blasse Linie weg. „Jemand wollte mir da einen Weg einreden. Den zeichne ich erst, wenn ich ihn gegangen bin.“
         bleib: true
       - text: sich verabschieden
         worte:
@@ -174,13 +254,13 @@ szenen:
           - danke
         zuletzt: true
   arn:
-    text: Arn sitzt am Brückenbogen und flickt ein Netz. „Die Brücke bleibt offen. Lass dem Wasser Platz, dann lässt es auch dir Platz.“
+    text: Arn sitzt am Brückenbogen und flickt ein Netz. Ein Blatt hat sich zwischen den Maschen verfangen. Er legt es behutsam aufs Wasser und wartet, bis es unter dem Bogen hindurchgetrieben ist. „Die Brücke bleibt offen. Lass dem Wasser Platz, dann lässt es auch dir Platz.“ Er löst einen Knoten, der zu eng geworden ist, und macht ihn von vorn.
     optionen:
       - text: nach dem Brückenbogen fragen
-        antwort: „Der Bogen trägt seit Menschengedenken. Die Steinmetze finden keine Fuge im Schlussstein. Mehr weiß ich nicht.“
+        antwort: Arn deutet mit der Netzschnur nach oben. „Der Bogen trägt seit Menschengedenken. Die Steinmetze finden keine Fuge im Schlussstein. Mehr weiß ich nicht.“ Er schaut hinauf. „Mein Vater hat jeden Frühling nachgesehen, ob er rutscht. Ich tue es auch. Bis heute hält er.“
         bleib: true
       - text: nach der Rast fragen
-        antwort: „Hinter den Weiden bleibt es trocken. Ein guter Platz für eine Pause.“
+        antwort: Arn legt das Netz neben sich. „Hinter den Weiden bleibt es trocken. Ein guter Platz für eine Pause. Leg dich nicht direkt unter die tiefsten Äste. Wenn es regnet, sammeln die das Wasser und lassen es mit einem Mal fallen.“
         bleib: true
       - text: sich verabschieden
         worte:
@@ -189,13 +269,13 @@ szenen:
           - danke
         zuletzt: true
   runa:
-    text: Runa schöpft Eintopf. „Ein heißer Teller sagt mehr als ein langer Empfang. Hier ist genug für alle.“
+    text: Runa schöpft Eintopf. „Ein heißer Teller sagt mehr als ein langer Empfang. Hier ist genug für alle.“ Sie stellt einen Krug vor einen Gast, der noch Schnee aus den Stiefeln schüttelt. Der Gast beginnt, von einer gefährlichen Reise zu erzählen. Runa wartet, bis er getrunken hat. „Langsam. Erst wenn die Hände wieder warm sind, weiß man, wie der Weg wirklich war.“
     optionen:
       - text: nach Geschichten fragen
-        antwort: „Manche schwören, der Berg klinge bei Nebel anders. Ich höre dann nur Tropfen in den Dachrinnen. Beide Berichte können wahr sein.“
+        antwort: Runa dreht den Löffel im Topf. „Manche schwören, der Berg klinge bei Nebel anders. Ich höre dann nur Tropfen in den Dachrinnen. Beide Berichte können wahr sein.“ Sie hält kurz inne. „Ein Echo ist kein guter Zeuge, sage ich immer. Es wiederholt alles.“
         bleib: true
       - text: nach den Tälern fragen
-        antwort: „Jedes Tal hat eigene Gewohnheiten. Wer zuerst zuhört, bekommt leichter ein Bett.“
+        antwort: Runa legt den Löffel quer über den Topf. „Jedes Tal hat eigene Gewohnheiten. Wer zuerst zuhört, bekommt leichter ein Bett.“ Sie schaut zu einem freien Platz. „Mein Nachbar lässt Gäste erst das Vieh begrüßen. Ich lasse sie erst essen. Beides hat seinen Sinn.“
         bleib: true
       - text: sich verabschieden
         worte:
@@ -204,7 +284,7 @@ szenen:
           - danke
         zuletzt: true
   henk:
-    text: Henk legt den Hammer weg. „Ich prüfe jeden Griff und jede Sehne. Mehr verspreche ich nicht.“
+    text: Henk legt den Hammer weg. „Ich prüfe jeden Griff und jede Sehne. Mehr verspreche ich nicht.“ Er legt zwei Stücke Metall nebeneinander, biegt das erste ein wenig und wartet, bis es zurückfedert. Das zweite lässt er liegen. „Wer bei mir ein Werkzeug kauft, soll es unterwegs gebrauchen können. Nicht bloß hier auf der Werkbank.“ Er wischt den Abrieb von den Waren.
     optionen:
       - text: Waren ansehen
         worte:
@@ -214,7 +294,7 @@ szenen:
         tut:
           - handel: henk
       - text: nach dem Metall fragen
-        antwort: „Gutes Metall federt ein wenig. Schlechtes bricht. Die Leute merken sich lieber den Namen der Klinge als den Unterschied.“
+        antwort: Henk hält ein Stück Metall gegen das Licht. „Gutes Metall federt ein wenig. Schlechtes bricht. Die Leute merken sich lieber den Namen der Klinge als den Unterschied.“ Er legt das Stück neben die Ware. „Ein Name hat noch nie einen schlechten Griff zusammengehalten.“
         bleib: true
       - text: sich verabschieden
         worte:
@@ -223,13 +303,13 @@ szenen:
           - danke
         zuletzt: true
   ivo:
-    text: Ivo zieht an einem Gurt. „Die hohen Wege sind nicht alle gleich. Die gewöhnlichen sind begehbar, auch ohne Seil.“
+    text: Ivo zieht an einem Gurt. Das lockere Ende schlägt an den Torpfosten. Er bindet es zurück und prüft, ob der Knoten auch mit steifen Fingern zu öffnen wäre. „Die hohen Wege sind nicht alle gleich. Die gewöhnlichen sind begehbar, auch ohne Seil.“ Er nimmt den zweiten Gurt auf. „Den meisten Ärger hat man, wenn man Wege abkürzt, ehe man sie kennt.“
     optionen:
       - text: nach den Pässen fragen
-        antwort: „Der Felsbogen liegt auf dem Weg zum Fluss. Auf der Kammwiese zweigt ein Weg in den Wald ab.“
+        antwort: Ivo folgt mit dem Blick dem unteren Weg. „Der Felsbogen liegt auf dem Weg zum Fluss. Auf der Kammwiese zweigt ein Weg in den Wald ab.“ Er steckt den Gurt ein. „Beides sind gewöhnliche Wege. Wer nur durchreisen will, kann auf ihnen bleiben.“
         bleib: true
       - text: nach der Glocke fragen
-        antwort: „Bei starkem Sturm läuten wir, damit man das Tor findet. Heute hängt sie still.“
+        antwort: Ivo hält das Glockenseil fest. „Bei starkem Sturm läuten wir, damit man das Tor findet. Heute hängt sie still.“ Er lässt es zurückgleiten. „Man muss nicht ununterbrochen läuten. Nur lange genug, dass einer da draußen die Richtung wiederfindet.“
         bleib: true
       - text: sich verabschieden
         worte:
@@ -238,13 +318,13 @@ szenen:
           - danke
         zuletzt: true
   salka:
-    text: Salka stapelt Holz am Unterstand. „Lass den Vorrat liegen und nimm nur trockenes Reisig. Wer nach dir kommt, wird sich freuen.“
+    text: Salka stapelt Holz am Unterstand. Einen feuchten Zweig wirft sie auf die Außenseite des Stapels, damit er trocknet. „Lass den Vorrat liegen und nimm nur trockenes Reisig. Wer nach dir kommt, wird sich freuen.“ Sie rückt einen Stein vor die unterste Lage Holz. „Ein Feuer hat man schnell verbraucht. Ein trockener Vorrat braucht länger.“ Dann schaut sie auf den Weg.
     optionen:
       - text: über die Felsen sprechen
-        antwort: „Der Bogen ist natürlich. Die glatten Flächen daneben sehen manchmal wie bearbeitet aus. Das allein beweist nichts.“
+        antwort: Salka zieht die Hand über die raue Fläche. „Der Bogen ist natürlich. Die glatten Flächen daneben sehen manchmal wie bearbeitet aus. Das allein beweist nichts.“ Sie betrachtet einen frischen Riss. „Der Frost ist hier ein geduldiger Handwerker. Er hinterlässt auch saubere Kanten.“
         bleib: true
       - text: nach dem Wetter fragen
-        antwort: „Ein graues Band über den Gipfeln bringt Wind. Hier unten merkst du davon wenig.“
+        antwort: Salka hebt den Kopf. „Ein graues Band über den Gipfeln bringt Wind. Hier unten merkst du davon wenig.“ Sie prüft einen Zweig. „Unter dem Bogen hört man manchmal nur die Blätter. Draußen schlägt es einem beinahe die Kapuze vom Kopf.“
         bleib: true
       - text: sich verabschieden
         worte:
@@ -253,13 +333,13 @@ szenen:
           - danke
         zuletzt: true
   fenja:
-    text: Fenja stellt einen Becher hin. „Der erste Schluck ist bitter. Warte auf den zweiten.“
+    text: Fenja stellt einen Becher hin. „Der erste Schluck ist bitter. Warte auf den zweiten.“ Sie hält die Kanne einen Moment schräg, damit kein Kräuterblatt mit dem Aufguss herausrutscht. Ein Gast am Nachbartisch erzählt von einem wunderbaren Fund. Fenja hört zu, bis er fertig ist. „Vielleicht. Ich würde ihn gern einmal selbst sehen.“ Sie hebt die Kanne und schenkt nach.
     optionen:
       - text: nach Gerüchten fragen
-        antwort: „Einige Sammler erzählen, dass Tiere an manchen alten Mauern umkehren. Vielleicht riecht es dort einfach anders. Ich habe es nicht gesehen.“
+        antwort: Fenja schiebt den Becher zur Seite. „Einige Sammler erzählen, dass Tiere an manchen alten Mauern umkehren. Vielleicht riecht es dort einfach anders. Ich habe es nicht gesehen.“ Sie zupft ein Blatt ab. „Solange man nur die Geschichte kennt, sollte man die Erklärung nicht gleich mitkaufen.“
         bleib: true
       - text: über die Kräuter reden
-        antwort: „Der Aufguss ist gewöhnlicher Dost. Wer darin ein Wunder sucht, hat vermutlich heute noch nichts Warmes getrunken.“
+        antwort: Fenja zerreibt ein Blatt zwischen zwei Fingern. „Der Aufguss ist gewöhnlicher Dost. Wer darin ein Wunder sucht, hat vermutlich heute noch nichts Warmes getrunken.“ Sie hält die offene Hand über die Kanne. „Aber riechen darf man daran, so viel man will.“
         bleib: true
       - text: sich verabschieden
         worte:
@@ -268,7 +348,7 @@ szenen:
           - danke
         zuletzt: true
   odo:
-    text: Odo hebt zwei Riemen hoch. „Der schönere ist nicht der festere. Nimm lieber etwas, das hält.“
+    text: Odo hebt zwei Riemen hoch. „Der schönere ist nicht der festere. Nimm lieber etwas, das hält.“ Er reicht dem wartenden Kunden beide Riemen und hält das andere Ende. Der helle gibt nach, der dunkle kaum. Odo rollt sie beide zusammen. „Für einen Gürtel kann der helle taugen. An meinen Packsack würde ich den anderen binden.“ Dann breitet er die Reiseausrüstung aus.
     optionen:
       - text: Waren ansehen
         worte:
@@ -278,7 +358,7 @@ szenen:
         tut:
           - handel: odo
       - text: nach dem Tausch fragen
-        antwort: „Münzen nehme ich ebenso gern wie brauchbare Fundstücke. Für ein angeblich verzaubertes Blatt zahle ich nicht mehr als für ein Blatt.“
+        antwort: Odo legt eine Münze neben einen der Riemen. „Münzen nehme ich ebenso gern wie brauchbare Fundstücke. Für ein angeblich verzaubertes Blatt zahle ich nicht mehr als für ein Blatt.“ Er prüft die Naht. „Ich kaufe lieber die Arbeit, die ich sehen kann.“
         bleib: true
       - text: sich verabschieden
         worte:
@@ -287,13 +367,13 @@ szenen:
           - danke
         zuletzt: true
   lio:
-    text: Lio biegt einen jungen Zweig zurecht. Feine Linien auf seiner Haut schillern im Licht. „Der Zaun wächst schneller als meine Geduld.“
+    text: Lio biegt einen jungen Zweig zurecht. Feine Linien auf seiner Haut schillern im Licht. „Der Zaun wächst schneller als meine Geduld.“ Ein dünner Trieb springt zurück und erwischt ihn am Ärmel. Er lacht, windet ihn vorsichtiger ein und legt einen abgestorbenen Zweig daneben. „Wenn man jeden Streit mit einer Axt entscheidet, ist der Zaun im nächsten Frühjahr ziemlich klein.“
     optionen:
       - text: nach den Waldwegen fragen
-        antwort: „Über den Moorsteg erreichst du die Ebene. Die Farnlichtung führt zu den Bergen und zur Küste. Bleib auf den breiten Wegen, wenn du es eilig hast.“
+        antwort: Lio deutet über den Zaun. „Über den Moorsteg erreichst du die Ebene. Die Farnlichtung führt zu den Bergen und zur Küste. Bleib auf den breiten Wegen, wenn du es eilig hast.“ Er hebt einen Zweig. „Wenn du es nicht eilig hast, bleiben die Wege trotzdem breit.“
         bleib: true
       - text: nach dem Zaun fragen
-        antwort: „Lebende Zweige lassen wir stehen. Für einen Zaun muss nicht der halbe Wald fallen.“
+        antwort: Lio biegt einen Zweig um. „Lebende Zweige lassen wir stehen. Für einen Zaun muss nicht der halbe Wald fallen.“ Er schiebt totes Holz dazwischen. „Der Trick ist, dem jungen Trieb Platz zu geben. Den kennt der Zaun besser als ich.“
         bleib: true
       - text: sich verabschieden
         worte:
@@ -302,13 +382,13 @@ szenen:
           - danke
         zuletzt: true
   tessa:
-    text: Tessa legt ein Bündel Binsen ab. „Die sichtbaren Bohlen sind fest. Was daneben liegt, überlassen wir lieber dem Moor.“
+    text: Tessa legt ein Bündel Binsen ab. An den Spitzen hängen Wassertropfen. Sie prüft die nächste Bohle erst mit dem Stiefel und stellt dann das Bündel darauf. „Die sichtbaren Bohlen sind fest. Was daneben liegt, überlassen wir lieber dem Moor.“ Eine Mücke landet auf ihrem Ärmel. Tessa wedelt sie weg und schiebt die Binsen an den trockenen Rand des Stegs.
     optionen:
       - text: nach dem Moor fragen
-        antwort: „Manchmal ragen nach starkem Regen gerade Steinreihen aus dem Wasser. Ich lasse sie liegen. Sie gehören nicht mir.“
+        antwort: Tessa sieht über die Wasserfläche hinweg. „Manchmal ragen nach starkem Regen gerade Steinreihen aus dem Wasser. Ich lasse sie liegen. Sie gehören nicht mir.“ Sie richtet eine schiefe Binse auf. „Wer dort hinläuft, weiß auch nicht, was unter der nächsten Reihe liegt.“
         bleib: true
       - text: nach dem Weg fragen
-        antwort: „Du kannst hier ausruhen. Der Hauptweg ist breit genug für zwei Wandernde nebeneinander.“
+        antwort: Tessa räumt die Binsen von der Bank. „Du kannst hier ausruhen. Der Hauptweg ist breit genug für zwei Wandernde nebeneinander.“ Sie legt die trockenen Halme ans Ende des Bündels. „Nur die Sachen nicht ins Wasser hängen lassen. Dann wiegen sie beim Weitergehen doppelt.“
         bleib: true
       - text: sich verabschieden
         worte:
@@ -317,13 +397,13 @@ szenen:
           - danke
         zuletzt: true
   nele:
-    text: Nele wischt einen Tisch ab. „Wenn du Salz auf der Zunge hast, bist du hier richtig. Der Tee ist trotzdem süß.“
+    text: Nele wischt einen Tisch ab. „Wenn du Salz auf der Zunge hast, bist du hier richtig. Der Tee ist trotzdem süß.“ Ein Gast stellt eine nasse Tasse mitten auf die frische Fläche. Nele sieht kurz auf die Spur und schiebt ihm ein Stück Tuch hin. „Trockene Tische halten das Schiff nicht über Wasser. Aber immerhin zieht es dann nicht in die Ärmel.“
     optionen:
       - text: nach Neuigkeiten fragen
-        antwort: „Ein Fischer hat bei Ebbe ein Mauerstück gesehen. Andere meinen, er habe nur eine alte Mole erkannt. Das Wasser lässt sich nicht befragen.“
+        antwort: Nele klopft mit dem Tuch auf den Tresen. „Ein Fischer hat bei Ebbe ein Mauerstück gesehen. Andere meinen, er habe nur eine alte Mole erkannt. Das Wasser lässt sich nicht befragen.“ Sie stellt die Tasse hin. „Die Fischer schon. Nur erzählen die nicht unbedingt dieselbe Geschichte.“
         bleib: true
       - text: vom Hafen erzählen lassen
-        antwort: „Wir leben vom Wind, aber niemand handelt mit ihm feste Lieferzeiten aus. Die Gäste müssen manchmal länger bleiben.“
+        antwort: Nele schaut zur Tür, die im Wind bebte. „Wir leben vom Wind, aber niemand handelt mit ihm feste Lieferzeiten aus. Die Gäste müssen manchmal länger bleiben.“ Sie stellt einen zweiten Becher hin. „Gut, dass man auch bei Gegenwind Tee kochen kann.“
         bleib: true
       - text: sich verabschieden
         worte:
@@ -332,7 +412,7 @@ szenen:
           - danke
         zuletzt: true
   bram:
-    text: Bram schließt den Fischkorb. „Das hier hält länger als der Fang von gestern. Schau ruhig nach Reisebedarf.“
+    text: Bram schließt den Fischkorb. „Das hier hält länger als der Fang von gestern. Schau ruhig nach Reisebedarf.“ Er öffnet den Kasten und legt ein paar Stücke Leder auf ein trockenes Tuch. Ein Tropfen fällt vom Deckel. Bram rückt den Kasten unter das Dach. „Fisch soll nach Meer riechen. Der Griff einer Klinge sollte unterwegs nicht so nass werden wie der Fisch.“
     optionen:
       - text: Waren ansehen
         worte:
@@ -342,7 +422,7 @@ szenen:
         tut:
           - handel: bram
       - text: nach haltbarer Ware fragen
-        antwort: „Wachs hält Wasser ab, gutes Leder hält Belastung aus. Ein trockener Griff ist mehr wert als Zierrat.“
+        antwort: Bram zeigt auf eine Wachsfalte am Kasten. „Wachs hält Wasser ab, gutes Leder hält Belastung aus. Ein trockener Griff ist mehr wert als Zierrat.“ Er wischt den Griff eines Werkstücks ab. „Wenn deine Hand abrutscht, kannst du den Zierrat hinterher anschauen.“
         bleib: true
       - text: sich verabschieden
         worte:
@@ -351,13 +431,13 @@ szenen:
           - danke
         zuletzt: true
   ada:
-    text: Ada zieht den Faden straff. „Gute Segel und gute Wege müssen nicht schön sein. Sie müssen dich ans Ziel bringen.“
+    text: Ada zieht den Faden straff. Ein Stück Segeltuch hebt sich im Wind, sie hält es mit dem Knie am Stein fest. „Gute Segel und gute Wege müssen nicht schön sein. Sie müssen dich ans Ziel bringen.“ Sie hält den Stoff gegen die Zugrichtung, prüft eine kleine Falte und zieht die Naht neu. „Der Wind findet die schlechteste Stelle. Ich möchte schneller sein.“
     optionen:
       - text: nach Landwegen fragen
-        antwort: „Die Salzwiesen haben einen festen Damm. Dahinter geht es ins Flussland. Über das Möwenkap erreichst du den Wald.“
+        antwort: Ada legt die Nadel auf den Stein. „Die Salzwiesen haben einen festen Damm. Dahinter geht es ins Flussland. Über das Möwenkap erreichst du den Wald.“ Sie nickt zur Landstraße. „Hinter den Häusern ist der Wind gleich anders. Der Boden bleibt aber fest.“
         bleib: true
       - text: nach dem Segeltuch fragen
-        antwort: „Die Naht hat länger gehalten als der Mast. Das ist bei einem Sturm schon etwas.“
+        antwort: Ada zeigt auf eine doppelte Naht. „Die Naht hat länger gehalten als der Mast. Das ist bei einem Sturm schon etwas.“ Sie zieht den Faden durch den nächsten Stich. „Ich mache sie nicht hübscher, nur weil sie wieder an Land ist.“
         bleib: true
       - text: sich verabschieden
         worte:
@@ -366,13 +446,13 @@ szenen:
           - danke
         zuletzt: true
   wim:
-    text: Wim prüft eine Kerbe an einem Holzpfahl. „Das Wasser ist heute niedrig. Der Damm bleibt auch bei Flut begehbar.“
+    text: Wim prüft eine Kerbe an einem Holzpfahl. Er legt den Daumen darunter und schaut zum Rand des Wassers. „Das Wasser ist heute niedrig. Der Damm bleibt auch bei Flut begehbar.“ Er schiebt einen angeschwemmten Zweig von der trockenen Seite hinab. Dann prüft er den nächsten Pfahl und legt den Finger an die gleiche Höhe.
     optionen:
       - text: nach den Kerben fragen
-        antwort: „Die oberen sind von meiner Hand. Die unteren waren schon da, als ich hier anfing.“
+        antwort: Wim fährt mit dem Daumen über das Holz. „Die oberen sind von meiner Hand. Die unteren waren schon da, als ich hier anfing.“ Er schaut zum nächsten Pfahl. „Wenn ich neue mache, lasse ich die alten stehen. Man will im nächsten Jahr noch vergleichen können.“
         bleib: true
       - text: nach der Rast fragen
-        antwort: „Hinter der Wand hast du Ruhe vor dem Wind. Lass den Damm selbst frei.“
+        antwort: Wim blickt zur Windschutzwand. „Hinter der Wand hast du Ruhe vor dem Wind. Lass den Damm selbst frei.“ Er schiebt einen losen Stein an den Rand. „Das Wasser hat Platz. Die Leute sollen den ihren auch behalten.“
         bleib: true
       - text: sich verabschieden
         worte:
