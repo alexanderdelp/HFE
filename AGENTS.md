@@ -25,6 +25,6 @@ Node ab Version 20, keine Installation nötig. Gearbeitet wird auf `main`, und w
 npm run check     prüft alle Module und aktualisiert dateien.js (vor jedem Commit, der `content/`, `engine/` oder `app/` ändert)
 npm test          alle Tests
 npm run play      in der Konsole spielen
-npm run bot       Testspieler
+npm run bot       automatischer Testspieler
 npm run serve     Web-App auf http://localhost:8080
 ```
