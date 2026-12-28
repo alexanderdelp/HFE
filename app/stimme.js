@@ -14,8 +14,11 @@ export class Stimme {
   // iOS spricht nur, wenn die erste Ausgabe direkt aus einem Tippen kommt.
   entsperre() { if (this.geht) { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; synth.speak(u); } }
   // stuecke: [{ text, pause }]. onStueck(i) beim Beginn jedes Stücks. Ergebnis: true, wenn alles gesprochen wurde.
-  async sprich(stuecke, onStueck) {
+  // bereit: wird abgewartet, bevor der erste Ton kommt, damit der Anfang nicht im Umschalten des Mikrofons untergeht.
+  async sprich(stuecke, onStueck, bereit) {
     const lauf = ++this.lauf;
+    await bereit?.();
+    if (lauf !== this.lauf) return false;
     if (synth?.speaking || synth?.pending) { synth.cancel(); await warte(120); }
     for (let i = 0; i < stuecke.length; i++) {
       if (lauf !== this.lauf) return false;
@@ -36,13 +39,14 @@ export class Stimme {
       u.rate = this.e.tempo;
       const s = this.stimmen();
       u.voice = s.find((x) => x.voiceURI === this.e.stimme) || s[0] || null;
-      let zeit, offen = true;
+      let zeit, offen = true, los = '';
       const seit = Date.now(), dauer = () => `${((Date.now() - seit) / 1000).toFixed(1)} s`;
-      const ende = (wie) => { clearTimeout(zeit); if (offen) log(wie === 'fertig' || wie === 'gestoppt' ? 'Stimme' : '!Stimme', wie, wie === 'fertig' || wie === 'gestoppt' ? `${text.length} Zeichen, ${dauer()}, ${u.voice?.name || 'ohne Stimme'}` : ''); offen = false; fertig(); };
+      const ende = (wie) => { clearTimeout(zeit); if (offen) log(wie === 'fertig' || wie === 'gestoppt' ? 'Stimme' : '!Stimme', wie, wie === 'fertig' || wie === 'gestoppt' ? `${text.length} Zeichen, Beginn nach ${los || '?'}, fertig nach ${dauer()}, ${u.voice?.name || 'ohne Stimme'}` : ''); offen = false; fertig(); };
       // iOS meldet das Ende manchmal nicht. Nach großzügiger Zeit geht es trotzdem weiter.
       const wache = () => { if (lauf !== this.lauf) return ende('gestoppt'); if (synth.speaking) { zeit = setTimeout(wache, 1500); if (++runden > 12) { synth.cancel(); ende('hängt, abgebrochen'); } } else ende('hat das Ende nicht gemeldet'); };
       let runden = 0;
       zeit = setTimeout(wache, 3000 + (text.length * 95) / this.e.tempo);
+      u.onstart = () => { los = dauer(); };
       u.onend = () => ende('fertig');
       u.onerror = (e) => ende(lauf !== this.lauf || /^(interrupted|canceled)$/.test(e?.error) ? 'gestoppt' : `Fehler ${e?.error || 'unbekannt'}`);
       this.abbruch = () => ende('gestoppt');
@@ -63,15 +67,28 @@ export function teile(text, max = 220) {
 const warte = (ms) => new Promise((r) => setTimeout(r, ms));
 
 export class Ohr {
-  constructor() { this.geht = Boolean(Erkennung); this.grund = this.geht ? '' : 'Dieser Browser hat keine Spracherkennung.'; }
+  constructor(einst = {}) { this.e = einst; this.geht = Boolean(Erkennung); this.grund = this.geht ? '' : 'Dieser Browser hat keine Spracherkennung.'; }
+  // Wartet, bis die letzte Aufnahme wirklich zu ist, und dann noch die eingestellte Zeit.
+  // iOS schaltet erst danach auf Wiedergabe um und spielt seinen Schlusston. Vorher Gesprochenes wäre nicht zu hören.
+  async bereit() {
+    const a = this.aufnahme;
+    if (!a) return;
+    const seit = Date.now();
+    if (!a.zu) await Promise.race([a.ende, warte(Math.max(0, 2500 - (Date.now() - (a.fertig ?? Date.now()))))]);
+    if (!a.zu) log('!Ohr', 'hat das Ende der Aufnahme nicht gemeldet');
+    await warte(Math.max(0, (this.e.nachlauf ?? 0.8) * 1000 - (Date.now() - (a.zu ?? Date.now()))));
+    if (this.aufnahme === a) this.aufnahme = null;
+    if (Date.now() - seit > 20) log('Stimme', `wartet ${((Date.now() - seit) / 1000).toFixed(1)} s auf das Mikrofon`);
+  }
   // Liefert { texte } bei Erfolg, { nichts: true } bei Stille, { aus: true } nach stopp(), { fehler } wenn es gar nicht geht.
   hoere(onZwischen, sprache = 'de-DE') {
     this.stopp();
     return new Promise((fertig) => {
-      const r = (this.r = new Erkennung());
+      const r = (this.r = new Erkennung()), a = (this.aufnahme = {});
+      a.ende = new Promise((f) => { a.schliesse = () => { a.zu ??= Date.now(); f(); }; });
       let ergebnis = null, erledigt = false, zeit, zuletzt = 'nichts', zwischen = '';
       const seit = Date.now(), dauer = () => `${((Date.now() - seit) / 1000).toFixed(1)} s`;
-      const ende = (x) => { if (erledigt) return; erledigt = true; clearTimeout(zeit); clearTimeout(wache);
+      const ende = (x) => { if (erledigt) return; erledigt = true; a.fertig = Date.now(); clearTimeout(zeit); clearTimeout(wache);
         log(x.fehler ? '!Ohr' : 'Ohr', x.fehler ? `${x.code || x.fehler} (${sprache}, zuletzt: ${zuletzt})` : x.texte ? `verstanden: ${x.texte.map((t) => `„${t}“`).join(' / ')}` : x.aus ? 'gestoppt' : `nichts gehört, zuletzt: ${zuletzt}`, x.fehler ? '' : dauer()); if (this.r === r) this.r = null; fertig(x); };
       Object.assign(r, { lang: sprache, interimResults: true, continuous: false, maxAlternatives: 5 });
       // Welche Stufe erreicht wird, zeigt, woran es liegt: start, audiostart, soundstart, speechstart.
@@ -87,7 +104,7 @@ export class Ohr {
         onZwischen?.(zwischen);
         // iOS liefert das Endergebnis teils nie: Nach kurzer Stille gilt das Zwischenergebnis.
         clearTimeout(zeit);
-        zeit = setTimeout(() => { ende({ texte: [zwischen] }); try { r.stop(); } catch { /* egal */ } }, 1600);
+        zeit = setTimeout(() => { ende({ texte: [zwischen] }); try { r.abort(); } catch { /* egal */ } }, 1600);
         if (letzte.isFinal) { ergebnis = Array.from(letzte).map((a) => `${davor} ${a.transcript}`.trim()).filter(Boolean); ende({ texte: ergebnis }); try { r.stop(); } catch { /* egal */ } }
       };
       r.onerror = (e) => {
@@ -99,8 +116,8 @@ export class Ohr {
         if (e.error === 'network') return ende({ fehler: 'Die Spracherkennung braucht gerade Internet.' });
         ende({ fehler: 'Das Mikrofon ist gerade nicht verfügbar.', code: [e.error, e.message].filter(Boolean).join(', ') });
       };
-      r.onend = () => ende(zwischen ? { texte: [zwischen] } : { nichts: true });
-      try { r.start(); } catch (e) { ende({ fehler: 'Das Mikrofon ließ sich nicht starten.', code: `${e.name}: ${e.message}` }); }
+      r.onend = () => { a.schliesse(); log('Ohr', 'Aufnahme zu', dauer()); ende(zwischen ? { texte: [zwischen] } : { nichts: true }); };
+      try { r.start(); } catch (e) { a.schliesse(); ende({ fehler: 'Das Mikrofon ließ sich nicht starten.', code: `${e.name}: ${e.message}` }); }
     });
   }
   stopp() { this.beende?.(); this.beende = null; }

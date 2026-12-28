@@ -11,8 +11,8 @@ const speicher = {
   lies(k) { try { return JSON.parse(localStorage.getItem('hfe:' + k)); } catch { return null; } },
   schreib(k, v) { try { localStorage.setItem('hfe:' + k, JSON.stringify(v)); return true; } catch { return false; } },
 };
-const einst = { text: false, vorlesen: true, freihand: true, haeppchen: false, ton: true, tempo: 1, pause: 0.75, stimme: '', ...speicher.lies('einstellungen') };
-const stimme = new Stimme(einst), ohr = new Ohr();
+const einst = { text: false, vorlesen: true, freihand: true, haeppchen: false, ton: true, tempo: 1, pause: 0.75, nachlauf: 0.8, stimme: '', ...speicher.lies('einstellungen') };
+const stimme = new Stimme(einst), ohr = new Ohr(einst);
 let spiel = null, aktuell = null, warteschlange = [], lage = 'still', leer = 0, neuBestaetigen = false, gesperrt = false, tonwerk = null, wach = null;
 
 // ---------- Laden ----------
@@ -181,7 +181,7 @@ async function lies(stuecke) {
       document.querySelector('.jetzt')?.classList.remove('jetzt');
       teil[i].p?.classList.add('jetzt');
       if (i > 0) teil[i].p?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-    });
+    }, () => ohr.bereit());
     if (!ganz) return;
     document.querySelector('.jetzt')?.classList.remove('jetzt');
   }
@@ -245,12 +245,13 @@ function zeigeEinstellungen() {
   for (const k of ['text', 'vorlesen', 'freihand', 'haeppchen', 'ton']) $('e-' + k).checked = einst[k];
   $('e-tempo').value = einst.tempo; $('a-tempo').textContent = Math.round(einst.tempo * 100) + ' %';
   $('e-pause').value = einst.pause; $('a-pause').textContent = String(einst.pause).replace('.', ',') + ' s';
+  $('e-nachlauf').value = einst.nachlauf; $('a-nachlauf').textContent = String(einst.nachlauf).replace('.', ',') + ' s';
   const s = stimme.stimmen();
   $('e-stimme').replaceChildren(...(s.length ? s : [{ name: 'Standardstimme', voiceURI: '' }]).map((x) => new Option(x.name, x.voiceURI, false, x.voiceURI === einst.stimme)));
   $('mikroinfo').textContent = ohr.geht && !gesperrt ? '' : ohr.grund + ' Tippen und das Mikrofon der Tastatur gehen trotzdem.';
 }
 for (const k of ['text', 'vorlesen', 'freihand', 'haeppchen', 'ton']) $('e-' + k).onchange = (e) => { stelle(k, e.target.checked); if (k === 'text') $('verlauf').lastElementChild?.scrollIntoView({ block: 'end' }); };
-for (const k of ['tempo', 'pause']) $('e-' + k).oninput = (e) => stelle(k, Number(e.target.value));
+for (const k of ['tempo', 'pause', 'nachlauf']) $('e-' + k).oninput = (e) => stelle(k, Number(e.target.value));
 $('e-stimme').onchange = (e) => { stelle('stimme', e.target.value); stimme.sprich([{ text: 'So klinge ich.' }]); };
 if (stimme.geht) speechSynthesis.addEventListener?.('voiceschanged', zeigeEinstellungen);
 $('menueauf').onclick = () => { ruhe(); zeigeEinstellungen(); $('stand').value = btoa(unescape(encodeURIComponent(JSON.stringify(spiel.z)))); $('standinfo').textContent = $('protokollinfo').textContent = ''; zeigeProtokoll(); $('neu').textContent = 'Neues Spiel'; $('menue').showModal(); };

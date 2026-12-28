@@ -15,12 +15,20 @@ const path = require('node:path');
     await p.addInitScript(() => {
       window.gesagt = []; window.hoerer = null;
       Date.now = () => 7; // feste Würfel, sonst stört gelegentlich ein zufälliges Angebot
-      const s = { speaking: false, pending: false, getVoices: () => [], addEventListener() {}, cancel() {}, speak(u) { window.gesagt.push(u.text); setTimeout(() => u.onend?.(), 5); } };
+      const s = { speaking: false, pending: false, getVoices: () => [], addEventListener() {}, cancel() {}, speak(u) { if (u.volume !== 0 && (window.offen || performance.now() - window.zuSeit < 90)) window.zufrueh.push(u.text); window.gesagt.push(u.text); setTimeout(() => u.onend?.(), 5); } };
       Object.defineProperty(window, 'speechSynthesis', { value: s });
       window.SpeechSynthesisUtterance = class { constructor(t) { this.text = t; } };
-      window.webkitSpeechRecognition = window.SpeechRecognition = class { start() { window.hoerer = this; setTimeout(() => this.onstart?.()); } stop() {} abort() { if (window.hoerer === this) window.hoerer = null; } };
+      window.webkitSpeechRecognition = window.SpeechRecognition = class {
+        start() { window.hoerer = this; this.lief = window.offen = true; setTimeout(() => this.onstart?.()); }
+        // Wie auf dem iPhone: Nach dem Ergebnis dauert es, bis die Aufnahme zu ist
+        schliesse(n = 60) { if (!this.lief) return; this.lief = false; setTimeout(() => { window.offen = false; window.zuSeit = performance.now(); this.onend?.(); }, n); }
+        stop() { this.schliesse(); } abort() { if (window.hoerer === this) window.hoerer = null; this.schliesse(); }
+      };
+      window.offen = false; window.zuSeit = -1e9; window.zufrueh = [];
+      if (!localStorage.getItem('hfe:einstellungen')) localStorage.setItem('hfe:einstellungen', '{"nachlauf":0.1}');
+      window.fehlt = (e) => { const h = window.hoerer; window.hoerer = null; h.onerror(e); h.schliesse(); };
       window.sage = (...t) => { const h = window.hoerer; window.hoerer = null; const r = t.map((x) => ({ transcript: x })); r.isFinal = true; h.onresult({ results: [r] }); };
-      window.stille = () => { const h = window.hoerer; window.hoerer = null; h.onend(); };
+      window.stille = () => { const h = window.hoerer; window.hoerer = null; h.schliesse(0); };
     });
     const bild = async (n) => bilder && p.screenshot({ path: path.join(bilder, n + '.png') });
     const hoert = () => p.waitForFunction(() => window.hoerer, null, { timeout: 15000 });
@@ -74,7 +82,7 @@ const path = require('node:path');
     server.kill(); await p.reload(); // offline
     await p.getByRole('button', { name: /^(Techniktest: )?Weiterspielen$/ }).click(); await ort('Laden');
     // Ohne Mikrofon-Erlaubnis bleibt das Spiel bedienbar
-    await hoert(); await p.evaluate(() => window.hoerer.onerror({ error: 'service-not-allowed' }));
+    await hoert(); await p.evaluate(() => window.fehlt({ error: 'service-not-allowed' }));
     await p.waitForFunction(() => /Sprechen/.test(document.getElementById('gehoert').textContent));
     // Protokoll: enthält den Fehler, aber keine Spieltexte
     await p.click('#menueauf'); await p.waitForFunction(() => /Verlauf:/.test(document.getElementById('protokoll').value));
@@ -83,11 +91,12 @@ const path = require('node:path');
     assert.match(protokoll, /Auffällig:[^]*!Ohr: service-not-allowed/); assert.match(protokoll, /Eingabe: „zum Laden“/); assert.doesNotMatch(protokoll, /Der Laden prüft/);
     await p.click('#sprachtest'); await hoert(); await p.evaluate(() => window.sage('eins zwei')); await p.waitForFunction(() => /Verstanden: „eins zwei“/.test(document.getElementById('protokollinfo').textContent)); await bild('7-protokoll');
     await p.click('#zu');
-    await p.click('#mikro'); await hoert(); await p.evaluate(() => window.hoerer.onerror({ error: 'service-not-allowed' }));
+    await p.click('#mikro'); await hoert(); await p.evaluate(() => window.fehlt({ error: 'service-not-allowed' }));
     await p.waitForFunction(() => /nicht frei/.test(document.getElementById('gehoert').textContent));
     // Ein Tippen auf Sprechen versucht es noch einmal
-    await p.click('#mikro'); await hoert(); await p.evaluate(() => window.hoerer.onerror({ error: 'not-allowed' }));
+    await p.click('#mikro'); await hoert(); await p.evaluate(() => window.fehlt({ error: 'not-allowed' }));
     await p.waitForFunction(() => /nicht freigegeben/.test(document.getElementById('gehoert').textContent)); await p.click('#wahl button >> nth=1'); await ort('Startplatz');
+    assert.deepEqual(await p.evaluate(() => window.zufrueh), [], 'spricht erst, wenn die Aufnahme zu ist');
     assert.deepEqual(fehler, []);
     console.log('Browsertest bestanden');
   } finally { await b.close(); server.kill(); }
