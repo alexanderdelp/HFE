@@ -15,7 +15,7 @@ const path = require('node:path');
     await p.addInitScript(() => {
       window.gesagt = []; window.hoerer = null;
       Date.now = () => 7; // feste Würfel, sonst stört gelegentlich ein zufälliges Angebot
-      const s = { speaking: false, pending: false, getVoices: () => [], addEventListener() {}, cancel() {}, speak(u) { if (u.volume !== 0 && (window.offen || performance.now() - window.zuSeit < 90)) window.zufrueh.push(u.text); window.gesagt.push(u.text); setTimeout(() => u.onend?.(), 5); } };
+      const s = { speaking: false, pending: false, getVoices: () => [], addEventListener() {}, cancel() {}, speak(u) { if (u.volume !== 0 && (window.offen || performance.now() - window.zuSeit < 390)) window.zufrueh.push(u.text); window.gesagt.push(u.text); (window.laut ??= []).push(u.volume); setTimeout(() => u.onend?.(), 5); } };
       Object.defineProperty(window, 'speechSynthesis', { value: s });
       window.SpeechSynthesisUtterance = class { constructor(t) { this.text = t; } };
       window.webkitSpeechRecognition = window.SpeechRecognition = class {
@@ -25,7 +25,7 @@ const path = require('node:path');
         stop() { this.schliesse(); } abort() { if (window.hoerer === this) window.hoerer = null; this.schliesse(); }
       };
       window.offen = false; window.zuSeit = -1e9; window.zufrueh = [];
-      if (!localStorage.getItem('hfe:einstellungen')) localStorage.setItem('hfe:einstellungen', '{"nachlauf":0.1}');
+      if (!localStorage.getItem('hfe:einstellungen')) localStorage.setItem('hfe:einstellungen', '{"vorlauf":0}');
       window.fehlt = (e) => { const h = window.hoerer; window.hoerer = null; h.onerror(e); h.schliesse(); };
       window.sage = (...t) => { const h = window.hoerer; window.hoerer = null; const r = t.map((x) => ({ transcript: x })); r.isFinal = true; h.onresult({ results: [r] }); };
       window.stille = () => { const h = window.hoerer; window.hoerer = null; h.schliesse(0); };
@@ -70,7 +70,10 @@ const path = require('node:path');
     assert.match(await p.textContent('#verlauf'), /Die Form passt/);
     await sage('zum Startplatz'); await sage('ins Testgebäude'); await ort('Raum A');
     // Wartezeit per Sprache
-    await sage('länger warten'); await hoert(); assert.match(await p.textContent('#gehoert'), /0,5 Sekunden/); await sage('kürzer warten'); await hoert();
+    await sage('länger warten'); await hoert(); assert.match(await p.textContent('#gehoert'), /0,4 Sekunden/);
+    const vorher = await p.evaluate(() => window.gesagt.length); await sage('Rucksack'); await hoert();
+    assert.deepEqual(await p.evaluate((n) => [window.gesagt[n], window.laut[n] < 0.05, window.laut[n + 1]], vorher), ['Moment.', true, 1], 'öffnet den Tonkanal fast lautlos, bevor der Text kommt');
+    await sage('kürzer warten'); await hoert();
     // Häppchen
     await sage('Häppchen an'); await sage('raus'); await sage('wo bin ich'); await hoert();
     assert.equal(await p.textContent('#mikrotext'), 'Ich höre zu'); assert.match(await p.textContent('#gehoert'), /weiter/);

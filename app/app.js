@@ -11,8 +11,9 @@ const speicher = {
   lies(k) { try { return JSON.parse(localStorage.getItem('hfe:' + k)); } catch { return null; } },
   schreib(k, v) { try { localStorage.setItem('hfe:' + k, JSON.stringify(v)); return true; } catch { return false; } },
 };
-const einst = { text: false, vorlesen: true, freihand: true, haeppchen: false, ton: true, tempo: 1, pause: 0.75, nachlauf: 1.6, stimme: '', ...speicher.lies('einstellungen') };
-const stimme = new Stimme(einst), ohr = new Ohr(einst);
+const einst = { text: false, vorlesen: true, freihand: true, haeppchen: false, ton: true, tempo: 1, pause: 0.75, vorlauf: 1.6, stimme: '', ...speicher.lies('einstellungen') };
+delete einst['nachlauf']; // hieß bis zur vorigen Version so
+const stimme = new Stimme(einst), ohr = new Ohr();
 let spiel = null, aktuell = null, warteschlange = [], lage = 'still', leer = 0, neuBestaetigen = false, gesperrt = false, tonwerk = null, wach = null;
 
 // ---------- Laden ----------
@@ -91,8 +92,8 @@ function appBefehl(t) {
   if (/^(sprich |lies )?(bitte )?(etwas )?(langsamer|schneller)( bitte)?$/.test(f)) { stelle('tempo', Math.min(1.5, Math.max(0.7, einst.tempo + (f.includes('schneller') ? 0.1 : -0.1)))); meldung(f.includes('schneller') ? 'Ich spreche schneller.' : 'Ich spreche langsamer.'); return true; }
   // Freihändig, denn im Auto greift niemand ins Menü.
   if (/^(bitte )?(etwas |noch )?(laenger|kuerzer) warten( bitte)?$|^(bitte )?warte (bitte |etwas |noch )?(laenger|kuerzer)( bitte)?$/.test(f)) {
-    stelle('nachlauf', Math.round(Math.min(3, Math.max(0, einst.nachlauf + (f.includes('laenger') ? 0.4 : -0.4))) * 10) / 10);
-    meldung(`Ich warte jetzt ${String(einst.nachlauf).replace('.', ',')} Sekunden, bevor ich vorlese.`);
+    stelle('vorlauf', Math.round(Math.min(5, Math.max(0, einst.vorlauf + (f.includes('laenger') ? 0.4 : -0.4))) * 10) / 10);
+    meldung(`Der Vorlauf vor dem Vorlesen ist jetzt ${String(einst.vorlauf).replace('.', ',')} Sekunden lang.`);
     return true;
   }
   if (/^haeppchen (an|aus)$/.test(f)) { stelle('haeppchen', f.endsWith('an')); meldung(`Häppchen sind ${f.endsWith('an') ? 'an' : 'aus'}.`); return true; }
@@ -251,13 +252,13 @@ function zeigeEinstellungen() {
   for (const k of ['text', 'vorlesen', 'freihand', 'haeppchen', 'ton']) $('e-' + k).checked = einst[k];
   $('e-tempo').value = einst.tempo; $('a-tempo').textContent = Math.round(einst.tempo * 100) + ' %';
   $('e-pause').value = einst.pause; $('a-pause').textContent = String(einst.pause).replace('.', ',') + ' s';
-  $('e-nachlauf').value = einst.nachlauf; $('a-nachlauf').textContent = String(einst.nachlauf).replace('.', ',') + ' s';
+  $('e-vorlauf').value = einst.vorlauf; $('a-vorlauf').textContent = String(einst.vorlauf).replace('.', ',') + ' s';
   const s = stimme.stimmen();
   $('e-stimme').replaceChildren(...(s.length ? s : [{ name: 'Standardstimme', voiceURI: '' }]).map((x) => new Option(x.name, x.voiceURI, false, x.voiceURI === einst.stimme)));
   $('mikroinfo').textContent = ohr.geht && !gesperrt ? '' : ohr.grund + ' Tippen und das Mikrofon der Tastatur gehen trotzdem.';
 }
 for (const k of ['text', 'vorlesen', 'freihand', 'haeppchen', 'ton']) $('e-' + k).onchange = (e) => { stelle(k, e.target.checked); if (k === 'text') $('verlauf').lastElementChild?.scrollIntoView({ block: 'end' }); };
-for (const k of ['tempo', 'pause', 'nachlauf']) $('e-' + k).oninput = (e) => stelle(k, Number(e.target.value));
+for (const k of ['tempo', 'pause', 'vorlauf']) $('e-' + k).oninput = (e) => stelle(k, Number(e.target.value));
 $('e-stimme').onchange = (e) => { stelle('stimme', e.target.value); stimme.sprich([{ text: 'So klinge ich.' }]); };
 if (stimme.geht) speechSynthesis.addEventListener?.('voiceschanged', zeigeEinstellungen);
 $('menueauf').onclick = () => { ruhe(); zeigeEinstellungen(); $('stand').value = btoa(unescape(encodeURIComponent(JSON.stringify(spiel.z)))); $('standinfo').textContent = $('protokollinfo').textContent = ''; zeigeProtokoll(); $('neu').textContent = 'Neues Spiel'; $('menue').showModal(); };

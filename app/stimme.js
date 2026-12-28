@@ -20,6 +20,7 @@ export class Stimme {
     await bereit?.();
     if (lauf !== this.lauf) return false;
     if (synth?.speaking || synth?.pending) { synth.cancel(); await warte(120); }
+    await this.oeffneKanal(lauf);
     for (let i = 0; i < stuecke.length; i++) {
       if (lauf !== this.lauf) return false;
       onStueck?.(i);
@@ -31,12 +32,26 @@ export class Stimme {
     }
     return lauf === this.lauf;
   }
-  satz(text, lauf) {
+  // CarPlay und Bluetooth öffnen den Tonkanal erst, wenn etwas gesprochen wird, und verschlucken dabei den Anfang.
+  // Deshalb spricht die App erst fast lautlos, über denselben Weg wie danach den Text. Stille allein öffnet nichts.
+  async oeffneKanal(lauf) {
+    const ziel = (this.e.vorlauf ?? 1.6) * 1000, seit = Date.now();
+    if (!this.geht || !ziel) return;
+    for (let n = 0; n < 12 && lauf === this.lauf && Date.now() - seit < ziel; n++) {
+      const a = Date.now();
+      await this.satz('Moment.', lauf, 0.01);
+      // Überspringt der Browser leise Sätze, wird die restliche Zeit einfach gewartet.
+      if (Date.now() - a < 100) { await warte(Math.max(0, ziel - (Date.now() - seit))); break; }
+    }
+    if (lauf === this.lauf) log('Stimme', `Vorlauf ${((Date.now() - seit) / 1000).toFixed(1)} s`);
+  }
+  satz(text, lauf, laut = 1) {
     return new Promise((fertig) => {
       if (!this.geht) return fertig();
       const u = (this.aktuell = new SpeechSynthesisUtterance(text));
       u.lang = 'de-DE';
       u.rate = this.e.tempo;
+      u.volume = laut;
       const s = this.stimmen();
       u.voice = s.find((x) => x.voiceURI === this.e.stimme) || s[0] || null;
       let zeit, offen = true, los = '';
@@ -67,8 +82,8 @@ export function teile(text, max = 220) {
 const warte = (ms) => new Promise((r) => setTimeout(r, ms));
 
 export class Ohr {
-  constructor(einst = {}) { this.e = einst; this.geht = Boolean(Erkennung); this.grund = this.geht ? '' : 'Dieser Browser hat keine Spracherkennung.'; }
-  // Wartet, bis die letzte Aufnahme wirklich zu ist, und dann noch die eingestellte Zeit.
+  constructor() { this.geht = Boolean(Erkennung); this.grund = this.geht ? '' : 'Dieser Browser hat keine Spracherkennung.'; }
+  // Wartet, bis die letzte Aufnahme wirklich zu ist, und dann noch einen Augenblick.
   // iOS schaltet erst danach auf Wiedergabe um und spielt seinen Schlusston. Vorher Gesprochenes wäre nicht zu hören.
   async bereit() {
     const a = this.aufnahme;
@@ -76,7 +91,7 @@ export class Ohr {
     const seit = Date.now();
     if (!a.zu) await Promise.race([a.ende, warte(Math.max(0, 2500 - (Date.now() - (a.fertig ?? Date.now()))))]);
     if (!a.zu) log('!Ohr', 'hat das Ende der Aufnahme nicht gemeldet');
-    await warte(Math.max(0, (this.e.nachlauf ?? 1.6) * 1000 - (Date.now() - (a.zu ?? Date.now()))));
+    await warte(Math.max(0, 400 - (Date.now() - (a.zu ?? Date.now()))));
     if (this.aufnahme === a) this.aufnahme = null;
     if (Date.now() - seit > 20) log('Stimme', `wartet ${((Date.now() - seit) / 1000).toFixed(1)} s auf das Mikrofon`);
   }
