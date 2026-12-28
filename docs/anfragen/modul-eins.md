@@ -2,7 +2,7 @@
 
 > **Spoiler.** Enthält eine Abenteueridee. Nicht für den Spieler.
 
-Status: **offen**
+Status: **beantwortet**
 
 **Wer hier neu einsteigt:** Diese Datei enthält alles, was bisher vereinbart ist. Der Ablauf steht in [MODUL-ANLEITUNG.md](../MODUL-ANLEITUNG.md), Schritt 2, für den Engine-Agenten in [ENGINE.md](../ENGINE.md).
 
@@ -54,4 +54,25 @@ Keiner. Die vorhandenen Weltwege, Tavernen und Lager reichen aus. Sämtliche zus
 
 | Punkt | Antwort | Schreibweise oder Begründung | FORMAT.md | Commit |
 |---|---|---|---|---|
-| 3.1 | | | | |
+| 3.1 | **eingebaut** | Neues Feld `raetsel` an einer Szene mit `loesung`, `richtig`, `falsch`, `irrtuemer`, `hilfen`, `gehen`. Die Frage steht im `text` der Szene, der Ersatzweg ist eine normale Option. Hinweis und Weggehen bietet die Engine selbst an | „Rätsel mit freier Antwort“ | 11e744c |
+
+**Beispiel zum Nachspielen:** `npm run play -- technik --saat 7 --held kuestenkind,eisenwacht --ort technik:brunnen`, dann „die Testfrage“. Der Inhalt steht in `content/technik/dinge.yaml` unter `testfrage`.
+
+**Zur Abnahme aus 3.1:**
+
+- *Gleiche Auswertung in Konsole und Web-App:* beide benutzen dieselbe Erkennung. In der Web-App spricht der Browsertest eine falsche und eine richtige Antwort. Auf einem echten iPhone ist es noch nicht erprobt.
+- *Lösung, Synonym, kurzer Satz:* wird erkannt, sofern du die Synonyme einträgst. Die Regeln stehen in FORMAT.md unter „So wird eine Antwort erkannt“.
+- *Keine voreilige Wertung:* Ähnliche Wörter und Wortteile zählen nicht. Mehrere Antworten auf einmal und Verneinungen führen zur Bitte um eine kurze Antwort.
+- *Keine Sackgasse:* Jede andere Eingabe ist ein folgenloser Versuch. Hinweis, deine Optionen und „später antworten“ bleiben immer erreichbar.
+- *Weggehen und Laden:* Die Frage bleibt offen, gehörte Hinweise bleiben gemerkt.
+- *Übliche Befehle:* gehen weiter. „Tipp“ nennt den Tipp des Auftrags, „Hinweis“ den des Rätsels.
+- *Testspieler:* spricht Lösungen und Irrtümer aus und nutzt auch deine Optionen. Am Ende steht je Rätsel, wie oft es frei und wie oft anders gelöst wurde. An der Auswahl musst du dafür nichts ergänzen.
+
+**Gut zu wissen:**
+
+- Die Lösung darf nicht in Frage, Hinweisen oder Optionen vorkommen, der Prüfer meldet das. Dass der Spieler das Wort vorher im Abenteuer gehört hat, ist dagegen erwünscht.
+- Nimm als Lösung ein einzelnes Wort und trag auch Umschreibungen, Mehrzahl und Tätigkeit ein. Lieber zehn Einträge als drei: Eine richtig gemeinte, aber abgewiesene Antwort ärgert mehr als eine zu großzügige.
+- Naheliegende Fehldeutungen gehören in `irrtuemer`. Mit `nach` führen sie in eine eigene Szene, falls ein Irrtum Folgen haben soll.
+- Setz in der Szene `richtig` und im Ersatzweg dieselbe Variable und sperr damit den Zugang zur Frage.
+
+**Weiter geht es** mit MODUL-ANLEITUNG.md, Schritt 3.
