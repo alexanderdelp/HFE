@@ -76,7 +76,7 @@ export class Ohr {
     const seit = Date.now();
     if (!a.zu) await Promise.race([a.ende, warte(Math.max(0, 2500 - (Date.now() - (a.fertig ?? Date.now()))))]);
     if (!a.zu) log('!Ohr', 'hat das Ende der Aufnahme nicht gemeldet');
-    await warte(Math.max(0, (this.e.nachlauf ?? 0.8) * 1000 - (Date.now() - (a.zu ?? Date.now()))));
+    await warte(Math.max(0, (this.e.nachlauf ?? 1.6) * 1000 - (Date.now() - (a.zu ?? Date.now()))));
     if (this.aufnahme === a) this.aufnahme = null;
     if (Date.now() - seit > 20) log('Stimme', `wartet ${((Date.now() - seit) / 1000).toFixed(1)} s auf das Mikrofon`);
   }

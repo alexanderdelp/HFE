@@ -11,7 +11,7 @@ const speicher = {
   lies(k) { try { return JSON.parse(localStorage.getItem('hfe:' + k)); } catch { return null; } },
   schreib(k, v) { try { localStorage.setItem('hfe:' + k, JSON.stringify(v)); return true; } catch { return false; } },
 };
-const einst = { text: false, vorlesen: true, freihand: true, haeppchen: false, ton: true, tempo: 1, pause: 0.75, nachlauf: 0.8, stimme: '', ...speicher.lies('einstellungen') };
+const einst = { text: false, vorlesen: true, freihand: true, haeppchen: false, ton: true, tempo: 1, pause: 0.75, nachlauf: 1.6, stimme: '', ...speicher.lies('einstellungen') };
 const stimme = new Stimme(einst), ohr = new Ohr(einst);
 let spiel = null, aktuell = null, warteschlange = [], lage = 'still', leer = 0, neuBestaetigen = false, gesperrt = false, tonwerk = null, wach = null;
 
@@ -89,6 +89,12 @@ function appBefehl(t) {
   if (neuBestaetigen) { neuBestaetigen = false; if (/^(ja|klar|sicher)\b/.test(f)) { neuesSpiel(); return true; } meldung('Gut, alles bleibt, wie es ist.'); return true; }
   if (/^(stopp|stop|pause|ruhe|sei still|moment|warte)( mal)?( bitte)?$/.test(f)) { ruhe(); $('gehoert').textContent = 'Pause. Tippe auf Sprechen, wenn es weitergeht.'; return true; }
   if (/^(sprich |lies )?(bitte )?(etwas )?(langsamer|schneller)( bitte)?$/.test(f)) { stelle('tempo', Math.min(1.5, Math.max(0.7, einst.tempo + (f.includes('schneller') ? 0.1 : -0.1)))); meldung(f.includes('schneller') ? 'Ich spreche schneller.' : 'Ich spreche langsamer.'); return true; }
+  // Freihändig, denn im Auto greift niemand ins Menü.
+  if (/^(bitte )?(etwas |noch )?(laenger|kuerzer) warten( bitte)?$|^(bitte )?warte (bitte |etwas |noch )?(laenger|kuerzer)( bitte)?$/.test(f)) {
+    stelle('nachlauf', Math.round(Math.min(3, Math.max(0, einst.nachlauf + (f.includes('laenger') ? 0.4 : -0.4))) * 10) / 10);
+    meldung(`Ich warte jetzt ${String(einst.nachlauf).replace('.', ',')} Sekunden, bevor ich vorlese.`);
+    return true;
+  }
   if (/^haeppchen (an|aus)$/.test(f)) { stelle('haeppchen', f.endsWith('an')); meldung(`Häppchen sind ${f.endsWith('an') ? 'an' : 'aus'}.`); return true; }
   if (/^(neues spiel|neu starten|von vorn(e)?( anfangen)?)$/.test(f)) { neuBestaetigen = true; meldung('Willst du wirklich von vorn beginnen? Dein Spielstand geht verloren. Sag ja oder nein.'); return true; }
   return false;

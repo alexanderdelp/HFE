@@ -69,6 +69,8 @@ const path = require('node:path');
     await sage('Schmieden'); await hoert(); await sage('Ich denke, das ist Töpfern'); await hoert();
     assert.match(await p.textContent('#verlauf'), /Die Form passt/);
     await sage('zum Startplatz'); await sage('ins Testgebäude'); await ort('Raum A');
+    // Wartezeit per Sprache
+    await sage('länger warten'); await hoert(); assert.match(await p.textContent('#gehoert'), /0,5 Sekunden/); await sage('kürzer warten'); await hoert();
     // Häppchen
     await sage('Häppchen an'); await sage('raus'); await sage('wo bin ich'); await hoert();
     assert.equal(await p.textContent('#mikrotext'), 'Ich höre zu'); assert.match(await p.textContent('#gehoert'), /weiter/);
