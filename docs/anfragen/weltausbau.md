@@ -2,7 +2,7 @@
 
 > **Spoiler möglich.** Nicht für den Spieler.
 
-Status: **offen**
+Status: **beantwortet**
 <!-- offen (Engine-Agent ist dran) → beantwortet (Modul-Agent ist dran) → erledigt (Modul ist geprüft)
      Neuer Punkt oder Einwand: zurück auf offen. Alte Punkte und Antworten bleiben stehen. -->
 
@@ -44,4 +44,10 @@ Keiner an anderen Modulen; die gemeinsamen Inhalte werden im Weltausbau selbst e
 
 | Punkt | Antwort | Schreibweise oder Begründung | FORMAT.md | Commit |
 |---|---|---|---|---|
-| 3.1 | *geht schon / eingebaut / anders lösen / nicht möglich* | … | *Abschnitt* | *nur bei „eingebaut“* |
+| 3.1 | **eingebaut** | Wie gewünscht: `start: {ort: …, szene: …}` an der Herkunft bleibt, gilt aber nur, wenn das Spiel im selben Modul beginnt. Ort, erstes Lager und Startszene gehören dabei zusammen. Der Techniktest beginnt für alle Herkünfte weiter an seinem Startplatz. Am Technikmodul musst du nichts ändern | „Nur im Weltmodul“ und „modul und variablen“ | 760040e |
+
+**Geprüft:** Regressionstest mit zwei konkurrierenden Starts. Dazu eine Probewelt mit vier Herkunftsstarts und eingetragenem Spiel `weitgrund`: Prüfer, `npm test`, Browsertest und Testspieler liefen in beiden Spielen durch, jeweils mit allen zwölf Kombinationen.
+
+**Gut zu wissen:** Sobald `weitgrund` als erstes Spiel eingetragen ist, meinen `npm run play` und `npm run bot` ohne Angabe dieses Spiel. Den Techniktest erreichst du mit `-- technik`.
+
+**Weiter geht es** mit WELTAUSBAU.md, Abschnitt 1.
