@@ -2,7 +2,7 @@
 
 > **Spoiler.** Enthält eine Abenteueridee. Nicht für den Spieler.
 
-Status: **beantwortet**
+Status: **erledigt**
 
 **Wer hier neu einsteigt:** Diese Datei enthält alles, was bisher vereinbart ist. Der Ablauf steht in [MODUL-ANLEITUNG.md](../MODUL-ANLEITUNG.md), Schritt 2, für den Engine-Agenten in [ENGINE.md](../ENGINE.md).
 

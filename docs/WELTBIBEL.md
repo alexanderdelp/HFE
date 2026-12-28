@@ -180,3 +180,14 @@ Gelten erst nach dem Ende des Abenteuers. Wer sie aufgreift, hat immer auch eine
 | Die gewöhnlichen Wege über die Dämme und Bohlen bleiben ohne besondere Ausrüstung passierbar. | Tatsache | weitgrund:salzwiesen, weitgrund:moorsteg |
 
 Status: **Tatsache** (gilt immer), **Gerücht** (wird erzählt, darf falsch sein), **offene Frage** (bleibt offen), **reserviert** (ein Abenteuer arbeitet gerade daran), **überholt**.
+
+## modul-eins
+
+Tatsache im Modulgebiet am Rand des Kornsaums. Linde und Veit sind verwandt. Rike kennt das Werk des Mauthofs, Fink war Fahrgast, Malve trägt Briefe aus. Die alten Wegtafeln reagierten auf Regen. Die Herkunft der Spiegelung bleibt offen. Alle neuen Schauplätze und Personen gehören dem Abenteuer.
+
+Nach Abschluss gilt genau eine Folge.
+
+- `modul-eins:frei` erlaubt Reisenden, den Mauthof selbst zu betreiben.
+- `modul-eins:hut` stellt den Betrieb unter Rikes Aufsicht.
+
+Dauerhaft sind Drahtkunst (`drahtkunst`, Geschick +1), Federspange (`spange`, Schmuck, Ausweichen +5 Prozentpunkte) und Trägerwams (`wams`, Rüstung +2), jeweils aus modul-eins.

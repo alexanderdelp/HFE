@@ -1,0 +1,1537 @@
+modul:
+  id: modul-eins
+  titel: Die offene Hand
+  typ: abenteuer
+  braucht:
+  - weitgrund
+  stufen:
+  - 1
+  - 3
+  dauer: 80
+  folgen:
+    frei: Der Mauthof steht Reisenden zur eigenen Verfügung.
+    hut: Rike betreut den Mauthof und verwahrt den Schlüssel.
+variablen:
+  bereit: false
+  huette: false
+  waage: false
+  waagevor: false
+  stube: false
+  pfahl: false
+  saege: false
+  saegevor: false
+  rad: false
+  bach: false
+  dach: false
+  dachvor: false
+  furt: false
+  hof: false
+  treppe: false
+  treppevor: false
+  halle: false
+  warm: false
+  herd: false
+  herdvor: false
+  bett: false
+  pumpe: false
+  flut: false
+  flutvor: false
+  tor: false
+  einlass: false
+  zeichen: false
+  frei: false
+  hut: false
+  draht: false
+aufhaenger:
+  krume:
+    szene: krume
+    wiederholen: true
+    art: geruecht
+    merkmale:
+    - taverne
+  schlitten:
+    szene: schlitten
+    wiederholen: true
+    orte:
+    - heckenhoehe
+    chance: 100
+  strumpf:
+    szene: strumpf
+    wiederholen: true
+    orte:
+    - moorsteg
+    chance: 100
+auftraege:
+  tafeln:
+    name: Die drei Tafeln
+    text:
+    - wenn: nicht bereit
+      text: Geh vom Weidenweg oder Moorsteg zur Heckenhöhe. Am Zeltplatz sprich mit Linde.
+    - wenn: bereit und nicht stube und nicht huette
+      text: Vom Zeltplatz zur Zollhütte. Dort kannst du den Stiefel prüfen.
+    - wenn: bereit und nicht stube und nicht waage und huette und nicht waagevor
+      text: Vom Zeltplatz zur Zollhütte. Folge dem Weg zum Wiegeplatz. Dort kannst du Veit nach der Kasse fragen.
+    - wenn: bereit und nicht stube und nicht stube und waage
+      text: Vom Zeltplatz zur Zollhütte. Folge dem Weg zur Schreibstube. Dort kannst du das Buch aufschlagen.
+    - wenn: bereit und nicht rad und nicht pfahl
+      text: Vom Zeltplatz zum Drehpfahl. Dort kannst du Rike ansprechen.
+    - wenn: bereit und nicht rad und nicht saege und pfahl und nicht saegevor
+      text: Vom Zeltplatz zum Drehpfahl. Folge dem Weg zum Sägehof. Dort kannst du in die Grube lauschen.
+    - wenn: bereit und nicht rad und nicht rad und saege
+      text: Vom Zeltplatz zum Drehpfahl. Folge dem Weg zur Radkammer. Dort kannst du das Rad einpassen.
+    - wenn: bereit und nicht furt und nicht bach
+      text: Vom Zeltplatz zum Bachbett. Dort kannst du den Mann begrüßen.
+    - wenn: bereit und nicht furt und nicht dach und bach und nicht dachvor
+      text: Vom Zeltplatz zum Bachbett. Folge dem Weg zum Uferdach. Dort kannst du die Knoten zählen.
+    - wenn: bereit und nicht furt und nicht furt und dach
+      text: Vom Zeltplatz zum Bachbett. Folge dem Weg zur Kiesfurt. Dort kannst du nach dem Verlust suchen.
+    - wenn: einlass und nicht hof
+      text: Geh vom Zeltplatz zum Mauthof und sprich mit Veit.
+    - wenn: einlass und nicht treppe und hof und nicht treppevor
+      text: Vom Zeltplatz durch den Mauthof zum Treppenhaus. Dort kannst du die Frau ansprechen.
+    - wenn: einlass und nicht halle und treppe
+      text: Vom Zeltplatz durch den Mauthof zur Kleiderhalle. Dort kannst du die Mäntel abtasten.
+    - wenn: einlass und nicht warm und halle
+      text: Vom Zeltplatz durch den Mauthof zum Trockenraum. Dort kannst du den Schrank bewegen.
+    - wenn: einlass und nicht herd und warm und nicht herdvor
+      text: Vom Zeltplatz durch den Mauthof zur Hofküche. Dort kannst du mit Malve essen.
+    - wenn: einlass und nicht bett und herd
+      text: Vom Zeltplatz durch den Mauthof zum Schlafsaal. Dort kannst du die Decke untersuchen.
+    - wenn: einlass und nicht pumpe und bett
+      text: Vom Zeltplatz durch den Mauthof zum Pumpengang. Dort kannst du den Balg prüfen.
+    - wenn: einlass und nicht flut und pumpe und nicht flutvor
+      text: Vom Zeltplatz durch den Mauthof zur Flutkammer. Dort kannst du die Gestalt beobachten.
+    - wenn: einlass und nicht tor und flut
+      text: Vom Zeltplatz durch den Mauthof zum Torhaus. Dort kannst du die letzte Tür suchen.
+    - wenn: stube und rad und furt und nicht einlass
+      text: Am Zeltplatz kannst du Linde die Spuren zeigen.
+    - wenn: tor und nicht zeichen
+      text: Im Torhaus fehlt noch das Zeichen aus der Kiesfurt.
+    - wenn: zeichen
+      text: Hinter dem Torhaus in der Eingangshalle kannst du über den Hof entscheiden.
+    - wenn: waagevor und nicht waage
+      text: Geh zum Wiegeplatz und wähle Gefahr abwenden.
+    - wenn: saegevor und nicht saege
+      text: Geh zum Sägehof und wähle Gefahr abwenden.
+    - wenn: dachvor und nicht dach
+      text: Geh zum Uferdach und wähle Gefahr abwenden.
+    - wenn: treppevor und nicht treppe
+      text: Geh zum Treppenhaus und wähle Gefahr abwenden.
+    - wenn: herdvor und nicht herd
+      text: Geh zur Hofküche und wähle Gefahr abwenden.
+    - wenn: flutvor und nicht flut
+      text: Geh zur Flutkammer und wähle Gefahr abwenden.
+    tipp:
+    - wenn: nicht bereit
+      text: Geh vom Weidenweg oder Moorsteg zur Heckenhöhe. Am Zeltplatz sprich mit Linde.
+    - wenn: bereit und nicht stube und nicht huette
+      text: Vom Zeltplatz zur Zollhütte. Dort kannst du den Stiefel prüfen.
+    - wenn: bereit und nicht stube und nicht waage und huette und nicht waagevor
+      text: Vom Zeltplatz zur Zollhütte. Folge dem Weg zum Wiegeplatz. Dort kannst du Veit nach der Kasse fragen.
+    - wenn: bereit und nicht stube und nicht stube und waage
+      text: Vom Zeltplatz zur Zollhütte. Folge dem Weg zur Schreibstube. Dort kannst du das Buch aufschlagen.
+    - wenn: bereit und nicht rad und nicht pfahl
+      text: Vom Zeltplatz zum Drehpfahl. Dort kannst du Rike ansprechen.
+    - wenn: bereit und nicht rad und nicht saege und pfahl und nicht saegevor
+      text: Vom Zeltplatz zum Drehpfahl. Folge dem Weg zum Sägehof. Dort kannst du in die Grube lauschen.
+    - wenn: bereit und nicht rad und nicht rad und saege
+      text: Vom Zeltplatz zum Drehpfahl. Folge dem Weg zur Radkammer. Dort kannst du das Rad einpassen.
+    - wenn: bereit und nicht furt und nicht bach
+      text: Vom Zeltplatz zum Bachbett. Dort kannst du den Mann begrüßen.
+    - wenn: bereit und nicht furt und nicht dach und bach und nicht dachvor
+      text: Vom Zeltplatz zum Bachbett. Folge dem Weg zum Uferdach. Dort kannst du die Knoten zählen.
+    - wenn: bereit und nicht furt und nicht furt und dach
+      text: Vom Zeltplatz zum Bachbett. Folge dem Weg zur Kiesfurt. Dort kannst du nach dem Verlust suchen.
+    - wenn: einlass und nicht hof
+      text: Geh vom Zeltplatz zum Mauthof und sprich mit Veit.
+    - wenn: einlass und nicht treppe und hof und nicht treppevor
+      text: Vom Zeltplatz durch den Mauthof zum Treppenhaus. Dort kannst du die Frau ansprechen.
+    - wenn: einlass und nicht halle und treppe
+      text: Vom Zeltplatz durch den Mauthof zur Kleiderhalle. Dort kannst du die Mäntel abtasten.
+    - wenn: einlass und nicht warm und halle
+      text: Vom Zeltplatz durch den Mauthof zum Trockenraum. Dort kannst du den Schrank bewegen.
+    - wenn: einlass und nicht herd und warm und nicht herdvor
+      text: Vom Zeltplatz durch den Mauthof zur Hofküche. Dort kannst du mit Malve essen.
+    - wenn: einlass und nicht bett und herd
+      text: Vom Zeltplatz durch den Mauthof zum Schlafsaal. Dort kannst du die Decke untersuchen.
+    - wenn: einlass und nicht pumpe und bett
+      text: Vom Zeltplatz durch den Mauthof zum Pumpengang. Dort kannst du den Balg prüfen.
+    - wenn: einlass und nicht flut und pumpe und nicht flutvor
+      text: Vom Zeltplatz durch den Mauthof zur Flutkammer. Dort kannst du die Gestalt beobachten.
+    - wenn: einlass und nicht tor und flut
+      text: Vom Zeltplatz durch den Mauthof zum Torhaus. Dort kannst du die letzte Tür suchen.
+    - wenn: stube und rad und furt und nicht einlass
+      text: Am Zeltplatz kannst du Linde die Spuren zeigen.
+    - wenn: tor und nicht zeichen
+      text: Im Torhaus fehlt noch das Zeichen aus der Kiesfurt.
+    - wenn: zeichen
+      text: Hinter dem Torhaus in der Eingangshalle kannst du über den Hof entscheiden.
+    - wenn: waagevor und nicht waage
+      text: Geh zum Wiegeplatz und wähle Gefahr abwenden.
+    - wenn: saegevor und nicht saege
+      text: Geh zum Sägehof und wähle Gefahr abwenden.
+    - wenn: dachvor und nicht dach
+      text: Geh zum Uferdach und wähle Gefahr abwenden.
+    - wenn: treppevor und nicht treppe
+      text: Geh zum Treppenhaus und wähle Gefahr abwenden.
+    - wenn: herdvor und nicht herd
+      text: Geh zur Hofküche und wähle Gefahr abwenden.
+    - wenn: flutvor und nicht flut
+      text: Geh zur Flutkammer und wähle Gefahr abwenden.
+orte:
+  zelt:
+    name: Zeltplatz
+    hin: zum Zeltplatz
+    typ: ort
+    text: Die Rillen laufen unter eine rote Zeltbahn. Vor dem Eingang hängt ein Topf in einem alten Wagenrad. Bei jedem Windstoß schwenkt er über dem Feuer hin und her. Linde schneidet eine Zwiebel hinein.
+    kurz:
+    - wenn: laeuft(modul-eins)
+      text: Am Zeltplatz schwingt der Topf über dem Feuer.
+    - wenn: nicht laeuft(modul-eins)
+      text: Am Zeltplatz hängt der kalte Topf im Rad.
+    wege:
+    - nach: heckenhoehe
+    - nach: huette
+      sichtbar: bereit
+    - nach: pfahl
+      sichtbar: bereit
+    - nach: bach
+      sichtbar: bereit
+    - nach: hof
+      sichtbar: einlass
+    optionen:
+    - text: Linde ansprechen
+      nach: linde
+      wenn: laeuft(modul-eins) und nicht bereit
+    - text: Linde die Spuren zeigen
+      nach: einlass
+      wenn: laeuft(modul-eins) und stube und rad und furt und nicht einlass
+    lager: true
+    zusatz:
+    - wenn: frei
+      text: Lindes Brettchen hängen als Wegweiser über der Feuerstelle.
+    - wenn: hut
+      text: Lindes Brettchen hängen als Wegweiser über der Feuerstelle.
+  huette:
+    name: Zollhütte
+    hin: zur Zollhütte
+    typ: ort
+    text: Ein Fenster ohne Glas blickt auf die Straße. Unter dem Sims zieht sich eine helle Furche quer durch den Lehm. Am Ende steht ein Stiefel. Aus dem Schaft ragt ein Löffel.
+    kurz:
+    - wenn: nicht huette
+      text: Zollhütte. Ein Fenster ohne Glas blickt auf die Straße.
+    - wenn: huette
+      text: Ein Löffel wippt im Fenster der Zollhütte.
+    wege:
+    - nach: zelt
+    - nach: waage
+      sichtbar: huette
+    optionen:
+    - text: den Stiefel prüfen
+      nach: huette
+      wenn: laeuft(modul-eins) und nicht huette
+    lager: true
+  waage:
+    name: Wiegeplatz
+    hin: zum Wiegeplatz
+    typ: ort
+    text: Zwei Lastschalen hängen an einem Balken. In einer sitzt eine Puppe aus Stroh. Die andere ist mit frisch gestochener Erde gefüllt. Veit hält den Schlüssel gegen die Sonne.
+    kurz:
+    - wenn: nicht waage
+      text: Wiegeplatz. Zwei Lastschalen hängen an einem Balken.
+    - wenn: waage
+      text: Am Wiegeplatz hängt die Waage im Gleichgewicht.
+    wege:
+    - nach: huette
+    - nach: stube
+      sichtbar: waage
+    optionen:
+    - text: Veit nach der Kasse fragen
+      nach: waage
+      wenn: laeuft(modul-eins) und nicht waage und nicht waagevor
+    - text: Gefahr abwenden
+      nach: waagekampf
+      wenn: laeuft(modul-eins) und waagevor und nicht waage
+    zusatz:
+    - wenn: klasse(eisenwacht) und nicht waage
+      text: Dein geübter Blick für Gelenke findet eine starre Stelle unter dem Balken.
+    gefahr: 1
+    warnung: Aus der losen Erde fährt eine gestreifte Schnauze. Hinter dem Dachs winseln Junge. Sein Weg zum Bau führt mitten über den Platz.
+  stube:
+    name: Schreibstube
+    hin: zur Schreibstube
+    typ: ort
+    text: Ein Dutzend Gänsekiele steckt mit den Spitzen nach oben in einem Brotlaib aus Ton. Vom Pult tropft schwarze Tinte auf ein Fell. Im Boden knarrt eine Klappe.
+    kurz:
+    - wenn: nicht stube
+      text: Schreibstube. Ein Dutzend Gänsekiele steckt mit den Spitzen nach oben in einem Brotlaib aus Ton.
+    - wenn: stube
+      text: Die Schreibstube riecht nach Tinte.
+    wege:
+    - nach: waage
+    - nach: zelt
+      sichtbar: stube
+    - nach: pfahl
+      sichtbar: stube und nicht pfahl
+    optionen:
+    - text: das Buch aufschlagen
+      nach: stube
+      wenn: laeuft(modul-eins) und nicht stube
+  pfahl:
+    name: Drehpfahl
+    hin: zum Drehpfahl
+    typ: ort
+    text: Über dem Farn kreist ein hölzerner Fisch. Mit jeder Runde schlägt seine Schwanzflosse an einen Pfahl. Rike sitzt auf einer Leiter und hält sich ein Ohr zu.
+    kurz:
+    - wenn: nicht pfahl
+      text: Drehpfahl. Über dem Farn kreist ein hölzerner Fisch.
+    - wenn: pfahl
+      text: Der Fisch am Drehpfahl steht im Wind.
+    wege:
+    - nach: zelt
+    - nach: saege
+      sichtbar: pfahl
+    optionen:
+    - text: Rike ansprechen
+      nach: pfahl
+      wenn: laeuft(modul-eins) und nicht pfahl
+    lager: true
+  saege:
+    name: Sägehof
+    hin: zum Sägehof
+    typ: ort
+    text: Über einer Grube liegt ein Stamm. An der Schnittkante wächst ein Bart aus nassen Spänen. Von unten pocht es dreimal. Rike antwortet mit zwei Schlägen auf das Holz.
+    kurz:
+    - wenn: nicht saege
+      text: Sägehof. Über einer Grube liegt ein Stamm.
+    - wenn: saege
+      text: Am Sägehof rascheln die Späne.
+    wege:
+    - nach: pfahl
+    - nach: rad
+      sichtbar: saege
+    optionen:
+    - text: in die Grube lauschen
+      nach: saege
+      wenn: laeuft(modul-eins) und nicht saege und nicht saegevor
+    - text: Gefahr abwenden
+      nach: saegekampf
+      wenn: laeuft(modul-eins) und saegevor und nicht saege
+    zusatz:
+    - wenn: klasse(pfadschuetze) und nicht saege
+      text: Wie bei einer gespannten Sehne überträgt das Holz jede Bewegung.
+    gefahr: 1
+    warnung: Ein Käfer von der Länge eines Unterarms nagt am unteren Holm. Seine Zangen schneiden einen sauberen Halbmond aus dem Holz. Er riecht nach frischem Harz.
+  rad:
+    name: Radkammer
+    hin: zur Radkammer
+    typ: ort
+    text: Die Tür hängt so tief, dass sie einen Halbkreis in den Staub malt. An der Decke laufen drei Rinnen zusammen. Unter jeder steht ein anderer Krug.
+    kurz:
+    - wenn: nicht rad
+      text: Radkammer. Die Tür hängt so tief, dass sie einen Halbkreis in den Staub malt.
+    - wenn: rad
+      text: Die Krüge in der Radkammer fangen Tropfen auf.
+    wege:
+    - nach: saege
+    - nach: zelt
+      sichtbar: rad
+    - nach: bach
+      sichtbar: rad und nicht bach
+    optionen:
+    - text: das Rad einpassen
+      nach: rad
+      wenn: laeuft(modul-eins) und nicht rad
+    - text: eine Drahtschlinge vorbereiten
+      nach: draht
+      wenn: laeuft(modul-eins) und rad und nicht draht und nicht flut
+  bach:
+    name: Bachbett
+    hin: zum Bachbett
+    typ: ort
+    text: Kiesel klappern unter einer Decke aus Weidenlaub. Ein alter Mann zieht an einem Strick. Das Laub gleitet ein Stück bachaufwärts. Darunter kommen zwei blanke Kufen zum Vorschein.
+    kurz:
+    - wenn: nicht bach
+      text: Bachbett. Kiesel klappern unter einer Decke aus Weidenlaub.
+    - wenn: bach
+      text: Im Bachbett sind zwei Rillen geblieben.
+    wege:
+    - nach: zelt
+    - nach: dach
+      sichtbar: bach
+    optionen:
+    - text: den Mann begrüßen
+      nach: bach
+      wenn: laeuft(modul-eins) und nicht bach
+    lager: true
+  dach:
+    name: Uferdach
+    hin: zum Uferdach
+    typ: ort
+    text: Ein Seil spannt sich über eine Feuerstelle. Zwischen den Knoten hängen trockene Socken in allen Größen. Fink nimmt ein winziges Paar ab und legt es ans Feuer.
+    kurz:
+    - wenn: nicht dach
+      text: Uferdach. Ein Seil spannt sich über eine Feuerstelle.
+    - wenn: dach
+      text: Am Uferdach trocknen die Socken.
+    wege:
+    - nach: bach
+    - nach: furt
+      sichtbar: dach
+    optionen:
+    - text: die Knoten zählen
+      nach: dach
+      wenn: laeuft(modul-eins) und nicht dach und nicht dachvor
+    - text: Gefahr abwenden
+      nach: dachkampf
+      wenn: laeuft(modul-eins) und dachvor und nicht dach
+    zusatz:
+    - wenn: klasse(zeichenkundiger) und nicht dach
+      text: Die doppelten Schlingen sitzen so regelmäßig wie Trennzeichen.
+    gefahr: 1
+    warnung: Ein Fauchen kommt von der Feuerstelle. Eine Gans steht auf Finks Socken. Sie macht sich breit. Hinter ihr liegt ein Ei im warmen Sand.
+  furt:
+    name: Kiesfurt
+    hin: zur Kiesfurt
+    typ: ort
+    text: Zwei Reihen Pfosten stehen einander gegenüber. Zwischen ihnen spannt sich eine Schnur mit kleinen Tonfischen. Ein grauer Vogel landet darauf. Die Schnur hält.
+    kurz:
+    - wenn: nicht furt
+      text: Kiesfurt. Zwei Reihen Pfosten stehen einander gegenüber.
+    - wenn: furt
+      text: Die Tonfische an der Kiesfurt klappern.
+    wege:
+    - nach: dach
+    - nach: zelt
+      sichtbar: furt
+    - nach: huette
+      sichtbar: furt und nicht huette
+    optionen:
+    - text: nach dem Verlust suchen
+      nach: furt
+      wenn: laeuft(modul-eins) und nicht furt
+  hof:
+    name: Mauthof
+    hin: zum Mauthof
+    typ: ort
+    text: Eine Leiter liegt quer über einem Loch. Ein Holm ist rund, der andere eckig. Von unten weht der Geruch nach ausgeblasenen Kerzen herauf. Veit sitzt auf der untersten Sprosse.
+    kurz:
+    - wenn: nicht hof
+      text: Mauthof. Eine Leiter liegt quer über einem Loch.
+    - wenn: hof
+      text: Am Mauthof steht die Tür offen.
+    wege:
+    - nach: zelt
+    - nach: treppe
+      sichtbar: hof
+    optionen:
+    - text: Veit zur Leiter befragen
+      nach: hof
+      wenn: laeuft(modul-eins) und nicht hof
+    lager: true
+    zusatz:
+    - wenn: frei
+      text: Im Hof liegt Holz für den nächsten Gast bereit.
+    - wenn: hut
+      text: Ein Band führt vom Hof zur Nachtglocke.
+  treppe:
+    name: Treppenhaus
+    hin: zum Treppenhaus
+    typ: ort
+    text: Auf der siebten Stufe sitzt eine Frau unter einem Mantel aus zusammengenähten Säcken. An jedem Ärmel hängen drei Schellen. Keine davon gibt einen Laut von sich.
+    kurz:
+    - wenn: nicht treppe
+      text: Treppenhaus. Auf der siebten Stufe sitzt eine Frau unter einem Mantel aus zusammengenähten Säcken.
+    - wenn: treppe
+      text: Im Treppenhaus riecht es nach Wachs.
+    wege:
+    - nach: hof
+    - nach: halle
+      sichtbar: treppe
+    optionen:
+    - text: die Frau ansprechen
+      nach: treppe
+      wenn: laeuft(modul-eins) und nicht treppe und nicht treppevor
+    - text: Gefahr abwenden
+      nach: treppekampf
+      wenn: laeuft(modul-eins) und treppevor und nicht treppe
+    zusatz:
+    - wenn: klasse(eisenwacht) und nicht treppe
+      text: Die Tasche hat an der Unterseite eine Verstärkung wie ein Armschutz.
+    gefahr: 1
+    warnung: Eine große Ratte hängt an Malves Tasche. Ihre Krallen ziehen Fäden aus der Naht. Durch ein Loch fällt Hafer. Die Ratte lässt sich an einem Faden hinab.
+  halle:
+    name: Kleiderhalle
+    hin: zur Kleiderhalle
+    typ: ort
+    text: An der Decke hängen Mäntel in zwei Reihen. Aus jedem Saum ragt ein Bündel Stroh. In der Mitte steht eine Schüssel mit frischer Asche. Malve zieht die Kapuze hoch.
+    kurz:
+    - wenn: nicht halle
+      text: Kleiderhalle. An der Decke hängen Mäntel in zwei Reihen.
+    - wenn: halle
+      text: In der Kleiderhalle schaukeln die leeren Haken.
+    wege:
+    - nach: treppe
+    - nach: warm
+      sichtbar: halle
+    optionen:
+    - text: die Mäntel abtasten
+      nach: halle
+      wenn: laeuft(modul-eins) und nicht halle
+  warm:
+    name: Trockenraum
+    hin: zum Trockenraum
+    typ: ort
+    text: Eine Welle aus warmer Luft rollt über den Boden. Über einem gemauerten Schacht steht ein Schrank auf Rädern. Von einem der Räder hängt ein Stück roter Faden.
+    kurz:
+    - wenn: nicht warm
+      text: Trockenraum. Eine Welle aus warmer Luft rollt über den Boden.
+    - wenn: warm
+      text: Wärme zieht durch den Trockenraum.
+    wege:
+    - nach: halle
+    - nach: herd
+      sichtbar: warm
+    optionen:
+    - text: den Schrank bewegen
+      nach: warm
+      wenn: laeuft(modul-eins) und nicht warm
+    lager: true
+  herd:
+    name: Hofküche
+    hin: zur Hofküche
+    typ: ort
+    text: Der Duft von Kümmel steigt aus einer Pfanne. Malve holt sie mit einem Haken vom Herd. Im Fett liegen drei helle Scheiben. Sie bietet dir die kleinste an.
+    kurz:
+    - wenn: nicht herd
+      text: Hofküche. Der Duft von Kümmel steigt aus einer Pfanne.
+    - wenn: herd
+      text: Die Hofküche duftet nach Kümmel.
+    wege:
+    - nach: warm
+    - nach: bett
+      sichtbar: herd
+    optionen:
+    - text: mit Malve essen
+      nach: herd
+      wenn: laeuft(modul-eins) und nicht herd und nicht herdvor
+    - text: Gefahr abwenden
+      nach: herdkampf
+      wenn: laeuft(modul-eins) und herdvor und nicht herd
+    zusatz:
+    - wenn: klasse(pfadschuetze) und nicht herd
+      text: An der Spitze des Hakens sitzt eine Feder wie an einem Pfeil.
+    gefahr: 1
+    warnung: Ein schwarzes Tier kriecht aus dem Herdzug. Es schnappt nach dem letzten Brot. Zwei Augen blinken im Qualm. Das Fenster hinter ihm ist geschlossen.
+  bett:
+    name: Schlafsaal
+    hin: zum Schlafsaal
+    typ: ort
+    text: Unter zwölf schmalen Betten stehen elf Paar Schuhe. Die Sohlen zeigen alle zur Tür. Im letzten Bett liegt eine zusammengerollte Decke. Sie hebt und senkt sich gleichmäßig.
+    kurz:
+    - wenn: nicht bett
+      text: Schlafsaal. Unter zwölf schmalen Betten stehen elf Paar Schuhe.
+    - wenn: bett
+      text: Im Schlafsaal pfeift die Leitung.
+    wege:
+    - nach: herd
+    - nach: pumpe
+      sichtbar: bett
+    optionen:
+    - text: die Decke untersuchen
+      nach: bett
+      wenn: laeuft(modul-eins) und nicht bett
+    lager: true
+  pumpe:
+    name: Pumpengang
+    hin: zum Pumpengang
+    typ: ort
+    text: Wasser schlägt gegen die Waden. Ein lederner Balg hängt schlaff an der Wand. Zwei Rohre laufen daraus hervor. Eines endet in der Flut, das andere über einer Rinne.
+    kurz:
+    - wenn: nicht pumpe
+      text: Pumpengang. Wasser schlägt gegen die Waden.
+    - wenn: pumpe
+      text: Wasser rinnt durch den Pumpengang ab.
+    wege:
+    - nach: bett
+    - nach: flut
+      sichtbar: pumpe
+    optionen:
+    - text: den Balg prüfen
+      nach: pumpe
+      wenn: laeuft(modul-eins) und nicht pumpe
+    lager: true
+  flut:
+    name: Flutkammer
+    hin: zur Flutkammer
+    typ: ort
+    text: Ein breiter Riss läuft durch die Decke. In seinem Schatten steht eine Gestalt aus Stangen und geflochtenem Rohr. Wo ihr Kopf sein müsste, dreht sich ein Schaufelrad.
+    kurz:
+    - wenn: nicht flut
+      text: Flutkammer. Ein breiter Riss läuft durch die Decke.
+    - wenn: flut
+      text: Im Schatten der Flutkammer liegt der Steg.
+    wege:
+    - nach: pumpe
+    - nach: tor
+      sichtbar: flut
+    optionen:
+    - text: die Gestalt beobachten
+      nach: flut
+      wenn: laeuft(modul-eins) und nicht flut und nicht flutvor
+    - text: Gefahr abwenden
+      nach: flutkampf
+      wenn: laeuft(modul-eins) und flutvor und nicht flut
+    zusatz:
+    - wenn: klasse(zeichenkundiger) und nicht flut
+      text: Das Rad zeichnet mit jedem Schlag denselben Bogen.
+    gefahr: 1
+    warnung: Ein Schlagwerk schwingt über dem Steg. Eine Schlinge aus der Radkammer würde es anhalten.
+  tor:
+    name: Torhaus
+    hin: zum Torhaus
+    typ: ort
+    text: Die Wand besteht aus kleinen Türen. An jeder hängt ein linker Handschuh. Vor einer steht ein Schemel. Auf dem Sitz ist der Abdruck einer nassen Hand zu sehen.
+    kurz:
+    - wenn: nicht tor
+      text: Torhaus. Die Wand besteht aus kleinen Türen.
+    - wenn: tor
+      text: Die Handschuhe hängen im Torhaus.
+    wege:
+    - nach: flut
+    - nach: eingang
+      sichtbar: zeichen
+    optionen:
+    - text: die letzte Tür suchen
+      nach: tor
+      wenn: laeuft(modul-eins) und nicht tor
+    - text: das Zeichen benennen
+      nach: zeichen
+      wenn: laeuft(modul-eins) und tor und nicht zeichen
+  eingang:
+    name: Eingangshalle
+    hin: zur Eingangshalle
+    typ: ort
+    text: Die Schüssel steht still. Neben der Tür hängt eine Tafel mit einem Strich für jede Nacht. Der letzte Strich ist noch weiß. Malve zieht ihren Mantel enger.
+    kurz: Die Tafel hängt an der Wand der Eingangshalle.
+    wege:
+    - nach: tor
+    optionen:
+    - text: über den Hof entscheiden
+      nach: rat
+      wenn: laeuft(modul-eins) und zeichen
+    zusatz:
+    - wenn: frei
+      text: Ein Tisch aus einer alten Tür steht bereit. Jeder kann hier schlafen.
+    - wenn: hut
+      text: Die Schellen rufen Rike. Sie öffnet das Gästezimmer.
+szenen:
+  krume:
+    text:
+    - Ein Fuhrmann lässt drei Brotkrumen in den Krug fallen. Für jeden Weg zum alten Mauthof einen, sagt er. Dann trinkt er aus. Keiner führt hin. Eine Frau namens Linde bezahlt für einen vierten Weg.
+    - Linde sucht Hilfe. Sie zeltet an der Heckenhöhe zwischen Weidenweg und Moorsteg.
+    optionen:
+    - text: Linde helfen
+      nach: ja
+      worte:
+      - ja
+      - helfen
+      - annehmen
+    - text: ablehnen
+      antwort: Die Spur kann warten.
+      worte:
+      - später
+      - nein
+  schlitten:
+    text:
+    - Ein Mädchen zieht einen leeren Schlitten durch das Gras. Auf dem Sitz steht in Kreide ein einziges Wort. Gefunden. Das Mädchen erklärt, Linde habe den Schlitten für den Finder eines Weges bereitgestellt. Sie selbst hoffe auf einen Hund als Lohn.
+    - Linde sucht Hilfe. Sie zeltet an der Heckenhöhe zwischen Weidenweg und Moorsteg.
+    optionen:
+    - text: Linde helfen
+      nach: ja
+      worte:
+      - ja
+      - helfen
+      - annehmen
+    - text: ablehnen
+      antwort: Die Spur kann warten.
+      worte:
+      - später
+      - nein
+  strumpf:
+    text:
+    - Ein Mann wringt seine Strümpfe aus. Er lacht kurz. Wer den alten Tafeln zum Mauthof folgt, steht irgendwann bis zum Bauch im Moor. Linde will wissen, wer die Dinger versetzt hat. Er selbst will vor allem trockene Füße.
+    - Linde sucht Hilfe. Sie zeltet an der Heckenhöhe zwischen Weidenweg und Moorsteg.
+    optionen:
+    - text: Linde helfen
+      nach: ja
+      worte:
+      - ja
+      - helfen
+      - annehmen
+    - text: ablehnen
+      antwort: Die Spur kann warten.
+      worte:
+      - später
+      - nein
+  ja:
+    text: Der Weg zum Zeltplatz zweigt an der Heckenhöhe hinter der Hecke ab. Du erkennst ihn an den beiden Rillen im Gras.
+    tut:
+    - beginne: modul-eins
+    - auftrag: tafeln
+    - chronik: Du hast zugesagt, Linde bei der Suche nach dem Mauthof zu helfen.
+  linde:
+    text:
+    - Linde hebt den Deckel. Halt mal. Ein warmer Tropfen läuft vom Rand über dein Handgelenk. Mit der freien Hand angelt sie drei schmale Brettchen unter ihrem Sitz hervor.
+    - Mein Onkel hat die Wegtafeln im Kleinen nachgeschnitzt. Als er die Finger nicht mehr schließen konnte, musste ich ihm das Messer zwischen die Knöchel binden. Nur den Weg nach Hause hat er mir nie gezeigt.
+    - Sie legt die Stücke aneinander. Auf allen steht Mauthof. Einmal mit einem Becher, einmal mit einem Rad und einmal mit einem Bett. Die Pfeile weisen in drei verschiedene Richtungen.
+    optionen:
+    - text: nach dem Onkel fragen
+      nach: onkel
+    - text: die Rückseiten prüfen
+      nach: ruecken
+  onkel:
+    text: Linde rührt am Boden des Topfes. Er hat im Hof gearbeitet. Mein Vater nannte ihn den reichsten Mann am Weg. Als er starb, fanden wir in seiner Lade sechs fremde Handschuhe. Alles linke. Von Geld keine Spur.
+    optionen:
+    - text: nach den Handschuhen fragen
+      nach: plan
+      antwort: Linde lacht. Den rechten zieht man aus, um etwas zu unterschreiben. Den linken lässt man beim Feuer liegen. So hat er es erklärt.
+  ruecken:
+    text: Die Rückseiten sind fettig. Auf jeder klebt ein graues Haar. Linde streicht eines glatt. Mein Onkel hat die Täfelchen im Hut getragen. Es gab Tage, da wusste er nicht mehr, wo er war. Dann half ihm eins von den Bildern.
+    optionen:
+    - text: die Brettchen zurückgeben
+      nach: plan
+  plan:
+    text:
+    - Linde zieht einen Kaufbrief aus dem Ärmel. Mein Vetter Veit hat den ganzen Hausrat ersteigert. Jetzt gräbt er nach einer Kasse unter dem Hof. Wenn er den Hang an der falschen Stelle anschneidet, begräbt er alles, was noch steht.
+    - Geh vom Zeltplatz zu den drei Spuren. An der Zollhütte wurde der Becher geschnitzt. Am Drehpfahl arbeitet Rike am Rad. Am Bachbett wohnt noch jemand unter dem alten Dach. Bring mir von jedem Weg eine Geschichte mit.
+    - Sie nimmt den Deckel zurück. Und lass dir von keinem einreden, mein Onkel habe kochen können.
+    tut:
+    - setze:
+        bereit: true
+  huette:
+    text: Der Stiefel ist festgenagelt. Im Löffel liegt ein Kupferstück. An der Wand steht in kindlicher Schrift ein Spruch. Wenn ich voll bin, darfst du gehen. Wenn ich leer bin, musst du bleiben. Unter dem Spruch hängt ein zerrissener Sack.
+    optionen:
+    - text: die Münze herausheben
+      nach: huettegut
+    - text: den Löffel beschweren
+      nach: huetteirr
+  huetteirr:
+    text: Das Kupfer fällt durch einen Schlitz in den Absatz. Aus der Wand schießt ein Brett in Kniehöhe. Der Durchgang ist zu.
+    optionen:
+    - text: die Münze herausheben
+      nach: huettegut
+  huettegut:
+    text:
+    - Der Löffel schnellt hoch. Aus dem Fensterrahmen rollt ein zweites Geldstück. Ein Marder hat die Fuge als Vorratskammer benutzt.
+    - Veit ruft seinen Namen herauf. Er trägt einen einzigen Handschuh. Mit der nackten Hand klammert er sich an eine Wurzel.
+    optionen:
+    - text: Veit am Gürtel hochziehen
+      probe:
+        wert: geschick
+        schwer: 10
+        hilft: spurenblick
+        gelungen: huetteaus
+        misslungen: huettelang
+    - text: einen Ast holen
+      nach: huettelang
+  huetteaus:
+    text: Oben zeigt Veit dir einen Schlüssel. Zeig mir die Kasse, und du bekommst die Hälfte. Er deutet zum Wiegeplatz.
+    tut:
+    - setze:
+        huette: true
+    - ep: 1
+  huettelang:
+    text: Der Gürtel gibt nach. Ein Dutzend Knöpfe prasselt in den Graben. Veit hält mit beiden Händen die Hose fest.
+    optionen:
+    - text: einen Ast als Stufe reichen
+      nach: huetteaus
+  waage:
+    text: Veit zeigt auf die Puppe. Mit der hat mein Onkel mir das Wiegen beigebracht. Ich musste genau so viel Sand auf die andere Seite schippen, bis sie sich verbeugt hat. Für jede Verbeugung gab es einen Pfennig. Er tritt gegen die Schale. Nichts rührt sich.
+    optionen:
+    - text: die Erde abtragen
+      nach: waageirr
+    - text: unter dem Balken nachsehen
+      nach: waagegut
+  waageirr:
+    text: Die Puppe sinkt noch tiefer. Im Stroh scheppert etwas. Veit schiebt mit dem Fuß die Erde wieder hinein.
+    optionen:
+    - text: unter dem Balken nachsehen
+      nach: waagegut
+  waagegut:
+    text:
+    - Ein eisernes Knie hält die Waage fest. Im Gelenk steckt ein winziger Milchzahn. Veit berührt mit der Zunge die Lücke in seinem Gebiss.
+    - Veit dreht den Schlüssel im Knie. Die Puppe verbeugt sich. Aus ihrem Mund fällt eine kleine Rolle. Veit lässt sie liegen. Er bückt sich nur nach dem Zahn. Den hat er also aufgehoben, sagt er.
+    optionen:
+    - text: näher treten
+      nach: waagekampf
+      tut:
+      - setze:
+          waagevor: true
+  waageaus:
+    text: Auf der Rolle stehen Gewichte. Neben jeder Zahl ist ein Körper gezeichnet. Mal einer mit ausgestrecktem Bein, mal zwei aneinander geschmiegt. Die schwerste Last war ein Mann mit einem Kind. Eine Spur aus Stroh führt zur Schreibstube.
+    tut:
+    - setze:
+        waage: true
+    - ep: 3
+  waagekampf:
+    text: Aus der losen Erde fährt eine gestreifte Schnauze. Hinter dem Dachs winseln Junge. Sein Weg zum Bau führt mitten über den Platz.
+    optionen:
+    - text: angreifen
+      tut:
+      - kampf:
+          gegner: waagetier
+          sieg: waageaus
+    - text: die Schale als Sichtschutz senken
+      nach: waageaus
+      antwort: Im Schatten der Schale zieht die Familie vorbei. Das letzte Junge hat den Milchzahn im Maul. Veit tauscht ihn gegen einen Käfer.
+  stube:
+    text: Drei Spalten. Ankunft, Gewicht und Abgang. Von Geld steht da nichts. Ein schwarzer Fleck verschluckt die letzte Zeile. Veit sagt, er habe das Tintenfass schon so vorgefunden. Sein linker Ärmel glänzt feucht.
+    optionen:
+    - text: Veit zur Rede stellen
+      nach: stubeirr
+    - text: das Löschblatt spiegeln
+      nach: stubegut
+  stubeirr:
+    text: Veit reibt den Ärmel am Bauch. Jetzt glänzt auch die Weste. Er reicht dir wortlos ein Löschblatt.
+    optionen:
+    - text: das Löschblatt spiegeln
+      nach: stubegut
+  stubegut:
+    text:
+    - In der Fensterscheibe aus poliertem Horn wird der Abdruck lesbar. Veit rückt näher. Zum ersten Mal hält er still.
+    - Eintrag vom Tag des Hochwassers. Sieben gebracht, sechs geholt. Ein Platz noch warm. Dann ein Nachtrag von anderer Hand. Bin umgekehrt. Jetzt sind wir acht. Veit zählt an den Fingern nach.
+    optionen:
+    - text: der Spur folgen
+      nach: stubeaus
+  stubeaus:
+    text: Veit zeigt auf den achten Strich. Der Fahrer. Sie haben ihn mitgezählt. Unter der Klappe liegen zusammengefaltete Tragegurte. Die Waage diente dazu, die Last auf die Träger zu verteilen. Veit lässt den Schlüssel im Schloss. Der kurze Weg führt zurück zum Zeltplatz.
+    tut:
+    - setze:
+        stube: true
+    - ep: 1
+    - chronik: Du hast an der Zollhütte die Liste der Geretteten gelesen.
+  pfahl:
+    text: Rike ruft, der Fisch müsse stillstehen, sonst könne sie nicht absteigen. Der Wind drückt gegen die breite Seite. Ein Seil läuft vom Kopf durch eine Öse. Ein anderes baumelt am Schwanz. Beide reichen bis an den Boden.
+    optionen:
+    - text: den Kopf in den Wind ziehen
+      nach: pfahlgut
+    - text: den Schwanz festhalten
+      nach: pfahlirr
+  pfahlirr:
+    text: Der Fisch reißt das Seil straff. Die Leiter hüpft einen Fingerbreit. Rike flucht so leise, dass nur das letzte Wort zu hören ist. Hering.
+    optionen:
+    - text: den Kopf in den Wind ziehen
+      nach: pfahlgut
+  pfahlgut:
+    text:
+    - Der Fisch schneidet durch den Wind. Rike rutscht die Holme hinab und landet mit beiden Füßen in einem Eimer.
+    - Rike zieht die Schuhe aus dem Eimer. Mit einer Handvoll Nägel hätte ich den auch festsetzen können. Aber dann hätte ich nie erfahren, was er sucht. Sie weist auf den Schatten des Fisches.
+    optionen:
+    - text: die Platte ausrichten
+      probe:
+        wert: geist
+        schwer: 10
+        hilft: wettersinn
+        gelungen: pfahlaus
+        misslungen: pfahllang
+    - text: im Farn nach Halt suchen
+      nach: pfahllang
+  pfahlaus:
+    text: Die Schnauze zeigt gegen den Wind, der Schatten auf eine Messingplatte am Boden. Darauf ist ein Rad mit drei Speichen eingeritzt. Rike rollt ihre Leiter zum Sägehof. Eine der Speichen fehlt auch dort.
+    tut:
+    - setze:
+        pfahl: true
+    - ep: 1
+  pfahllang:
+    text: Der Farn federt zurück. Die Platte kippt aus der Fassung und rollt ins Dickicht.
+    optionen:
+    - text: das Gebüsch durchkämmen
+      nach: pfahlaus
+  saege:
+    text: Rike erklärt, früher habe hier einer oben gesägt und einer unten. Zwei Schläge bedeuteten Ruhe. Drei bedeuteten ziehen. Seit dem Morgen antwortet ihr jemand. Sie klopft einmal. Nach einer Weile kommt ein einzelner Schlag zurück.
+    optionen:
+    - text: die Säge anheben
+      nach: saegegut
+    - text: in die Grube rufen
+      nach: saegeirr
+  saegeirr:
+    text: Der Ruf verschwindet im weichen Holzstaub. Etwas streift deine Wange. Eine lange Locke aus Buchenholz fällt zu Boden.
+    optionen:
+    - text: die Säge anheben
+      nach: saegegut
+  saegegut:
+    text:
+    - Am unteren Griff hängt ein Rad. Jedes Mal, wenn der Stamm schwingt, schlägt es von unten gegen die Bohlen. Eine Speiche ist aus frischer Weide.
+    - Rike drückt den Daumen in die Rinde. Das ist meine Arbeit. Ich habe sie vor drei Tagen am Drehpfahl eingesetzt. Jemand zerlegt die Wegweiser schneller, als ich sie richten kann.
+    optionen:
+    - text: näher treten
+      nach: saegekampf
+      tut:
+      - setze:
+          saegevor: true
+  saegeaus:
+    text: Im Sägemehl liegen Abdrücke einer Leiter. Ein Holm ist rund, der andere eckig. Rike dreht ihre eigene Leiter um. Beide Enden sind rund. Sie nimmt das Rad mit in die Radkammer.
+    tut:
+    - setze:
+        saege: true
+    - ep: 3
+  saegekampf:
+    text: Ein Käfer von der Länge eines Unterarms nagt am unteren Holm. Seine Zangen schneiden einen sauberen Halbmond aus dem Holz. Er riecht nach frischem Harz.
+    optionen:
+    - text: angreifen
+      tut:
+      - kampf:
+          gegner: saegetier
+          sieg: saegeaus
+    - text: ihm ein harziges Brett anbieten
+      nach: saegeaus
+      antwort: Er packt so fest zu, dass Rike ihn mit dem Brett auf einen morschen Stumpf heben kann.
+  rad:
+    text: Rike hält das Rad unter die Rinnen. Die Speichen enden in kleinen Löffeln. Ein Krug ist rußig, einer riecht nach Essig. Im dritten schwimmt eine Mückenlarve. Rike braucht die Flüssigkeit, die auch oben in den Wolken steckt.
+    optionen:
+    - text: den sauren Krug reichen
+      nach: radirr
+    - text: den klaren Krug ausgießen
+      nach: radgut
+  radirr:
+    text: Rike zieht die Nase kraus. Damit bekomme ich den Grünspan ab. Wenn ich fertig bin, fehlt mir aber noch immer der Regen.
+    optionen:
+    - text: den klaren Krug ausgießen
+      nach: radgut
+  radgut:
+    text:
+    - Die Larve landet auf Rikes Daumen. Sie setzt sie in eine Pfütze. Die Löffel kippen der Reihe nach und das Rad dreht sich ein Stück.
+    - Hinter der Wand klappen drei Tafeln um. Auf den Rückseiten stehen andere Ziele als auf den Vorderseiten. Wenn es stark regnete, führte jeder Weg hierher auf höheres Land. Wer bei Sonne suchte, las die falschen Schilder.
+    optionen:
+    - text: der Spur folgen
+      nach: radaus
+  radaus:
+    text: Rike löst einen dünnen Federbügel aus der Nabe. Sie zeigt dir, wie du den Draht mit einer Schlaufe spannen kannst, ohne ihn zu brechen. Auf dem Bügel ist eine kleine Schale eingeritzt. Bis zum Rand gefüllt mit Wasser. Der kurze Weg führt zurück zum Zeltplatz.
+    tut:
+    - setze:
+        rad: true
+    - ep: 1
+    - chronik: Du hast mit Rike die Regenweiche der Wegtafeln gerichtet.
+    - lerne: drahtkunst
+    - gib: spange
+  bach:
+    text: Der Mann stellt sich als Jost vom Bach vor. Nennt mich lieber Fink. Sonst dreht sich bei jedem Ruf auch mein halber Bekanntenkreis um. Er zeigt auf den Schlitten. Ich muss ihn unter das Dach bekommen. Bergauf. Allein rutscht er mir immer wieder weg.
+    optionen:
+    - text: hinten mit anschieben
+      nach: bachirr
+    - text: Keile hinter die Kufen legen
+      nach: bachgut
+  bachirr:
+    text: Die Kufen schießen über einen Kiesel. Fink landet im Laub. Eine Weile sind nur seine Füße zu sehen. Dann hebt er den Kopf. Noch einmal und ich verlange Fahrgeld.
+    optionen:
+    - text: Keile hinter die Kufen legen
+      nach: bachgut
+  bachgut:
+    text:
+    - Die Kufen rücken den ersten Hang hinauf. Fink pfeift bei jedem Zug. Vor dem Dach steigt das Gelände noch einmal steil an.
+    - Als der Schlitten auf halber Höhe steht, kommt eine schmale Kinderbank unter dem Laub hervor. Fink zeigt auf zwei eingeritzte Buchstaben. Mein erster Schreibversuch.
+    optionen:
+    - text: den Schlitten hochziehen
+      probe:
+        wert: kraft
+        schwer: 10
+        hilft: trittsicher
+        gelungen: bachaus
+        misslungen: bachlang
+    - text: die Kufen mit Seil sichern
+      nach: bachlang
+  bachaus:
+    text: Der Schlitten gehörte zum Mauthof. Fink zeigt auf das Dach am Ufer. Dort habe ich damals gewartet. Wenn du wissen willst, wie lange, zähl die Knoten im Seil.
+    tut:
+    - setze:
+        bach: true
+    - ep: 1
+  bachlang:
+    text: Die vordere Kufe löst sich. Das ganze Gefährt legt sich auf die Seite. Fink hält die Bank mit der Schulter oben.
+    optionen:
+    - text: die Kufe neu anbinden
+      nach: bachaus
+  dach:
+    text: Auf sechs einfache Knoten folgt ein doppelter. Dann wieder sechs und ein doppelter. Fink sagt, seine Mutter habe jeden Abend einen Knoten gemacht. Am Markttag gab es zwei Schlaufen. Markt war alle sieben Tage.
+    optionen:
+    - text: zwei Wochen nennen
+      nach: dachgut
+    - text: zwölf Tage vermuten
+      nach: dachirr
+  dachirr:
+    text: Fink schüttelt den Kopf. Auch am Markt ging die Sonne unter. Den Tag daran hat sie nicht verschenkt.
+    optionen:
+    - text: zwei Wochen nennen
+      nach: dachgut
+  dachgut:
+    text:
+    - Fink nickt. Am zweiten Markt kam endlich einer. Ganz allein. Mit einem Schlitten, auf dem noch drei andere saßen.
+    - Fink zieht die Socken auseinander. Meine Mutter wollte mich auf den letzten Platz setzen. Sie selbst wollte nachkommen. Der Fahrer hat nur auf seine offene Hand gezeigt. Ich dachte, er wolle Geld. Wir hatten keinen Heller.
+    optionen:
+    - text: näher treten
+      nach: dachkampf
+      tut:
+      - setze:
+          dachvor: true
+  dachaus:
+    text: Der Fahrer hat die anderen abgesetzt und kam zurück. Der leere Schlitten war ihm zu schwer, sagte er. Wir sollten beide einsteigen und ihm beim Ziehen helfen. Fink schaut hinüber zur Furt. Dort hat der Mann etwas verloren.
+    tut:
+    - setze:
+        dach: true
+    - ep: 3
+  dachkampf:
+    text: Ein Fauchen kommt von der Feuerstelle. Eine Gans steht auf Finks Socken. Sie macht sich breit. Hinter ihr liegt ein Ei im warmen Sand.
+    optionen:
+    - text: angreifen
+      tut:
+      - kampf:
+          gegner: dachtier
+          sieg: dachaus
+    - text: rückwärts aus dem Nest gehen
+      nach: dachaus
+      antwort: Fink hebt die Hände und geht mit dir Schritt für Schritt zurück. Beim letzten Schritt verbeugt er sich. Die Gans tut es ihm nach.
+  furt:
+    text: Fink erinnert sich an ein helles Klirren. Der Fahrer hatte den rechten Arm im Wasser. Der Bach floss damals vom Dach zur tiefen Biegung. Leichtes Holz trieb bis dorthin. Der verlorene Gegenstand war aus schwerem Messing.
+    optionen:
+    - text: am Pfosten scharren
+      nach: furtgut
+    - text: die Biegung absuchen
+      nach: furtirr
+  furtirr:
+    text: Im Gestrüpp hängt ein alter Holzschuh. Fink zieht ihn probeweise an. Er passt. Das war die Suche schon wert, sagt er.
+    optionen:
+    - text: am Pfosten scharren
+      nach: furtgut
+  furtgut:
+    text:
+    - Ein Stück Metall sitzt fest zwischen zwei Kieseln. Auf der glatten Fläche stehen fünf kleine Zapfen. Schlamm füllt die Zwischenräume.
+    - Fink drückt das Metall in feuchten Ton. Im Abdruck erscheint eine ausgestreckte Hand. Das war der Stempel des Fahrers. Fink legt seine Finger hinein. Als Kind hatte ich alle fünf in der Fläche untergebracht.
+    optionen:
+    - text: der Spur folgen
+      nach: furtaus
+  furtaus:
+    text: Auf der Rückseite steht eine Regel. Der Letzte geht zusammen mit dem Fahrer. Fink drückt dir eine Kopie aus Ton in die Handfläche. Der Abdruck zerbröselt. Seine Wärme bleibt noch eine Weile. Der kurze Weg führt zurück zum Zeltplatz.
+    tut:
+    - setze:
+        furt: true
+    - ep: 1
+    - chronik: Du hast von Fink die Regel der letzten Fahrt erfahren.
+    - gold: 8
+  hof:
+    text: Veit ruft, er habe nur eine Tafel abgenommen. Dann noch eine. Er wollte sehen, ob die Beschläge aus Gold wären. Jetzt hat er ein anderes Problem. Die Leiter steckt zwischen zwei Mauern und unter seinem Fuß bricht der Mörtel weg.
+    optionen:
+    - text: die Leiter drehen
+      nach: hofirr
+    - text: einen Gurt hinablassen
+      nach: hofgut
+  hofirr:
+    text: Der eckige Holm reibt an der Wand. Feiner Kalk rieselt in Veits Kragen. Er schließt die Augen. Dreh mich bitte erst, wenn ich wieder oben bin.
+    optionen:
+    - text: einen Gurt hinablassen
+      nach: hofgut
+  hofgut:
+    text:
+    - Veit legt sich den Gurt um die Brust und schiebt die Schnalle unter die Achsel. Als er hochkommt, hält er zwischen den Zähnen eine noch glimmende Kerze.
+    - Linde greift nach der Kerze. Du bist doch nicht mit Feuer da unten gewesen. Veit spuckt Wachs aus. Wie hätte ich sonst die Stufen zählen sollen. Auf der siebten liegt ein Bündel. Es atmet.
+    optionen:
+    - text: die Flügel entriegeln
+      probe:
+        wert: geschick
+        schwer: 10
+        hilft: waldsinn
+        gelungen: hofaus
+        misslungen: hoflang
+    - text: die Angeln untersuchen
+      nach: hoflang
+  hofaus:
+    text: Aus dem Loch kommt ein leises Schnarchen. Dann raschelt Papier. Eine Stimme verlangt, jemand möge endlich diese verdammte Leiter aus der Treppe ziehen. Neben dem Loch steht die Flügeltür jetzt offen.
+    tut:
+    - setze:
+        hof: true
+    - ep: 1
+  hoflang:
+    text: Der Riegel bricht ab. Die beiden Flügel klaffen eine Handbreit auseinander.
+    optionen:
+    - text: die Tür aushängen
+      nach: hofaus
+  treppe:
+    text: Die Frau nennt sich Malve. Ich liefere Briefe. Für einen davon fehlt mir seit neun Jahren eine Unterschrift. Sie hält eine gewachste Tasche hoch. An den Mauthof. Zu Händen dessen, der zuletzt die Tür schließt. Veit streckt den Arm aus.
+    optionen:
+    - text: Veit den Vortritt lassen
+      nach: treppeirr
+    - text: nach dem Absender fragen
+      nach: treppegut
+  treppeirr:
+    text: Malve zeigt auf die offene Tür. Zuletzt, wiederholt sie. Ich habe den ganzen Winter hier gewartet. So schnell wirst du mich nicht los.
+    optionen:
+    - text: nach dem Absender fragen
+      nach: treppegut
+  treppegut:
+    text:
+    - Malve dreht die Tasche um. In das Wachs sind die Umrisse eines Zahns gedrückt. Veit zieht seinen Fund aus der Tasche. Er passt genau.
+    - Malve nickt. Der Junge hat mich damals selbst losgeschickt. Bezahlt hat er mit einem Apfel. Mit jedem Winter ist der kleiner geworden, wenn ich davon erzählt habe. Inzwischen schuldet er mir einen ganzen Korb.
+    optionen:
+    - text: näher treten
+      nach: treppekampf
+      tut:
+      - setze:
+          treppevor: true
+  treppeaus:
+    text: Veit spricht so leise, dass Malve den Kopf neigen muss. Ich hatte etwas angestellt. Ich wollte es ihm schreiben, bevor ich wieder nach Hause kam. Malve steht auf. Dann finden wir jetzt die Tür. Der Wind zieht aus der Kleiderhalle.
+    tut:
+    - setze:
+        treppe: true
+    - ep: 3
+  treppekampf:
+    text: Eine große Ratte hängt an Malves Tasche. Ihre Krallen ziehen Fäden aus der Naht. Durch ein Loch fällt Hafer. Die Ratte lässt sich an einem Faden hinab.
+    optionen:
+    - text: angreifen
+      tut:
+      - kampf:
+          gegner: treppetier
+          sieg: treppeaus
+    - text: eine Haferspur nach draußen streuen
+      nach: treppeaus
+      antwort: Ein Korn nach dem anderen verschwindet. Malve dreht die Tasche um. Aus der anderen Ecke fällt noch eine Maus.
+  halle:
+    text: Malve erklärt, dass die Kleider früher über einem warmen Luftzug trockneten. Nur einer bewegt sich noch. An seinem Kragen hängt eine kleine Glocke. Darunter zieht der Boden Luft ein. Die Asche ist so fein wie Mehl.
+    optionen:
+    - text: Asche rieseln lassen
+      nach: hallegut
+    - text: die Glocke läuten
+      nach: halleirr
+  halleirr:
+    text: Der Ton geht im Stroh unter. Dafür antwortet irgendwo ein dumpfer Schlag. Malve schiebt die leeren Ärmel beiseite.
+    optionen:
+    - text: Asche rieseln lassen
+      nach: hallegut
+  hallegut:
+    text:
+    - Die Asche schwebt bis knapp über den Boden. Dann biegt sie scharf zur Seite ab. Ein dünner grauer Faden zeichnet die Kante einer Bodenplatte nach.
+    - Unter der Platte läuft ein Riemen. Von jedem Kleiderhaken führt eine Schnur zu ihm. Wenn ein Mantel schwer genug ist, hebt sich gegenüber eine Klappe. Hinter der ersten liegt ein zusammengerolltes Handtuch. Hinter der zweiten ein Kamm.
+    optionen:
+    - text: der Spur folgen
+      nach: halleaus
+  halleaus:
+    text: Veit zieht an einem leeren Haken. Hinter der dritten Klappe liegt ein ganzer Kinderanzug. Die Knie sind mit rotem Zeltstoff geflickt. Linde sagt, das sei ihrer gewesen. Sie hat immer geglaubt, man hätte ihn verkauft. Hinter der Reihe wartet ein Trockenraum.
+    tut:
+    - setze:
+        halle: true
+    - ep: 1
+    - gib: wams
+  warm:
+    text: Rike zeigt auf zwei Griffe. Einer ist mit Leder umwickelt. Der andere glänzt blank. Ein altes Brandmal reicht vom blanken Griff bis zur Wand. Im Luftschacht rumpelt es. Ein Stein nach dem anderen fällt nach unten.
+    optionen:
+    - text: am Leder ziehen
+      nach: warmgut
+    - text: den blanken Griff prüfen
+      nach: warmirr
+  warmirr:
+    text: Schon einen Fingerbreit davor flimmert die Luft. Rike lässt einen Tropfen darauf fallen. Er tanzt über das Metall und verschwindet.
+    optionen:
+    - text: am Leder ziehen
+      nach: warmgut
+  warmgut:
+    text:
+    - Auf der Rückwand des Schranks erscheinen zwei Umrisse im Streiflicht. Hinter den Rädern klemmt eine Bremse.
+    - Ein Junge hat hier mit Kohle die Umrisse von Händen nachgezogen. Die linke klein und rund, die rechte lang wie die eines Erwachsenen. Dazwischen steht ein Wort. Morgen. Veit setzt seine rechte Hand auf die große Zeichnung.
+    optionen:
+    - text: die Bremse lösen
+      probe:
+        wert: geist
+        schwer: 10
+        hilft: drahtkunst
+        gelungen: warmaus
+        misslungen: warmlang
+    - text: Fett für die Achse suchen
+      nach: warmlang
+  warmaus:
+    text: Die Finger enden genau an der Linie. Veit sagt, er habe damals unbedingt mitfahren wollen. Der Onkel hat die große Hand für ihn gemalt. Wenn du so weit bist, hat er gesagt. Als der Schrank zur Seite rollt, öffnet sich der Zugang zur Küche.
+    tut:
+    - setze:
+        warm: true
+    - ep: 1
+  warmlang:
+    text: Die Bremse frisst sich fest. Aus der Achse tropft ein schwarzer Brei.
+    optionen:
+    - text: die Achse mit Fett schmieren
+      nach: warmaus
+  herd:
+    text: Malve schiebt die Scheiben auf ein Brett. Eine für sie, eine für dich und eine für den nächsten Gast. Veit schaut hungrig vom Türrahmen herüber. Hinter ihm warten noch Linde und Rike. Im Vorratsfach liegt ein einziges Brot, hart wie ein Ziegel.
+    optionen:
+    - text: die Scheiben dünner schneiden
+      nach: herdirr
+    - text: das Brot in Brühe weichen
+      nach: herdgut
+  herdirr:
+    text: Das Messer schabt über das Brett. Aus drei kleinen Scheiben werden sechs winzige. Malve betrachtet ihre Portion gegen das Licht. Fast durchsichtig.
+    optionen:
+    - text: das Brot in Brühe weichen
+      nach: herdgut
+  herdgut:
+    text:
+    - Malve gießt den Rest aus ihrem Kessel dazu. Das Brot saugt sich voll. Als es zerfällt, steigen ein paar vergessene Pfefferkörner an die Oberfläche.
+    - Beim Essen nimmt Malve die Schellen ab. In jeder steckt ein Stück Stoff. Damit die Leute nachts weiterschlafen können, sagt sie. Aus der letzten fällt ein kleiner Zettel. Darauf stehen Namen. Hinter jedem Namen eine Zahl.
+    optionen:
+    - text: näher treten
+      nach: herdkampf
+      tut:
+      - setze:
+          herdvor: true
+  herdaus:
+    text: Linde erkennt die Schrift. Das sind die Leute, denen mein Onkel Geld schuldete. Malve schüttelt den Kopf. Dann wäre ich sehr reich. Das sind Nächte. So oft habe ich hier gekocht. Die anderen schliefen nebenan im Schlafsaal.
+    tut:
+    - setze:
+        herd: true
+    - ep: 3
+  herdkampf:
+    text: Ein schwarzes Tier kriecht aus dem Herdzug. Es schnappt nach dem letzten Brot. Zwei Augen blinken im Qualm. Das Fenster hinter ihm ist geschlossen.
+    optionen:
+    - text: angreifen
+      tut:
+      - kampf:
+          gegner: herdtier
+          sieg: herdaus
+    - text: den Fensterladen aufstoßen
+      nach: herdaus
+      antwort: Mit dem Rauch zieht der Marder ab. Zwei kleine schwarze Abdrücke bleiben auf dem Brett.
+  bett:
+    text: Rike hält den Atem an. Das Bündel hebt sich weiter. Aus dem Fußende ragt ein Rohr. An der Wand pendelt ein Gewicht im selben Takt. Unter dem Bett ist eine lose Verbindung mit einem dünnen Streifen Papier abgedichtet.
+    optionen:
+    - text: das Bündel ansprechen
+      nach: bettirr
+    - text: das Rohr zuhalten
+      nach: bettgut
+  bettirr:
+    text: Eine dunkle Stimme antwortet mit deinen eigenen Worten. Malve kichert. Als sie den Mund schließt, kichert es unter der Decke weiter.
+    optionen:
+    - text: das Rohr zuhalten
+      nach: bettgut
+  bettgut:
+    text:
+    - Die Decke fällt in sich zusammen. Ein leiser Pfiff kommt aus der Wand. Dann hörst du jemanden sehr deutlich bis drei zählen.
+    - Es ist Fink. Er spricht vom Bach aus in einen Trichter. Er hat gewartet, bis jemand antwortet. In der Nacht der Flut riefen seine Eltern dort um Hilfe. Das Gewicht hielt die Leitung offen, solange noch jemand im Bett lag.
+    optionen:
+    - text: der Spur folgen
+      nach: bettaus
+  bettaus:
+    text: Fink ruft, im unteren Gang steige das Wasser. Dann rauscht es nur noch. Veit schiebt das Bett zur Seite. Unter den Dielen kommt ein Stollen zum Vorschein. Eine trockene Bank steht gleich vor dem Eingang zum Pumpengang.
+    tut:
+    - setze:
+        bett: true
+    - ep: 1
+  pumpe:
+    text: Rike zeigt die beiden Klappen. Beide stehen offen. Beim Auseinanderziehen soll Wasser in den Balg gelangen. Beim Zusammendrücken soll es in die Rinne schießen. Ein Stück Stoff kann jeweils eine Klappe abdichten. Rike zieht die Griffe auseinander.
+    optionen:
+    - text: das obere Rohr abdichten
+      nach: pumpegut
+    - text: das untere Rohr schließen
+      nach: pumpeirr
+  pumpeirr:
+    text: Der Balg schluckt Luft. Beim nächsten Druckstoß spritzt nur ein wenig Schaum aus der Rinne. Rike wischt sich das Kinn ab.
+    optionen:
+    - text: das obere Rohr abdichten
+      nach: pumpegut
+  pumpegut:
+    text:
+    - Der Balg füllt sich. Beim Drücken wechselt Rike die Seite. Ein Schwall kalten Wassers rauscht durch die Rinne. Dann greifen die Klappen von selbst.
+    - Rike wischt den Schlamm von der obersten Platte. An der Unterkante sitzen zwei Haken. Der Karren muss aus dem Wasser.
+    optionen:
+    - text: den Karren bergen
+      probe:
+        wert: kraft
+        schwer: 10
+        hilft: drahtkunst
+        gelungen: pumpeaus
+        misslungen: pumpelang
+    - text: die Ladung aufteilen
+      nach: pumpelang
+  pumpeaus:
+    text: Rike hängt die erste Platte in den Rahmen. Sie passt genau. Hinter dem Rahmen liegt die Flutkammer. Die Platten waren Teile einer Tür.
+    tut:
+    - setze:
+        pumpe: true
+    - ep: 1
+  pumpelang:
+    text: Der Karren steckt bis zu den Naben im Schlamm. Ein Speichenpaar bricht mit einem trockenen Knall.
+    optionen:
+    - text: die Platten einzeln tragen
+      nach: pumpeaus
+  flut:
+    text: Bei jedem Stoß Wasser schwingt ein Arm quer über den Steg. Der andere zieht an einer Kette. Veit zeigt auf einen Ring ganz unten. Löse den, und ich kann die Kette übernehmen. Rike zeigt auf den Zulauf. Dort reicht ein einziges Brett.
+    optionen:
+    - text: den Zulauf verengen
+      nach: flutgut
+    - text: am Ring ziehen
+      nach: flutirr
+  flutirr:
+    text: Der Ring hebt sich mitsamt einem Stück Steg. Veit springt zurück. Das war die falsche Kette, sagt er. Er schaut nicht zu Rike hinüber.
+    optionen:
+    - text: den Zulauf verengen
+      nach: flutgut
+  flutgut:
+    text:
+    - Das Rad wird langsamer. Zwischen zwei Schlägen bleibt gerade genug Zeit für einen Schritt. Rike zieht einen langen Draht aus ihrem Gürtel.
+    - Die Gestalt hat Räder unter den Füßen. Die Spur führt vom Wasser bis zu einem Korb am anderen Ende. Dort hat früher jemand gesessen und die Schrauben nachgezogen. Auf dem Sitz liegt ein gefalteter Zettel.
+    optionen:
+    - text: näher treten
+      nach: flutkampf
+      tut:
+      - setze:
+          flutvor: true
+  flutaus:
+    text: Es ist eine Rechnung. Vier Winter Arbeit, bezahlt mit vier Wintern Unterkunft. Rike unterschreibt mit dem Finger in der Luft. Meine Mutter. Die hat so unterschrieben. Sie sieht über den Steg zum Torhaus.
+    tut:
+    - setze:
+        flut: true
+    - ep: 3
+  flutkampf:
+    text: Eine zweite Welle greift ein. Das Schlagwerk rollt vorwärts und schlägt mit beiden Armen. Neben dem Steg liegt ein Brett, breit genug für die Sperrklinke.
+    optionen:
+    - text: angreifen
+      tut:
+      - kampf:
+          gegner: fluttier
+          sieg: flutaus
+    - text: die Sperrklinke mit einem Brett blockieren
+      nach: flutaus
+      antwort: Das Brett splittert. Die dicke Hälfte bleibt im Getriebe stecken. Rike zieht dich aus der Bahn des letzten Schlags.
+    - text: die Drahtschlinge werfen
+      nach: flutaus
+      wenn: draht
+      antwort: Die Schlinge schnappt um die Achse. Das Rad steht still. Rike fängt den Draht mit zwei Fingern auf. Nicht einmal ein Knick.
+  tor:
+    text: Malve liest die Reihenfolge von den Rahmen ab. Erst gehen die Gäste. Dann die Leute vom Herd. Als Letzter der Fahrer. Drei Handschuhe hängen tiefer als die anderen. Einer voller Mehl, einer mit einem Loch vom Zügel und einer ganz aus Seide.
+    optionen:
+    - text: den mehligen wählen
+      nach: torirr
+    - text: am zerriebenen ziehen
+      nach: torgut
+  torirr:
+    text: Hinter der Tür liegt ein Kochlöffel. Malve riecht daran. Kümmel. Sie steckt ihn ein und legt ihren eigenen an seine Stelle.
+    optionen:
+    - text: am zerriebenen ziehen
+      nach: torgut
+  torgut:
+    text:
+    - Die Tür schwingt nach innen. An ihrer Rückseite hängt ein schmaler Spiegel. Wer den Handschuh anzieht, sieht die eigene Hand über der Schulter eines anderen.
+    - Veit nimmt Malve die Tasche ab. Darin steckt ein Bogen mit einem einzigen Satz. Ich habe die Tafel am Bach umgedreht, damit du früher zu mir heimkommst. Darunter ein Fleck von einem Apfel. Veit faltet das Papier klein zusammen.
+    optionen:
+    - text: der Spur folgen
+      nach: toraus
+  toraus:
+    text: Linde legt die drei Brettchen vor ihm auf den Schemel. Fink hat zwei Wochen gewartet, sagt sie. Veit nickt. Ich weiß. Dann lässt er das Papier los. Es fällt durch den Schemel bis auf den Boden der Eingangshalle.
+    tut:
+    - setze:
+        tor: true
+    - ep: 1
+  einlass:
+    text: Linde stellt die Täfelchen auf den Topfrand. Wir brauchen das, was die Löffel am Rad gefüllt hat. Was muss in die Schale, damit der Weg umspringt?
+    optionen:
+    - text: das Wetter abwarten
+      nach: einlassweg
+    raetsel:
+      loesung:
+      - Wasser
+      - Regen
+      - Regenwasser
+      - Quellwasser
+      - Bachwasser
+      - Trinkwasser
+      - Niederschlag
+      - Flusswasser
+      - Leitungswasser
+      - Tau
+      - klares Wasser
+      richtig: einlassgut
+      falsch: Linde legt den Kopf schief. Das passt noch nicht.
+      hilfen:
+      - Denk an die drei Krüge bei Rike.
+      - Es fällt aus Wolken und sammelt sich in Pfützen.
+      irrtuemer:
+      - worte:
+        - Öl
+        text: Das würde oben schwimmen.
+  einlassweg:
+    text: Der Wind dreht. Linde stellt Schüsseln neben das Feuer. Die ersten Tropfen versickern im Boden. Unter dem Zeltsaum bildet sich eine feine Rinne.
+    optionen:
+    - text: die Rinne mit Lehm auskleiden
+      nach: einlassgut
+  einlassgut:
+    text: Linde gießt Wasser in die Schale. Im Hang klappt ein Brett hoch. Auf der Schmalseite steht Mauthof. Ein niedriger Pfad führt gerade unter der Hecke durch.
+    tut:
+    - setze:
+        einlass: true
+  zeichen:
+    text: Linde reicht dir den Ton aus der Furt. Was zeigte der Stempel des Fahrers?
+    optionen:
+    - text: den Stempel neu abformen
+      nach: zeichenweg
+    raetsel:
+      loesung:
+      - Hand
+      - Hände
+      - Handfläche
+      - Handabdruck
+      - Handteller
+      - Handflächen
+      - Handzeichen
+      - Handabdrücke
+      - Handinnenfläche
+      - offene Hand
+      - eine offene Hand
+      - offene Hände
+      - eine Hand
+      - Handflächenabdruck
+      richtig: zeichengut
+      falsch: Linde legt den Kopf schief. Das passt noch nicht.
+      hilfen:
+      - Fink hat als Kind die Größe mit seinem eigenen Körper verglichen.
+      - Denk an die fünf Zapfen des Stempels.
+      irrtuemer:
+      - worte:
+        - Faust
+        text: Das Zeichen war geöffnet.
+  zeichenweg:
+    text: Fink bringt einen Klumpen Lehm. Die erste Form bricht am Daumen. Für die zweite braucht ihr feineren Ton. Unter der Schwelle ist der Boden noch feucht.
+    optionen:
+    - text: Ton unter der Schwelle holen
+      nach: zeichengut
+  zeichengut:
+    text: Fünf Finger und eine offene Handfläche passen in die Mulde. Die Wand fährt zur Seite. Im letzten Raum wartet ein leerer Stuhl. Auf dem Sitz steht eine Schüssel voller Wasser. Das Spiegelbild darin sitzt schon, während du noch stehst.
+    tut:
+    - setze:
+        zeichen: true
+  rat:
+    text:
+    - Veit legt den Kaufbrief in die Schüssel. Die Schrift löst sich. Ich kann die Bretter ersetzen. Die Jahre kriege ich nicht zurück. Er sieht zu Fink hinüber. Fink sagt, morgen früh brauche er jemanden am Schlitten. Früh, wiederholt er.
+    - Rike möchte das Werk verschließen und jeden Abend selbst die Tür öffnen. Dann findet niemand mehr den Weg in die Räder. Wer später kommt, muss allerdings klingeln und warten.
+    - Linde würde die Tür aus den Angeln heben. Auch nachts soll jeder hier schlafen können. Dann müssen die Gäste die Pumpe selbst bedienen und Verantwortung für den Nächsten übernehmen.
+    optionen:
+    - text: die Tür aushängen
+      nach: frei
+    - text: Rike den Schlüssel geben
+      nach: hut
+  frei:
+    text:
+    - Veit und Linde heben die Tür heraus. Auf zwei Böcken wird daraus ein langer Tisch. Der erste Gast ist ein Junge mit einem Korb voller Äpfel. Malve nimmt einen und legt den Rest unter die Bank. Für später, sagt sie.
+    - Am nächsten Morgen zieht Veit den Schlitten bergauf. Fink sitzt hinten und pfeift. Auf dem kleinen Sitz steht eine Schüssel Suppe. Als sie oben ankommen, ist kein Tropfen verschüttet.
+    tut:
+    - setze:
+        frei: true
+    - gold: 24
+    - erledigt: tafeln
+    - chronik: Du hast den Mauthof für alle geöffnet und den Reisenden gemeinsam anvertraut.
+    - beende: modul-eins
+  hut:
+    text:
+    - Rike schließt den Zugang zu den Rädern ab. Dann bindet sie Malves Schellen an ein langes Band. Fink zieht probeweise daran. Vom Bach antwortet eine zweite Glocke. Rike lacht. So weit wird mich wohl jeder hören.
+    - Am nächsten Morgen zieht Veit den Schlitten bergauf. Fink sitzt hinten und pfeift. Auf dem kleinen Sitz steht eine Schüssel Suppe. Als sie oben ankommen, ist kein Tropfen verschüttet.
+    tut:
+    - setze:
+        hut: true
+    - gold: 24
+    - erledigt: tafeln
+    - chronik: Du hast Rike die Aufsicht über den Mauthof und seine Gäste anvertraut.
+    - beende: modul-eins
+  draht:
+    text: Rike windet mit dir einen Draht um einen Zapfen. Wenn irgendwo ein Rad durchgeht, wirf die Schlinge über die Achse. Sie zieht sich selbst zu.
+    tut:
+    - setze:
+        draht: true
+gegner:
+  waagetier:
+    name: Grubendachs
+    artikel: der
+    rang: anfang
+    stufe: 1
+    leben: 12
+    staerke: 1
+    ep: 0
+    text: Aus der losen Erde fährt eine gestreifte Schnauze. Hinter dem Dachs winseln Junge. Sein Weg zum Bau führt mitten über den Platz.
+    hinweis: Nach jedem Vorstoß öffnet sich die Deckung.
+    flucht: Du weichst bis zum Eingang zurück.
+  saegetier:
+    name: Spanbeißer
+    artikel: der
+    rang: anfang
+    stufe: 1
+    leben: 12
+    staerke: 1
+    ep: 0
+    text: Ein Käfer von der Länge eines Unterarms nagt am unteren Holm. Seine Zangen schneiden einen sauberen Halbmond aus dem Holz. Er riecht nach frischem Harz.
+    hinweis: Nach jedem Vorstoß öffnet sich die Deckung.
+    flucht: Du weichst bis zum Eingang zurück.
+  dachtier:
+    name: Ufergans
+    artikel: die
+    rang: anfang
+    stufe: 1
+    leben: 12
+    staerke: 1
+    ep: 0
+    text: Ein Fauchen kommt von der Feuerstelle. Eine Gans steht auf Finks Socken. Sie macht sich breit. Hinter ihr liegt ein Ei im warmen Sand.
+    hinweis: Nach jedem Vorstoß öffnet sich die Deckung.
+    flucht: Du weichst bis zum Eingang zurück.
+  treppetier:
+    name: Sackratte
+    artikel: die
+    rang: anfang
+    stufe: 1
+    leben: 19
+    staerke: 2
+    ep: 0
+    text: Eine große Ratte hängt an Malves Tasche. Ihre Krallen ziehen Fäden aus der Naht. Durch ein Loch fällt Hafer. Die Ratte lässt sich an einem Faden hinab.
+    hinweis: Nach jedem Vorstoß öffnet sich die Deckung.
+    flucht: Du weichst bis zum Eingang zurück.
+  herdtier:
+    name: Rußmarder
+    artikel: der
+    rang: anfang
+    stufe: 1
+    leben: 19
+    staerke: 2
+    ep: 0
+    text: Ein schwarzes Tier kriecht aus dem Herdzug. Es schnappt nach dem letzten Brot. Zwei Augen blinken im Qualm. Das Fenster hinter ihm ist geschlossen.
+    hinweis: Nach jedem Vorstoß öffnet sich die Deckung.
+    flucht: Du weichst bis zum Eingang zurück.
+  fluttier:
+    name: Schlagwerk
+    artikel: das
+    rang: anfang
+    stufe: 1
+    leben: 19
+    staerke: 2
+    ep: 0
+    text: Eine zweite Welle greift ein. Das Schlagwerk rollt vorwärts und schlägt mit beiden Armen. Neben dem Steg liegt ein Brett, breit genug für die Sperrklinke.
+    hinweis: Nach jedem Vorstoß öffnet sich die Deckung.
+    flucht: Du weichst bis zum Eingang zurück.
+erweitert:
+  orte:
+    heckenhoehe:
+      zusatz:
+      - wenn: begonnen(modul-eins)
+        text: Hinter der Hecke führt eine Spur zum Zeltplatz.
+      wege:
+      - nach: zelt
+        sichtbar: begonnen(modul-eins)
+faehigkeiten:
+  drahtkunst:
+    name: Drahtkunst
+    text: Du spannst feine Federn und richtest verbogene Verschlüsse.
+    passiv:
+      werte:
+        geschick: 1
+gegenstaende:
+  spange:
+    name: Federspange
+    platz: schmuck
+    text: Ein feiner Bügel hält deine Ärmel aus dem Weg.
+    passiv:
+      ausweichen: 5
+  wams:
+    name: Trägerwams
+    platz: ruestung
+    bonus: 2
+    text: Die dicken Polster verteilen die Last auf beide Schultern.

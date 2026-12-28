@@ -3,7 +3,7 @@
 spiele:
   - id: weitgrund
     titel: Weitgrund
-    module: [weitgrund]
+    module: [weitgrund, modul-eins]
   - id: technik
     titel: Techniktest
     module: [weitgrund, technik, technik-abenteuer]

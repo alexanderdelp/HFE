@@ -38,3 +38,10 @@ Damit Schätzungen mit der Zeit genauer werden. Trag dein Modul ein, sobald es f
 | Modul | Geschriebene Wörter | Orte | Szenen | Dauer laut Testspieler | Echte Spielzeit |
 |---|---|---|---|---|---|
 | weitgrund | ca. 2.800 (Erzähltexte, einschließlich Wiederbesuchstexten) | 28 | 16 | keine feste Dauer; Bot meldet für Welten keine Abenteuerspielzeit | offen |
+| modul-eins | ca. 4.340 in Orts- und Szenentexten | 20 | 102 | 79 Minuten | offen |
+
+### modul-eins
+
+20 von 20 Läufen beendet, beide Ausgänge je zehnmal, alle zwölf Kombinationen, jeweils Stufe 3. Die 36 bis 38 EP im Bot schließen die Welt ein. Das Modul vergibt selbst genau 30. Nach einer Flucht sollte eine eigene Ortsoption direkt zur Begegnung zurückführen. So wiederholt sich das Gespräch davor nicht.
+
+Konsolenproben mit Saat 1, 2 und 3 über alle Aufhänger, nach Ablehnung erneut angenommen, Startstufen 1 und 3, alle Klassen, beide Ausgänge, Rückblick, Tipp und Wiederbesuche. Alle sechs Proben auch misslungen, alle sechs Fluchten mit anschließender Umgehung. Kein Pflichtkampf. Niederlage und Hörprobe ohne Bildschirm nicht geprüft.
