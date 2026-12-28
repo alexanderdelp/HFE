@@ -147,8 +147,8 @@ export class Spiel {
   praege({ art, feld, id }) {
     const x = this.welt[art][id], z = this.z, h = z.held;
     h[feld] = id;
-    // Eine Herkunft darf einen eigenen Startort haben, sonst gilt der Start des Weltmoduls.
-    if (x.start) {
+    // Eine Herkunft darf einen eigenen Startort haben. Beginnt das Spiel in einem anderen Modul, gilt dessen Start.
+    if (x.start && this.welt.start.ort.split(':')[0] === x._m) {
       z.ort = z.lager = this.finde('orte', x.start.ort, x._m);
       z.startszene = x.start.szene ? this.finde('szenen', x.start.szene, x._m) : null;
     }

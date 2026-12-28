@@ -50,7 +50,7 @@ variablen:
 | `stufen` ● | `[von, bis]` | nur Abenteuer. Mindeststufe beim Einstieg und Stufe am Ende, gerechnet für einen Helden, der gerade erst Stufe „von“ erreicht hat |
 | `dauer` | Minuten | geplante Spielzeit |
 | `folgen` | Variable: Satz | Ergebnisse, die andere Module abfragen dürfen. Ja-Nein-Werte, die mit `false` beginnen |
-| `start` | `{ort, szene, vorspann}` | nur Weltmodul. Der Ort muss ein Lagerplatz sein |
+| `start` | `{ort, szene, vorspann}` | nur Weltmodul. Der Ort muss ein Lagerplatz sein. Haben mehrere Module einen Start, gilt der zuletzt geladene |
 
 Jede Variable braucht einen Anfangswert: `false`, `true`, Zahl oder Text. Nur das eigene Modul darf sie setzen.
 
@@ -496,6 +496,6 @@ Kurze Namen in deiner Erweiterung meinen dein Modul. IDs von Dingen, Ereignissen
 
 ## Nur im Weltmodul
 
-- `herkuenfte` und `klassen`: Felder `name`, `synonyme`, `text`, `wenn`, `werte`, `gold`, `gegenstaende`, `faehigkeiten`, `tut` und `start`, Beispiele in `content/weitgrund/helden.yaml`. `start: {ort: …, szene: …}` gibt einer Herkunft einen eigenen Startort.
+- `herkuenfte` und `klassen`: Felder `name`, `synonyme`, `text`, `wenn`, `werte`, `gold`, `gegenstaende`, `faehigkeiten`, `tut` und `start`, Beispiele in `content/weitgrund/helden.yaml`. `start: {ort: …, szene: …}` gibt einer Herkunft einen eigenen Startort, der zugleich ihr erstes Lager ist. Er ersetzt Ort und Szene aus `modul.start`, der Vorspann bleibt. **Er gilt nur, wenn das Spiel im selben Modul beginnt.** Legt ein später geladenes Modul einen eigenen `start` fest, wie im Techniktest, starten alle Herkünfte dort.
 - `phrasen`: ersetzt Standardsätze der Engine, siehe `engine/phrasen.js`.
 - Der Held beginnt auf Stufe 1 mit 24 Leben und 10 Gold. Sein bester Wert ist 3, die anderen sind 1.

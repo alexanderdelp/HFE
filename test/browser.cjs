@@ -26,8 +26,8 @@ const path = require('node:path');
     const sage = async (...t) => { await hoert(); await p.evaluate((x) => window.sage(...x), t); };
     const ort = (n) => p.waitForFunction((x) => document.getElementById('ort').textContent === x, n);
     await p.goto(`http://localhost:${port}/`);
-    await p.getByRole('button', { name: 'Spiel beginnen' }).waitFor(); await bild('1-start');
-    await p.getByRole('button', { name: 'Spiel beginnen' }).click();
+    await p.getByRole('button', { name: /^(Techniktest: )?Spiel beginnen$/ }).waitFor(); await bild('1-start');
+    await p.getByRole('button', { name: /^(Techniktest: )?Spiel beginnen$/ }).click();
     await hoert(); await bild('2-herkunft');
     await sage('mehr'); await sage('Küstenkind'); await sage('Eisenwacht'); await ort('Startplatz');
     await hoert(); await p.evaluate(() => window.stille()); // Stille: hört von selbst wieder zu
@@ -47,7 +47,7 @@ const path = require('node:path');
     await p.waitForFunction(() => navigator.serviceWorker.controller || navigator.serviceWorker.ready);
     await p.evaluate(() => navigator.serviceWorker.ready); await p.waitForTimeout(500);
     server.kill(); await p.reload(); // offline
-    await p.getByRole('button', { name: 'Weiterspielen' }).click(); await ort('Laden');
+    await p.getByRole('button', { name: /^(Techniktest: )?Weiterspielen$/ }).click(); await ort('Laden');
     // Ohne Mikrofon-Erlaubnis bleibt das Spiel bedienbar
     await hoert(); await p.evaluate(() => window.hoerer.onerror({ error: 'service-not-allowed' }));
     assert.match(await p.textContent('#gehoert'), /tippen/); await p.click('#wahl button >> nth=1'); await ort('Startplatz');

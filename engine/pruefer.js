@@ -386,7 +386,7 @@ export function pruefe(welt) {
       for (const w of Object.keys(h.werte || {})) if (!['kraft', 'geschick', 'geist', 'leben'].includes(w)) F(wo, `unbekannter Wert "${w}"`);
       for (const g of h.gegenstaende || []) erhaeltlich.add(ref('gegenstaende', g, h._m, wo));
       for (const f of h.faehigkeiten || []) erhaeltlich.add(ref('faehigkeiten', f, h._m, wo));
-      if (h.start) { const o = ref('orte', h.start.ort, h._m, wo); if (o) { offen.push(o); if (!welt.orte[o].lager) F(wo, 'der Startort muss ein Lagerplatz sein (lager: true)'); } if (h.start.szene) ref('szenen', h.start.szene, h._m, wo); }
+      if (h.start) { const o = ref('orte', h.start.ort, h._m, wo); if (o) { if (welt.start?.ort.split(':')[0] === h._m) offen.push(o); if (!welt.orte[o].lager) F(wo, 'der Startort muss ein Lagerplatz sein (lager: true)'); } if (h.start.szene) ref('szenen', h.start.szene, h._m, wo); }
       text(h.text, h._m, wo); effekte(h.tut, h._m, wo);
       if (String(h.text).split(/[.!?]+\s/).length > 2) W(wo, 'Text ist länger als zwei Sätze');
     }

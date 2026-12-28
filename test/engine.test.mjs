@@ -114,6 +114,21 @@ function bisBericht(s, wie) {
   assert.equal(s.z.vars['technik-abenteuer:waechter_weg'], true);
   s.eingabe('drück den Knopf'); s.eingabe('nach oben'); s.eingabe('zum Startplatz'); s.eingabe('Laden'); s.eingabe('Verkäufer'); s.eingabe('vom Knopf berichten');
 }
+test('Startort der Herkunft gilt nur, wenn das Spiel im selben Modul beginnt', () => {
+  const eins = MINI.replace('orte:', `herkuenfte:
+  nord: {name: Nordkind, text: Kalt., start: {ort: b2, szene: los}}
+  sued: {name: Südkind, text: Warm.}
+klassen: {k: {name: Kämpfer, text: Stark.}, l: {name: Läufer, text: Schnell.}}
+szenen: {los: {text: Es geht los., tut: [{gehe: b2}]}}
+orte:
+  b2: {name: Bucht, typ: raum, lager: true, text: Eine Bucht., wege: [{nach: a, name: Pfad}]}`);
+  const zwei = 'modul: {id: n, titel: N, typ: welt, braucht: [m], start: {ort: c, vorspann: Ein Test.}}\norte: {c: {name: Kammer, typ: raum, lager: true, text: Eine Kammer., wege: [{nach: c2, richtung: norden}]}, c2: {name: Keller, typ: raum, text: Ein Keller., wege: [{nach: c, richtung: sueden}]}}';
+  for (const klasse of ['Kämpfer', 'Läufer']) for (const [module, herkunft, ort, szene] of [[[eins], 'Nordkind', 'm:b2', true], [[eins], 'Südkind', 'm:a', false], [[eins, zwei], 'Nordkind', 'n:c', false], [[eins, zwei], 'Südkind', 'n:c', false]]) {
+    const w = klein(...module), s = new Spiel(w, neuerZustand(w, 1)); assert.deepEqual(pruefe(w).fehler, []);
+    const vorspann = text(s.beginne()); s.eingabe(herkunft); const los = text(s.eingabe(klasse));
+    assert.equal(s.z.ort, ort); assert.equal(s.z.lager, ort); assert.equal(/Es geht los/.test(los), szene); assert.equal(/Ein Test/.test(vorspann), module.length > 1);
+  }
+});
 test('Referenzabenteuer: beide Lösungen, beide Enden, Aufräumen und Folgen', () => {
   for (const [wie, wahl, folge] of [['kurbel', 'ehrlich erzählen', 'knopf_gemeldet'], ['kampf', 'verschweigen', 'knopf_verschwiegen']]) {
     const s = held(), ep = () => s.z.held.ep; bisBericht(s, wie);

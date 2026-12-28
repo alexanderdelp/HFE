@@ -72,10 +72,12 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const welt = lade(arg[0] && !arg[0].startsWith('-') ? arg[0] : undefined), n = wert('--laeufe', 20), max = wert('--zuege', 4000);
   const r = Array.from({ length: n }, (_, i) => laufe(welt, i * 97 + 1, max, i));
   const mitte = (l) => [...l].sort((a, b) => a - b)[Math.floor(l.length / 2)], spanne = (l) => (Math.min(...l) === Math.max(...l) ? `${l[0]}` : `${Math.min(...l)} bis ${Math.max(...l)}`);
-  console.log(`${n} Läufe, reihum mit allen Klassen. Orte gesehen: ${mitte(r.map((x) => x.orte))} von ${Object.keys(welt.orte).length}, Ohnmachten je Lauf: ${mitte(r.map((x) => x.ohnmachten))}`);
   const paare = new Set(r.map((x) => `${x.herkunft}/${x.klasse}`)), moeglich = Math.max(1, Object.keys(welt.herkuenfte).length) * Math.max(1, Object.keys(welt.klassen).length);
   console.log(`Helden: ${paare.size} von ${moeglich} Kombinationen aus Herkunft und Klasse gespielt`);
-  const nie = Object.keys(welt.orte).filter((o) => !r.some((x) => x.besuche.includes(o)));
+  // Weltmodule, die ein Spiel gar nicht betritt (etwa der Techniktest), zählen nicht.
+  const betreten = new Set(r.flatMap((x) => x.besuche).map((o) => welt.orte[o]._m)), dabei = Object.values(welt.orte).filter((o) => welt.module[o._m].typ !== 'welt' || betreten.has(o._m)).map((o) => o.id);
+  console.log(`${n} Läufe, reihum mit allen Klassen. Orte gesehen: ${mitte(r.map((x) => x.orte))} von ${dabei.length}, Ohnmachten je Lauf: ${mitte(r.map((x) => x.ohnmachten))}`);
+  const nie = dabei.filter((o) => !r.some((x) => x.besuche.includes(o)));
   if (nie.length) console.log(`Achtung, nie besucht: ${nie.join(', ')}`);
   let ok = true;
   for (const a of r[0].abenteuer) {
