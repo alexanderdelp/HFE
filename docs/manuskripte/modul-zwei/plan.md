@@ -1,6 +1,6 @@
 # modul-zwei — Plan
 
-**Stand: Schritt 2 abgeschlossen; weiter mit Schritt 3 (Manuskript schreiben).**
+**Stand: Schritt 3 abgeschlossen; weiter mit Schritt 4 (unabhängiges Manuskriptlektorat).**
 
 > Nur für die Arbeitsrollen. Nicht dem Spieler zeigen.
 
