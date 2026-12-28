@@ -7,7 +7,7 @@ const path = require('node:path');
   const port = 8123, bilder = process.argv[2];
   const server = spawn('node', [path.join(__dirname, '../tools/server.mjs')], { env: { ...process.env, PORT: port } });
   await new Promise((r) => server.stdout.once('data', r));
-  const b = await chromium.launch();
+  const b = await chromium.launch({ args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream'] });
   try {
     const { defaultBrowserType, ...iphone } = devices['iPhone 14'];
     const c = await b.newContext({ ...iphone, reducedMotion: 'reduce' }), p = await c.newPage(), fehler = [];
@@ -18,7 +18,7 @@ const path = require('node:path');
       const s = { speaking: false, pending: false, getVoices: () => [], addEventListener() {}, cancel() {}, speak(u) { window.gesagt.push(u.text); setTimeout(() => u.onend?.(), 5); } };
       Object.defineProperty(window, 'speechSynthesis', { value: s });
       window.SpeechSynthesisUtterance = class { constructor(t) { this.text = t; } };
-      window.webkitSpeechRecognition = window.SpeechRecognition = class { start() { window.hoerer = this; } stop() {} abort() { if (window.hoerer === this) window.hoerer = null; } };
+      window.webkitSpeechRecognition = window.SpeechRecognition = class { start() { window.hoerer = this; setTimeout(() => this.onstart?.()); } stop() {} abort() { if (window.hoerer === this) window.hoerer = null; } };
       window.sage = (...t) => { const h = window.hoerer; window.hoerer = null; const r = t.map((x) => ({ transcript: x })); r.isFinal = true; h.onresult({ results: [r] }); };
       window.stille = () => { const h = window.hoerer; window.hoerer = null; h.onend(); };
     });
@@ -30,10 +30,28 @@ const path = require('node:path');
     await p.getByRole('button', { name: /^(Techniktest: )?Spiel beginnen$/ }).waitFor(); await bild('1-start');
     await p.getByRole('button', { name: /^(Techniktest: )?Spiel beginnen$/ }).click();
     await hoert(); await bild('2-herkunft');
-    await sage('mehr'); await sage('Küstenkind'); await sage('Eisenwacht'); await ort('Startplatz');
+    // Alle vier Herkünfte werden vorgelesen und sind als Knopf da, der Text bleibt verborgen
+    assert.ok((await p.evaluate(() => window.gesagt)).some((t) => /Vier: /.test(t))); assert.equal(await p.locator('#wahl button:visible').count(), 4); assert.ok(!await p.isVisible('#verlauf'));
+    // In jeder Lage ist jeder Knopf ohne Scrollen zu sehen
+    const passt = async (n) => {
+      const hoch = p.viewportSize();
+      for (const [w, h] of [[844, 390], [750, 340], [667, 300], [390, 664]]) {
+        await p.setViewportSize({ width: w, height: h });
+        const raus = await p.evaluate(() => [...document.querySelectorAll('#wahl button, #leiste button, #menueauf')].filter((k) => { const r = k.getBoundingClientRect(), g = document.getElementById('wahl').getBoundingClientRect(); return r.top < 0 || r.left < 0 || r.bottom > innerHeight + 1 || r.right > innerWidth + 1 || r.height < 40 || k.scrollHeight > k.clientHeight + 1 || (k.closest('#wahl') && r.bottom > g.bottom + 1); }).map((k) => `${k.textContent} ${Math.round(k.getBoundingClientRect().height)}<${k.scrollHeight} unten ${Math.round(k.getBoundingClientRect().bottom)}`));
+        assert.deepEqual(raus, [], `${n} bei ${w}x${h}`);
+        if (w !== 390) await bild(`${n}-${w}`);
+      }
+      await p.setViewportSize(hoch);
+    };
+    await passt('herkunft');
+    await sage('Küstenkind'); await sage('Eisenwacht'); await ort('Startplatz');
     await hoert(); await p.evaluate(() => window.stille()); // Stille: hört von selbst wieder zu
     await sage('zum Brummen', 'zum Brunnen'); await ort('Brunnen');
-    await sage('zurück'); await ort('Startplatz'); await sage('ins Testgebäude'); await ort('Raum A'); await hoert(); await bild('3-raum');
+    await sage('zurück'); await ort('Startplatz'); await sage('ins Testgebäude'); await ort('Raum A'); await hoert(); await bild('3-raum'); await passt('raum');
+    // Der ungünstigste Fall aus der Welt: acht Knöpfe, lange Beschriftung
+    await p.evaluate(() => { const w = document.getElementById('wahl'); while (w.children.length < 8) w.append(w.lastChild.cloneNode(true)); for (const k of w.children) k.querySelector('span').textContent = 'eine wirklich viel zu lange Beschriftung, die auf keinem Knopf jemals Platz finden würde, auch nicht im Querformat'; w.dataset.viel = 'ja'; w.style.setProperty('--quer', 3); w.style.setProperty('--hoch', 2); });
+    await passt('voll');
+    assert.ok(await p.evaluate(() => [...document.querySelectorAll('#wahl span')].every((s) => s.scrollHeight > s.clientHeight + 4)), 'zu Langes wird mit … gekürzt');
     await sage('nach Norden'); await ort('Kampf: Übungspuppe'); await hoert(); await bild('4-kampf');
     await sage('fliehen'); await ort('Raum A');
     assert.ok((await p.evaluate(() => window.gesagt)).some((t) => /Eins: angreifen/.test(t)), 'Auswahl wird vorgelesen');
@@ -58,7 +76,15 @@ const path = require('node:path');
     // Ohne Mikrofon-Erlaubnis bleibt das Spiel bedienbar
     await hoert(); await p.evaluate(() => window.hoerer.onerror({ error: 'service-not-allowed' }));
     await p.waitForFunction(() => /Sprechen/.test(document.getElementById('gehoert').textContent));
-    assert.match(await p.textContent('#verlauf'), /Diktierfunktion[^]*service-not-allowed/);
+    // Protokoll: enthält den Fehler, aber keine Spieltexte
+    await p.click('#menueauf'); await p.waitForFunction(() => /Verlauf:/.test(document.getElementById('protokoll').value));
+    assert.match(await p.textContent('#mikroinfo'), /Diktierfunktion[^]*service-not-allowed/);
+    const protokoll = await p.inputValue('#protokoll');
+    assert.match(protokoll, /Auffällig:[^]*!Ohr: service-not-allowed/); assert.match(protokoll, /Eingabe: „zum Laden“/); assert.doesNotMatch(protokoll, /Der Laden prüft/);
+    await p.click('#sprachtest'); await hoert(); await p.evaluate(() => window.sage('eins zwei')); await p.waitForFunction(() => /Verstanden: „eins zwei“/.test(document.getElementById('protokollinfo').textContent)); await bild('7-protokoll');
+    await p.click('#zu');
+    await p.click('#mikro'); await hoert(); await p.evaluate(() => window.hoerer.onerror({ error: 'service-not-allowed' }));
+    await p.waitForFunction(() => /nicht frei/.test(document.getElementById('gehoert').textContent));
     // Ein Tippen auf Sprechen versucht es noch einmal
     await p.click('#mikro'); await hoert(); await p.evaluate(() => window.hoerer.onerror({ error: 'not-allowed' }));
     await p.waitForFunction(() => /nicht freigegeben/.test(document.getElementById('gehoert').textContent)); await p.click('#wahl button >> nth=1'); await ort('Startplatz');

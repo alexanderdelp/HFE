@@ -1,5 +1,6 @@
 // Vorlesen und Zuhören mit den eingebauten Schnittstellen des Browsers.
 // Beide Teile fangen die bekannten Eigenheiten von iOS ab, damit die App nie stumm hängen bleibt.
+import { log } from './protokoll.js';
 const synth = globalThis.speechSynthesis;
 const Erkennung = globalThis.SpeechRecognition || globalThis.webkitSpeechRecognition;
 
@@ -35,14 +36,16 @@ export class Stimme {
       u.rate = this.e.tempo;
       const s = this.stimmen();
       u.voice = s.find((x) => x.voiceURI === this.e.stimme) || s[0] || null;
-      let zeit;
-      const ende = () => { clearTimeout(zeit); fertig(); };
+      let zeit, offen = true;
+      const seit = Date.now(), dauer = () => `${((Date.now() - seit) / 1000).toFixed(1)} s`;
+      const ende = (wie) => { clearTimeout(zeit); if (offen) log(wie === 'fertig' || wie === 'gestoppt' ? 'Stimme' : '!Stimme', wie, wie === 'fertig' || wie === 'gestoppt' ? `${text.length} Zeichen, ${dauer()}, ${u.voice?.name || 'ohne Stimme'}` : ''); offen = false; fertig(); };
       // iOS meldet das Ende manchmal nicht. Nach großzügiger Zeit geht es trotzdem weiter.
-      const wache = () => { if (lauf !== this.lauf) return ende(); if (synth.speaking) { zeit = setTimeout(wache, 1500); if (++runden > 12) { synth.cancel(); ende(); } } else ende(); };
+      const wache = () => { if (lauf !== this.lauf) return ende('gestoppt'); if (synth.speaking) { zeit = setTimeout(wache, 1500); if (++runden > 12) { synth.cancel(); ende('hängt, abgebrochen'); } } else ende('hat das Ende nicht gemeldet'); };
       let runden = 0;
       zeit = setTimeout(wache, 3000 + (text.length * 95) / this.e.tempo);
-      u.onend = u.onerror = ende;
-      this.abbruch = ende;
+      u.onend = () => ende('fertig');
+      u.onerror = (e) => ende(lauf !== this.lauf || /^(interrupted|canceled)$/.test(e?.error) ? 'gestoppt' : `Fehler ${e?.error || 'unbekannt'}`);
+      this.abbruch = () => ende('gestoppt');
       synth.speak(u);
     });
   }
@@ -62,15 +65,21 @@ const warte = (ms) => new Promise((r) => setTimeout(r, ms));
 export class Ohr {
   constructor() { this.geht = Boolean(Erkennung); this.grund = this.geht ? '' : 'Dieser Browser hat keine Spracherkennung.'; }
   // Liefert { texte } bei Erfolg, { nichts: true } bei Stille, { aus: true } nach stopp(), { fehler } wenn es gar nicht geht.
-  hoere(onZwischen) {
+  hoere(onZwischen, sprache = 'de-DE') {
     this.stopp();
     return new Promise((fertig) => {
       const r = (this.r = new Erkennung());
-      let ergebnis = null, erledigt = false, zeit;
-      const ende = (x) => { if (erledigt) return; erledigt = true; clearTimeout(zeit); if (this.r === r) this.r = null; fertig(x); };
-      Object.assign(r, { lang: 'de-DE', interimResults: true, continuous: false, maxAlternatives: 5 });
+      let ergebnis = null, erledigt = false, zeit, zuletzt = 'nichts', zwischen = '';
+      const seit = Date.now(), dauer = () => `${((Date.now() - seit) / 1000).toFixed(1)} s`;
+      const ende = (x) => { if (erledigt) return; erledigt = true; clearTimeout(zeit); clearTimeout(wache);
+        log(x.fehler ? '!Ohr' : 'Ohr', x.fehler ? `${x.code || x.fehler} (${sprache}, zuletzt: ${zuletzt})` : x.texte ? `verstanden: ${x.texte.map((t) => `„${t}“`).join(' / ')}` : x.aus ? 'gestoppt' : `nichts gehört, zuletzt: ${zuletzt}`, x.fehler ? '' : dauer()); if (this.r === r) this.r = null; fertig(x); };
+      Object.assign(r, { lang: sprache, interimResults: true, continuous: false, maxAlternatives: 5 });
+      // Welche Stufe erreicht wird, zeigt, woran es liegt: start, audiostart, soundstart, speechstart.
+      for (const n of ['start', 'audiostart', 'soundstart', 'speechstart', 'speechend', 'audioend', 'nomatch']) r['on' + n] = () => { zuletzt = n; log('Ohr', n, dauer()); };
+      // Manche iOS-Versionen melden sich gar nicht mehr. Dann neu ansetzen, statt ewig zuzuhören.
+      const wache = setTimeout(() => { if (zwischen) return; log('!Ohr', `meldet sich nicht (${sprache}, zuletzt: ${zuletzt})`); ende({ nichts: true }); try { r.abort(); } catch { /* egal */ } }, 25000);
+      log('Ohr', 'Beginn', sprache);
       this.beende = () => { ende({ aus: true }); try { r.abort(); } catch { /* lief nicht mehr */ } };
-      let zwischen = '';
       r.onresult = (e) => {
         const letzte = e.results[e.results.length - 1];
         const davor = Array.from(e.results).slice(0, -1).map((x) => x[0].transcript).join(' ');
@@ -88,10 +97,10 @@ export class Ohr {
         if (e.error === 'not-allowed') return ende({ fehler: 'Das Mikrofon ist für diese Seite nicht freigegeben.', gesperrt: true, code, hilfe: 'So gibst du das Mikrofon frei: Öffne in Safari das Seitenmenü neben der Adresse, dann Website-Einstellungen, und erlaube das Mikrofon. Lade die Seite danach neu.' });
         if (e.error === 'service-not-allowed') return ende({ fehler: 'Dein Gerät gibt die Spracherkennung nicht frei.', gesperrt: true, code, hilfe: 'Auf dem iPhone brauchst du dafür Siri und die Diktierfunktion. Schau in den Einstellungen unter Allgemein, Tastatur, ob „Diktierfunktion aktivieren“ an ist, und ob Siri eingeschaltet ist. Prüfe auch Datenschutz & Sicherheit, Spracherkennung. Lade die Seite danach neu.' });
         if (e.error === 'network') return ende({ fehler: 'Die Spracherkennung braucht gerade Internet.' });
-        ende({ fehler: 'Das Mikrofon ist gerade nicht verfügbar.' });
+        ende({ fehler: 'Das Mikrofon ist gerade nicht verfügbar.', code: [e.error, e.message].filter(Boolean).join(', ') });
       };
       r.onend = () => ende(zwischen ? { texte: [zwischen] } : { nichts: true });
-      try { r.start(); } catch { ende({ fehler: 'Das Mikrofon ließ sich nicht starten.' }); }
+      try { r.start(); } catch (e) { ende({ fehler: 'Das Mikrofon ließ sich nicht starten.', code: `${e.name}: ${e.message}` }); }
     });
   }
   stopp() { this.beende?.(); this.beende = null; }

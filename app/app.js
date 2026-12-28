@@ -4,13 +4,14 @@ import { baueWelt } from '../engine/lader.js';
 import { Spiel, neuerZustand, STAND_VERSION } from '../engine/spiel.js';
 import { falte } from '../engine/wortschatz.js';
 import { Stimme, Ohr } from './stimme.js';
+import { log, umgebung, protokolltext } from './protokoll.js';
 
 const $ = (id) => document.getElementById(id);
 const speicher = {
   lies(k) { try { return JSON.parse(localStorage.getItem('hfe:' + k)); } catch { return null; } },
   schreib(k, v) { try { localStorage.setItem('hfe:' + k, JSON.stringify(v)); return true; } catch { return false; } },
 };
-const einst = { vorlesen: true, freihand: true, haeppchen: false, ton: true, tempo: 1, pause: 0.75, stimme: '', ...speicher.lies('einstellungen') };
+const einst = { text: false, vorlesen: true, freihand: true, haeppchen: false, ton: true, tempo: 1, pause: 0.75, stimme: '', ...speicher.lies('einstellungen') };
 const stimme = new Stimme(einst), ohr = new Ohr();
 let spiel = null, aktuell = null, warteschlange = [], lage = 'still', leer = 0, neuBestaetigen = false, gesperrt = false, tonwerk = null, wach = null;
 
@@ -50,9 +51,10 @@ const stand = (s) => { const z = speicher.lies('stand:' + s.id); return z?.versi
 async function los(s, neu) {
   // Muss vor dem ersten await stehen, sonst bleibt iOS stumm.
   stimme.entsperre();
-  try { tonwerk ??= new (globalThis.AudioContext || globalThis.webkitAudioContext)(); tonwerk.resume(); } catch { /* ohne Ton */ }
+  try { tonwerk ??= new (globalThis.AudioContext || globalThis.webkitAudioContext)(); tonwerk.onstatechange = () => log(tonwerk.state === 'running' ? 'Ton' : '!Ton', tonwerk.state); tonwerk.resume(); } catch { /* ohne Ton */ }
   $('startinfo').textContent = 'Einen Moment …';
   aktuell = s;
+  log('Spiel', s.id, neu ? 'neu' : 'fortgesetzt');
   const welt = await ladeWelt(s), z = neu ? null : stand(s);
   spiel = new Spiel(welt, z || neuerZustand(welt));
   $('start').hidden = true;
@@ -75,9 +77,11 @@ function eingabe(roh) {
   warteschlange = [];
   if (rest.length && /^(weiter|ja|okay|ok|und|mehr)$/.test(falte(texte[0]))) return lies(rest);
   ich(texte[0]);
-  zeige(spiel.eingabe(texte));
+  const vor = spiel.z.unklar, aus = spiel.eingabe(texte);
+  log(spiel.z.unklar > vor ? '!Eingabe' : 'Eingabe', `„${texte[0]}“`, spiel.z.unklar > vor ? 'nicht verstanden' : `${aus.length} Teile`);
+  zeige(aus);
 }
-function tue(aktion, label) { if (label) ich(label); warteschlange = []; zeige(spiel.tue(aktion)); }
+function tue(aktion, label) { log('Knopf', label || aktion.name || aktion.typ); if (label) ich(label); warteschlange = []; zeige(spiel.tue(aktion)); }
 
 // Befehle, die nur die Bedienung betreffen.
 function appBefehl(t) {
@@ -89,7 +93,7 @@ function appBefehl(t) {
   if (/^(neues spiel|neu starten|von vorn(e)?( anfangen)?)$/.test(f)) { neuBestaetigen = true; meldung('Willst du wirklich von vorn beginnen? Dein Spielstand geht verloren. Sag ja oder nein.'); return true; }
   return false;
 }
-function meldung(text) { schreibe(text); lies([{ text }]); }
+function meldung(text) { schreibe(text); $('gehoert').textContent = text; lies([{ text }]); }
 function neuesSpiel() { ruhe(); spiel = new Spiel(spiel.welt, neuerZustand(spiel.welt)); $('verlauf').replaceChildren(); zeige(spiel.beginne()); }
 
 // ---------- Anzeigen ----------
@@ -128,10 +132,17 @@ function zeige(aus) {
 function waehlbar(o, a) {
   const knopf = (label, aktion, nr) => {
     const b = document.createElement('button');
-    if (nr) { b.className = 'nr'; const n = document.createElement('b'); n.textContent = nr; b.append(n, label); } else { b.className = 'leise'; b.textContent = label; }
+    const s = document.createElement('span');
+    s.textContent = label; // zu lange Beschriftungen enden mit "…"
+    if (nr) { b.className = 'nr'; const n = document.createElement('b'); n.textContent = nr; b.append(n, s); } else { b.className = 'leise'; b.append(s); }
     b.onclick = () => tue(aktion, label);
     return b;
   };
+  // Alle Knöpfe sollen ohne Scrollen passen, deshalb richtet sich die Zahl der Spalten nach ihrer Menge.
+  const n = a.optionen.length + a.tippen.length;
+  $('wahl').style.setProperty('--quer', n <= 1 ? 1 : n <= 4 ? 2 : n <= 9 ? 3 : 4);
+  $('wahl').style.setProperty('--hoch', n <= 5 ? 1 : 2);
+  $('wahl').dataset.viel = n > 6 ? 'ja' : 'nein';
   $('wahl').replaceChildren(...a.optionen.map((x) => knopf(x.label, x.aktion, x.nr)), ...a.tippen.map((x) => knopf(x.label, x.aktion)));
   $('wahl').scrollTop = 0;
 }
@@ -199,7 +210,8 @@ async function hoere() {
   $('gehoert').textContent = e.fehler + ' Tippe auf Sprechen, um es noch einmal zu versuchen, oder auf Tippen.';
   if (!e.gesperrt) return;
   // Nicht von selbst weiter versuchen. Ein Tippen auf Sprechen probiert es aber jederzeit neu.
-  if (gesperrt !== e.code) { schreibe(`${e.hilfe} (Meldung: ${e.code})`, 'klein').scrollIntoView({ block: 'nearest' }); ohr.grund = `${e.fehler} ${e.hilfe} (Meldung: ${e.code})`; }
+  $('gehoert').textContent = `${e.fehler} Tippe auf Sprechen, um es noch einmal zu versuchen. Hilfe steht im Menü. (Meldung: ${e.code})`;
+  if (gesperrt !== e.code) { ohr.grund = `${e.fehler} ${e.hilfe} (Meldung: ${e.code})`; }
   gesperrt = e.code;
 }
 function ruhe() { stimme.stopp(); ohr.stopp(); document.querySelector('.jetzt')?.classList.remove('jetzt'); setzeLage(warteschlange.length ? 'weiter' : 'still'); }
@@ -223,27 +235,56 @@ $('nochmal').onclick = () => { warteschlange = []; zeige(spiel.tue({ typ: 'meta'
 function tippen(auf = $('zeile').hidden) { $('zeile').hidden = !auf; if (auf) { ruhe(); $('text').focus(); } else $('text').blur(); }
 $('tippen').onclick = () => tippen();
 $('zeile').onsubmit = (e) => { e.preventDefault(); const t = $('text').value; $('text').value = ''; eingabe(t); };
-document.addEventListener('visibilitychange', () => { if (!spiel) return; if (document.hidden) ruhe(); else bleibWach(); });
+document.addEventListener('visibilitychange', () => { log('Seite', document.hidden ? 'im Hintergrund' : 'sichtbar'); if (!spiel) return; if (document.hidden) ruhe(); else bleibWach(); });
 
 // ---------- Menü ----------
 function stelle(k, v) { einst[k] = v; speicher.schreib('einstellungen', einst); zeigeEinstellungen(); }
 function zeigeEinstellungen() {
-  for (const k of ['vorlesen', 'freihand', 'haeppchen', 'ton']) $('e-' + k).checked = einst[k];
+  // Ohne Vorlesen muss der Text zu sehen sein, sonst bekommt man gar nichts mit.
+  document.body.dataset.text = einst.text || !einst.vorlesen || !stimme.geht ? 'an' : 'aus';
+  for (const k of ['text', 'vorlesen', 'freihand', 'haeppchen', 'ton']) $('e-' + k).checked = einst[k];
   $('e-tempo').value = einst.tempo; $('a-tempo').textContent = Math.round(einst.tempo * 100) + ' %';
   $('e-pause').value = einst.pause; $('a-pause').textContent = String(einst.pause).replace('.', ',') + ' s';
   const s = stimme.stimmen();
   $('e-stimme').replaceChildren(...(s.length ? s : [{ name: 'Standardstimme', voiceURI: '' }]).map((x) => new Option(x.name, x.voiceURI, false, x.voiceURI === einst.stimme)));
   $('mikroinfo').textContent = ohr.geht && !gesperrt ? '' : ohr.grund + ' Tippen und das Mikrofon der Tastatur gehen trotzdem.';
 }
-for (const k of ['vorlesen', 'freihand', 'haeppchen', 'ton']) $('e-' + k).onchange = (e) => stelle(k, e.target.checked);
+for (const k of ['text', 'vorlesen', 'freihand', 'haeppchen', 'ton']) $('e-' + k).onchange = (e) => { stelle(k, e.target.checked); if (k === 'text') $('verlauf').lastElementChild?.scrollIntoView({ block: 'end' }); };
 for (const k of ['tempo', 'pause']) $('e-' + k).oninput = (e) => stelle(k, Number(e.target.value));
 $('e-stimme').onchange = (e) => { stelle('stimme', e.target.value); stimme.sprich([{ text: 'So klinge ich.' }]); };
 if (stimme.geht) speechSynthesis.addEventListener?.('voiceschanged', zeigeEinstellungen);
-$('menueauf').onclick = () => { ruhe(); zeigeEinstellungen(); $('stand').value = btoa(unescape(encodeURIComponent(JSON.stringify(spiel.z)))); $('standinfo').textContent = ''; $('neu').textContent = 'Neues Spiel'; $('menue').showModal(); };
+$('menueauf').onclick = () => { ruhe(); zeigeEinstellungen(); $('stand').value = btoa(unescape(encodeURIComponent(JSON.stringify(spiel.z)))); $('standinfo').textContent = $('protokollinfo').textContent = ''; zeigeProtokoll(); $('neu').textContent = 'Neues Spiel'; $('menue').showModal(); };
 $('zu').onclick = () => $('menue').close();
-$('menue').onclose = () => stimme.stopp();
+$('menue').onclose = () => { stimme.stopp(); ohr.stopp(); };
 $('neu').onclick = (e) => { if (e.target.textContent !== 'Wirklich neu?') { e.target.textContent = 'Wirklich neu?'; return; } $('menue').close(); neuesSpiel(); };
 $('standkopieren').onclick = async () => { try { await navigator.clipboard.writeText($('stand').value); $('standinfo').textContent = 'Kopiert.'; } catch { $('stand').select(); $('standinfo').textContent = 'Bitte von Hand kopieren.'; } };
+// ---------- Protokoll ----------
+let kopf = [];
+async function zeigeProtokoll() { kopf = await umgebung(); $('protokoll').value = protokolltext(kopf, einst); }
+$('protokollkopieren').onclick = async () => {
+  $('protokoll').value = protokolltext(kopf, einst);
+  try { await navigator.clipboard.writeText($('protokoll').value); $('protokollinfo').textContent = 'Kopiert. Füge es jetzt in den Chat ein.'; } catch { $('protokoll').hidden = false; $('protokoll').select(); $('protokollinfo').textContent = 'Bitte von Hand kopieren.'; }
+};
+// Prüft jede Stufe einzeln: Erkennung auf Deutsch, bei Fehler auf Englisch, zuletzt das Mikrofon selbst.
+$('sprachtest').onclick = async () => {
+  const sage = (t) => { $('protokollinfo').textContent = t; };
+  stimme.stopp();
+  log('Test', 'Beginn');
+  if (!ohr.geht) { log('!Test', 'keine Spracherkennung im Browser'); sage('Dieser Browser hat keine Spracherkennung.'); return zeigeProtokoll(); }
+  sage('Sag jetzt einen kurzen Satz.');
+  let e = await ohr.hoere((t) => sage(`Ich höre: ${t}`)), text = e.texte ? `Verstanden: „${e.texte[0]}“. Die Spracherkennung geht.` : e.nichts ? 'Die Erkennung läuft, hat aber nichts gehört.' : `Fehler: ${e.code || e.fehler || 'abgebrochen'}.`;
+  if (e.texte) gesperrt = false;
+  if (e.fehler) { e = await ohr.hoere(null, 'en-US'); log('Test', 'Englisch', e.fehler ? 'geht auch nicht' : 'geht'); }
+  sage(text + ' Jetzt prüfe ich noch das Mikrofon selbst.');
+  try {
+    const s = await navigator.mediaDevices.getUserMedia({ audio: true });
+    log('Test', 'Mikrofon geht:', s.getAudioTracks().map((x) => `${x.label || 'ohne Namen'}${x.muted ? ', stumm' : ''}`).join(', '));
+    s.getTracks().forEach((x) => x.stop());
+    text += ' Das Mikrofon selbst ist erreichbar.';
+  } catch (f) { log('!Test', 'Mikrofon', f.name, f.message); text += ` Das Mikrofon ist gesperrt (${f.name}).`; }
+  sage(text + ' Du kannst jetzt das Protokoll kopieren.');
+  zeigeProtokoll();
+};
 $('standladen').onclick = () => {
   try {
     const z = JSON.parse(decodeURIComponent(escape(atob($('stand').value.trim()))));
@@ -260,5 +301,6 @@ if ('serviceWorker' in navigator) {
   navigator.serviceWorker.addEventListener('controllerchange', () => { if (hatte && !spiel) location.reload(); });
 }
 zeigeEinstellungen();
+log('Seite', 'geladen, Version', self.HFE.version);
 setzeLage('still');
 start();

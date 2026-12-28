@@ -308,10 +308,11 @@ export class Spiel {
     const alle = this.optionen();
     if (alle.length) {
       if (z.seite * SEITE >= alle.length) z.seite = 0;
-      const ab = z.seite * SEITE, teil = alle.slice(ab, ab + SEITE);
-      const rest = alle.length > ab + SEITE;
+      // Eine einzelne vierte Möglichkeit hinter "mehr" zu verstecken, lohnt nicht. Beim Erschaffen des Helden hört man immer alles.
+      const alles = alle.length <= SEITE + 1 || z.frage?.fest, ab = alles ? 0 : z.seite * SEITE, bis = alles ? alle.length : ab + SEITE;
+      const teil = alle.slice(ab, bis), rest = alle.length > bis;
       if (z.frage) {
-        for (const o of z.frage.optionen.slice(ab, ab + SEITE)) if (o.hilfe) this.sag(`${o.text}. ${o.hilfe}`);
+        for (const o of z.frage.optionen.slice(ab, bis)) if (o.hilfe) this.sag(`${o.text}. ${o.hilfe}`);
         this.aus.push({ art: 'frage', text: z.frage.text });
       } else if (this.raetsel) this.aus.push({ art: 'frage', text: this.P.raetsel.antwort });
       this.aus.push({ art: 'optionen', ab, liste: teil.map((o, i) => ({ nr: ab + i + 1, text: o.label })), mehr: rest || ab > 0, alle: alle.map((o, i) => ({ nr: i + 1, text: o.label, aktion: o.aktion })) });

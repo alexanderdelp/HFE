@@ -7,6 +7,7 @@ Für den Engine-Agenten. Wer Module schreibt, braucht diese Datei nicht.
 | Datei | Aufgabe |
 |---|---|
 | `engine/lader.js` | legt Module zu einer Welt zusammen, löst Verweise auf, wendet `erweitert` an |
+| `app/protokoll.js` | Protokoll für die Fehlersuche bei Ton und Mikrofon. Der Spieler kopiert es im Menü und schickt es in den Chat |
 | `engine/raetsel.js` | Strenge Erkennung frei gesprochener Rätselantworten |
 | `engine/spiel.js` | Kern: Zustand, Aktionen, Szenen, Effekte, Verstehen der Eingabe |
 | `engine/kampf.js` | Kampfregeln ohne Text. Austauschbar, der Prüfer benutzt dieselben Funktionen |

@@ -76,7 +76,8 @@ Wer mehr will, nennt eine Fähigkeit oder Kampfart einfach beim Namen, etwa „F
 ## 3. Sprache
 
 - **Vorlesen und Zuhören** über die eingebauten Funktionen des Browsers, ohne Zusatzkosten.
-- **Für unterwegs:** höchstens drei Möglichkeiten auf einmal, immer nur eine Frage.
+- **Für unterwegs:** höchstens drei, ausnahmsweise vier Möglichkeiten auf einmal, immer nur eine Frage.
+- **Bildschirm:** Er zeigt nur Knöpfe, und zwar alle auf einmal, vor allem im Querformat. Der vorgelesene Text ist ausgeblendet und lässt sich im Menü einschalten.
 - **Lange Erzähltexte sind erlaubt**, mit kurzer Pause nach jedem Absatz. Als Einstellung gibt es Häppchen, die auf „weiter“ warten.
 - **Jederzeit möglich:** nochmal, wo bin ich, was kann ich tun, Rucksack, Charakter, Auftrag, Tipp, was bisher geschah.
 - **Tolerantes Verstehen steckt in der Engine:** „zwei“, „zur Taverne“ und „ich geh in die Taverne“ führen zum selben Ziel. Ein Abenteuer nennt nur Namen und bei Bedarf Synonyme.

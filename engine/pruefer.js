@@ -134,7 +134,7 @@ export function pruefe(welt) {
       }
     }
     if (proben && o.length && o.every((x) => x.wenn || x.einmal || x.probe)) W(wo, 'jede Option hat eine Bedingung. Bleibt keine übrig, endet die Szene still');
-    if (o.length > 5) W(wo, `${o.length} Optionen, vorgelesen werden immer nur drei auf einmal`);
+    if (o.length > 5) W(wo, `${o.length} Optionen, ab fünf werden nur drei auf einmal vorgelesen`);
     verwechselbar(o.filter((x) => x.text).map((x) => ({ n: x.text })), wo, true);
   };
   const raetsel = (s, wo) => {

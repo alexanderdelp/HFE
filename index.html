@@ -47,6 +47,8 @@
 
 <dialog id="menue">
   <h2>Einstellungen</h2>
+  <p id="mikroinfo" class="klein"></p>
+  <label class="schalter"><input type="checkbox" id="e-text"> Text anzeigen</label>
   <label class="schalter"><input type="checkbox" id="e-vorlesen"> Texte vorlesen</label>
   <label class="schalter"><input type="checkbox" id="e-freihand"> Nach dem Vorlesen automatisch zuhören</label>
   <label class="schalter"><input type="checkbox" id="e-haeppchen"> In Häppchen vorlesen, bis ich „weiter“ sage</label>
@@ -54,7 +56,11 @@
   <label>Tempo <output id="a-tempo"></output><input type="range" id="e-tempo" min="0.7" max="1.5" step="0.05"></label>
   <label>Pause zwischen Absätzen <output id="a-pause"></output><input type="range" id="e-pause" min="0" max="3" step="0.25"></label>
   <label>Stimme <select id="e-stimme"></select></label>
-  <p id="mikroinfo" class="klein"></p>
+  <h3>Probleme mit Ton oder Mikrofon</h3>
+  <p class="klein">Teste zuerst die Sprache, kopiere dann das Protokoll und schick es weiter. Es enthält, was du gesagt und getippt hast, aber keine Spieltexte.</p>
+  <div class="reihe"><button id="sprachtest">Sprache testen</button><button id="protokollkopieren">Protokoll kopieren</button></div>
+  <p id="protokollinfo" class="klein" role="status"></p>
+  <textarea id="protokoll" rows="5" readonly hidden aria-label="Protokoll"></textarea>
   <details>
     <summary>Spielstand übertragen</summary>
     <p class="klein">Safari und die App auf dem Homescreen speichern getrennt. Kopiere den Text hier und füge ihn dort ein.</p>

@@ -57,6 +57,15 @@ test('Alle zwölf Helden lassen sich erschaffen, auch über "mehr"', () => {
     assert.equal(s.wert('kraft') + s.wert('geschick') + s.wert('geist'), 5, 'alle gleich stark');
   }
 });
+test('Vier Möglichkeiten werden vollständig vorgelesen, erst ab fünf gibt es "mehr"', () => {
+  const s = technik(), aus = s.beginne(), o = aus.find((a) => a.art === 'optionen');
+  assert.equal(o.liste.length, 4); assert.equal(o.mehr, false);
+  for (const h of Object.values(s.welt.herkuenfte)) assert.ok(aus.some((a) => a.art === 'text' && a.text.startsWith(h.name + '. ')), h.name);
+  for (const [n, liste, mehr] of [[4, 4, false], [5, 3, true]]) {
+    const w = klein(`{modul: {id: a, titel: A, typ: welt, start: {ort: x}}, orte: {x: {name: X, typ: ort, lager: true, text: T., optionen: [${Array.from({ length: n }, (_, i) => `{text: Sache ${'abcde'[i]}, bleib: true}`)}]}}}`);
+    const l = new Spiel(w, neuerZustand(w, 1)).beginne().find((a) => a.art === 'optionen'); assert.equal(l.liste.length, liste); assert.equal(l.mehr, mehr);
+  }
+});
 test('Heldenfrage lässt sich nicht überspringen', () => {
   const s = technik(); s.beginne(); s.eingabe('zum Brunnen');
   assert.ok(s.z.frage); assert.equal(s.z.held.herkunft, null);
