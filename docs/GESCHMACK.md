@@ -16,7 +16,13 @@ Für alle, die an Geschichten schreiben oder sie prüfen. Bei jeder Abwägung z�
 
 ## Erzählton
 
-*Noch nicht gewählt.* Der erste Autor, der das hier liest, schreibt drei Textproben, siehe [AUTOR.md](AUTOR.md#der-erzählton). Die gewählte Probe kommt hierher und gilt ab dann als Vorbild.
+Gewählt am 28.12.2026: eine Mischung aus ruhig-atmosphärischem und lebendig-spannungsbetontem Erzählen. Genaue sinnliche Beobachtungen schaffen Atmosphäre, konkrete Handlungen und kurze Spannungsmomente treiben die Geschichte voran. Vorbild (neutrale Szene, kein Abenteuerinhalt):
+
+> Du trittst in eine verlassene Werkstatt. Durch die staubigen Fenster fällt das letzte Abendlicht. Auf der Werkbank liegt ein halb geschnitzter Holzvogel, umgeben von feinen Spänen. Es riecht nach Bienenwachs und altem Holz.
+>
+> Dreimal klopft es. Dann herrscht Ruhe. Neben dem Vogel liegt ein umgestürzter Becher, dessen Inhalt noch nicht ganz getrocknet ist. Wieder klopft es. Diesmal erkennst du, woher es kommt: aus dem Schrank neben der Werkbank. Unter seiner Tür erscheint ein warmer Lichtschein.
+>
+> Eine Stimme flüstert: „Ist da jemand?“
 
 ## Rückmeldungen nach dem Spielen
 
