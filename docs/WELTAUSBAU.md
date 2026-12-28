@@ -2,7 +2,7 @@
 
 Für Agenten, die gemeinsame Orte und Figuren im Weltmodul `content/weitgrund/` anlegen. Abenteuer entstehen hier nicht.
 
-**Lies in dieser Reihenfolge:** Abschnitte 1, 2, 5 und 8 der [MODUL-ANLEITUNG.md](MODUL-ANLEITUNG.md), Teil B von [WELTBAU.md](WELTBAU.md), [WELTBIBEL.md](WELTBIBEL.md), [ERFAHRUNGEN.md](ERFAHRUNGEN.md), dann [FORMAT.md](FORMAT.md).
+**Lies in dieser Reihenfolge:** [GESCHMACK.md](GESCHMACK.md), Abschnitt 4 von [AUTOR.md](AUTOR.md), Abschnitte 1, 2, 5 und 8 der [MODUL-ANLEITUNG.md](MODUL-ANLEITUNG.md), Teil B von [WELTBAU.md](WELTBAU.md), [WELTBIBEL.md](WELTBIBEL.md), [ERFAHRUNGEN.md](ERFAHRUNGEN.md), dann [FORMAT.md](FORMAT.md).
 
 **Der Auftraggeber ist der Spieler.** Kein Wort über Orte, Figuren oder Geheimnisse, weder im Chat noch in Commit-Nachrichten. Rückfragen sind in der Regel unnötig, seine Wünsche stehen in WELTBAU.md, Teil B, Abschnitt 1.
 
@@ -80,8 +80,8 @@ Dann gilt derselbe Weg wie bei Abenteuern: Anfrage nach [VORLAGE.md](anfragen/VO
 
 ## 6. Übergeben
 
-Wie in der MODUL-ANLEITUNG, Schritt 5. Commit-Nachricht: „Weltausbau“. Melde nur: „Der Weltausbau ist fertig“ und was offen blieb.
+Wie in der MODUL-ANLEITUNG, Schritt 7, ohne Manuskript. Vorher liest ein Agent mit frischem Gedächtnis alle neuen Texte und sucht Widersprüche zu WELTBAU.md und WELTBIBEL.md. Commit-Nachricht: „Weltausbau“. Melde nur: „Der Weltausbau ist fertig“ und was offen blieb.
 
 ## Text und Stimmen
 
-Für Welttexte gilt dasselbe wie für Abenteuer: [Mehr erzählen, seltener fragen](MODUL-ANLEITUNG.md#mehr-erzählen-seltener-fragen) und [Figuren sprechen lassen](MODUL-ANLEITUNG.md#figuren-sprechen-lassen). Beim ersten Besuch darf ein Ort ausführlich sein. `kurz` bleibt ein Satz, denn durch die Welt läuft man oft. Jede Weltfigur braucht eine `stimme`. Sie gilt für alle Module, also leg sie mit Bedacht fest.
+Für Welttexte gilt dasselbe wie für Abenteuer: [Mehr erzählen, seltener fragen](AUTOR.md#mehr-erzählen-seltener-fragen) und [Figuren sprechen lassen](AUTOR.md#figuren-sprechen-lassen). Beim ersten Besuch darf ein Ort ausführlich sein. `kurz` bleibt ein Satz, denn durch die Welt läuft man oft. Jede Weltfigur braucht eine `stimme`. Sie gilt für alle Module, also leg sie mit Bedacht fest.

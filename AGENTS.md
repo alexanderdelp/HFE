@@ -6,7 +6,9 @@ Deutsche Text-Adventures zum Hören und Sprechen, gespielt als Web-App auf dem i
 
 | Deine Aufgabe | Lies |
 |---|---|
-| Ein Abenteuer schreiben | [docs/MODUL-ANLEITUNG.md](docs/MODUL-ANLEITUNG.md) |
+| Ein Abenteuer schreiben (du leitest als Autor) | [docs/AUTOR.md](docs/AUTOR.md) |
+| Als Lektor oder Testspieler prüfen | [docs/LEKTOR.md](docs/LEKTOR.md) |
+| Als Setzer ein Manuskript ins Spiel bringen | [docs/MODUL-ANLEITUNG.md](docs/MODUL-ANLEITUNG.md) |
 | Vorhandene Module überarbeiten (mehr Text, Stimmen) | [docs/UEBERARBEITUNG.md](docs/UEBERARBEITUNG.md) |
 | Gemeinsame Orte und Figuren anlegen | [docs/WELTAUSBAU.md](docs/WELTAUSBAU.md) |
 | Format nachschlagen | [docs/FORMAT.md](docs/FORMAT.md) |
@@ -15,7 +17,7 @@ Deutsche Text-Adventures zum Hören und Sprechen, gespielt als Web-App auf dem i
 
 Welt und Abenteuer schreibt nie der Engine-Agent. Wer Module schreibt, ändert nichts unter `engine/`, `app/`, `tools/`, `test/` und `ton/` und kümmert sich nicht um Sprachausgabe. **Aufnahmen macht allein der Engine-Agent.** Fehlt eine Funktion, gibt es dafür die Engine-Anfrage.
 
-**Was verbindlich ist:** FORMAT.md für das Dateiformat, WELTBAU.md Teil B und danach WELTBIBEL.md für die Welt, MODUL-ANLEITUNG.md für den Ablauf. KONZEPT.md erklärt Ziele und Gründe, verspricht aber keine Funktionen.
+**Was verbindlich ist:** FORMAT.md für das Dateiformat, WELTBAU.md Teil B und danach WELTBIBEL.md für die Welt, AUTOR.md für Ablauf und Text, MODUL-ANLEITUNG.md für die Umsetzung, GESCHMACK.md für die Wünsche des Spielers. KONZEPT.md erklärt Ziele und Gründe, verspricht aber keine Funktionen.
 
 Node ab Version 20, keine Installation nötig. Gearbeitet wird auf `main`: vor dem Pushen den neuesten Stand holen, nur die eigenen Dateien committen.
 

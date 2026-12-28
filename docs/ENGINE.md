@@ -61,10 +61,10 @@ Anfragen liegen unter `docs/anfragen/`. Für jede mit Status „offen“:
 
 [ERFAHRUNGEN.md](ERFAHRUNGEN.md) füllen die Autoren. Nach jedem fertigen Modul liest du sie durch:
 
-- In drei Modulen bestätigt: in die MODUL-ANLEITUNG übernehmen und dort streichen.
+- In drei Modulen bestätigt: in AUTOR.md oder die MODUL-ANLEITUNG übernehmen und dort streichen.
 - Mehrere kämpfen mit demselben Problem: prüfen, ob die Engine oder der Prüfer es ihnen abnehmen kann.
 - Gemessene Richtwerte weichen ab: Richtwerte und Schätzung des Testspielers anpassen.
-- Rückmeldungen des Auftraggebers zu einem Abenteuer trägst du selbst ein, Beleg „Spieler“.
+- Rückmeldungen des Auftraggebers zu einem Abenteuer trägst du selbst ein, Beleg „Spieler“. Was seinen Geschmack betrifft, kommt nach [GESCHMACK.md](GESCHMACK.md), ohne Handlung und Namen.
 
 ## Regeln
 

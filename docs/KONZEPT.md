@@ -105,7 +105,10 @@ Weil jede Eingabe zur selben Aktion wird, zum Beispiel „untersuche Truhe“, l
 
 ## 6. Module von Agenten schreiben lassen
 
-Ein Agent bekommt [MODUL-ANLEITUNG.md](MODUL-ANLEITUNG.md) und schreibt damit ein Abenteuer. Den verbindlichen Ablauf und alle Richtwerte regelt nur sie. Die Gründe dahinter:
+Ein Agent bekommt [AUTOR.md](AUTOR.md) und schreibt damit ein Abenteuer. Den verbindlichen Ablauf regelt nur diese Datei, die Umsetzung [MODUL-ANLEITUNG.md](MODUL-ANLEITUNG.md). Die Gründe dahinter:
+
+- **Autor, Lektor, Setzer, Testspieler:** Wer beim Schreiben an Dateiformate denkt, erzählt schlechter. Und wer selbst geschrieben hat, liest mit, was er gemeint hat, statt was dasteht. Deshalb hat jede Rolle einen eigenen Agenten mit frischem Gedächtnis.
+- **Erst planen, dann schreiben:** Nach Studien sind Geschichten von KI oft zu harmonisch und einander zu ähnlich. Feste Wendepunkte, ein genauer Plan und Kritik von außen helfen nachweislich ([1](https://arxiv.org/html/2407.13248v2), [2](https://arxiv.org/html/2212.10077v3), [3](https://arxiv.org/abs/2410.02428v1)).
 
 - **In die Welt einfügen:** Abenteuer hängen sich über Gerüchte und Begegnungen an vorhandene Orte. Deshalb kommt der [Weltausbau](WELTAUSBAU.md) immer zuerst.
 - **Ein Held über alle Module:** Nichts Mitgebrachtes wird weggenommen, nichts wird vorausgesetzt. Jedes Abenteuer nennt die Stufe, ab der es geeignet ist. Darunter ist die Reihenfolge frei.

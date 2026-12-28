@@ -3,14 +3,14 @@
 > **Spoiler.** Enthält eine Abenteueridee. Nicht für den Spieler.
 
 Status: **offen**
-<!-- offen (Engine-Agent ist dran) → beantwortet (Modul-Agent ist dran) → erledigt (Modul ist geprüft)
+<!-- offen (Engine-Agent ist dran) → beantwortet (Setzer und Autor sind dran) → erledigt (Modul ist geprüft)
      Neuer Punkt oder Einwand: zurück auf offen. Alte Punkte und Antworten bleiben stehen. -->
 
 **Wer hier neu einsteigt:** Diese Datei enthält alles, was bisher vereinbart ist. Der Ablauf steht in [MODUL-ANLEITUNG.md](../MODUL-ANLEITUNG.md), Schritt 2, für den Engine-Agenten in [ENGINE.md](../ENGINE.md).
 
 ---
 
-# Teil A: vom Modul-Agenten
+# Teil A: vom Setzer
 
 ## 1. Rahmen
 
@@ -21,7 +21,7 @@ Status: **offen**
 
 ## 2. Abenteueridee
 
-*Höchstens eine Seite: Einstieg, Ziele in der Mitte, Ausgänge und Folgen. Genug, um damit später ohne Gedächtnis weiterzuschreiben.*
+*Ein kurzer Absatz und der Verweis auf `docs/manuskripte/<modul-id>/plan.md`. Dort steht alles, was man zum Weitermachen braucht.*
 
 ## 3. Benötigte Funktionen
 

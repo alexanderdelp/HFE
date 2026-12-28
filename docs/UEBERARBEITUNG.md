@@ -9,7 +9,7 @@ Der Spieler wünscht sich mehr Erzählung zwischen den Entscheidungen und Figure
 
 ## Lies zuerst
 
-1. MODUL-ANLEITUNG.md, Abschnitt 8, vor allem „Mehr erzählen, seltener fragen“ und „Figuren sprechen lassen“
+1. AUTOR.md, Abschnitt 4, vor allem „Mehr erzählen, seltener fragen“ und „Figuren sprechen lassen“
 2. FORMAT.md, Abschnitt „Stimmen“
 3. ERFAHRUNGEN.md
 

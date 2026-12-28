@@ -2,7 +2,7 @@
 
 > **Spoiler möglich.** Nur für Agenten, nicht für den Spieler.
 
-Gesammelt von allen, die Welt und Abenteuer schreiben. **Lies die Liste, bevor du anfängst, und ergänze sie, wenn du fertig bist.** Es sind Empfehlungen, keine Regeln. Verbindlich bleiben MODUL-ANLEITUNG.md und FORMAT.md.
+Gesammelt von allen, die Welt und Abenteuer schreiben. **Lies die Liste, bevor du anfängst, und ergänze sie, wenn du fertig bist.** Es sind Empfehlungen, keine Regeln. Verbindlich bleiben AUTOR.md, MODUL-ANLEITUNG.md und FORMAT.md.
 
 ## So trägst du etwas ein
 
@@ -10,14 +10,14 @@ Gesammelt von allen, die Welt und Abenteuer schreiben. **Lies die Liste, bevor d
 - **Übertragbar formulieren:** Was hilft dem Nächsten bei einer ganz anderen Geschichte? Handlung und Namen gehören nicht hierher.
 - **Beleg nennen**, der stärkste zählt:
     - **Spieler:** Der Auftraggeber hat es beim Spielen gelobt oder bemängelt.
-    - **Gespielt:** Beim eigenen Durchspielen aufgefallen, mit Vorher und Nachher.
-    - **Werkzeug:** Prüfer oder Testspieler zeigen den Unterschied.
+    - **Gespielt:** Beim Durchspielen aufgefallen, auch dem Testspieler, mit Vorher und Nachher.
+    - **Werkzeug:** Prüfer oder Bot zeigen den Unterschied.
 - **Steht es schon da?** Dann keine zweite Zeile, sondern dein Modul unter „Bestätigt von“ ergänzen.
 - **Hast du das Gegenteil erlebt?** Nicht löschen, sondern unter „Grenzen“ dazuschreiben, wann es nicht passt.
 - **Misserfolge sind genauso wertvoll.** Sie kommen in die zweite Tabelle.
 - Mehr als 15 Zeilen in einer Tabelle liest niemand. Fasse dann Ähnliches zusammen.
 
-Was sich in mindestens drei Modulen bestätigt hat, übernimmt der Engine-Agent in die MODUL-ANLEITUNG und nimmt es hier heraus.
+Was sich in mindestens drei Modulen bestätigt hat, übernimmt der Engine-Agent in AUTOR.md oder die MODUL-ANLEITUNG und nimmt es hier heraus.
 
 ## Das hat gut funktioniert
 
@@ -36,7 +36,7 @@ Was sich in mindestens drei Modulen bestätigt hat, übernimmt der Engine-Agent 
 
 Damit Schätzungen mit der Zeit genauer werden. Trag dein Modul ein, sobald es fertig ist. Die echte Spielzeit kommt dazu, wenn der Auftraggeber sie nennt.
 
-| Modul | Geschriebene Wörter | Orte | Szenen | Dauer laut Testspieler | Echte Spielzeit |
+| Modul | Geschriebene Wörter | Orte | Szenen | Dauer laut Bot | Echte Spielzeit |
 |---|---|---|---|---|---|
 | weitgrund | ca. 2.800 (Erzähltexte, einschließlich Wiederbesuchstexten) | 28 | 16 | keine feste Dauer; Bot meldet für Welten keine Abenteuerspielzeit | offen |
 | modul-eins | ca. 4.340 in Orts- und Szenentexten | 20 | 102 | 79 Minuten | offen |

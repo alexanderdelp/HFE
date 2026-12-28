@@ -1,6 +1,6 @@
 # Format der Module
 
-Verbindliche Referenz. Was hier nicht steht, gibt es nicht, und unbekannte Felder sind Fehler. Wie man damit gute Abenteuer schreibt, steht in [MODUL-ANLEITUNG.md](MODUL-ANLEITUNG.md).
+Verbindliche Referenz. Was hier nicht steht, gibt es nicht, und unbekannte Felder sind Fehler. Wie man damit ein Manuskript umsetzt, steht in [MODUL-ANLEITUNG.md](MODUL-ANLEITUNG.md).
 
 **Beispiele:** `content/technik-abenteuer/` zeigt den vollständigen Aufbau eines Abenteuers im Kleinen und taugt als Gerüst. `content/technik/` zeigt einzelne Funktionen. Beide sind im Stil absichtlich nüchtern.
 
