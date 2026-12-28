@@ -30,17 +30,34 @@ spiel.ansicht();                          // Ort, Bild mit Bereichen, Optionen, 
 
 `beginne`, `setzeFort`, `eingabe` und `tue` liefern eine Liste von Elementen: `text`, `ort`, `kampf`, `frage`, `optionen` (`liste`, `mehr`, `ab`), `ausgaenge`. Sprache, Tippen und Klicken enden immer in derselben Aktion. Eine grafische Oberfläche oder Point-and-Click braucht deshalb nur eine andere Darstellung.
 
+## Was sich der Spielstand merkt
+
+Der Lader gibt Optionen, Ereignissen, Gegnern an Orten, Aktionen und Belohnungen eine feste Kennung `_k` (`kennzeichne` in `lader.js`). Sie besteht aus Halter, anfügendem Modul und Inhalt, nicht aus der Position. Deshalb stören sich Module nicht, und die Ladefolge ist egal.
+
+| Feld | Inhalt |
+|---|---|
+| `getan` | benutzte Optionen, Ereignisse, Aktionen, aufgehobene Gegenstände |
+| `belohnt` | Stellen, deren Belohnung schon ausgezahlt ist |
+| `besiegt` | Gegnerarten und Gegner an einem Ort |
+| `chronik` | `{t: Satz, m: Modul}` |
+| `aktuell` | Abenteuer, das zuletzt weiterging. Bestimmt Auftrag, Tipp und Rückblick |
+| `hakenZeit` | Zug des letzten Angebots, `_alle` für alle zusammen |
+| `weltlager` | letztes Lager in der Welt, falls ein Abenteuer sein eigenes verliert |
+
 ## Engine-Anfragen beantworten
 
 Anfragen liegen unter `docs/anfragen/`. Für jede mit Status „offen“:
 
-1. Jeden Punkt prüfen: Geht es schon? Nützt es auch anderen Abenteuern? Bleibt es beim Hören einfach? Bleiben alte Module und Spielstände gültig?
-2. Einbauen heißt: Kern, Prüfer (`FELDER`, `EFFEKTE`, `FUNKTIONEN`), Test, FORMAT.md und ein Beispiel im Technikmodul.
-3. Teil B ausfüllen, Status auf „beantwortet“ setzen, committen.
-4. Dem Auftraggeber nur sagen, dass die Antwort bereitliegt. Keine Spoiler.
+1. Jeden nummerierten Punkt ohne Antwort prüfen: Geht es schon? Nützt es auch anderen Abenteuern? Bleibt es beim Hören einfach? Bleiben alte Module und Spielstände gültig?
+2. Einbauen heißt: Kern, Prüfer (`FELDER`, `EFFEKTE`, `FUNKTIONEN`), Test nach dem Beispiel aus der Anfrage, FORMAT.md und ein Beispiel im Technikmodul. Ein Test stellt sicher, dass FORMAT.md jedes Feld kennt.
+3. „Bedarf an der Welt“ beantwortest du nicht selbst. Verweise auf einen Weltausbau und sag dem Auftraggeber, dass einer nötig ist.
+4. Teil B ausfüllen, jeder Punkt eine Zeile. Erst wenn alle beantwortet sind, Status auf „beantwortet“. Committen und pushen.
+5. Dem Auftraggeber nur sagen, dass die Antwort bereitliegt, und ihm den Auftrag zum Weiterschreiben geben. Keine Spoiler.
 
 ## Regeln
 
-- Alte Spielstände müssen weiterlaufen: neue Zustandsfelder in `neuerZustand` ergänzen, `repariere()` füllt sie auf.
+- Welt und Abenteuer schreibt der Engine-Agent nicht.
+- Alte Spielstände müssen weiterlaufen: neue Zustandsfelder in `neuerZustand` ergänzen, `repariere()` füllt sie auf und wandelt Altes um.
 - Neue Felder sind freiwillig. Bestehende Bedeutungen ändern sich nicht.
+- Lieber die Engine robust machen als den Autoren eine Regel mehr geben.
 - Vor jedem Commit: `npm run check`, `npm test`, bei Änderungen an `app/` auch `npm run test:browser`.

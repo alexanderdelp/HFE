@@ -10,6 +10,8 @@ export const STAND_VERSION = 1;
 export const SEITE = 3;
 // So viele Züge ruht ein abgelehnter Aufhänger, bevor er wieder auftaucht.
 const HAKEN_PAUSE = 12;
+// So viele Züge liegen mindestens zwischen zwei verschiedenen Angeboten.
+const ANGEBOT_ABSTAND = 6;
 const EP_JE_STUFE = 10;
 const WERTE = { kraft: 'Kraft', geschick: 'Geschick', geist: 'Geist' };
 const WERTHILFE = { kraft: 'für den Nahkampf', geschick: 'für Fernkampf und Ausweichen', geist: 'für Magie und Heilung' };
@@ -19,8 +21,8 @@ export function neuerZustand(welt, saat = Date.now() % 2147483647) {
   return {
     version: STAND_VERSION, saat, ort: welt.start.ort, vorher: null, lager: welt.start.ort,
     held: { leben: K.START.leben, max: K.START.leben, kraft: 1, geschick: 1, geist: 1, stufe: 1, ep: 0, gold: 10, herkunft: null, klasse: null },
-    vars: {}, inventar: {}, ausruestung: {}, kann: [], besuche: {}, boden: {}, besiegt: {}, getan: {}, gesehen: {}, gewarnt: {},
-    auftraege: {}, chronik: [], haken: {}, hakenZeit: {}, abenteuer: {}, szene: null, kampf: null, frage: null, handel: null, seite: 0, unklar: 0, zuege: 0, letzte: [],
+    vars: {}, inventar: {}, ausruestung: {}, kann: [], besuche: {}, besiegt: {}, belohnt: {}, getan: {}, gesehen: {}, gewarnt: {},
+    auftraege: {}, chronik: [], haken: {}, hakenZeit: {}, abenteuer: {}, aktuell: null, weltlager: null, szene: null, kampf: null, frage: null, handel: null, seite: 0, unklar: 0, zuege: 0, letzte: [],
   };
 }
 
@@ -47,6 +49,14 @@ export class Spiel {
     for (const i of Object.keys(z.inventar)) if (!w.gegenstaende[i]) delete z.inventar[i];
     for (const [p, i] of Object.entries(z.ausruestung)) if (!w.gegenstaende[i]) delete z.ausruestung[p];
     z.kann = z.kann.filter((f) => w.faehigkeiten[f]);
+    z.chronik = z.chronik.map((c) => (typeof c === 'string' ? { t: c, m: null } : c));
+    if (z.aktuell && !w.module[z.aktuell]) z.aktuell = null;
+    // Früher wurde gemerkt, was noch am Boden liegt, heute, was schon aufgehoben ist.
+    for (const [ort, rest] of Object.entries(z.boden || {})) for (const g of w.orte[ort]?.gegenstaende || []) {
+      const id = finde(w, 'gegenstaende', g.gegenstand || g, w.orte[ort]._m);
+      if (id && !rest.includes(id)) z.getan[`${ort}|boden|${id}`] = 1;
+    }
+    delete z.boden;
   }
 
   // ---------- Hilfen ----------
@@ -80,8 +90,8 @@ export class Spiel {
       case 'laeuft': return z.abenteuer[a] === 'laeuft';
       case 'fertig': return z.abenteuer[a] === 'fertig';
       case 'herkunft': return z.held.herkunft === this.finde('herkuenfte', a, m);
-      // Folge aus einem anderen Abenteuer. Ist das Modul nicht geladen, gilt sie als nicht eingetreten.
-      case 'folge': return a in this.z.vars ? this.z.vars[a] : this.welt.variablen[a] ?? false;
+      // Folge aus einem anderen Abenteuer. Sie gilt erst, wenn das Abenteuer beendet ist.
+      case 'folge': return z.abenteuer[a.split(':')[0]] === 'fertig' && Boolean(z.vars[a]);
       case 'klasse': return z.held.klasse === this.finde('klassen', a, m);
       default: throw new Error(`Unbekannte Funktion ${name}`);
     }
@@ -154,7 +164,8 @@ export class Spiel {
   setzeFort() {
     this.aus = [];
     this.sag('Willkommen zurück.');
-    if (this.z.chronik.length) this.sag('Zuletzt: ' + this.z.chronik.at(-1));
+    const c = this.z.chronik, zuletzt = c.filter((x) => x.m === this.z.aktuell).at(-1) || c.at(-1);
+    if (zuletzt) this.sag('Zuletzt: ' + zuletzt.t);
     if (this.z.kampf || this.z.szene || this.z.handel || this.z.frage?.fest) for (const t of this.z.letzte) this.aus.push({ art: 'text', text: t });
     else this.beschreibe(true);
     return this.schluss(false);
@@ -179,6 +190,7 @@ export class Spiel {
     this.aus = [];
     const z = this.z, merken = aktion.typ !== 'meta';
     z.unklar = 0;
+    this.anlass = null;
     if (merken) { z.zuege++; z.seite = 0; }
     if (z.frage && aktion.typ !== 'antwort' && merken) { if (z.frage.fest) return this.schluss(false); z.frage = null; }
     this.fuehre(aktion);
@@ -232,7 +244,8 @@ export class Spiel {
     h.max += K.START.lebenJeStufe;
     h.leben = h.max;
     this.sag(`Du spürst, wie du gewachsen bist. Du bist jetzt Stufe ${h.stufe}, und deine Lebenskraft ist wieder voll.`);
-    const lernbar = Object.values(this.welt.faehigkeiten).filter((f) => f.ab_stufe && f.ab_stufe <= h.stufe && !z.kann.includes(f.id) && this.wahr(f.wenn, f._m));
+    // Fähigkeiten aus Abenteuern gibt es erst, wenn der Held das Abenteuer kennt.
+    const lernbar = Object.values(this.welt.faehigkeiten).filter((f) => f.ab_stufe && f.ab_stufe <= h.stufe && !z.kann.includes(f.id) && (this.welt.module[f._m].typ === 'welt' || z.abenteuer[f._m]) && this.wahr(f.wenn, f._m));
     // Fähigkeiten zur stärksten Kampfart zuerst, sonst zufällig.
     const stark = Object.keys(K.KAMPFARTEN).sort((a, b) => h[K.KAMPFARTEN[b]] - h[K.KAMPFARTEN[a]])[0];
     const rang = new Map(lernbar.map((f) => [f, this.zufall() + (f.kampf?.art === stark || f.passiv?.schaden?.[stark] ? 0.6 : 0)]));
@@ -244,8 +257,8 @@ export class Spiel {
   }
 
   // ---------- Möglichkeiten ----------
-  sichtbar(liste, praefix) {
-    return (liste || []).filter((o) => this.wahr(o.wenn, o._m) && !(o.einmal && this.z.getan[praefix + '|' + o.text]))
+  sichtbar(liste) {
+    return (liste || []).filter((o) => this.wahr(o.wenn, o._m) && !(o.einmal && this.z.getan[o._k]))
       .sort((a, b) => Boolean(a.zuletzt) - Boolean(b.zuletzt));
   }
   wege() { return (this.ort.wege || []).map((w, i) => ({ w, i })).filter(({ w }) => this.wahr(w.sichtbar, w._m)); }
@@ -256,7 +269,12 @@ export class Spiel {
   }
   figuren() { return Object.values(this.welt.figuren).filter((f) => this.finde('orte', f.ort, f._m) === this.z.ort && this.wahr(f.wenn, f._m)); }
   dinge() { return Object.entries(this.ort.dinge || {}).filter(([, d]) => this.wahr(d.wenn, d._m)).map(([k, d]) => ({ k, d })); }
-  boden() { return this.z.boden[this.z.ort] || (this.ort.gegenstaende || []).map((g) => this.finde('gegenstaende', g, this.ort._m)).filter(Boolean); }
+  boden() { return this.posten(this.ort.gegenstaende, this.ort._m).filter((g) => !this.z.getan[`${this.z.ort}|boden|${g}`]); }
+  // Liste von Gegenständen, jeder als Name oder als { gegenstand, wenn }.
+  posten(liste, m) {
+    const l = (liste || []).filter((g) => typeof g === 'string' || this.wahr(g.wenn, g._m)).map((g) => (typeof g === 'string' ? this.finde('gegenstaende', g, m) : this.finde('gegenstaende', g.gegenstand, g._m)));
+    return [...new Set(l.filter(Boolean))];
+  }
 
   // Alles, was gerade als nummerierte Auswahl gilt.
   optionen() {
@@ -265,17 +283,17 @@ export class Spiel {
     if (z.kampf) return this.kampfoptionen();
     if (z.szene) {
       const s = this.welt.szenen[z.szene];
-      return this.sichtbar(s.optionen, z.szene).map((o) => this.alsOption(o, z.szene));
+      return this.sichtbar(s.optionen).map((o) => this.alsOption(o, z.szene));
     }
     if (z.handel) return this.handelsoptionen();
     if (this.ort.typ !== 'ort') return [];
-    const l = this.sichtbar(this.ort.optionen, z.ort).map((o) => this.alsOption(o, z.ort));
+    const l = this.sichtbar(this.ort.optionen).map((o) => this.alsOption(o, z.ort));
     for (const f of this.figuren()) l.push({ label: `mit ${f.mit || f.name} reden`, namen: [f.name, ...(f.synonyme || []), `rede mit ${f.name}`], aktion: { typ: 'reden', figur: f.id } });
     if (this.ort.lager && z.held.leben < z.held.max) l.push({ label: 'rasten', namen: ['rasten', 'ausruhen', 'schlafen', 'lager'], aktion: { typ: 'rasten' } });
     for (const { w, i } of this.wege()) l.push(this.alsWeg(w, i));
     return l;
   }
-  alsOption(o, quelle) { return { label: this.text(o.text, o._m), namen: [this.text(o.text, o._m), ...(o.worte || [])], aktion: { typ: 'option', quelle, text: o.text } }; }
+  alsOption(o, quelle) { return { label: this.text(o.text, o._m), namen: [this.text(o.text, o._m), ...(o.worte || [])], aktion: { typ: 'option', quelle, k: o._k } }; }
   alsWeg(w, i) {
     const ziel = this.welt.orte[this.finde('orte', w.nach, w._m)];
     return { label: this.wegname(w), namen: [this.wegname(w), ziel.name, ...(w.synonyme || []), ...(ziel.synonyme || [])], richtung: w.richtung, aktion: { typ: 'gehen', weg: i } };
@@ -325,7 +343,8 @@ export class Spiel {
     return (o.bereiche || []).filter((b) => this.wahr(b.wenn, b._m)).map((b) => {
       const m = b._m ?? o._m, w = this.wege().find(({ w }) => this.finde('orte', w.nach, w._m) === this.finde('orte', b.ziel, m) && this.finde('orte', b.ziel, m));
       const f = this.figuren().find((x) => x.id === this.finde('figuren', b.ziel, m)), g = this.finde('gegenstaende', b.ziel, m);
-      if (this.dinge().some((d) => d.k === b.ziel)) return { form: b.form, label: o.dinge[b.ziel].name, aktion: { typ: 'ding', ding: b.ziel, verb: b.verb || 'untersuchen' } };
+      const d = this.dinge().find((x) => x.k === b.ziel || x.k === `${m}:${b.ziel}`);
+      if (d) return { form: b.form, label: d.d.name, aktion: { typ: 'ding', ding: d.k, verb: b.verb || 'untersuchen' } };
       if (w) return { form: b.form, label: this.wegname(w.w), aktion: { typ: 'gehen', weg: w.i } };
       if (f) return { form: b.form, label: f.name, aktion: { typ: 'reden', figur: f.id } };
       if (boden.includes(g)) return { form: b.form, label: this.welt.gegenstaende[g].name, aktion: { typ: 'nehmen', gegenstand: g } };
@@ -334,8 +353,8 @@ export class Spiel {
   }
   dingaktionen(k) {
     const d = this.ort.dinge[k], z = this.z, l = [];
-    for (const [n, a] of (d.aktionen || []).entries()) {
-      if (a.geheim || (a.einmal && z.getan[`${z.ort}|${k}|${n}`])) continue;
+    for (const a of d.aktionen || []) {
+      if (a.geheim || (a.einmal && z.getan[a._k])) continue;
       if (!this.wahr(a.wenn, a._m) && !a.sonst) continue;
       const v = [].concat(a.verb || 'benutzen')[0];
       if (a.mit) {
@@ -379,7 +398,8 @@ export class Spiel {
     z.szene = null;
     const o = this.ort, neu = !z.besuche[ziel];
     z.besuche[ziel] = (z.besuche[ziel] || 0) + 1;
-    if (o.lager) z.lager = ziel;
+    if (o.lager) this.lagere();
+    this.merke(o._m);
     this.aus.push({ art: 'ort', text: o.name, id: ziel, bild: o.bild || null });
     this.beschreibe(neu);
     if (leise) return;
@@ -397,17 +417,19 @@ export class Spiel {
   geschehen() {
     const z = this.z, o = this.ort, hier = z.ort;
     const beschaeftigt = () => z.szene || z.kampf || z.ort !== hier;
-    for (const [i, e] of (o.ereignisse || []).entries()) {
-      const s = `${hier}|ereignis|${e.name || i}`;
+    for (const e of o.ereignisse || []) {
+      const s = e._k;
       if (beschaeftigt()) return;
       if ((e.einmal !== false && z.getan[s]) || !this.wahr(e.wenn, e._m)) continue;
       z.getan[s] = 1;
+      this.anlass = s;
       this.sag(e.text, e._m);
       this.effekte(e.tut);
     }
     if (beschaeftigt()) return;
-    for (const [i, g] of (o.gegner || []).entries()) {
-      const s = `${hier}#${i}`;
+    this.anlass = null;
+    for (const g of o.gegner || []) {
+      const s = g._k;
       if (z.besiegt[s] || !this.wahr(g.wenn, g._m)) continue;
       this.kaempfe(this.finde('gegner', g.gegner, g._m), { platz: s });
       return;
@@ -416,26 +438,43 @@ export class Spiel {
   }
   // Aufhänger werden mit jedem Besuch wahrscheinlicher, damit keiner für immer verborgen bleibt.
   pruefeHaken(art) {
-    const z = this.z, o = this.ort;
-    for (const h of Object.values(this.welt.aufhaenger)) {
-      if ((h.art || 'betreten') !== art || z.haken[h.id] === 'fertig' || z.abenteuer[h._m]) continue;
-      const passt = (h.orte || []).some((r) => this.finde('orte', r, h._m) === z.ort) || (h.merkmale || []).some((k) => (o.merkmale || []).includes(k));
-      if (!passt || !this.wahr(h.wenn, h._m)) continue;
-      if (h.id in z.hakenZeit && z.zuege - z.hakenZeit[h.id] < HAKEN_PAUSE) continue;
+    const z = this.z, o = this.ort, seit = (k) => (k in z.hakenZeit ? z.zuege - z.hakenZeit[k] : Infinity);
+    // Nie zwei Angebote kurz nacheinander, sonst kommt die Welt selbst nicht zu Wort.
+    if (seit('_alle') < ANGEBOT_ABSTAND) return false;
+    const passend = Object.values(this.welt.aufhaenger).filter((h) => (h.art || 'betreten') === art && z.haken[h.id] !== 'fertig' && !z.abenteuer[h._m] && seit(h.id) >= HAKEN_PAUSE
+      && ((h.orte || []).some((r) => this.finde('orte', r, h._m) === z.ort) || (h.merkmale || []).some((k) => (o.merkmale || []).includes(k))) && this.wahr(h.wenn, h._m));
+    // Was am längsten nicht angeboten wurde, kommt zuerst, bei Gleichstand entscheidet der Zufall.
+    const rang = new Map(passend.map((h) => [h, [z.hakenZeit[h.id] ?? -1, this.zufall()]]));
+    passend.sort((a, b) => rang.get(a)[0] - rang.get(b)[0] || rang.get(a)[1] - rang.get(b)[1]);
+    for (const h of passend) {
       const n = (z.haken[h.id] = (z.haken[h.id] || 0) + 1);
       if (art === 'betreten' && this.zufall() * 100 > (h.chance ?? 100) * n) continue;
       z.haken[h.id] = h.wiederholen ? 0 : 'fertig';
-      z.hakenZeit[h.id] = z.zuege;
+      z.hakenZeit[h.id] = z.hakenZeit._alle = z.zuege;
       this.szene(this.finde('szenen', h.szene, h._m));
       return true;
     }
     return false;
+  }
+  // Welches Abenteuer zuletzt weiterging: Dessen Auftrag, Tipp und Rückblick stehen vorn.
+  merke(m) { if (this.z.abenteuer[m] === 'laeuft') this.z.aktuell = m; }
+  lagere() {
+    const z = this.z;
+    z.lager = z.ort;
+    if (this.welt.module[this.ort._m].typ === 'welt') z.weltlager = z.ort;
+  }
+  // Belohnungen gibt es an jeder Stelle nur einmal, auch wenn eine Szene mehrmals gespielt wird.
+  einmalig(e) {
+    if (!e._k || e.immer) return true;
+    if (this.z.belohnt[e._k]) return false;
+    return Boolean(this.z.belohnt[e._k] = 1);
   }
 
   // ---------- Szenen und Effekte ----------
   szene(id) {
     const z = this.z, s = this.welt.szenen[id];
     z.szene = id;
+    this.merke(s._m);
     this.sag(s.text, s._m);
     this.effekte(s.tut);
     if (z.szene !== id || z.kampf || z.handel) return;
@@ -443,16 +482,18 @@ export class Spiel {
   }
   szenenende(s, id) {
     const z = this.z;
-    if (this.sichtbar(s.optionen, id).length) return;
+    if (this.sichtbar(s.optionen).length) return;
     z.szene = null;
     if (s.nach) this.szene(this.finde('szenen', s.nach, s._m));
   }
-  waehle({ quelle, text }) {
+  waehle({ quelle, k }) {
     const z = this.z, inSzene = z.szene === quelle;
     const halter = inSzene ? this.welt.szenen[quelle] : this.ort;
-    const o = (halter.optionen || []).find((x) => x.text === text);
+    const o = (halter.optionen || []).find((x) => x._k === k);
     if (!o) return;
-    z.getan[quelle + '|' + text] = 1;
+    z.getan[k] = 1;
+    this.anlass = k;
+    this.merke(o._m);
     this.sag(o.antwort, o._m);
     let nach = o.nach;
     if (o.probe) {
@@ -479,34 +520,48 @@ export class Spiel {
     for (const e of liste || []) {
       const m = e._m, z = this.z, h = z.held;
       if ('wenn' in e) { this.effekte(this.wahr(e.wenn, m) ? e.dann : e.sonst); continue; }
-      const [name, wert] = Object.entries(e)[0];
+      const [name, wert] = Object.entries(e).find(([k]) => k !== 'immer');
+      this.merke(m);
       switch (name) {
         case 'text': this.sag(wert, m); break;
         case 'setze': for (const [k, v] of Object.entries(wert)) z.vars[this.finde('variablen', k, m)] = v; break;
         case 'plus': for (const [k, v] of Object.entries(wert)) z.vars[this.finde('variablen', k, m)] = this.variable(k, m) + v; break;
-        case 'gib': for (const g of [].concat(wert)) this.erhalte(this.finde('gegenstaende', g, m)); break;
+        case 'gib': {
+          const erstmals = this.einmalig(e);
+          for (const g of [].concat(wert)) {
+            const id = this.finde('gegenstaende', g, m), x = this.welt.gegenstaende[id];
+            // Heilmittel und Beute je Stelle einmal, alles andere hat man höchstens einmal.
+            if (x.heilt || x.beute ? erstmals : !z.inventar[id]) this.erhalte(id);
+          }
+          break;
+        }
         case 'nimm': for (const g of [].concat(wert)) this.verliere(this.finde('gegenstaende', g, m)); break;
-        case 'gold': h.gold = Math.max(0, h.gold + wert); this.sag(wert > 0 ? `Du bekommst ${wert} Goldstücke.` : `Du gibst ${-wert} Goldstücke aus.`); break;
-        case 'ep': h.ep += wert; break;
+        case 'gold': if (wert > 0 && !this.einmalig(e)) break; h.gold = Math.max(0, h.gold + wert); this.sag(wert > 0 ? `Du bekommst ${wert} Goldstücke.` : `Du gibst ${-wert} Goldstücke aus.`); break;
+        case 'ep': if (this.einmalig(e)) h.ep += wert; break;
         case 'heile': h.leben = wert === 'voll' ? h.max : Math.min(h.max, h.leben + wert); break;
         case 'schade': h.leben = Math.max(1, h.leben - wert); this.sag(`Das kostet dich Kraft. Du hast noch ${h.leben} Leben.`); break;
-        case 'staerke': h[wert]++; this.sag(`${WERTE[wert]} steigt auf ${h[wert]}.`); break;
+        case 'staerke': if (!this.einmalig(e)) break; h[wert]++; this.sag(`${WERTE[wert]} steigt auf ${h[wert]}.`); break;
         case 'lerne': {
           this.lerne(this.finde('faehigkeiten', wert, m));
           break;
         }
         case 'auftrag': { const a = this.finde('auftraege', wert, m); if (!z.auftraege[a]) { z.auftraege[a] = 'offen'; this.sag(`Neuer Auftrag: ${this.welt.auftraege[a].name}.`); } break; }
         case 'erledigt': { const a = this.finde('auftraege', wert, m); if (z.auftraege[a] !== 'erledigt') { z.auftraege[a] = 'erledigt'; this.sag(`Auftrag erledigt: ${this.welt.auftraege[a].name}.`); } break; }
-        case 'chronik': z.chronik.push(this.text(wert, m).replace(/\s+/g, ' ').trim()); break;
+        case 'chronik': { const t = this.text(wert, m).replace(/\s+/g, ' ').trim(); if (t && !z.chronik.some((c) => c.t === t && c.m === m)) z.chronik.push({ t, m }); break; }
         case 'beginne': z.abenteuer[wert] ??= 'laeuft'; break;
-        case 'beende': z.abenteuer[wert] = 'fertig'; break;
+        case 'beende':
+          z.abenteuer[wert] = 'fertig';
+          for (const [a, s] of Object.entries(z.auftraege)) if (s === 'offen' && this.welt.auftraege[a]?._m === wert) z.auftraege[a] = 'erledigt';
+          if (z.aktuell === wert) z.aktuell = null;
+          if (this.welt.orte[z.lager]._m === wert && z.weltlager) z.lager = z.weltlager;
+          break;
         case 'gehe': this.betritt(this.finde('orte', wert, m)); break;
         case 'szene': this.szene(this.finde('szenen', wert, m)); break;
         case 'handel': z.szene = null; z.handel = this.finde('figuren', wert, m); this.sag(`Du hast ${h.gold} Goldstücke.`); break;
         case 'kampf': {
           z.szene = null;
           const k = typeof wert === 'string' ? { gegner: wert } : wert;
-          this.kaempfe(this.finde('gegner', k.gegner, m), { sieg: k.sieg && this.finde('szenen', k.sieg, m), flucht: k.flucht && this.finde('szenen', k.flucht, m) });
+          this.kaempfe(this.finde('gegner', k.gegner, m), { sieg: k.sieg && this.finde('szenen', k.sieg, m), flucht: k.flucht && this.finde('szenen', k.flucht, m), quelle: e._k });
           break;
         }
         default: throw new Error(`Unbekannter Effekt ${name}`);
@@ -526,11 +581,7 @@ export class Spiel {
       if (!still) this.sag(vorher ? `Das ist besser als vorher, du nimmst es gleich statt ${this.welt.gegenstaende[vorher].name}.` : 'Du legst es gleich an.');
     }
   }
-  guete(g) {
-    if (!g) return -1;
-    const p = g.passiv || {};
-    return (g.bonus || 0) + (g.eigenschaft ? 0.5 : 0) + (g.schutz_gegen ? 0.5 : 0) + Object.values({ ...p.werte, ...p.schaden }).reduce((a, b) => a + b, 0) + ((p.abwehr || 0) + (p.ausweichen || 0)) / 10 + (p.leben || 0) / 5 + (p.schutz || 0) + (p.erstschuss || 0) / 2;
-  }
+  guete(g) { return K.guete(g); }
   ruesteAus(id) {
     const z = this.z, g = this.welt.gegenstaende[id], leben = (x) => this.welt.gegenstaende[x]?.passiv?.leben || 0;
     z.held.max += leben(id) - leben(z.ausruestung[g.platz]);
@@ -560,7 +611,7 @@ export class Spiel {
   nimm(id) {
     const b = this.boden();
     if (!b.includes(id)) return this.sag('Das liegt hier nicht.');
-    this.z.boden[this.z.ort] = b.filter((x, i) => i !== b.indexOf(id));
+    this.z.getan[`${this.z.ort}|boden|${id}`] = 1;
     this.erhalte(id);
     const g = this.welt.gegenstaende[id];
     this.effekte(g.beim_nehmen);
@@ -568,7 +619,7 @@ export class Spiel {
   behandle(k, v = 'untersuchen', mit = null) {
     const z = this.z, d = this.ort.dinge?.[k];
     if (!d) return this.sag('Das ist nicht mehr hier.');
-    const alle = (d.aktionen || []).map((a, n) => ({ a, s: `${z.ort}|${k}|${n}` })).filter(({ a, s }) => !(a.einmal && z.getan[s]));
+    const alle = (d.aktionen || []).map((a) => ({ a, s: a._k })).filter(({ a, s }) => !(a.einmal && z.getan[s]));
     const passt = ({ a }) => {
       if (mit) return a.mit && this.werkzeug(a)?.id === mit;
       // "mit" ohne Verb gilt für jede Handlung, eine Aktion mit genau diesem Verb geht aber vor.
@@ -602,11 +653,11 @@ export class Spiel {
     if (verlangt) return this.sag(verlangt.a.sonst, verlangt.a._m);
     this.sag(v === 'nehmen' ? this.P.nichtMitnehmen : this.eines(this.P.nichts));
   }
-  fuehreAus({ a, s }) { this.z.getan[s] = 1; this.sag(a.text, a._m); this.effekte(a.tut); }
+  fuehreAus({ a, s }) { this.z.getan[s] = 1; this.anlass = s; this.merke(a._m); this.sag(a.text, a._m); this.effekte(a.tut); }
   // Gegenstand oder Fähigkeit ohne genanntes Ziel: Passt hier etwas dazu?
   passendesDing(id) {
-    for (const { k, d } of this.dinge()) for (const [n, a] of (d.aktionen || []).entries()) {
-      if (a.mit && this.werkzeug(a)?.id === id && this.wahr(a.wenn, a._m) && !(a.einmal && this.z.getan[`${this.z.ort}|${k}|${n}`])) return k;
+    for (const { k, d } of this.dinge()) for (const a of d.aktionen || []) {
+      if (a.mit && this.werkzeug(a)?.id === id && this.wahr(a.wenn, a._m) && !(a.einmal && this.z.getan[a._k])) return k;
     }
     return null;
   }
@@ -638,7 +689,7 @@ export class Spiel {
   raste() {
     if (!this.ort.lager) return this.sag('Hier ist kein guter Platz zum Rasten.');
     this.z.held.leben = this.z.held.max;
-    this.z.lager = this.z.ort;
+    this.lagere();
     this.sag(this.ort.rast || this.P.ausgeruht, this.ort._m);
   }
 
@@ -664,7 +715,7 @@ export class Spiel {
   }
   kaempfe(id, mehr = {}) {
     const g = this.welt.gegner[id], z = this.z, p = this.profil(g);
-    z.kampf = { ...K.neuerKampf(p, g), gegner: id, ...mehr };
+    z.kampf = { ...K.neuerKampf(p, g), gegner: id, anlass: this.anlass, ...mehr };
     this.aus.push({ art: 'kampf', text: g.name, bild: g.bild || null });
     this.sag(g.text, g._m);
     if (K.unterlegen(p, g)) {
@@ -696,8 +747,11 @@ export class Spiel {
   }
   kampfzug({ zug, id, art }) {
     const z = this.z, k = z.kampf, g = this.welt.gegner[k.gegner];
+    // Wer flieht oder verliert, darf es noch einmal versuchen, auch wenn der Auslöser "einmal" war.
+    const nochmal = () => { if (k.anlass) delete z.getan[k.anlass]; };
     if (zug === 'flucht') {
       z.kampf = null;
+      nochmal();
       this.sag(g.flucht || this.eines(this.P.flucht), g._m);
       if (k.flucht) this.szene(k.flucht);
       else if (k.platz) this.betritt(z.vorher && z.vorher !== z.ort ? z.vorher : z.lager, true);
@@ -722,6 +776,7 @@ export class Spiel {
     if (e.tot) return this.gewonnen(g, k);
     if (z.held.leben <= 0) {
       z.kampf = null;
+      nochmal();
       z.held.leben = z.held.max;
       this.sag(this.P.ohnmacht);
       this.betritt(z.lager, true);
@@ -735,9 +790,13 @@ export class Spiel {
     z.besiegt[g.id] = 1;
     if (k.platz) z.besiegt[k.platz] = 1;
     if (g.sieg || !leicht) this.sag(g.sieg || beuge(this.eines(this.P.gewinn), g), g._m);
-    h.ep += g.ep || 0;
-    if (g.gold) this.effekte([{ gold: g.gold }]);
-    for (const b of g.beute || []) this.erhalte(this.finde('gegenstaende', b, g._m));
+    // Kämpfe aus Szenen lassen sich wiederholen, die Belohnung gibt es nur beim ersten Sieg.
+    if (!k.quelle || !z.belohnt[k.quelle]) {
+      if (k.quelle) z.belohnt[k.quelle] = 1;
+      h.ep += g.ep || 0;
+      if (g.gold) this.effekte([{ gold: g.gold }]);
+      for (const b of g.beute || []) this.erhalte(this.finde('gegenstaende', b, g._m));
+    }
     if (h.leben < h.max) {
       h.leben = Math.min(h.max, h.leben + Math.ceil(h.max * K.START.erholung));
       this.sag(`Du verschnaufst und hast ${h.leben} von ${h.max} Leben.`);
@@ -750,8 +809,8 @@ export class Spiel {
   beute() { return Object.entries(this.z.inventar).filter(([i]) => this.welt.gegenstaende[i].beute); }
   handelsoptionen() {
     const f = this.welt.figuren[this.z.handel], l = [];
-    for (const w of f.waren || []) {
-      const id = this.finde('gegenstaende', w, f._m), g = this.welt.gegenstaende[id];
+    for (const id of this.posten(f.waren, f._m)) {
+      const g = this.welt.gegenstaende[id];
       if ((this.z.inventar[id] && !g.heilt) || !this.wahr(g.verkauf_wenn, g._m)) continue;
       l.push({ label: `${g.name}, ${g.preis} Gold`, namen: [g.name, ...(g.synonyme || [])], aktion: { typ: 'kaufen', gegenstand: id } });
     }
@@ -813,16 +872,30 @@ export class Spiel {
         break;
       }
       case 'tipp': {
-        const l = this.offene().map((a) => this.text(a.tipp, a._m)).filter(Boolean);
-        this.sag(l[0] || 'Sieh dich um und sprich mit den Leuten. In den Wirtshäusern erfährt man am meisten.');
+        const offen = this.offene(), a = offen.find((x) => this.text(x.tipp, x._m));
+        if (a && offen.length > 1) this.sag(`Zum Auftrag ${a.name}:`);
+        this.sag(a ? this.text(a.tipp, a._m) : 'Sieh dich um und sprich mit den Leuten. In den Wirtshäusern erfährt man am meisten.');
         break;
       }
-      case 'rueckblick': this.sag(z.chronik.length ? 'Was bisher geschah.\n\n' + z.chronik.slice(-6).join('\n\n') : 'Deine Geschichte fängt gerade erst an.'); break;
+      case 'rueckblick': this.rueckblick(); break;
       case 'anleitung': this.sag(this.P.anleitung); break;
       default: this.sag(this.P.hilfeKurz);
     }
   }
-  offene() { return Object.entries(this.z.auftraege).filter(([, s]) => s === 'offen').map(([a]) => this.welt.auftraege[a]).filter(Boolean).reverse(); }
+  offene() {
+    const l = Object.entries(this.z.auftraege).filter(([, s]) => s === 'offen').map(([a]) => this.welt.auftraege[a]).filter(Boolean).reverse();
+    return l.sort((a, b) => (b._m === this.z.aktuell) - (a._m === this.z.aktuell));
+  }
+  // Abgeschlossene Abenteuer mit ihrem letzten Satz, das laufende ausführlich.
+  rueckblick() {
+    const z = this.z, c = z.chronik;
+    if (!c.length) return this.sag('Deine Geschichte fängt gerade erst an.');
+    const jetzt = z.aktuell || c.at(-1).m, frueher = new Map();
+    for (const x of c) if (x.m !== jetzt) { frueher.delete(x.m); frueher.set(x.m, x.t); }
+    this.sag('Was bisher geschah.');
+    for (const t of [...frueher.values()].slice(-3)) this.sag(t);
+    for (const x of c.filter((y) => y.m === jetzt).slice(-5)) this.sag(x.t);
+  }
   moeglichkeiten() {
     const t = this.ansicht().tippen.filter((x) => x.gruppe !== 'weg').map((x) => x.label);
     if (t.length) this.sag(`Du kannst zum Beispiel: ${t.slice(0, 5).join(', ')}.`);

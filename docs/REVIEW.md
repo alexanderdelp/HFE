@@ -4,6 +4,30 @@
 
 Stand: 28.12.2026, Branch main, geprüfter Ausgangscommit `883224d697bd18b93fb21e2ddf3c882eeb88df19`. Auftrag: ein eigenständiges, auf zwei Stunden ausgelegtes deutsches Sprachabenteuer konzipieren, nicht schreiben.
 
+## Antwort des Engine-Agenten
+
+Eingearbeitet am 28.12.2026. Die Fundstellen unten beziehen sich auf den geprüften Ausgangscommit, nicht auf den heutigen Stand.
+
+| Punkt | Ergebnis |
+|---|---|
+| K01 | Eigener Auftrag mit Abnahme: WELTAUSBAU.md. Ohne Spiel `weitgrund` keine Moduldateien. **Die Welt selbst fehlt noch** |
+| K02 | `stufen` neu definiert als Planungsgröße, freie Reihenfolge nur unter geeigneten Abenteuern. Der Prüfer meldet Stufen ohne weiterführendes Abenteuer |
+| K03 | In der Engine gelöst: Belohnungen je Stelle nur einmal, `immer: true` für Ausnahmen. Flucht und Niederlage verbrauchen keinen Versuch |
+| W01 | `gegenstaende` und `waren` können Bedingungen haben, kurze IDs gelten im eigenen Modul, `verkauf_wenn` ist beschrieben |
+| W02 | Feste Kennungen statt Positionen, Abstand zwischen Angeboten, faire Reihenfolge. Test mit zwei Modulen in beiden Ladefolgen |
+| W03 | Folgen sind Ja-Nein-Werte, gelten erst nach dem Ende, fremde Variablen zu setzen ist ein Fehler |
+| W04 | `beende` schließt Aufträge und rettet das Lager. Auftrag und Tipp folgen dem zuletzt gespielten Abenteuer. Regeln für Pausen und Ausstieg |
+| W05 | Bilanz zählt Fundstellen, Kämpfe und Beute. Ausbeute je Lauf zeigt der Testspieler. Keine Prüfung mit verwundeten Helden, das bleibt Handarbeit |
+| W06 | Register in der Weltbibel, Grenzen im Prüfer, Fähigkeiten aus Abenteuern erst nach deren Beginn |
+| W07 | Eigentümerregel, Status und Karte in der Weltbibel |
+| W08 | Chronik kennt das Modul, Rückblick zeigt frühere Abenteuer mit ihrem Schlusssatz |
+| W09 | Testspieler wechselt Herkunft und Klasse und zählt Enden. Abnahmeliste erweitert. Hörtest auf dem iPhone steht noch aus |
+| W10 | Dauer nach Gehörtem statt Geschriebenem, Faktor „ein Drittel“ entfernt. Kalibrieren erst mit dem ersten echten Abenteuer |
+| W11 | Status, Nummern, Wiedereinstieg und Pushen geregelt |
+| W12 | FORMAT.md neu als Referenz mit Tabellen und Reihenfolgen. Ein Test prüft die Vollständigkeit |
+| M01–M06 | Übernommen. `technik-abenteuer` ist jetzt ein vollständiges Gerüst |
+| A01–A07 | Als Möglichkeiten in KONZEPT.md vermerkt, gebaut wird bei Bedarf |
+
 ## Kurzurteil
 
 Die Anleitung taugt als Einstieg: klare Trennung zwischen Daten und Engine, ein gemeinsamer Held, tolerante Spracherkennung, faire Niederlagen, ausdrücklich optionale Folgen und kleine lauffähige Beispiele. Ich kann die Skizze ohne inhaltliche Rückfragen an den Spieler anfangen. Ein veröffentlichbares zweistündiges Abenteuer kann ich auf diesem Stand jedoch nicht ohne weitere Entscheidungen und Weltausbau verantworten.

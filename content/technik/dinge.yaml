@@ -54,7 +54,8 @@ figuren:
 
 szenen:
   verkaeufer:
-    text: Der Verkäufer nickt dir zu. Was möchtest du?
+    text:
+      - {wenn: "folge(technik-abenteuer:knopf_gemeldet)", text: Der Verkäufer begrüßt dich wie einen alten Bekannten., sonst: Der Verkäufer nickt dir zu.}
     optionen:
       - text: handeln
         worte: [kaufen, verkaufen, waren, einkaufen]
@@ -65,6 +66,7 @@ szenen:
         bleib: true
         einmal: true
       - text: wieder gehen
+        zuletzt: true
         worte: [tschüss, nichts, ende]
   sprung_gut:
     text: Du landest sicher auf der anderen Seite.

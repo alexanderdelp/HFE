@@ -102,21 +102,13 @@ Weil jede Eingabe zur selben Aktion wird, zum Beispiel „untersuche Truhe“, l
 
 ## 6. Module von Agenten schreiben lassen
 
-Ein Agent bekommt [MODUL-ANLEITUNG.md](MODUL-ANLEITUNG.md) und schreibt damit ein Abenteuer. Dazu gehören [FORMAT.md](FORMAT.md) als Nachschlagewerk und [WELTBIBEL.md](WELTBIBEL.md) als gemeinsames Gedächtnis der Welt.
+Ein Agent bekommt [MODUL-ANLEITUNG.md](MODUL-ANLEITUNG.md) und schreibt damit ein Abenteuer. Den verbindlichen Ablauf und alle Richtwerte regelt nur sie. Die Gründe dahinter:
 
-**In die Welt einfügen:** Abenteuer hängen sich über Gerüchte und Begegnungen an vorhandene Orte. Dauerhafte Orte und Figuren gehören ins Weltmodul, alles andere ins Abenteuer.
-
-**Ein Held über alle Module:** Jedes Abenteuer nennt die Stufe, mit der der Held kommt und geht. Richtwert ist ein Aufstieg je Stunde. Der Prüfer rechnet Erfahrung, Gold und Ausrüstung nach. Nichts Mitgebrachtes wird weggenommen, nichts wird vorausgesetzt.
-
-**Folgen:** Ein Abenteuer gibt wichtige Entscheidungen frei, andere greifen sie auf. Keines setzt ein anderes voraus.
-
-**Fehlt eine Funktion in der Engine:**
-
-1. Der Modul-Agent legt Abenteueridee und Bedarf zusammen als Engine-Anfrage ab und hält an.
-2. Der Engine-Agent prüft jeden Punkt und antwortet: geht schon, eingebaut, anders lösen oder nicht möglich.
-3. Danach arbeitet der Modul-Agent das Abenteuer aus.
-
-Der Prüfer meldet unter anderem tote Verweise, Sackgassen, unerreichbare Orte und verwechselbare Namen. Ein Testspieler spielt jedes Abenteuer automatisch durch.
+- **In die Welt einfügen:** Abenteuer hängen sich über Gerüchte und Begegnungen an vorhandene Orte. Deshalb kommt der [Weltausbau](WELTAUSBAU.md) immer zuerst.
+- **Ein Held über alle Module:** Nichts Mitgebrachtes wird weggenommen, nichts wird vorausgesetzt. Jedes Abenteuer nennt die Stufe, ab der es geeignet ist. Darunter ist die Reihenfolge frei.
+- **Folgen:** Ein Abenteuer gibt wichtige Entscheidungen frei, andere greifen sie auf. Keines setzt ein anderes voraus.
+- **Robust statt streng:** Was die Engine selbst absichern kann, muss kein Autor beachten. Belohnungen zahlt sie nur einmal aus, zwei Abenteuer am selben Ort hält sie auseinander.
+- **Fehlt eine Funktion**, legt der Modul-Agent Idee und Bedarf als Anfrage ab und hält an. Der Engine-Agent prüft und antwortet, erst dann wird geschrieben.
 
 ## 7. Technik und Veröffentlichung
 
@@ -137,8 +129,8 @@ Der Prüfer meldet unter anderem tote Verweise, Sackgassen, unerreichbare Orte u
 
 ## 9. Stand
 
-- **Fertig:** Engine, Web-App, Prüfer, Testspieler, Technikmodul und die Charaktererstellung mit den Herkünften und Klassen aus [WELTBAU.md](WELTBAU.md).
-- **Als Nächstes:** Test auf dem iPhone, dann der erste Weltausbau mit Orten, Figuren und Startort.
+- **Fertig:** Engine, Web-App, Prüfer, Testspieler, Technikmodule, Charaktererstellung und die Anleitungen, einmal unabhängig geprüft ([REVIEW.md](REVIEW.md)).
+- **Als Nächstes:** Test auf dem iPhone und der erste Weltausbau. Danach ein erstes Abenteuer, an dem sich die Richtwerte beweisen müssen.
 
 ## 10. Risiko
 
@@ -146,7 +138,18 @@ Es ist unsicher, ob iOS die Spracherkennung auch in einer App vom Homescreen erl
 
 ## 11. Optionen für die Zukunft
 
-Nicht Teil der ersten Version.
+Nicht Teil der ersten Version und nicht zugesagt. Gebaut wird etwas davon erst, wenn ein Abenteuer es wirklich braucht.
+
+### Wünsche aus dem Review
+
+Ausführlich in [REVIEW.md](REVIEW.md), A01 bis A07. Vieles geht schon mit Variablen und bedingten Texten.
+
+- **Hinweise sammeln** und auf „welche Hinweise habe ich“ vorlesen lassen
+- **Rätselantworten frei sprechen**, statt sie aus einer Auswahl zu nehmen
+- **Haltung von Figuren**, die sich merkt, wie man mit ihnen umgeht
+- **Mehrstufige Herausforderungen** ohne Kampf, etwa eine Verfolgung oder Verhandlung
+- **Tageszeiten** und andere Zustände, die Orte verändern
+- **Pausen, Stimmen und Geräusche** gezielt einsetzen
 
 ### Kampf mit Karten statt Würfeln
 

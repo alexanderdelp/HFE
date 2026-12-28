@@ -2,10 +2,11 @@
 
 Text-Adventures zum Hören und Sprechen, für unterwegs. Läuft als Web-App auf dem iPhone und in jedem aktuellen Browser, nach dem ersten Laden auch offline. Ohne KI, API-Key oder Server.
 
-**Achtung, Spoiler:** Die Ordner `content/`, `docs/anfragen/` und die Dateien `docs/WELTBIBEL.md` und `docs/WELTBAU.md` (Teil B) verraten die Welt.
+**Achtung, Spoiler:** Die Ordner `content/`, `docs/anfragen/` und die Dateien `docs/WELTBIBEL.md`, `docs/WELTBAU.md` (Teil B) und `docs/REVIEW.md` verraten die Welt.
 
 - Konzept: [docs/KONZEPT.md](docs/KONZEPT.md)
 - Abenteuer schreiben: [docs/MODUL-ANLEITUNG.md](docs/MODUL-ANLEITUNG.md)
+- Die Welt ausbauen: [docs/WELTAUSBAU.md](docs/WELTAUSBAU.md)
 - Für Agenten: [AGENTS.md](AGENTS.md)
 
 ## Auf dem iPhone

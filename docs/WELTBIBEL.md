@@ -2,11 +2,13 @@
 
 > **Spoiler.** Nur für Agenten, nicht für den Spieler.
 
-Das gemeinsame Gedächtnis aller Module. Grundlage ist Teil B von [WELTBAU.md](WELTBAU.md), hier steht nur, was danach dazukam. Bestehende Einträge nicht ändern, nur ergänzen.
+Das gemeinsame Register aller Module. Grundlage ist Teil B von [WELTBAU.md](WELTBAU.md), hier steht nur, was danach dazukam. Einzelheiten bleiben in den Modulen.
+
+**Regeln:** Ergänzen, nicht löschen. Falsches bekommt den Status „überholt“, der richtige Eintrag kommt darunter. Wer etwas anlegt, ist Eigentümer, Änderungen macht nur dessen Modul. IDs immer voll schreiben: `modul:id`.
 
 ## Stand der Welt
 
-Im Modul `weitgrund` gibt es bisher nur die Charaktererstellung: vier Herkünfte, drei Klassen, ihre Startausrüstung und Fähigkeiten (`content/weitgrund/helden.yaml`). **Noch fehlen Orte, Figuren und ein Startort.** Der erste Weltausbau legt sie an, trägt `start` in `content/weitgrund/modul.yaml` ein und ergänzt in `content/spiele.yaml` ein Spiel mit der ID `weitgrund`.
+Im Modul `weitgrund` gibt es bisher nur die Charaktererstellung (`content/weitgrund/helden.yaml`). **Noch fehlen Orte, Figuren und Startorte.** Das ist der erste Auftrag nach [WELTAUSBAU.md](WELTAUSBAU.md).
 
 ## Module
 
@@ -14,33 +16,66 @@ Im Modul `weitgrund` gibt es bisher nur die Charaktererstellung: vier Herkünfte
 |---|---|---|---|---|
 | weitgrund | Welt | alle | alle | gemeinsame Welt |
 
+## Karte
+
+*Welche Orte grenzen aneinander, wie lang dauert die Reise ungefähr?*
+
+| Von | Nach | Weg | Dauer |
+|---|---|---|---|
+
 ## Orte der Welt
 
-| ID | Name | Region | Merkmale | Angelegt von |
-|---|---|---|---|---|
+| ID | Name | Region | Merkmale | Besonderes | Eigentümer |
+|---|---|---|---|---|---|
+
+Merkmale mit fester Bedeutung: stadt, dorf, taverne, markt, wildnis, strasse. Weitere hier ergänzen.
 
 ## Figuren der Welt
 
-| ID | Name | Ort | Wesen und Haltung | Gerüchte | Angelegt von |
+| ID | Name | Ort | Wesen und Haltung | Gerüchte | Eigentümer |
 |---|---|---|---|---|---|
 
-## Fähigkeiten außerhalb des Kampfs
+## Dauerhafte Fähigkeiten
 
-Damit Abenteuer sie berücksichtigen können.
+Alles, was der Held in andere Abenteuer mitnimmt.
 
-| ID | Name | Was sie bewirkt | Woher |
-|---|---|---|---|
-| spurenblick | Spurenblick | bemerkt Unstimmigkeiten an Wegen | Herkunft Feldläufer |
-| trittsicher | Trittsicherheit | hilft auf schwierigem Untergrund | Herkunft Berggeboren |
-| waldsinn | Waldsinn | Orientierung in dichtem Bewuchs | Herkunft Hainwanderer |
-| wettersinn | Wettersinn | bemerkt Veränderungen von Wind, Wetter, Wasser | Herkunft Küstenkind |
+| ID | Name | Wirkung | Woher | Ab Stufe |
+|---|---|---|---|---|
+| weitgrund:spurenblick | Spurenblick | Rätsel und Proben: bemerkt Unstimmigkeiten an Wegen | Herkunft Feldläufer | 1 |
+| weitgrund:trittsicher | Trittsicherheit | Rätsel und Proben: hilft auf schwierigem Untergrund | Herkunft Berggeboren | 1 |
+| weitgrund:waldsinn | Waldsinn | Rätsel und Proben: Orientierung in dichtem Bewuchs | Herkunft Hainwanderer | 1 |
+| weitgrund:wettersinn | Wettersinn | Rätsel und Proben: bemerkt Veränderungen von Wind, Wetter, Wasser | Herkunft Küstenkind | 1 |
+
+Dazu kommen die Kampffähigkeiten aus `content/weitgrund/helden.yaml`, die beim Aufstieg angeboten werden.
+
+## Dauerhafte Gegenstände
+
+Ausrüstung und besondere Stücke. Verbrauchbares, Beute und Dinge, die am Ende eines Abenteuers verschwinden, gehören nicht hierher.
+
+| ID | Name | Platz und Wirkung | Woher | Für Stufe |
+|---|---|---|---|---|
+| weitgrund:kurzschwert | Kurzschwert | Nahkampf, Bonus 1 | Start | 1 |
+| weitgrund:einfacher_bogen | Einfacher Bogen | Fernkampf, Bonus 1 | Start | 1 |
+| weitgrund:fokusstein | Fokusstein | Fokus, Bonus 1 | Start | 1 |
+| weitgrund:reisekleidung | Reisekleidung | Rüstung, Bonus 1 | Start | 1 |
+
+## Eigenschaften
+
+Für Waffen, Schutz und Schwächen. Sie wirken nur, wenn beide Seiten dasselbe Wort benutzen: feuer, eis, blitz, gift, licht, schatten, silber.
+
+| Weitere Eigenschaft | Bedeutung | Eigentümer |
+|---|---|---|
 
 ## Freigegebene Folgen
 
-| Modul:Variable | Bedeutung | Vorschlag, wie andere sie aufgreifen |
+Gelten erst nach dem Ende des Abenteuers. Wer sie aufgreift, hat immer auch einen neutralen Text.
+
+| Modul:Variable | Bedeutung | Gegenstück | Vorschlag, wie andere sie aufgreifen |
+|---|---|---|---|
+
+## Tatsachen, Gerüchte, offene Fragen
+
+| Aussage | Status | Quelle |
 |---|---|---|
 
-## Feststehende Tatsachen
-
-| Tatsache | Festgelegt in |
-|---|---|
+Status: **Tatsache** (gilt immer), **Gerücht** (wird erzählt, darf falsch sein), **offene Frage** (bleibt offen), **reserviert** (ein Abenteuer arbeitet gerade daran), **überholt**.

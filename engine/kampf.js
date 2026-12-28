@@ -129,5 +129,11 @@ export function vergleichsheld(stufe, art) {
   const leben = START.leben + (stufe - 1) * START.lebenJeStufe;
   return { leben, max: leben, werte, waffen, schutz: Math.floor(stufe / 2), schutzGegen: [], passiv: { schaden: {} }, aktive: [{ id: 'x', art, schaden: 3 }], besondere: [], traenke: [{ id: 't', heilt: 10, anzahl: stufe > 1 ? 1 : 0 }] };
 }
+// Wie viel ein Ausrüstungsstück insgesamt bringt. Danach wird es angelegt, danach misst der Prüfer.
+export function guete(g) {
+  if (!g) return -1;
+  const p = g.passiv || {};
+  return (g.bonus || 0) + (g.eigenschaft ? 0.5 : 0) + (g.schutz_gegen ? 0.5 : 0) + Object.values({ ...p.werte, ...p.schaden }).reduce((a, b) => a + b, 0) + ((p.abwehr || 0) + (p.ausweichen || 0)) / 10 + (p.leben || 0) / 5 + (p.schutz || 0) + (p.erstschuss || 0) / 2;
+}
 export const START = { leben: 24, lebenJeStufe: 4, erholung: 0.25 };
 export const RICHTWERT = { anfang: 0.95, normal: 0.85, gross: 0.65 };

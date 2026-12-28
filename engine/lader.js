@@ -58,20 +58,47 @@ export function baueWelt(module) {
           if (art === 'orte' && feld === 'dinge') {
             ziel.dinge ??= {};
             for (const [k, v] of Object.entries(neu)) {
-              if (ziel.dinge[k]) welt.fehler.push(`${datei}: Ding "${k}" gibt es an ${ref} schon`);
-              else ziel.dinge[k] = v;
+              // Mit Modulnamen davor kommen sich zwei Abenteuer am selben Ort nie in die Quere.
+              ziel.dinge[`${id}:${k}`] = v;
             }
           } else if (ANFUEGBAR[art].includes(feld)) {
             // Zeichenketten wissen nicht, aus welchem Modul sie kommen, deshalb voll auflösen.
-            const liste = neu.map((e) => (typeof e === 'string' && feld === 'gegenstaende' ? finde(welt, 'gegenstaende', e, id) || e : typeof e === 'string' && feld === 'zusatz' ? mitModul({ text: e }, id) : e));
+            const liste = neu.map((e) => (typeof e === 'string' && ['gegenstaende', 'waren'].includes(feld) ? finde(welt, 'gegenstaende', e, id) || e : typeof e === 'string' && feld === 'zusatz' ? mitModul({ text: e }, id) : e));
             ziel[feld] = [...(ziel[feld] || []), ...liste];
           } else welt.fehler.push(`${datei}: erweitert.${art}.${ref}.${feld} ist nicht möglich (nur anfügen, nie überschreiben)`);
         }
       }
     }
   }
+  kennzeichne(welt);
   return welt;
 }
+// Gibt allem, was sich der Spielstand merkt, eine feste Kennung (_k). Sie hängt nur vom eigenen Modul ab,
+// nicht davon, was andere Module am selben Ort anfügen oder in welcher Reihenfolge sie geladen werden.
+function kennzeichne(welt) {
+  const setze = (o, k) => Object.defineProperty(o, '_k', { value: k, enumerable: false, configurable: true });
+  for (const art of ['orte', 'szenen', 'gegenstaende', 'herkuenfte', 'klassen']) for (const h of Object.values(welt[art])) {
+    const zahl = new Map();
+    const kennung = (x, teil, name) => {
+      const k = `${h.id}|${(x._m ?? h._m) === h._m ? '' : x._m + '|'}${teil}${typeof name === 'string' ? name : JSON.stringify(name)}`, n = (zahl.get(k) || 0) + 1;
+      zahl.set(k, n);
+      setze(x, n > 1 ? `${k}#${n}` : k);
+    };
+    for (const o of liste(h.optionen)) kennung(o, '', o.id || o.text || '');
+    if (art === 'orte') {
+      for (const e of liste(h.ereignisse)) kennung(e, 'ereignis|', e.name || e.text || '');
+      for (const g of liste(h.gegner)) kennung(g, 'gegner|', g.gegner || '');
+      for (const [k, d] of Object.entries(h.dinge || {})) for (const a of liste(d?.aktionen)) kennung(a, `ding|${k}|`, [a.verb || '', a.mit || '']);
+    }
+    const effekte = (x) => {
+      if (!x || typeof x !== 'object') return;
+      if (!Array.isArray(x)) for (const n of ['ep', 'gold', 'gib', 'staerke', 'kampf']) if (n in x && Object.keys(x).every((y) => y === n || y === 'immer')) kennung(x, 'effekt|', { [n]: x[n] });
+      Object.values(x).forEach(effekte);
+    };
+    effekte(h);
+  }
+}
+const liste = (x) => (Array.isArray(x) ? x.filter((y) => y && typeof y === 'object') : []);
 function mitModul(o, m) { markiere(o, m); return o; }
 
 // Kurze Namen gelten zuerst im eigenen Modul, dann in den Modulen unter "braucht".

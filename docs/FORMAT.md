@@ -1,13 +1,18 @@
 # Format der Module
 
-Nachschlagewerk. Wie man damit gute Abenteuer schreibt, steht in [MODUL-ANLEITUNG.md](MODUL-ANLEITUNG.md). Lauffähige Beispiele für fast alles: `content/technik/` und `content/technik-abenteuer/`.
+Verbindliche Referenz. Was hier nicht steht, gibt es nicht, und unbekannte Felder sind Fehler. Wie man damit gute Abenteuer schreibt, steht in [MODUL-ANLEITUNG.md](MODUL-ANLEITUNG.md).
+
+**Beispiele:** `content/technik-abenteuer/` zeigt den vollständigen Aufbau eines Abenteuers im Kleinen und taugt als Gerüst. `content/technik/` zeigt einzelne Funktionen. Beide sind im Stil absichtlich nüchtern.
+
+**In den Tabellen:** ● heißt Pflicht. „Text“ heißt: Zeichenkette oder Liste mit Bedingungen (siehe [Text](#text)).
 
 ## Grundregeln
 
 - Ein Modul ist ein Ordner unter `content/` mit beliebig vielen `.yaml`-Dateien. Die Aufteilung ist frei, alle Dateien werden zusammengelegt.
-- **IDs:** Kleinbuchstaben, Ziffern, Unterstrich. Keine Umlaute. Nur Modul-IDs haben Bindestriche statt Unterstrichen. Verweise suchen zuerst im eigenen Modul, dann in den Modulen unter `braucht`. Eindeutig ist `modul:id`.
-- **Unbekannte Felder sind Fehler.** Es gibt nur, was hier steht.
-- **YAML-Fallen:** Text mit Komma innerhalb von `{…}` oder mit Doppelpunkt immer in Anführungszeichen setzen, sonst wird er am Komma abgeschnitten. Für längeren Text `|` benutzen.
+- **IDs:** Kleinbuchstaben, Ziffern, Unterstrich, keine Umlaute. Nur Modul-IDs haben Bindestriche statt Unterstrichen.
+- **Verweise** suchen zuerst im eigenen Modul, dann in den Modulen unter `braucht`. Eindeutig ist `modul:id`.
+- **Komma-Falle:** Text mit Komma innerhalb von `{…}` und Text mit Doppelpunkt gehören in Anführungszeichen, sonst werden sie abgeschnitten. Dasselbe gilt für Bedingungen mit Doppelpunkt.
+- **Nach der Veröffentlichung** bleiben IDs, Variablennamen, Optionstexte und Ereignisnamen unverändert. Daran erkennt der Spielstand, was schon geschehen ist. Musst du einen Optionstext ändern, gib der Option vorher eine `id`.
 
 ```yaml
 text: |
@@ -16,33 +21,42 @@ text: |
   Nach einer Leerzeile folgt eine Sprechpause.
 ```
 
-## Bereiche einer Datei
+**Bereiche einer Datei:** `modul`, `variablen`, `orte`, `figuren`, `szenen`, `gegenstaende`, `faehigkeiten`, `gegner`, `auftraege`, `aufhaenger`, `erweitert`. Nur im Weltmodul: `herkuenfte`, `klassen`, `phrasen`.
 
-`modul`, `variablen`, `orte`, `figuren`, `szenen`, `gegenstaende`, `faehigkeiten`, `gegner`, `auftraege`, `aufhaenger`, `erweitert`. Nur im Weltmodul: `herkuenfte`, `klassen`, `phrasen`.
-
-## modul
+## modul und variablen
 
 ```yaml
 modul:
-  id: mein-modul            # gleich dem Ordnernamen
-  titel: Arbeitstitel       # wird dem Spieler nicht gezeigt
-  typ: abenteuer            # oder welt
+  id: mein-modul
+  titel: Arbeitstitel
+  typ: abenteuer
   braucht: [weitgrund]
-  stufen: [1, 3]            # Pflicht bei Abenteuern: Stufe des Helden am Anfang und am Ende
-  dauer: 120                # geplante Minuten
-  folgen:                   # Variablen, die andere Module abfragen dürfen
+  stufen: [1, 3]
+  dauer: 120
+  folgen:
     siegel_zurueck: Das Siegel ist wieder beim Müller.
 
-variablen:                  # jede Variable mit Anfangswert: false, true, Zahl oder Text
+variablen:
   siegel_zurueck: false
   hinweise: 0
 ```
 
-Ein Weltmodul hat zusätzlich `start: {ort: …, szene: …, vorspann: …}`. Der Startort muss ein Lagerplatz sein.
+| Feld | Art | Bedeutung |
+|---|---|---|
+| `id` ● | ID | gleich dem Ordnernamen |
+| `titel` ● | Zeichenkette | Arbeitstitel, der Spieler hört ihn nie |
+| `typ` ● | `abenteuer`, `welt` | |
+| `braucht` | Liste | Module, auf die verwiesen wird |
+| `stufen` ● | `[von, bis]` | nur Abenteuer. Mindeststufe beim Einstieg und Stufe am Ende, gerechnet für einen Helden, der gerade erst Stufe „von“ erreicht hat |
+| `dauer` | Minuten | geplante Spielzeit |
+| `folgen` | Variable: Satz | Ergebnisse, die andere Module abfragen dürfen. Ja-Nein-Werte, die mit `false` beginnen |
+| `start` | `{ort, szene, vorspann}` | nur Weltmodul. Der Ort muss ein Lagerplatz sein |
+
+Jede Variable braucht einen Anfangswert: `false`, `true`, Zahl oder Text. Nur das eigene Modul darf sie setzen.
 
 ## Bedingungen
 
-Steht überall, wo `wenn` oder `sichtbar` vorkommt.
+Stehen in `wenn`, `sichtbar` und `verkauf_wenn`.
 
 ```
 hat(seil) und nicht tor_offen
@@ -50,25 +64,25 @@ stufe >= 2 oder gelernt(waldsinn)
 (hinweise >= 2 und besucht(muehle)) oder klasse(eisenwacht)
 ```
 
-| Baustein | Bedeutung |
+`nicht` bindet am stärksten, dann Vergleiche, dann `und`, dann `oder`. Klammern sind erlaubt. Feste Werte heißen `wahr`, `falsch`, Zahl oder `"Text"`.
+
+| Baustein | Gilt, wenn |
 |---|---|
 | `variable` | eigene Variable, auch mit `== != > < >= <=` |
-| `stufe gold leben kraft geschick geist` | Werte des Helden |
-| `hat(gegenstand)` | im Rucksack |
+| `stufe gold leben kraft geschick geist` | Werte des Helden, zum Vergleichen |
+| `hat(gegenstand)` | im Rucksack oder angelegt |
 | `gelernt(faehigkeit)` | beherrscht |
 | `besucht(ort)` | war schon dort |
-| `besiegt(gegner)` | mindestens einmal besiegt |
+| `besiegt(gegner)` | mindestens einmal besiegt, egal wo |
 | `auftrag(id)` / `erledigt(id)` | offen / abgeschlossen |
 | `laeuft(modul)` | Abenteuer hat begonnen und ist nicht beendet |
-| `begonnen(modul)` / `fertig(modul)` | hat begonnen, gilt auch nach dem Ende / ist beendet |
-| `folge(modul:variable)` | freigegebene Folge eines anderen Moduls |
+| `begonnen(modul)` / `fertig(modul)` | hat begonnen, auch nach dem Ende / ist beendet |
+| `folge(modul:variable)` | freigegebene Folge ist eingetreten **und** das Abenteuer ist beendet. Sonst immer falsch, auch wenn das Modul fehlt |
 | `herkunft(id)` / `klasse(id)` | Startwahl des Helden |
-
-Eine Bedingung mit Klammern in einer `{…}`-Zeile braucht keine Anführungszeichen, eine mit Komma oder Doppelpunkt schon.
 
 ## Text
 
-Überall, wo Text steht, geht auch eine Liste. Jeder Eintrag, dessen Bedingung zutrifft, wird zu eigenen Absätzen.
+Überall, wo „Text“ steht, geht auch eine Liste. Jeder Eintrag, dessen Bedingung stimmt, wird zu eigenen Absätzen.
 
 ```yaml
 text:
@@ -76,7 +90,7 @@ text:
   - {wenn: siegel_zurueck, text: Das Mühlrad dreht sich wieder., sonst: Das Mühlrad steht.}
 ```
 
-`{hinweise}` im Text setzt den Wert einer Variable ein.
+`{hinweise}` im Text setzt den Wert einer Variable ein. `sonst` ist freiwillig und darf selbst wieder eine Liste sein.
 
 ## orte
 
@@ -84,26 +98,35 @@ text:
 orte:
   muehlhof:
     name: Mühlhof
-    hin: zum Mühlhof          # so steht der Ort in der Auswahl
-    synonyme: [mühle, hof]
-    typ: ort                  # ort = nummerierte Auswahl, raum = freie Bewegung
-    region: kornsaum          # frei
-    merkmale: [dorf]          # für Aufhänger. Üblich: stadt, dorf, taverne, markt, wildnis, strasse
-    lager: true               # Rasten möglich, hier wacht man nach einer Niederlage auf
-    rast: Du schläfst im Heu. # optionaler Text beim Rasten
-    gefahr: 2                 # empfohlene Stufe. Ist der Held schwächer, fragt die Engine nach
-    warnung: Aus dem Keller dringt ein tiefes Knurren.
-    text: …                   # beim ersten Besuch und bei „wo bin ich“
-    kurz: …                   # bei weiteren Besuchen
-    zusatz:                   # hängt immer hinten an, wenn die Bedingung stimmt
-      - {wenn: auftrag(siegel), text: Die Kellerluke steht offen.}
-    gegenstaende: [laterne]   # liegt hier und wird automatisch genannt
+    hin: zum Mühlhof
+    typ: ort
+    lager: true
+    merkmale: [dorf]
+    text: …
+    kurz: …
+    zusatz:
+      - {wenn: laeuft(mein-modul), text: Die Kellerluke steht offen.}
     wege: […]
-    dinge: {…}
-    optionen: […]             # nur bei typ: ort, gleiche Form wie in Szenen
-    ereignisse: […]
-    gegner: […]
 ```
+
+| Feld | Art | Bedeutung |
+|---|---|---|
+| `name` ● | Zeichenkette | |
+| `text` ● | Text | beim ersten Besuch und bei „wo bin ich“ |
+| `typ` ● | `ort`, `raum` | `ort`: vorgelesene Auswahl. `raum`: freie Bewegung |
+| `hin` | Zeichenkette | bei `typ: ort` nötig. So steht der Ort in der Auswahl: „zum Mühlhof“ |
+| `kurz` | Text | bei weiteren Besuchen, sonst kommt `text` |
+| `zusatz` | Text-Liste | hängt immer hinten an, wenn die Bedingung stimmt |
+| `synonyme` | Liste | weitere Namen |
+| `region`, `merkmale` | Wort, Liste | für Aufhänger. Üblich: stadt, dorf, taverne, markt, wildnis, strasse |
+| `lager` | ja/nein | Rasten möglich, hier wacht man nach einer Niederlage auf |
+| `rast` | Text | beim Rasten |
+| `gefahr` | Stufe | ist der Held schwächer, fragt die Engine nach, bevor er hineingeht |
+| `warnung` | Text | gehört zu `gefahr` |
+| `gegenstaende` | Liste | liegt hier und wird genannt. Eintrag: `laterne` oder `{gegenstand: laterne, wenn: …}` |
+| `wege`, `dinge`, `optionen`, `ereignisse`, `gegner` | | siehe unten. `optionen` wie in Szenen, nur bei `typ: ort` |
+
+**Beim Betreten** geschieht der Reihe nach: Text des Weges, `tut` des Weges, Ortstext, `zusatz`, Liegendes, Figuren (in Räumen), Ereignisse, Gegner, Aufhänger. Startet etwas davon eine Szene oder einen Kampf, entfällt der Rest bis zum nächsten Betreten.
 
 ### Wege
 
@@ -111,17 +134,24 @@ orte:
 wege:
   - {nach: marktplatz}
   - nach: keller
-    richtung: runter          # norden sueden osten westen hoch runter rein raus
-    name: durch die Luke      # ersetzt den Namen in der Auswahl
-    synonyme: [luke]
-    sichtbar: auftrag(siegel) # vorher weiß der Spieler nichts von diesem Weg
-    wenn: hat(laterne)        # sichtbar, aber gesperrt …
-    sonst: Dort unten ist es stockfinster. Du brauchst Licht.   # … dann Pflicht
-    text: Du steigst die Leiter hinab.
-    tut: […]
+    richtung: runter
+    name: durch die Luke
+    sichtbar: laeuft(mein-modul)
+    wenn: hat(laterne)
+    sonst: Dort unten ist es stockfinster. Du brauchst Licht.
 ```
 
-In Räumen hat jeder Weg `richtung` oder `name`, am besten beides: Mit `richtung: rein` versteht die Engine auch „rein“. Rückwege musst du selbst anlegen.
+| Feld | Art | Bedeutung |
+|---|---|---|
+| `nach` ● | Ort | |
+| `richtung` | norden sueden osten westen hoch runter rein raus | in Räumen `richtung` oder `name`, am besten beides |
+| `name`, `synonyme` | | ersetzt den Namen in der Auswahl |
+| `sichtbar` | Bedingung | vorher weiß der Spieler nichts von diesem Weg |
+| `wenn` | Bedingung | Weg ist bekannt, aber gesperrt |
+| `sonst` | Text | Pflicht bei `wenn`: warum es nicht weitergeht |
+| `text`, `tut` | Text, Effekte | beim Gehen |
+
+Rückwege legst du selbst an.
 
 ### Dinge
 
@@ -133,92 +163,121 @@ dinge:
     name: Truhe
     synonyme: [kiste]
     text: Eine schwere Truhe mit rostigem Schloss.
-    wenn: nicht truhe_weg     # sonst ist sie nicht da
-    versteckt: true           # nicht angezeigt, aber ansprechbar, wenn der Text sie andeutet
     aktionen:
-      - verb: [oeffnen, schlagen]
-        wenn: kraft >= 3
-        text: Der Deckel springt auf.
-        tut: [{gib: siegel}, {setze: {truhe_weg: true}}]
-        sonst: Der Deckel bewegt sich nicht.
-        einmal: true          # danach nicht mehr möglich
-        geheim: true          # wird nicht vorgeschlagen, der Spieler muss selbst darauf kommen
-      - mit: brecheisen       # Gegenstand oder Fähigkeit. Ohne verb gilt es für jede Handlung
+      - mit: brecheisen
         wenn: nicht truhe_offen
         text: Es knackt, und der Deckel ist offen.
-        tut: [{setze: {truhe_offen: true}}]
-        sonst:                # kommt, wenn das Werkzeug fehlt oder die Bedingung nicht stimmt
+        tut: [{gib: siegel}, {setze: {truhe_offen: true}}]
+        sonst:
           - {wenn: truhe_offen, text: Die Truhe ist schon offen., sonst: Mit bloßen Händen geht das nicht.}
 ```
 
-- **Verben:** untersuchen nehmen oeffnen benutzen reden lesen druecken ziehen drehen schlagen singen geben trinken essen klettern angreifen gehen. Umgangssprache erkennt die Engine selbst.
-- Ein Ding mit nur einer Handlung reagiert auch auf ungenaue Verben.
-- Mehrere Aktionen mit demselben Verb: Es gilt die erste, deren Bedingung stimmt.
-- `verb: untersuchen` ergänzt `text`, etwa für Funde beim genauen Hinsehen.
+| Feld am Ding | Bedeutung |
+|---|---|
+| `name` ●, `synonyme`, `text` | |
+| `wenn` | sonst ist das Ding nicht da |
+| `versteckt` | nicht angezeigt, aber ansprechbar, wenn der Text es andeutet |
+| `aktionen` | was man damit tun kann |
+
+| Feld an der Aktion | Bedeutung |
+|---|---|
+| `verb` | ein Verb oder eine Liste: untersuchen nehmen oeffnen benutzen reden lesen druecken ziehen drehen schlagen singen geben trinken essen klettern angreifen gehen |
+| `mit` | nötiger Gegenstand oder nötige Fähigkeit. Ohne `verb` gilt die Aktion dann für jede Handlung außer Untersuchen |
+| `wenn` | Bedingung |
+| `sonst` | Text, wenn das Werkzeug fehlt oder die Bedingung nicht stimmt |
+| `text`, `tut` | was geschieht |
+| `einmal` | danach nicht mehr möglich |
+| `geheim` | wird nie vorgeschlagen, funktioniert aber |
+
+- Bei mehreren Aktionen mit demselben Verb gilt die erste, deren Bedingung stimmt.
+- Ein Ding mit nur einer Handlung reagiert auch auf ungenaue Verben. Umgangssprache erkennt die Engine selbst.
+- `verb: untersuchen` ergänzt den `text`, etwa für Funde beim genauen Hinsehen.
+- An Orten mit `typ: ort` hört der Spieler von Dingen nur im Ortstext und auf „was kann ich tun“.
 
 ### Ereignisse und Gegner an einem Ort
 
 ```yaml
-ereignisse:                   # beim Betreten, der Reihe nach
-  - name: steinschlag         # eindeutiger Name, damit Spielstände Änderungen überstehen
-    wenn: nicht hat(helm)
-    einmal: true              # Standard. false = jedes Mal
-    text: Steine prasseln herab.
-    tut: [{schade: 3}]
+ereignisse:
+  - {name: steinschlag, text: Steine prasseln herab., tut: [{schade: 3}]}
 gegner:
-  - {gegner: kellerratte, wenn: auftrag(siegel)}   # greift beim Betreten an, bis er besiegt ist
+  - {gegner: kellerratte, wenn: laeuft(mein-modul)}
 ```
 
-### Bilder (für später)
-
-`bild: datei.png` im Modulordner und `bereiche: [{form: [x, y, breite, hoehe], ziel: truhe, verb: oeffnen}]` in Prozent. `ziel` ist ein Ding, Weg, Gegenstand oder eine Figur. Bilder sind immer freiwillig, der Text muss allein genügen.
+- **Ereignis:** geschieht beim Betreten. `einmal` ist hier Standard, `einmal: false` heißt jedes Mal. Gib jedem einen `name`.
+- **Gegner:** greift beim Betreten an, bis er besiegt ist. Nach einer Flucht steht der Held am vorigen Ort, der Gegner wartet weiter.
 
 ## szenen
 
 ```yaml
 szenen:
   muellerin_bittet:
-    text: …
-    tut: […]                  # direkt nach dem Text
+    text: Die Müllerin lässt den Besen sinken.
     optionen:
       - text: Hilfe anbieten
-        worte: [helfen, ja]   # weitere Wörter, an denen die Engine die Wahl erkennt
-        wenn: …
-        einmal: true
-        antwort: Sie atmet auf.
-        tut: […]
-        nach: naechste_szene
+        worte: [helfen, ja]
+        nach: hilfe_zugesagt
       - text: nach dem Keller fragen
         antwort: Seit Wochen traut sich niemand hinunter.
-        bleib: true           # Szene bleibt offen, Text wird nicht wiederholt
-        # zuletzt: true       # steht immer hinter allen anderen, auch hinter später angehängten
+        bleib: true
       - text: über den Zaun klettern
-        probe: {wert: geschick, schwer: 8, hilft: trittsicher, gelungen: drueben, misslungen: im_matsch}
+        probe: {wert: geschick, schwer: 9, hilft: trittsicher, gelungen: drueben, misslungen: im_matsch}
       - text: weitergehen
-    nach: andere_szene        # wenn keine Optionen übrig sind
+        zuletzt: true
 ```
 
-- Eine Option ohne `nach`, `bleib` und `probe` beendet die Szene. Der Spieler ist dann wieder am Ort.
-- **Probe:** zwei Würfel plus Wert, plus 2 mit der Fähigkeit unter `hilft`. Schwer 7 ist leicht, 9 mittel, 11 hart. Ein Anfänger hat 3 in seinem besten Wert, sonst 1.
+| Feld der Szene | Bedeutung |
+|---|---|
+| `text` | Text |
+| `tut` | Effekte direkt nach dem Text |
+| `optionen` | Auswahl |
+| `nach` | nächste Szene, wenn keine Option übrig ist |
+
+| Feld der Option | Bedeutung |
+|---|---|
+| `text` ● | so wird sie vorgelesen, höchstens acht Wörter |
+| `worte` | weitere Wörter, an denen die Engine die Wahl erkennt |
+| `wenn` | sonst fehlt die Option |
+| `einmal` | verschwindet nach der Wahl. Startet sie einen Kampf und der Held flieht oder verliert, kommt sie wieder |
+| `zuletzt` | steht hinter allen anderen, auch hinter später angehängten |
+| `antwort` | Text sofort nach der Wahl |
+| `probe` | Würfelprobe, siehe unten |
+| `tut` | Effekte |
+| `nach` | nächste Szene |
+| `bleib` | Szene bleibt offen, ihr Text wird nicht wiederholt |
+| `id` | feste Kennung, nur nötig, wenn sich `text` später ändert |
+
+**Reihenfolge nach der Wahl:** `antwort`, Würfel der `probe`, `tut`, dann `gelungen` oder `misslungen`, sonst `nach`. `tut` gilt also **unabhängig vom Ausgang** der Probe. Was vom Ausgang abhängt, gehört in die beiden Szenen.
+
+Eine Option ohne `nach`, `bleib` und `probe` beendet die Szene, der Held ist wieder am Ort.
+
+### Proben
+
+Zwei Würfel plus Wert müssen `schwer` erreichen. `hilft` nennt eine Fähigkeit, die zwei Punkte dazugibt. `wert`, `schwer`, `gelungen` und `misslungen` sind Pflicht. So oft gelingt die Probe:
+
+| schwer | Wert 1 | Wert 3 (bester Startwert) | Wert 3 mit Hilfe | Wert 5 |
+|---|---|---|---|---|
+| 7, leicht | 72 % | 92 % | 100 % | 100 % |
+| 9, mittel | 42 % | 72 % | 92 % | 92 % |
+| 11, hart | 17 % | 42 % | 72 % | 72 % |
 
 ## Effekte (`tut`)
 
-Eine Liste, je Punkt genau ein Effekt.
+Eine Liste, je Punkt genau ein Effekt. Sie wirken der Reihe nach.
 
 | Effekt | Wirkung |
 |---|---|
 | `text: …` | spricht Text |
 | `setze: {variable: wert}` / `plus: {variable: 1}` | Variable setzen / ändern |
 | `gib: id` / `nimm: id` | Gegenstand, auch als Liste. Bessere Ausrüstung wird von selbst angelegt |
-| `gold: 10` / `gold: -5` | Gold |
+| `gold: 10` / `gold: -5` | Gold, nie unter null. Vor Ausgaben mit `gold >= 5` prüfen |
 | `ep: 5` | Erfahrung, still. Der Aufstieg kommt nach der Szene von selbst |
 | `heile: 5`, `heile: voll` / `schade: 3` | Leben. Schaden außerhalb von Kämpfen lässt immer 1 Leben übrig |
-| `staerke: kraft` | Wert dauerhaft plus 1. Sehr sparsam |
+| `staerke: kraft` | Wert für immer plus 1. Nur nach Absprache mit dem Engine-Agenten |
 | `lerne: id` | Fähigkeit |
 | `auftrag: id` / `erledigt: id` | Auftrag beginnen / abschließen |
 | `chronik: Satz.` | Eintrag für „Was bisher geschah“ |
-| `beginne: modul` / `beende: modul` | Stand des Abenteuers |
-| `gehe: ort` | versetzt den Helden, beendet die Szene |
+| `beginne: modul` / `beende: modul` | Stand des Abenteuers. `beende` schließt auch vergessene Aufträge, ohne es anzusagen |
+| `gehe: ort` | versetzt den Helden und löst dort alles aus, was beim Betreten geschieht |
 | `szene: id` | startet eine Szene |
 | `handel: figur` | öffnet den Handel |
 | `kampf: id` oder `kampf: {gegner: id, sieg: szene, flucht: szene}` | Kampf |
@@ -226,101 +285,140 @@ Eine Liste, je Punkt genau ein Effekt.
 
 `gehe`, `szene`, `handel` und `kampf` gehören ans Ende der Liste.
 
+### Was die Engine gegen Wiederholung absichert
+
+| Belohnung | Regel |
+|---|---|
+| `ep`, `staerke`, `gold` (plus) | je Stelle im Modul nur beim ersten Mal |
+| `gib` bei Heilmitteln und Beute | je Stelle nur beim ersten Mal |
+| `gib` bei allem anderen | nur, wenn der Held es nicht schon hat |
+| Erfahrung, Gold und Beute aus einem Kampf | nur beim ersten Sieg an dieser Stelle |
+| `chronik` | gleicher Satz nur einmal |
+
+Soll sich Gold oder ein Gegenstand wirklich wiederholen, etwa bei einem Würfelspiel mit Einsatz: `{gold: 6, immer: true}`.
+
+**Nicht** abgesichert ist, was erzählt wird. Damit eine Szene nicht zweimal erzählt, dass etwas zum ersten Mal geschieht, sperrst du den Zugang mit einer Variable oder `laeuft(…)`.
+
 ## figuren
 
 ```yaml
 figuren:
   muellerin:
     name: Müllerin Grete
-    mit: der Müllerin         # „mit der Müllerin reden“
-    synonyme: [müllerin, grete]
+    mit: der Müllerin
     ort: muehlhof
-    wenn: …                   # sonst ist sie nicht da
-    hier: Die Müllerin fegt den Hof.   # in Räumen vorgelesen
-    gespraech: muellerin      # Szene. Alternativ nur sagt: Ein Satz.
-    geruechte: true           # kann Aufhänger anderer Module vermitteln
-    waren: [heiltrank]        # für den Effekt handel
+    hier: Die Müllerin fegt den Hof.
+    gespraech: muellerin
 ```
 
-Weltfiguren bekommen eine Gesprächsszene mit einer Option zum Gehen (`zuletzt: true`), damit Abenteuer weitere Themen anhängen können.
+| Feld | Bedeutung |
+|---|---|
+| `name` ●, `synonyme` | |
+| `ort` ● | wo sie ist |
+| `mit` | für „mit der Müllerin reden“ |
+| `wenn` | sonst ist sie nicht da |
+| `hier` | Satz, der in Räumen vorgelesen wird |
+| `gespraech` / `sagt` | Szene / ein einzelner Satz. Eins von beiden |
+| `geruechte` | kann Aufhänger anderer Module vermitteln |
+| `waren` | für den Effekt `handel`. Eintrag: `heiltrank` oder `{gegenstand: heiltrank, wenn: …}` |
 
 ## gegenstaende
 
 ```yaml
 gegenstaende:
-  flammendolch:
-    name: Flammendolch
-    text: Die Klinge ist warm.
-    platz: nahkampf           # nahkampf fernkampf fokus ruestung schmuck
-    bonus: 2
-    eigenschaft: feuer        # frei, wirkt gegen Gegner mit dieser schwaeche
-    schutz_gegen: [gift]      # mindert angriffsart von Gegnern
-    passiv: {…}               # siehe Fähigkeiten
-    preis: 20
+  flammendolch: {name: Flammendolch, text: Die Klinge ist warm., platz: nahkampf, bonus: 2, eigenschaft: feuer, preis: 20}
   heiltrank: {name: Heiltrank, text: Riecht nach Minze., heilt: 10, wirkung: Wärme breitet sich aus., preis: 5}
-  silberbecher: {name: Silberbecher, text: Etwas verbeult., beute: true, preis: 6}   # nur zum Verkaufen
+  silberbecher: {name: Silberbecher, text: Etwas verbeult., beute: true, preis: 6}
   brief:
     name: Brief
     text: Ein gesiegelter Brief.
-    benutzen: {wenn: …, text: Du brichst das Siegel., tut: […], sonst: …}
-    beim_nehmen: [{setze: {brief_gefunden: true}}]
+    benutzen: {wenn: nicht brief_offen, text: Du brichst das Siegel., tut: [{setze: {brief_offen: true}}], sonst: Er ist schon offen.}
 ```
 
-`platz: fokus` ist die Ausrüstung für Magie.
+| Feld | Bedeutung |
+|---|---|
+| `name` ●, `text`, `synonyme` | |
+| `platz` | nahkampf fernkampf fokus ruestung schmuck. `fokus` ist die Ausrüstung für Magie |
+| `bonus` | bei Waffen und Fokus mehr Schaden, bei Rüstung weniger Treffer-Schaden |
+| `eigenschaft` | eine [Eigenschaft](#eigenschaften) der Waffe |
+| `schutz_gegen` | Liste von Eigenschaften, gegen die das Stück schützt |
+| `passiv` | dauernde Wirkung, solange angelegt, siehe Fähigkeiten |
+| `heilt`, `wirkung` | Heilmittel: Leben und Satz dazu. Wird verbraucht |
+| `beute` | nur zum Verkaufen. Der Händler nimmt alles davon auf einmal, also **nie** bei wichtigen Dingen |
+| `preis` | Kaufpreis, bei Beute Verkaufspreis |
+| `verkauf_wenn` | Bedingung, ab wann Händler es anbieten |
+| `benutzen` | `{wenn, text, tut, sonst}`, wenn man es ohne Ziel benutzt |
+| `beim_nehmen` | Effekte beim Aufheben vom Boden |
+
+Bessere Ausrüstung legt der Held von selbst an. Mit „benutze Flammendolch“ wählt der Spieler selbst. Nichts außer Heilmitteln und Beute kann verloren gehen, solange kein `nimm` es wegnimmt.
 
 ## faehigkeiten
 
 ```yaml
 faehigkeiten:
-  eisgriff:                   # aktiv, einmal pro Kampf
+  eisgriff:
     name: Eisgriff
     text: Kälte lähmt deinen Gegner für einen Augenblick.
-    kurz: lähmt einen Gegner  # für die Auswahl beim Stufenaufstieg
-    kampf: {art: magie, schaden: 2, heilt: 0, betaeubt: true, eigenschaft: eis, text: Reif kriecht über den Boden.}
-    ab_stufe: 3               # wird ab dieser Stufe beim Aufstieg angeboten. Ohne: nur durch lerne
-    wenn: …                   # zusätzliche Bedingung für das Angebot
-  schildarbeit:               # passiv, wirkt von selbst
-    name: Schildarbeit
-    text: Du wehrst öfter ab.
-    passiv: {abwehr: 15}
-  steinsprache:               # außerhalb des Kampfs, zusammen mit aktionen: mit: steinsprache
-    name: Steinsprache
-    text: Du hörst, was Steine sich merken.
-    ohne_wirkung: Der Stein schweigt.
+    kurz: lähmt einen Gegner
+    kampf: {art: magie, schaden: 2, betaeubt: true, eigenschaft: eis, text: Reif kriecht über den Boden.}
+  schildarbeit: {name: Schildarbeit, text: Du wehrst öfter ab., passiv: {abwehr: 15}}
+  steinsprache: {name: Steinsprache, text: "Du hörst, was Steine sich merken.", ohne_wirkung: Der Stein schweigt.}
 ```
 
-`passiv` kennt: `schaden: {nahkampf: 1}` (je Kampfart), `werte: {geschick: 1}`, `abwehr`, `ausweichen` (in Prozent), `erstschuss` (Schaden des ersten Schusses), `schutz`, `leben`.
+| Feld | Bedeutung |
+|---|---|
+| `name` ●, `text` ●, `synonyme` | |
+| `kampf` | aktive Fähigkeit, einmal pro Kampf: `art` (nahkampf fernkampf magie), `schaden` zusätzlich zum normalen Angriff, `heilt`, `betaeubt` (Gegner setzt aus), `eigenschaft`, `text` |
+| `passiv` | wirkt immer: `schaden: {nahkampf: 1}`, `werte: {geschick: 1}`, `abwehr` und `ausweichen` in Prozent, `erstschuss`, `schutz`, `leben` |
+| `ohne_wirkung` | Satz, wenn man sie einsetzt und nichts passt |
+| `ab_stufe` | wird ab dieser Stufe beim Aufstieg angeboten. Aus Abenteuern nur, wenn das Abenteuer begonnen hat. Ohne dieses Feld gibt es sie nur durch `lerne` |
+| `kurz` | Beschreibung für diese Auswahl |
+| `wenn` | weitere Bedingung für das Angebot |
+
+Fähigkeiten für Rätsel verbindest du über `mit: steinsprache` in einer Aktion oder `hilft: steinsprache` in einer Probe.
 
 ## gegner
 
 ```yaml
 gegner:
   kellerratte:
-    name: Riesenratte         # ohne Artikel und Beiwort, die Engine beugt den Satz
-    artikel: die              # der die das plural
-    stufe: 1                  # für welche Heldenstufe gedacht
-    rang: anfang              # anfang normal gross
+    name: Riesenratte
+    artikel: die
+    stufe: 1
+    rang: anfang
     leben: 12
     staerke: 1
-    schutz: 0                 # Rüstung, gegen Magie wirkungslos
-    fliegend: true            # halbiert Nahkampf
-    schwaeche: [feuer, fernkampf]   # Eigenschaften oder Kampfarten
-    resistenz: [gift]
-    angriffsart: gift
-    besonders:                # Vorbereitung, die sich lohnt
+    schwaeche: [feuer]
+    besonders:
       - {mit: laterne, schaden: 10, text: Das Licht blendet sie., betaeubt: true}
     text: Etwas Großes huscht aus dem Schatten.
     hinweis: Sie scheut das Licht.
-    angriff: [Sie beißt zu.]  # Sätze für ihre Treffer
-    runden: [Sie faucht.]     # Satz am Ende der ersten, zweiten … Runde
-    sieg: Die Ratte flieht in ein Loch.
-    flucht: Du schlägst die Luke hinter dir zu.
-    ep: 5
-    gold: 0
-    beute: [silberbecher]
+    ep: 4
 ```
 
-Startwerte zum Anpassen. Der Prüfer spielt jeden Kampf mit allen drei Kampfarten durch und sagt, ob es passt:
+| Feld | Bedeutung |
+|---|---|
+| `name` ●, `artikel` ● | Name ohne Artikel und Beiwort, dazu der die das plural |
+| `text` ● | Auftritt |
+| `stufe` ●, `rang` | für welche Heldenstufe. Rang: anfang, normal (Standard), gross |
+| `leben` ●, `staerke` ● | er trifft mit 1 bis 4 plus Stärke, minus Rüstung des Helden, mindestens 1 |
+| `schutz` | senkt Schaden aus Nah- und Fernkampf, nicht aus Magie |
+| `fliegend` | halbiert Nahkampf |
+| `schwaeche`, `resistenz` | Liste von Eigenschaften oder Kampfarten. Schwäche: 1,5-facher Schaden, bei Magie doppelt. Resistenz: halber |
+| `angriffsart` | Eigenschaft seiner Treffer, für `schutz_gegen` |
+| `besonders` | Gegenstand oder Fähigkeit mit eigener Wirkung, einmal pro Kampf: `mit`, `schaden`, `betaeubt`, `text` |
+| `hinweis` | Text zu Beginn, etwa auf die Schwäche |
+| `angriff`, `runden` | Sätze für seine Treffer / am Ende der ersten, zweiten … Runde |
+| `sieg`, `flucht` | Sätze zum Ausgang |
+| `ep`, `gold`, `beute` | Belohnung |
+
+### So läuft ein Kampf
+
+- Der Held macht 1 bis 6 plus Wert plus Bonus der Waffe an Schaden. Danach schlägt der Gegner zurück. Der erste Schuss im Fernkampf bleibt ohne Gegenschlag.
+- Klar unterlegene Gegner fallen in einem Zug. Nach jedem Sieg kommt ein Viertel des Lebens zurück.
+- Flucht gelingt immer. **Eine Niederlage ist eine Spielregel, kein Tod in der Geschichte:** Der Held verliert das Bewusstsein und erwacht am letzten Lager, mit allem, was er hatte. Lass Figuren das nie als Wiedererweckung deuten.
+
+Startwerte zum Anpassen. Der Prüfer spielt jeden Kampf mit allen drei Kampfarten durch:
 
 | Stufe | anfang | normal | gross |
 |---|---|---|---|
@@ -329,28 +427,39 @@ Startwerte zum Anpassen. Der Prüfer spielt jeden Kampf mit allen drei Kampfarte
 | 3 | | Leben 26, Stärke 4 | Leben 46, Stärke 6, Schutz 1 |
 | 4 | | Leben 32, Stärke 5 | Leben 56, Stärke 7, Schutz 1 |
 
+### Eigenschaften
+
+Eigenschaften sind frei wählbare Wörter, die nur wirken, wenn beide Seiten dasselbe benutzen. Damit das über Module hinweg klappt, gibt es eine gemeinsame Liste: **feuer, eis, blitz, gift, licht, schatten, silber**. Weitere trägst du in die [Weltbibel](WELTBIBEL.md) ein.
+
 ## auftraege
 
 ```yaml
 auftraege:
   siegel:
     name: Das verlorene Siegel
-    text: [{wenn: hat(siegel), text: Bring das Siegel zurück., sonst: Suche das Siegel im Keller.}]
+    text: [{wenn: hat(siegel), text: Bring das Siegel zurück., sonst: Suche das Siegel im Keller der Mühle.}]
     tipp: [{wenn: hat(laterne), text: Licht hilft im Keller auch gegen seine Bewohner., sonst: Auf dem Mühlhof liegt etwas Nützliches.}]
 ```
+
+`name` ●, `text` ● (Antwort auf „Auftrag“) und `tipp` (Antwort auf „Tipp“). Sind mehrere Aufträge offen, steht der vorn, dessen Abenteuer zuletzt weiterging.
 
 ## aufhaenger
 
 ```yaml
 aufhaenger:
-  geruecht_muehle:
-    art: geruecht             # oder betreten (Standard)
-    merkmale: [taverne]       # und/oder orte: [weitgrund:…]
-    wenn: stufe >= 1
-    chance: 40                # nur bei betreten, in Prozent, steigt mit jedem Besuch
-    wiederholen: true         # nach dem Ablehnen später noch einmal
-    szene: geruecht_muehle
+  geruecht_muehle: {art: geruecht, merkmale: [taverne], wiederholen: true, szene: muellerin_bittet}
 ```
+
+| Feld | Bedeutung |
+|---|---|
+| `szene` ● | das Angebot |
+| `art` | `geruecht`: beim Ansprechen einer Figur mit `geruechte: true`. `betreten` (Standard): beim Betreten eines Ortes |
+| `merkmale`, `orte` | wo. Mindestens eins von beiden |
+| `wenn` | Bedingung, etwa `stufe >= 2` |
+| `chance` | nur bei `betreten`: Prozent beim ersten Besuch, steigt mit jedem weiteren |
+| `wiederholen` | nach dem Ablehnen kommt das Angebot wieder, frühestens nach zwölf Zügen |
+
+Zwischen zwei Angeboten, auch aus verschiedenen Abenteuern, liegen mindestens sechs Züge. Geht der Spieler bei einem Angebot einfach weiter, gilt das als Ablehnen.
 
 ## erweitert
 
@@ -360,19 +469,33 @@ Hängt etwas an Inhalte anderer Module an. Überschreiben ist nicht möglich.
 erweitert:
   orte:
     weitgrund:marktplatz:
-      zusatz: […]
-      wege: […]
-      dinge: {…}
-      # auch: optionen gegenstaende gegner ereignisse merkmale bereiche
+      zusatz:
+        - {wenn: laeuft(mein-modul), text: Vor dem Brunnen drängen sich Leute.}
+      wege:
+        - {nach: brunnenschacht, richtung: runter, sichtbar: laeuft(mein-modul)}
   szenen:
     weitgrund:wirtin:
-      optionen: […]
-  figuren:
-    weitgrund:haendler:
-      waren: […]
+      optionen:
+        - {text: nach dem Siegel fragen, wenn: laeuft(mein-modul), nach: wirtin_siegel}
 ```
+
+| Was | Womit es bis zum Beginn verborgen bleibt |
+|---|---|
+| `orte`: `zusatz`, `optionen`, `dinge`, `ereignisse`, `gegner` | `wenn` |
+| `orte`: `wege` | `sichtbar` |
+| `orte`: `gegenstaende` | `{gegenstand: …, wenn: …}` |
+| `orte`: `merkmale`, `bereiche` | geht nicht, nur im Weltausbau benutzen |
+| `szenen`: `optionen` | `wenn` |
+| `figuren`: `waren` | `{gegenstand: …, wenn: …}` |
+
+Kurze Namen in deiner Erweiterung meinen dein Modul. IDs von Dingen, Ereignissen und Optionen verschiedener Module kommen sich nicht in die Quere, wohl aber **gleich klingende Namen und gleiche Richtungen am selben Ort**. Der Prüfer meldet sie, wenn beide Module geladen sind.
+
+## Bilder (noch ohne Verwendung)
+
+`bild: datei.png` im Modulordner, möglich an Ort, Ding, Gegenstand, Figur, Szene und Gegner. An Orten dazu `bereiche: [{form: [x, y, breite, hoehe], ziel: truhe, verb: oeffnen, wenn: …}]` in Prozent. `ziel` ist ein Ding, Weg, Gegenstand oder eine Figur. Der Text muss immer allein genügen.
 
 ## Nur im Weltmodul
 
-- `herkuenfte` und `klassen`: siehe `content/weitgrund/helden.yaml`. Eine Herkunft kann mit `start: {ort: …, szene: …}` einen eigenen Startort haben.
+- `herkuenfte` und `klassen`: Felder `name`, `synonyme`, `text`, `wenn`, `werte`, `gold`, `gegenstaende`, `faehigkeiten`, `tut` und `start`, Beispiele in `content/weitgrund/helden.yaml`. `start: {ort: …, szene: …}` gibt einer Herkunft einen eigenen Startort.
 - `phrasen`: ersetzt Standardsätze der Engine, siehe `engine/phrasen.js`.
+- Der Held beginnt auf Stufe 1 mit 24 Leben und 10 Gold. Sein bester Wert ist 3, die anderen sind 1.

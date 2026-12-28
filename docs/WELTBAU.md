@@ -2,11 +2,11 @@
 
 Status: **fertig**
 
-Teil A ist der Auftrag an einen Agenten. Teil B füllt der Agent aus. Auf Teil B baut danach die Charaktererstellung der Engine auf.
+**Teil B ist die verbindliche Grundlage der Welt.** Teil A war der einmalige Auftrag dafür. Er ist abgeschlossen und steht hier nur noch zum Nachlesen, seine Regeln gelten für keine andere Aufgabe. Wer Orte und Figuren anlegt, arbeitet nach [WELTAUSBAU.md](WELTAUSBAU.md).
 
 ---
 
-# Teil A: Auftrag
+# Teil A: Auftrag (abgeschlossen)
 
 ## Worum es geht
 

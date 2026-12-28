@@ -1,16 +1,22 @@
-# Zweites Testmodul: prüft Aufhänger, Erweiterungen der Welt und Abenteuerende.
+# Referenzmodul ohne Geschichte. Es zeigt den vollständigen Aufbau eines Abenteuers im Kleinen:
+# zwei Aufhänger, Auftrag mit wechselndem Tipp, Kampf aus einer Szene, zwei Enden, Folgen, Aufräumen.
+# Die Texte sind absichtlich nüchtern und kein Vorbild für den Stil.
 modul:
   id: technik-abenteuer
   titel: Techniktest Abenteuer
   typ: abenteuer
   braucht: [technik, weitgrund]
-  stufen: [1, 1]
-  dauer: 5
+  stufen: [1, 2]
+  dauer: 10
   folgen:
-    knopf_gedrueckt: Der Testknopf wurde gedrückt.
+    knopf_gemeldet: Der Knopf wurde gedrückt und ehrlich gemeldet.
+    knopf_verschwiegen: Der Knopf wurde gedrückt, aber der Fund verschwiegen.
 
 variablen:
   knopf_gedrueckt: false
+  waechter_weg: false
+  knopf_gemeldet: false
+  knopf_verschwiegen: false
 
 aufhaenger:
   geruecht:
@@ -18,51 +24,151 @@ aufhaenger:
     merkmale: [taverne]
     szene: angebot
     wiederholen: true
+  zettel:
+    merkmale: [stadt]
+    chance: 30
+    szene: zettel_gefunden
+    wiederholen: true
 
 auftraege:
   knopf:
     name: Der Testknopf
     text:
-      - {wenn: knopf_gedrueckt, text: Der Knopf ist gedrückt. Geh zurück zum Verkäufer., sonst: Drücke den Knopf im Keller unter dem Brunnen.}
-    tipp: Am Brunnen gibt es jetzt einen Weg nach unten.
+      - {wenn: knopf_gedrueckt, text: Der Knopf ist gedrückt. Geh zurück zum Verkäufer in den Laden., sonst: Drücke den Knopf im Keller unter dem Brunnen.}
+    tipp:
+      - {wenn: knopf_gedrueckt, text: "Der Verkäufer wartet im Laden. Was du ihm sagst, ist deine Sache."}
+      - {wenn: nicht knopf_gedrueckt und nicht waechter_weg, text: "Am Brunnen geht es nach unten. Der Wächter dort lässt sich besiegen oder mit der Kurbel abschalten."}
+      - {wenn: nicht knopf_gedrueckt und waechter_weg, text: Im Keller unter dem Brunnen ist der Weg zum Knopf jetzt frei.}
 
 szenen:
+  # Einstieg 1: Gerücht. Annehmen beginnt das Abenteuer, Ablehnen kostet nichts.
   angebot:
-    text: |
-      Der Verkäufer beugt sich vor. Unter dem Brunnen gibt es einen Testknopf, sagt er. Den müsste jemand drücken.
+    text: Der Verkäufer beugt sich vor. Unter dem Brunnen gibt es einen Testknopf, sagt er. Den müsste jemand drücken.
     optionen:
       - text: den Auftrag annehmen
         worte: [ja, annehmen, mache ich]
-        tut:
-          - beginne: technik-abenteuer
-          - auftrag: knopf
-          - chronik: Du hast den Auftrag mit dem Testknopf angenommen.
+        nach: angenommen
       - text: ablehnen
         worte: [nein, später]
         antwort: Vielleicht später, sagt er.
-  belohnung:
-    text: Der Verkäufer freut sich. Damit funktioniert auch das Ende eines Abenteuers.
+  # Einstieg 2: Fund beim Betreten. Beide führen in dieselbe Szene.
+  zettel_gefunden:
+    text: Auf dem Boden liegt ein Zettel. Darauf steht, dass unter dem Brunnen ein Knopf gedrückt werden muss.
+    optionen:
+      - text: der Sache nachgehen
+        worte: [ja, nachgehen, zettel]
+        nach: angenommen
+      - text: den Zettel liegen lassen
+        worte: [nein, liegen, weiter]
+  angenommen:
+    text: Am Brunnen steht jetzt eine Luke offen.
     tut:
+      - beginne: technik-abenteuer
+      - auftrag: knopf
+      - gib: kurbel
+      - chronik: Du hast den Auftrag mit dem Testknopf angenommen.
+
+  # Hindernis mit zwei Lösungen. Der Kampf lässt sich nach Flucht oder Niederlage wiederholen.
+  waechter:
+    text: Ein Testwächter steht vor dem Knopf. An seiner Seite ist eine kleine Öffnung.
+    optionen:
+      - text: den Wächter angreifen
+        worte: [kämpfen, kampf]
+        tut: [{kampf: {gegner: waechter, sieg: waechter_besiegt}}]
+      - text: die Kurbel einsetzen
+        worte: [kurbel, öffnung, abschalten]
+        wenn: hat(kurbel)
+        nach: waechter_aus
+      - text: zurückweichen
+        worte: [zurück, gehen]
+        zuletzt: true
+  waechter_besiegt:
+    text: Der Weg zum Knopf ist frei.
+    tut: [{setze: {waechter_weg: true}}]
+  waechter_aus:
+    text:
+      - {wenn: klasse(zeichenkundiger), text: "Du drehst die Kurbel und spürst, wie die Kraft aus dem Wächter weicht. Er bleibt stehen.", sonst: Du drehst die Kurbel. Der Wächter bleibt stehen.}
+    tut: [{ep: 4}, {setze: {waechter_weg: true}}]
+
+  # Die Entscheidung. Sie ist nur möglich, solange das Abenteuer läuft.
+  bericht:
+    text: Der Verkäufer fragt, ob unten noch etwas zu finden war.
+    optionen:
+      - text: alles ehrlich erzählen
+        worte: [ehrlich, wahrheit, ja]
+        nach: ende_gemeldet
+      - text: den Fund verschweigen
+        worte: [schweigen, verschweigen, nein, lügen]
+        nach: ende_verschwiegen
+  ende_gemeldet:
+    text: Der Verkäufer freut sich über deine Offenheit und legt etwas auf die Belohnung drauf.
+    tut:
+      - setze: {knopf_gemeldet: true}
+      - nimm: kurbel
+      - gold: 25
+      - ep: 6
       - erledigt: knopf
-      - gold: 15
-      - ep: 10
+      - chronik: Du hast den Testknopf gedrückt und dem Verkäufer alles erzählt.
       - beende: technik-abenteuer
-      - chronik: Du hast den Testknopf gedrückt und eine Belohnung bekommen.
+  ende_verschwiegen:
+    text: Der Verkäufer zahlt die Belohnung. Das Zahnrad aus dem Keller behältst du für dich.
+    tut:
+      - setze: {knopf_verschwiegen: true}
+      - nimm: kurbel
+      - gold: 15
+      - gib: zahnrad
+      - ep: 6
+      - erledigt: knopf
+      - chronik: Du hast den Testknopf gedrückt und dem Verkäufer etwas verschwiegen.
+      - beende: technik-abenteuer
+
+gegenstaende:
+  kurbel: {name: Kurbel, text: Eine kleine Kurbel. Sie passt in eine schmale Öffnung.}
+
+gegner:
+  waechter:
+    name: Testwächter
+    artikel: der
+    rang: anfang
+    stufe: 1
+    leben: 14
+    staerke: 1
+    ep: 4
+    text: Der Testwächter hebt die Arme.
+    hinweis: Er bewegt sich langsam.
+    flucht: Du springst zurück. Der Wächter bleibt an seinem Platz.
 
 orte:
   keller:
     name: Keller
     typ: raum
-    text: Ein leerer Keller. In der Mitte ist ein Knopf.
+    text:
+      - Du bist in einem leeren Keller. In der Mitte ist ein Knopf.
+      - {wenn: nicht waechter_weg, text: Davor steht ein Wächter.}
+    kurz:
+      - Du bist wieder im Keller mit dem Knopf.
+      - {wenn: nicht waechter_weg, text: Der Wächter steht noch da.}
     dinge:
+      waechter:
+        name: Wächter
+        synonyme: [testwächter]
+        wenn: nicht waechter_weg
+        text: Er rührt sich nicht, solange du Abstand hältst.
+        aktionen:
+          - verb: [angreifen, schlagen, reden, benutzen]
+            tut: [{szene: waechter}]
       knopf:
         name: Knopf
         text: Ein großer Knopf.
         aktionen:
           - verb: druecken
-            einmal: true
+            wenn: waechter_weg und nicht knopf_gedrueckt
             text: Der Knopf macht klick.
-            tut: [{setze: {knopf_gedrueckt: true}}]
+            tut:
+              - setze: {knopf_gedrueckt: true}
+              - chronik: Du hast unter dem Brunnen den Testknopf gedrückt.
+            sonst:
+              - {wenn: knopf_gedrueckt, text: Der Knopf ist schon gedrückt., sonst: Der Wächter steht im Weg.}
     wege:
       - {nach: brunnen, richtung: hoch}
 
@@ -70,7 +176,7 @@ erweitert:
   orte:
     brunnen:
       zusatz:
-        - {wenn: auftrag(knopf), text: Eine Luke im Boden steht offen.}
+        - {wenn: laeuft(technik-abenteuer), text: Eine Luke im Boden steht offen.}
       wege:
         - {nach: keller, name: hinunter in den Keller, richtung: runter, sichtbar: begonnen(technik-abenteuer)}
   szenen:
@@ -78,5 +184,5 @@ erweitert:
       optionen:
         - text: vom Knopf berichten
           worte: [knopf, berichten, erledigt]
-          wenn: auftrag(knopf) und knopf_gedrueckt
-          nach: belohnung
+          wenn: laeuft(technik-abenteuer) und knopf_gedrueckt
+          nach: bericht

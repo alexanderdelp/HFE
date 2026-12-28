@@ -1,4 +1,4 @@
-// npm run play [-- spiel] [--saat 7] [--held kuestenkind,eisenwacht] [--ort modul:ort] [--stufe 3]
+// npm run play [-- spiel] [--saat 7] [--held kuestenkind,eisenwacht] [--ort modul:ort] [--stufe 3] [--gepaeck modul:ding,…]
 // Spiel in der Konsole, Befehle wie gesprochen. Mit fester Saat fallen die Würfel jedes Mal gleich.
 import readline from 'node:readline';
 import { lade } from './laden.mjs';
@@ -14,7 +14,18 @@ for (const h of (wert('--held') || '').split(',').filter(Boolean)) {
   if (i < 0) { console.error(`--held: "${h}" gibt es nicht. Erst Herkunft, dann Klasse, zum Beispiel kuestenkind,eisenwacht`); process.exit(1); }
   aus = s.tue({ typ: 'antwort', i });
 }
-if (wert('--stufe')) for (let n = Number(wert('--stufe')); s.z.held.stufe < n;) { s.z.held.stufe++; s.z.held.max += 4; s.z.held.leben = s.z.held.max; s.z.held[['kraft', 'geschick', 'geist'].sort((a, b) => s.z.held[b] - s.z.held[a])[0]]++; }
+// Steigt über den echten Stufenaufstieg auf, abwechselnd mit Wert und Fähigkeit, damit der Held wie ein gespielter ist.
+if (wert('--stufe')) while (s.z.held.stufe < Number(wert('--stufe')) && s.z.held.klasse) {
+  s.z.szene = s.z.kampf = null;
+  s.z.held.ep = s.z.held.stufe * 10;
+  s.tue({ typ: 'hinweis', text: '' });
+  aus = s.tue({ typ: 'antwort', i: s.z.held.stufe % 2 ? s.z.frage.optionen.length - 1 : 0 });
+}
+for (const g of (wert('--gepaeck') || '').split(',').filter(Boolean)) {
+  const id = Object.keys(welt.module).map((m) => finde(welt, 'gegenstaende', g, m)).find(Boolean);
+  if (!id) { console.error(`--gepaeck: "${g}" gibt es nicht`); process.exit(1); }
+  s.erhalte(id, true);
+}
 if (wert('--ort')) {
   const o = Object.keys(welt.module).map((m) => finde(welt, 'orte', wert('--ort'), m)).find(Boolean);
   if (!o || s.z.frage) { console.error(o ? '--ort braucht auch --held herkunft,klasse' : `--ort: "${wert('--ort')}" gibt es nicht`); process.exit(1); }

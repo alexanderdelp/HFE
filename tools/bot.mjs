@@ -5,22 +5,31 @@ import { lade } from './laden.mjs';
 import { Spiel, neuerZustand } from '../engine/spiel.js';
 
 const WORT_JE_SEKUNDE = 2.4, JE_EINGABE = 4, JE_ABSATZ = 0.7;
-export function laufe(welt, saat, maxZuege = 4000) {
+export function laufe(welt, saat, maxZuege = 4000, nr = saat) {
   let t = saat + 1;
   const rnd = () => { t = (t * 48271) % 2147483647; return t / 2147483647; };
   const s = new Spiel(welt, neuerZustand(welt, saat)), z = s.z, probiert = new Map();
   const abenteuer = Object.values(welt.module).filter((m) => m.typ === 'abenteuer').map((m) => m.id);
   let sekunden = 0, zuege = 0, ohnmachten = 0;
-  const kampf = {}, fertigNach = {}, beginnNach = {};
+  const kampf = {}, fertigNach = {}, beginnNach = {}, enden = {}, gewinn = {}, gehoert = new Set();
+  // Merkt sich die letzte Szene, damit man sieht, welches Ende erreicht wurde.
+  let letzteSzene = null, neu = 0;
+  const szene = s.szene.bind(s);
+  s.szene = (id) => { if (JSON.stringify(welt.szenen[id]).includes('"beende":')) letzteSzene = id; return szene(id); };
+  const stand = () => ({ ep: z.held.ep + 5 * z.held.stufe * (z.held.stufe - 1), gold: z.held.gold });
   const hoere = (aus) => {
+    // Ein Mensch läuft nicht im Kreis: Für ihn zählt nur, was er zum ersten Mal hört, und jeder Kampf.
+    const frisch = aus.filter((a) => a.art === 'text' && !gehoert.has(a.text));
+    if (frisch.length || z.kampf) neu += JE_EINGABE + [...frisch, ...aus.filter((a) => a.art === 'optionen' || z.kampf && a.art === 'text' && !frisch.includes(a))].reduce((n, a) => n + (a.art === 'optionen' ? a.liste.map((o) => o.text).join(' ') : a.text).split(/\s+/).length / WORT_JE_SEKUNDE + JE_ABSATZ, 0);
+    frisch.forEach((a) => gehoert.add(a.text));
     for (const a of aus) {
       const w = a.art === 'optionen' ? a.liste.map((o) => o.nr + ' ' + o.text).join(' ') : a.text || '';
       sekunden += w.split(/\s+/).filter(Boolean).length / WORT_JE_SEKUNDE + (a.art === 'text' ? JE_ABSATZ : 0);
       if (a.text?.startsWith('Dir wird schwarz')) ohnmachten++;
     }
     for (const a of abenteuer) {
-      if (z.abenteuer[a] && !beginnNach[a]) beginnNach[a] = sekunden;
-      if (z.abenteuer[a] === 'fertig' && !fertigNach[a]) fertigNach[a] = sekunden;
+      if (z.abenteuer[a] && !beginnNach[a]) { beginnNach[a] = neu; gewinn[a] = stand(); }
+      if (z.abenteuer[a] === 'fertig' && !fertigNach[a]) { fertigNach[a] = neu; enden[a] = letzteSzene; const x = stand(); gewinn[a] = { ep: x.ep - gewinn[a].ep, gold: x.gold - gewinn[a].gold, stufe: z.held.stufe }; }
     }
   };
   hoere(s.beginne());
@@ -28,7 +37,11 @@ export function laufe(welt, saat, maxZuege = 4000) {
     const a = s.ansicht(), wahl = [...a.optionen, ...a.tippen];
     if (!wahl.length) throw new Error(`Festgefahren in ${z.ort} (Szene ${z.szene}, Saat ${saat})`);
     let w;
-    if (z.kampf) {
+    if (z.frage?.optionen[0].aktion.typ === 'erschaffen') {
+      // Reihum alle Klassen und Herkünfte.
+      const l = a.optionen;
+      w = l[(z.held.herkunft ? nr : Math.floor(nr / 3)) % l.length];
+    } else if (z.kampf) {
       kampf[z.kampf.gegner] = (kampf[z.kampf.gegner] || 0) + 1;
       const sonder = a.optionen[1]?.aktion.zug !== 'flucht' && a.optionen[1];
       w = z.held.leben < z.held.max * 0.2 && !(sonder && sonder.aktion.zug === 'heilen') ? a.optionen.find((o) => o.aktion.zug === 'flucht') : sonder && rnd() < 0.6 ? sonder : a.optionen[0];
@@ -50,21 +63,31 @@ export function laufe(welt, saat, maxZuege = 4000) {
     hoere(s.tue(w.aktion));
     if (abenteuer.length && abenteuer.every((x) => z.abenteuer[x] === 'fertig')) break;
   }
-  return { saat, zuege, minuten: sekunden / 60, stufe: z.held.stufe, ohnmachten, beginnNach, fertigNach, orte: Object.keys(z.besuche).length, abenteuer };
+  return { saat, zuege, minuten: sekunden / 60, stufe: z.held.stufe, ohnmachten, beginnNach, fertigNach, enden, gewinn, klasse: z.held.klasse, herkunft: z.held.herkunft, orte: Object.keys(z.besuche).length, besuche: Object.keys(z.besuche), abenteuer };
 }
 const schluessel = (z, x) => [z.szene || z.handel || z.ort, x.label, Object.keys(z.vars).length].join('|');
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const arg = process.argv.slice(2), wert = (n, d) => { const i = arg.indexOf(n); return i < 0 ? d : Number(arg[i + 1]); };
   const welt = lade(arg[0] && !arg[0].startsWith('-') ? arg[0] : undefined), n = wert('--laeufe', 20), max = wert('--zuege', 4000);
-  const r = Array.from({ length: n }, (_, i) => laufe(welt, i * 97 + 1, max));
-  const mitte = (l) => l.sort((a, b) => a - b)[Math.floor(l.length / 2)];
-  console.log(`${n} Läufe, Orte gesehen: ${mitte(r.map((x) => x.orte))} von ${Object.keys(welt.orte).length}, Endstufe ${mitte(r.map((x) => x.stufe))}, Ohnmachten ${mitte(r.map((x) => x.ohnmachten))}`);
+  const r = Array.from({ length: n }, (_, i) => laufe(welt, i * 97 + 1, max, i));
+  const mitte = (l) => [...l].sort((a, b) => a - b)[Math.floor(l.length / 2)], spanne = (l) => (Math.min(...l) === Math.max(...l) ? `${l[0]}` : `${Math.min(...l)} bis ${Math.max(...l)}`);
+  console.log(`${n} Läufe, reihum mit allen Klassen. Orte gesehen: ${mitte(r.map((x) => x.orte))} von ${Object.keys(welt.orte).length}, Ohnmachten je Lauf: ${mitte(r.map((x) => x.ohnmachten))}`);
+  const paare = new Set(r.map((x) => `${x.herkunft}/${x.klasse}`)), moeglich = Math.max(1, Object.keys(welt.herkuenfte).length) * Math.max(1, Object.keys(welt.klassen).length);
+  console.log(`Helden: ${paare.size} von ${moeglich} Kombinationen aus Herkunft und Klasse gespielt`);
+  const nie = Object.keys(welt.orte).filter((o) => !r.some((x) => x.besuche.includes(o)));
+  if (nie.length) console.log(`Achtung, nie besucht: ${nie.join(', ')}`);
   let ok = true;
   for (const a of r[0].abenteuer) {
-    const fertig = r.filter((x) => x.fertigNach[a]);
+    const fertig = r.filter((x) => x.fertigNach[a]), je = (l) => Object.entries(l.reduce((o, k) => ({ ...o, [k]: (o[k] || 0) + 1 }), {})).map(([k, v]) => `${k.split(':').at(-1)} ${v}`).join(', ');
     ok &&= fertig.length > 0;
-    console.log(`  ${a}: ${fertig.length} von ${n} geschafft` + (fertig.length ? `, etwa ${Math.round(mitte(fertig.map((x) => (x.fertigNach[a] - x.beginnNach[a]) / 60)))} Minuten Bot-Zeit vom Beginn bis zum Ende, ein Mensch braucht grob ein Drittel` : ''));
+    console.log(`\n${a}: ${fertig.length} von ${n} geschafft`);
+    if (!fertig.length) continue;
+    console.log(`  Klassen: ${je(fertig.map((x) => x.klasse || 'ohne'))}`);
+    console.log(`  Enden: ${je(fertig.map((x) => x.enden[a] || 'unbekannt'))}`);
+    for (const s of Object.values(welt.szenen)) if (JSON.stringify(s).includes(`"beende":"${a}"`) && !fertig.some((x) => x.enden[a] === s.id)) console.log(`  Achtung: Ende ${s.id} hat kein Lauf erreicht`);
+    console.log(`  Ausbeute je Lauf: ${spanne(fertig.map((x) => x.gewinn[a].ep))} EP, ${spanne(fertig.map((x) => x.gewinn[a].gold))} Gold, danach Stufe ${spanne(fertig.map((x) => x.gewinn[a].stufe))}`);
+    console.log(`  Dauer für einen Menschen, grob geschätzt: ${Math.max(1, Math.round(mitte(fertig.map((x) => (x.fertigNach[a] - x.beginnNach[a]) / 60))))} Minuten (nur neu Gehörtes und Kämpfe, ohne Nachdenken)`);
   }
   process.exit(ok ? 0 : 1);
 }

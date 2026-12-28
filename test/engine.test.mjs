@@ -4,7 +4,8 @@ import { baueWelt } from '../engine/lader.js';
 import { Spiel, neuerZustand } from '../engine/spiel.js';
 import { auswerten } from '../engine/ausdruck.js';
 import { zahl, verb, richtung, klang } from '../engine/wortschatz.js';
-import { pruefe } from '../engine/pruefer.js';
+import { readFileSync } from 'node:fs';
+import { pruefe, FELDER, EFFEKTE, FUNKTIONEN } from '../engine/pruefer.js';
 import { lade, spiele } from '../tools/laden.mjs';
 import { laufe } from '../tools/bot.mjs';
 import yaml from '../vendor/js-yaml.mjs';
@@ -102,13 +103,89 @@ test('Stufenaufstieg: drei Verbesserungen zur Wahl', () => {
   assert.equal(s.z.frage, null); assert.equal(vorher, 2);
 });
 
-test('Abenteuer beginnt nahtlos über ein Gerücht und endet', () => {
-  const s = held(); s.eingabe('in den Laden'); s.eingabe('mit dem Verkäufer reden'); s.eingabe('annehmen');
-  assert.equal(s.z.abenteuer['technik-abenteuer'], 'laeuft');
-  assert.match(text(s.eingabe('Auftrag')), /Knopf/); assert.match(text(s.eingabe('Tipp')), /Brunnen/);
-  s.eingabe('zurück'); s.eingabe('zum Brunnen'); s.eingabe('in den Keller'); s.eingabe('drück den Knopf'); s.eingabe('nach oben');
-  s.eingabe('zum Startplatz'); s.eingabe('Laden'); s.eingabe('Verkäufer'); s.eingabe('vom Knopf berichten');
-  assert.equal(s.z.abenteuer['technik-abenteuer'], 'fertig'); assert.equal(s.z.auftraege['technik-abenteuer:knopf'], 'erledigt');
+function bisBericht(s, wie) {
+  s.eingabe('in den Laden'); s.eingabe('mit dem Verkäufer reden'); if (!s.z.abenteuer['technik-abenteuer']) s.eingabe('annehmen');
+  s.eingabe('zurück'); s.eingabe('zum Brunnen'); s.eingabe('in den Keller');
+  assert.match(text(s.eingabe('drück den Knopf')), /im Weg/);
+  if (wie === 'kurbel') { s.eingabe('greif den Wächter an'); s.eingabe('mit der Kurbel'); } else {
+    s.eingabe('greif den Wächter an'); s.eingabe('den Wächter angreifen'); s.eingabe('fliehen'); assert.equal(s.z.kampf, null);
+    s.eingabe('greif den Wächter an'); s.eingabe('den Wächter angreifen'); for (let i = 0; i < 20 && s.z.kampf; i++) s.eingabe('angreifen');
+  }
+  assert.equal(s.z.vars['technik-abenteuer:waechter_weg'], true);
+  s.eingabe('drück den Knopf'); s.eingabe('nach oben'); s.eingabe('zum Startplatz'); s.eingabe('Laden'); s.eingabe('Verkäufer'); s.eingabe('vom Knopf berichten');
+}
+test('Referenzabenteuer: beide Lösungen, beide Enden, Aufräumen und Folgen', () => {
+  for (const [wie, wahl, folge] of [['kurbel', 'ehrlich erzählen', 'knopf_gemeldet'], ['kampf', 'verschweigen', 'knopf_verschwiegen']]) {
+    const s = held(), ep = () => s.z.held.ep; bisBericht(s, wie);
+    assert.match(text(s.eingabe('Tipp')), /Verkäufer wartet/);
+    assert.equal(s.funktion('folge', ['technik-abenteuer:' + folge]), false, 'Folge gilt erst nach dem Ende');
+    const vorher = ep(); s.eingabe(wahl);
+    assert.equal(s.z.abenteuer['technik-abenteuer'], 'fertig'); assert.equal(s.z.auftraege['technik-abenteuer:knopf'], 'erledigt');
+    assert.equal(s.funktion('folge', ['technik-abenteuer:' + folge]), true); assert.ok(!s.z.inventar['technik-abenteuer:kurbel']);
+    assert.notEqual(ep(), vorher);
+    while (s.z.frage) s.eingabe('eins');
+    assert.doesNotMatch(text(s.eingabe('Verkäufer')), /berichten/);
+    assert.match(text(s.eingabe('was bisher geschah')), /Testknopf gedrückt/);
+  }
+});
+test('Belohnungen gibt es an jeder Stelle nur einmal', () => {
+  const w = klein(MINI + `
+gegenstaende: {trank: {name: Trank, text: Rot., heilt: 5}, seil: {name: Seil, text: Lang.}}
+gegner: {ratte: {name: Ratte, artikel: die, text: Huch., stufe: 1, leben: 1, staerke: 0, ep: 3, gold: 2}}
+szenen:
+  lohn: {text: Da., tut: [{ep: 1}, {gold: 5}, {gib: [trank, seil]}, {staerke: kraft}, {chronik: Du warst da.}]}
+  spiel: {text: Gewonnen., tut: [{gold: 1, immer: true}]}
+  kampf: {text: Los., tut: [{kampf: ratte}]}`), s = new Spiel(w, neuerZustand(w, 1)); s.beginne();
+  for (let i = 0; i < 3; i++) for (const x of ['lohn', 'spiel', 'kampf']) s.szene('m:' + x);
+  assert.equal(s.z.held.ep, 4); assert.equal(s.z.held.gold, 10 + 5 + 3 + 2); assert.deepEqual(s.z.inventar, { 'm:trank': 1, 'm:seil': 1 });
+  assert.equal(s.z.held.kraft, 2); assert.equal(s.z.chronik.length, 1);
+});
+test('Flucht verbraucht den einzigen Versuch nicht', () => {
+  const w = klein(MINI.replace('typ: raum\n    lager: true', 'typ: ort\n    lager: true\n    optionen: [{text: Bär wecken, einmal: true, tut: [{kampf: baer}]}]') + `
+gegner: {baer: {name: Bär, artikel: der, text: Brumm., stufe: 1, leben: 60, staerke: 1}}`), s = new Spiel(w, neuerZustand(w, 1)); s.beginne();
+  s.eingabe('Bär wecken'); assert.ok(s.z.kampf); s.eingabe('fliehen');
+  s.eingabe('Bär wecken'); assert.ok(s.z.kampf);
+});
+test('Zwei Abenteuer am selben Ort kommen sich nicht in die Quere, in jeder Ladefolge', () => {
+  const mod = (id, wort) => `
+modul: {id: ${id}, titel: X, typ: abenteuer, braucht: [m], stufen: [1, 1]}
+variablen: {an: true}
+gegenstaende: {ding: {name: ${wort}stein, text: Ein Stein., preis: 3}}
+faehigkeiten: {trick: {name: ${wort}trick, text: Toll., ab_stufe: 1, passiv: {abwehr: 5}}}
+aufhaenger: {h: {orte: [a], art: geruecht, wiederholen: true, szene: s}}
+szenen: {s: {text: Angebot ${wort}., optionen: [{text: annehmen, tut: [{beginne: ${id}}]}, {text: ablehnen}]}}
+erweitert:
+  figuren: {wirt: {waren: [ding]}}
+  orte:
+    a:
+      gegenstaende: [{gegenstand: ding, wenn: laeuft(${id})}]
+      dinge: {tafel: {name: ${wort}tafel, text: Tafel ${wort}., aktionen: [{verb: lesen, einmal: true, text: Gelesen ${wort}.}]}}
+      ereignisse: [{name: start, text: Ereignis ${wort}.}]`;
+  const welt = (...l) => klein(MINI.replace('orte:', 'figuren: {wirt: {name: Wirt, ort: a, sagt: Hm., geruechte: true, waren: []}}\norte:'), ...l), A = mod('x', 'Rot'), B = mod('y', 'Blau');
+  const s = new Spiel(welt(A, B), neuerZustand(welt(A, B), 1)); assert.match(text(s.beginne()), /Ereignis Rot[^]*Ereignis Blau/);
+  assert.match(text(s.eingabe('lies die Rottafel')), /Gelesen Rot/);
+  const erstes = text(s.eingabe('Wirt')); assert.match(erstes, /Angebot/); s.eingabe('ablehnen'); assert.match(text(s.eingabe('Wirt')), /Hm/, 'kein zweites Angebot direkt danach');
+  assert.deepEqual(s.posten(s.welt.figuren['m:wirt'].waren, 'm').sort(), ['x:ding', 'y:ding']); assert.deepEqual(s.boden(), []);
+  // Derselbe Spielstand mit vertauschter Ladefolge
+  const t = new Spiel(welt(B, A), JSON.parse(JSON.stringify(s.z)));
+  assert.doesNotMatch(text(t.eingabe('lies die Rottafel')), /Gelesen/); assert.match(text(t.eingabe('lies die Blautafel')), /Gelesen Blau/);
+  t.eingabe('Norden'); assert.doesNotMatch(text(t.eingabe('Süden')), /Ereignis/);
+  t.z.abenteuer.x = 'laeuft'; assert.deepEqual(t.boden(), ['x:ding']);
+  // Fähigkeiten unbekannter Abenteuer tauchen beim Aufstieg nicht auf
+  while (t.z.szene) t.eingabe('ablehnen'); t.z.held.ep = 10; const auf = text(t.eingabe('umsehen')); assert.match(auf, /Rottrick/); assert.doesNotMatch(auf, /Blautrick/);
+});
+test('Rückblick und Tipp folgen dem Abenteuer, das zuletzt weiterging', () => {
+  const s = held(); s.z.chronik = [{ t: 'Alt eins.', m: 'x' }, { t: 'Alt zwei.', m: 'x' }, { t: 'Neu.', m: 'technik-abenteuer' }]; s.z.aktuell = 'technik-abenteuer';
+  const r = text(s.eingabe('was bisher geschah')); assert.match(r, /Alt zwei[^]*Neu/); assert.doesNotMatch(r, /Alt eins/);
+});
+test('Ein Lager aus einem beendeten Abenteuer wird nicht zur Falle', () => {
+  const w = klein(MINI, 'modul: {id: n, titel: N, typ: abenteuer, braucht: [m], stufen: [1, 1]}\norte: {zelt: {name: Zelt, typ: raum, lager: true, text: Zelt., wege: [{nach: a, richtung: raus}]}}\nszenen: {ende: {text: Aus., tut: [{beende: n}]}}'), s = new Spiel(w, neuerZustand(w, 1)); s.beginne();
+  s.betritt('n:zelt'); assert.equal(s.z.lager, 'n:zelt'); s.szene('n:ende'); assert.equal(s.z.lager, 'm:a');
+});
+test('FORMAT.md beschreibt jedes Feld, jeden Effekt und jede Funktion', () => {
+  const doku = readFileSync(new URL('../docs/FORMAT.md', import.meta.url), 'utf8');
+  for (const [art, l] of Object.entries(FELDER)) for (const f of l.split(' ')) if (!(f === 'id' && art !== 'option')) assert.match(doku, new RegExp(`\\b${f}\\b`), `${art}.${f} fehlt`);
+  for (const f of [...EFFEKTE, ...Object.keys(FUNKTIONEN)]) assert.match(doku, new RegExp(`\\b${f}\\b`), `${f} fehlt`);
 });
 
 test('Spielstand: speichern, laden, veraltete Inhalte überleben', () => {
@@ -166,7 +243,7 @@ test('Folgen wirken über Module hinweg, auch wenn das andere Modul fehlt', () =
   const q = MINI.replace('text: Eine Halle.', 'text: Eine Halle.\n    zusatz: [{wenn: "folge(n:gerettet)", text: Man grüßt dich.}]');
   const n = 'modul: {id: n, titel: N, typ: abenteuer, braucht: [m], stufen: [1, 1], folgen: {gerettet: x}}\nvariablen: {gerettet: false}';
   const ohne = new Spiel(klein(q), null); ohne.beginne(); assert.doesNotMatch(text(ohne.eingabe('wo bin ich')), /grüßt/);
-  const mit = new Spiel(klein(q, n), null); mit.beginne(); mit.z.vars['n:gerettet'] = true; assert.match(text(mit.eingabe('wo bin ich')), /grüßt/);
+  const mit = new Spiel(klein(q, n), null); mit.beginne(); mit.z.vars['n:gerettet'] = true; assert.doesNotMatch(text(mit.eingabe('wo bin ich')), /grüßt/); mit.z.abenteuer.n = 'fertig'; assert.match(text(mit.eingabe('wo bin ich')), /grüßt/);
   assert.match(pruefe(klein(q, n.replace('folgen: {gerettet: x}', 'folgen: {}'))).fehler.join(), /nicht unter "folgen"/);
 });
 

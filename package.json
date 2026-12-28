@@ -4,6 +4,7 @@
   "description": "High Fantasy Engine: sprachgesteuerte Text-Adventures aus YAML-Modulen",
   "type": "module",
   "private": true,
+  "engines": { "node": ">=20" },
   "scripts": {
     "check": "node tools/pruefen.mjs",
     "test": "node --test test/*.test.mjs",

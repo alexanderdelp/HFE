@@ -6,12 +6,17 @@ Deutsche Text-Adventures zum Hören und Sprechen, gespielt als Web-App auf dem i
 
 | Deine Aufgabe | Lies |
 |---|---|
-| Abenteuer schreiben oder die Welt ausbauen | [docs/MODUL-ANLEITUNG.md](docs/MODUL-ANLEITUNG.md) |
+| Ein Abenteuer schreiben | [docs/MODUL-ANLEITUNG.md](docs/MODUL-ANLEITUNG.md) |
+| Gemeinsame Orte und Figuren anlegen | [docs/WELTAUSBAU.md](docs/WELTAUSBAU.md) |
 | Format nachschlagen | [docs/FORMAT.md](docs/FORMAT.md) |
 | Engine weiterentwickeln, Engine-Anfragen beantworten | [docs/ENGINE.md](docs/ENGINE.md) |
 | Verstehen, warum etwas so ist | [docs/KONZEPT.md](docs/KONZEPT.md) |
 
-Wer Module schreibt, ändert nichts unter `engine/`, `app/`, `tools/` und `test/`. Fehlt eine Funktion, gibt es dafür die Engine-Anfrage.
+Welt und Abenteuer schreibt nie der Engine-Agent. Wer Module schreibt, ändert nichts unter `engine/`, `app/`, `tools/` und `test/`. Fehlt eine Funktion, gibt es dafür die Engine-Anfrage.
+
+**Was verbindlich ist:** FORMAT.md für das Dateiformat, WELTBAU.md Teil B und danach WELTBIBEL.md für die Welt, MODUL-ANLEITUNG.md für den Ablauf. KONZEPT.md erklärt Ziele und Gründe, verspricht aber keine Funktionen.
+
+Node ab Version 20, keine Installation nötig. Gearbeitet wird auf `main`: vor dem Pushen den neuesten Stand holen, nur die eigenen Dateien committen.
 
 ```
 npm run check     prüft alle Module und aktualisiert dateien.js (vor jedem Commit)
