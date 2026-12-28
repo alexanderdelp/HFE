@@ -285,7 +285,7 @@ Sie zieht das Tuch wieder glatt und gibt dir die andere Ecke zu halten.
 *Wiederbesuch nach Rettung mit Holz:* Zwischen den übrig gebliebenen Klötzen liegen kurze Reste der Hölzer.
 *Ding Rinnenholz (Holz, Bretter), wenn Holz erhalten:* Die Hölzer sind lang und an den Enden mit Kerben für passende Verbindungen gekennzeichnet. Sie sind für die nächste Salzernte bestimmt. *Nach Holzrettung:* Die Reste sind zu kurz für die Rinnen. Die frischen Bohrungen und Schnittflächen stammen vom Lastbock.
 *Ding Modelle (Holzmodell, Rinnenmodell):* Bent hat ein Modell einer Salzrinne und eines der alten Lastzüge gebaut. *Vor Rettung:* Mit den großen Teilen aus dem Vorrat ließe sich der Bock bauen. *Nach Holzrettung:* Das Bockmodell erinnert an die Rettung. Die langen Hölzer sind verbraucht. *Nach Bootsrettung:* Das Rinnenholz ist erhalten.
-*Bent kann stets im Schuppen angesprochen werden; hier optionale Handlung „Bent beim Lagern helfen“ → H2.*
+*Vor Rettung Bent am Schuppen, einmal hier „Bent beim Lagern helfen“ → H2, danach zurück zum Schuppen. Ab Rettung H1 und H2 gesperrt. Bis F13 Bent am Schuppen außerhalb gemeinsamer Szenen. Kurztext:* Bent: „Die Arbeit kann warten. Heute sind wir wieder vollständig.“ *Nach F13 Bent ausschließlich im Materiallager mit dem passenden Schlussdialog.*
 
 ### H2: Bents Striche
 
@@ -372,7 +372,7 @@ Klaus: „Lasst mich die Sachen tragen. Die Winde soll jemand anderes bedienen.�
 
 Hella hebt die Kurbel an und setzt sie auf das Rad.
 
-Hella: „Du kennst die Art der Zähne. Mir wäre lieber, du würdest mithelfen, wenn wir eine neue Bremse haben. Ich brauche jemanden, der merkt, wenn das Rad falsch läuft.“
+Hella: „Du kennst die Art der Zähne. Mir wäre lieber, du würdest mithelfen, sobald die neue Bremse eingebaut und geprüft ist. Ich brauche jemanden, der merkt, wenn das Rad falsch läuft.“
 
 Klaus zieht den Arm zurück. Bent beendet die Rechnung nicht. Er macht das Buch zu.
 
@@ -420,13 +420,13 @@ Auf der niedrigen Mauer hat Hella eine Reihe weißer Striche hinterlassen. Sie e
 
 ### Ort 8: Strandpfad
 
-*Vom Kreidestrich; Rückweg dorthin. Sicherer Weg zur geschützten Bucht führt beim ersten Durchgang zwingend durch A4 (auch bei direkter Wegwahl); nach Wahl des Felswegs und Erfolg A3 ebenfalls zur Bucht. Nach A4/A3 ist der besuchte Weg frei. Abzweig zur Felsschulter. Warnung vor Gefahr auf Schulter:* Der obere Pfad endet an einer nassen Felsstufe; der untere Strandweg ist länger, hat aber festen Boden.
+*Vom Kreidestrich; Rückweg dorthin. Nur bei offenem A führt der erste untere Weg durch A4. Nach A8 auch beim allerersten unteren Durchgang direkt zur Bucht ohne Hella, mit dem Satz „Der Strandpfad führt an der alten Walzenmulde vorbei.“; nach Wahl des Felswegs und Erfolg A3 ebenfalls zur Bucht. Nach A4/A3 ist der besuchte Weg frei. Abzweig zur Felsschulter. Warnung vor Gefahr auf Schulter:* Der obere Pfad endet an einer nassen Felsstufe; der untere Strandweg ist länger, hat aber festen Boden.
 
 Der Strandpfad verläuft hinter einem schrägen Felsrücken. Er ist so schmal, dass zwei Menschen hier nur an manchen Stellen aneinander vorbeikommen würden. Unten liegt eine langgezogene Kiesspur zwischen Fels und Wasser. Rechts macht der Rücken einen Bogen. Von dort oben könnte man den ganzen Verlauf der Bucht sehen; eine steile, nasse Stufe trennt dich von diesem Aussichtspunkt.
 
 *Wiederbesuch:* Am Strandpfad verzweigen sich der sichere untere Weg und die steile Felsschulter.
 
-*Handlung „Hella nach der Stufe fragen“ → A1; weitere Wege wie oben.*
+*Nur bei offenem A vor jeder Wegwahl und unversuchter Probe: „Hella nach der Stufe fragen“ → A1. Sonst A1 samt Auftritt auslassen. Nach Fehlschlag direkt A4, nach A3 darf bei offenem A noch A4 folgen, ohne neue Probe.*
 
 ### A1: Zwei Wege
 
@@ -624,9 +624,9 @@ Der Eingang zur Werkzeugkammer ist niedrig und mit einem flachen Stein überspan
 
 *Wiederbesuch vor Lösung:* Der schräg liegende Deckstein versperrt die Werkzeugkammer.
 *Wiederbesuch danach:* Die Werkzeugkammer ist frei und das Ersatzlastseil geborgen.
-*Ding Deckstein (Stein, Abdeckung):* Er liegt nicht fest auf, sondern kippt ein wenig, wenn man ihn an der oberen Ecke bewegt. Ein direkter Versuch braucht eine gute Sicherung.
+*Ding Deckstein (Stein, Abdeckung), nur vor Verschiebung:* Er liegt nicht fest auf, sondern kippt ein wenig, wenn man ihn an der oberen Ecke bewegt. Ein direkter Versuch braucht eine gute Sicherung.
 *Ding Seilrolle (Ersatzseil, Lastseil):* Vor Lösung: Die Ersatzleine liegt trocken in der Kammer. Der Deckstein versperrt den Zugriff. / Nach Lösung: Die Ersatzleine ist geborgen, geprüft und an dem dafür vorgesehenen trockenen Platz bereitgelegt worden.
-*Aktion „Deckstein mit Bent prüfen“ → B3.*
+*Nur vor Verschiebung und vor Versuch „Deckstein mit Bent prüfen“ → B3. Nach Fehlversuch direkt B5. Nach Verschiebung entfällt ganz B3. Betrachtung dann:* Der Stein ruht flach neben dem freien Eingang. *Weiter B6 nur bis zur Bergung, sonst Hochstein.*
 
 ### B3: Die Abdeckung
 
@@ -854,9 +854,9 @@ Als das letzte schräge Stück auf dem Boden liegt, kommt aus dem offenen Gang k
 
 *Vom Hallennische; zurück oder zur oberen Sprechstelle nach sicheres Umgehen C5. Der Gang führt seitlich um die Brettwand. Keine Gefahr; Lager nein.*
 
-Links vor der Brettwand öffnet sich ein schmaler Seitengang. In der Mitte ist der Boden mit Sand bedeckt, an seinen Rändern liegen wenige runde Kiesel. Der Gang zieht zunächst vom Meer weg und biegt dann hinter einer niedrigen Steinrippe wieder nach rechts. Weiter hinten ist es hell genug, um die Umrisse der Wände zu sehen. Etwas kühle Luft kommt dir entgegen.
+Links zwischen zwei Steinrippen öffnet sich ein schmaler Seitengang. In der Mitte ist der Boden mit Sand bedeckt, an seinen Rändern liegen wenige runde Kiesel. Der Gang zieht zunächst vom Meer weg und biegt dann hinter einer niedrigen Steinrippe wieder nach rechts. Weiter hinten ist es hell genug, um die Umrisse der Wände zu sehen. Etwas kühle Luft kommt dir entgegen.
 
-*Wiederbesuch:* Der Seitengang führt um die versperrte Stelle in der Hallennische.
+*Wiederbesuch:* Der Seitengang führt im Bogen hinter die Steinrippen.
 *Für Hainwanderer zusätzlich:* Der schmale Streifen trockenen Sandes verläuft genau in die Richtung des Luftzugs. Du kannst ihm folgen, ohne den dunklen Seitenwinkel zu betreten.
 *Andere Herkunft:* Wenn du den trockenen Sandstreifen und danach den Luftzug verfolgst, erreichst du das andere Ende.
 *Aktion „dem Seitengang folgen“ → C5.*
@@ -1099,7 +1099,7 @@ Beide warten auf deinen Vorschlag.
 
 Am unteren Ende des Platzes liegen flache Steine wie breite Stufen über dem Wasser. Von hier führt der Wind um einen Felsarm herum und verliert einen Teil seiner Kraft. Weiter oben beginnt eine trockene Rampe, die zum alten Zugplatz hinaufführt. Das hohe Steinauge und die beiden Aussparungen im Fels sitzen am oberen Rand. Vom festen Standplatz aus lässt sich die Kluft überblicken, ohne an die Uferkante zu treten.
 
-*Wiederbesuch ohne abgeschlossene Rettung:* Am Rettungsplatz liegen die Werkzeuge für den gewählten Übergang bereit.
+*Wiederbesuch ohne Vorschlag vor Rettung:* Die beiden Arbeitsflächen liegen frei. *Mit Vorschlag vor Rettung:* Am Rettungsplatz liegen die Werkzeuge für den gewählten Übergang bereit.
 *Nach Bootsausgang:* Auf dem unteren Strand liegen der beschädigte Kahn und die eingerollten Führungsleinen.
 *Nach Holzausgang:* Der obere Lastplatz ist abgebaut; gekürzte Holzstücke liegen unter einem Tuch.
 *Vor Rettung Ding Arbeitsflächen (Bootsplatz, Lastplatz):* Beide Plätze sind sicher erreichbar. Keiner bietet für sich allein einen Übergang; erst die bestätigte gemeinsame Vorbereitung bringt Menschen von der Platte herüber.
@@ -1260,7 +1260,7 @@ Die wichtigsten Schnittstellen sind jetzt angezeichnet. Die langen Balken liegen
 
 ### F7: Bents Zustimmung
 
-*Am oberen Rettungsplatz; wie F4 vor irreversibler Bestätigung. Jederzeit umentscheidbar.*
+*F7 immer im Materiallager, auch bei Wiederaufnahme. Vom Rettungsplatz aus zuvor:* Der Weg führt dich zu Bent ins Materiallager. *Bis zur Bestätigung jederzeit umentscheidbar.*
 
 Bent steht im Materiallager neben den langen Balken, auf denen die alten Maße für die Salzrinnen zu sehen sind.
 
