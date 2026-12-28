@@ -742,12 +742,6 @@ szenen:
     - text: nach den Handschuhen fragen
       nach: plan
       antwort: Linde lacht. „@linde Den rechten zieht man aus, um etwas zu unterschreiben. Den linken lässt man beim Feuer liegen. So hat er es erklärt.“
-  ruecken:
-    text:
-    - Die Rückseiten sind fettig. Auf jeder klebt ein graues Haar. Linde streicht eines glatt. „@linde Mein Onkel hat die Täfelchen im Hut getragen. Es gab Tage, da wusste er nicht mehr, wo er war. Dann half ihm eins von den Bildern.“ Sie hält sich eines an die Stirn und schüttelt den Kopf. „@linde Er konnte mir nie erklären, wie das ging.“
-    optionen:
-    - text: die Brettchen zurückgeben
-      nach: plan
   plan:
     text:
     - Linde zieht einen Kaufbrief aus dem Ärmel. Das feuchte Papier ist an den Falten beinahe durchsichtig. „@linde Mein Vetter Veit hat den ganzen Hausrat ersteigert. Jetzt gräbt er nach einer Kasse unter dem Hof. Wenn er den Hang an der falschen Stelle anschneidet, begräbt er alles, was noch steht.“
@@ -826,16 +820,6 @@ szenen:
       tut:
       - setze:
           waagevor: true
-  waagegut:
-    text:
-    - Ein eisernes Knie hält die Waage fest. Im Gelenk steckt ein winziger Milchzahn. Veit berührt mit der Zunge die Lücke in seinem Gebiss. Dann dreht er den Schlüssel im Knie. Die Puppe verbeugt sich. Aus ihrem Mund fällt eine kleine Rolle.
-    - Veit lässt sie liegen. Er bückt sich nur nach dem Zahn. „@veit Den hat er also aufgehoben. Ich dachte, er hätte ihn in den Bach geworfen.“ Er legt den Zahn neben den Schlüssel in seine Tasche. Die Rolle rutscht langsam aus der Puppe. Unter der Erdschale beginnt es zu rascheln.
-    optionen:
-    - text: näher treten
-      nach: waagekampf
-      tut:
-      - setze:
-          waagevor: true
   waageaus:
     text:
     - Auf der Rolle stehen Gewichte. Neben jeder Zahl ist ein Körper gezeichnet. Mal einer mit ausgestrecktem Bein, mal zwei aneinander geschmiegt. Veit sucht am unteren Rand nach einem Preis. Dort steht keiner. Die schwerste Last war ein Mann mit einem Kind.
@@ -876,13 +860,6 @@ szenen:
       antwort:
       - In der Fensterscheibe aus poliertem Horn wird der Abdruck lesbar. Veit rückt näher. Zum ersten Mal hält er still. Die Schrift wechselt mitten in der Zeile. Die letzten Buchstaben sind größer, als habe jemand hastig nachtragen müssen, was zuvor noch nicht feststand.
       - Eintrag vom Tag des Hochwassers. Sieben gebracht, sechs geholt. Ein Platz noch warm. Dann ein Nachtrag von anderer Hand. Bin umgekehrt. Jetzt sind wir acht. Veit zählt an den Fingern nach. Er fängt noch einmal an und bleibt wieder beim letzten Finger hängen.
-  stubegut:
-    text:
-    - In der Fensterscheibe aus poliertem Horn wird der Abdruck lesbar. Veit rückt näher. Zum ersten Mal hält er still. Die Schrift wechselt mitten in der Zeile. Die letzten Buchstaben sind größer, als habe jemand hastig nachtragen müssen, was zuvor noch nicht feststand.
-    - Eintrag vom Tag des Hochwassers. Sieben gebracht, sechs geholt. Ein Platz noch warm. Dann ein Nachtrag von anderer Hand. Bin umgekehrt. Jetzt sind wir acht. Veit zählt an den Fingern nach. Er fängt noch einmal an und bleibt wieder beim letzten Finger hängen.
-    optionen:
-    - text: der Spur folgen
-      nach: stubeaus
   stubeaus:
     text:
     - Veit zeigt auf den achten Strich. „@veit Der Fahrer. Sie haben ihn mitgezählt. Nicht nur die Leute auf der Bank.“ Er kniet neben der Klappe. Darunter liegen zusammengefaltete Tragegurte. Die Waage diente dazu, die Last auf die Träger zu verteilen.
@@ -962,16 +939,6 @@ szenen:
       tut:
       - setze:
           saegevor: true
-  saegegut:
-    text:
-    - Am unteren Griff hängt ein Rad. Jedes Mal, wenn der Stamm schwingt, schlägt es von unten gegen die Bohlen. Eine Speiche ist aus frischer Weide. Rike drückt den Daumen in die Rinde. Sie erkennt eine winzige Kerbe, in der ein Span stehen geblieben ist.
-    - „@rike Das ist meine Arbeit. Ich habe sie vor drei Tagen am Drehpfahl eingesetzt. Jemand zerlegt die Wegweiser schneller, als ich sie richten kann.“ Sie legt das Rad auf den Stamm. Aus der Grube rieselt Holzmehl herauf.
-    optionen:
-    - text: näher treten
-      nach: saegekampf
-      tut:
-      - setze:
-          saegevor: true
   saegeaus:
     text:
     - Im Sägemehl liegen Abdrücke einer Leiter. Ein Holm ist rund, der andere eckig. Rike dreht ihre eigene Leiter um. Beide Enden sind rund. Sie hält sie nebeneinander über die fremden Spuren, ohne sie zu verwischen.
@@ -1012,13 +979,6 @@ szenen:
       antwort:
       - Die Larve landet auf Rikes Daumen. Sie setzt sie in eine Pfütze. Die Löffel kippen der Reihe nach und das Rad dreht sich ein Stück. Von der Decke kommt eine Reihe leiser Klicks. Rike stellt den Krug ab und folgt dem Geräusch.
       - Hinter der Wand klappen drei Tafeln um. Auf den Rückseiten stehen andere Ziele als auf den Vorderseiten. Wenn es stark regnete, führte jeder Weg hierher auf höheres Land. Wer bei Sonne suchte, las die falschen Schilder. Rike hält die Hand über eine Rinne und sieht zu, wie sich das Rad wieder verlangsamt.
-  radgut:
-    text:
-    - Die Larve landet auf Rikes Daumen. Sie setzt sie in eine Pfütze. Die Löffel kippen der Reihe nach und das Rad dreht sich ein Stück. Von der Decke kommt eine Reihe leiser Klicks. Rike stellt den Krug ab und folgt dem Geräusch.
-    - Hinter der Wand klappen drei Tafeln um. Auf den Rückseiten stehen andere Ziele als auf den Vorderseiten. Wenn es stark regnete, führte jeder Weg hierher auf höheres Land. Wer bei Sonne suchte, las die falschen Schilder. Rike hält die Hand über eine Rinne und sieht zu, wie sich das Rad wieder verlangsamt.
-    optionen:
-    - text: der Spur folgen
-      nach: radaus
   radaus:
     text:
     - Rike löst einen dünnen Federbügel aus der Nabe. Sie zeigt dir, wie du den Draht mit einer Schlaufe spannen kannst, ohne ihn zu brechen. „@rike Nicht mit Gewalt. Lass die Feder die Arbeit tun. Dann bleibt sie dir auch beim nächsten Mal erhalten.“
@@ -1100,16 +1060,6 @@ szenen:
       tut:
       - setze:
           dachvor: true
-  dachgut:
-    text:
-    - Fink nickt. „@fink Am zweiten Markt kam endlich einer. Ganz allein. Mit einem Schlitten, auf dem noch drei andere saßen.“ Er zieht die Socken auseinander. Zwischen den beiden kommt ein Loch im Stoff zum Vorschein.
-    - „@fink Meine Mutter wollte mich auf den letzten Platz setzen. Sie selbst wollte nachkommen. Der Fahrer hat nur auf seine offene Hand gezeigt. Ich dachte, er wolle Geld. Wir hatten keinen Heller.“ Fink legt die Socken auf den Stein neben dem Feuer. Dahinter bewegt sich etwas Weißes.
-    optionen:
-    - text: näher treten
-      nach: dachkampf
-      tut:
-      - setze:
-          dachvor: true
   dachaus:
     text:
     - Fink legt die Hand auf die alte Feuerstelle. „@fink Der Fahrer hat die anderen abgesetzt und kam zurück. Der leere Schlitten sei ihm zu schwer, meinte er. Wir sollten beide einsteigen und ihm beim Ziehen helfen.“ Er lacht kurz. „@fink Ich habe damals geglaubt, ich hätte wirklich mitgezogen.“
@@ -1150,13 +1100,6 @@ szenen:
       antwort:
       - Ein Stück Metall sitzt fest zwischen zwei Kieseln. Auf der glatten Fläche stehen fünf kleine Zapfen. Schlamm füllt die Zwischenräume. Als Fink das Metall ins Wasser hält, kommt darunter ein feines Muster zum Vorschein.
       - Fink drückt das Metall in feuchten Ton. Im Abdruck erscheint eine ausgestreckte Hand. „@fink Das war der Stempel des Fahrers.“ Er legt seine Finger hinein. „@fink Als Kind hatte ich alle fünf in der Fläche untergebracht.“ Nun reichen die Finger über den Rand. Er dreht das Stück Metall um.
-  furtgut:
-    text:
-    - Ein Stück Metall sitzt fest zwischen zwei Kieseln. Auf der glatten Fläche stehen fünf kleine Zapfen. Schlamm füllt die Zwischenräume. Als Fink das Metall ins Wasser hält, kommt darunter ein feines Muster zum Vorschein.
-    - Fink drückt das Metall in feuchten Ton. Im Abdruck erscheint eine ausgestreckte Hand. „@fink Das war der Stempel des Fahrers.“ Er legt seine Finger hinein. „@fink Als Kind hatte ich alle fünf in der Fläche untergebracht.“ Nun reichen die Finger über den Rand. Er dreht das Stück Metall um.
-    optionen:
-    - text: der Spur folgen
-      nach: furtaus
   furtaus:
     text:
     - Auf der Rückseite steht eine Regel. Der Letzte geht zusammen mit dem Fahrer. Fink drückt dir eine Kopie aus Ton in die Handfläche. „@fink Ich dachte lange, er habe nur uns nicht zurücklassen wollen. Vielleicht stand das schon immer hier.“
@@ -1237,16 +1180,6 @@ szenen:
       tut:
       - setze:
           treppevor: true
-  treppegut:
-    text:
-    - Malve dreht die Tasche um. In das Wachs sind die Umrisse eines Zahns gedrückt. Veit zieht seinen Fund aus der Tasche. Er passt genau. Malve nickt und fährt mit dem Daumen um den Abdruck.
-    - „@malve Der Junge hat mich damals selbst losgeschickt. Bezahlt hat er mit einem Apfel. Mit jedem Winter ist der kleiner geworden, wenn ich davon erzählt habe. Inzwischen schuldet er mir einen ganzen Korb.“ Veit antwortet nicht. Ein Faden löst sich aus der Naht ihrer Tasche.
-    optionen:
-    - text: näher treten
-      nach: treppekampf
-      tut:
-      - setze:
-          treppevor: true
   treppeaus:
     text:
     - Veit spricht so leise, dass Malve den Kopf neigen muss. „@veit Ich hatte etwas angestellt. Ich wollte es ihm schreiben, bevor ich wieder nach Hause kam.“ Malve steht auf und steckt den Zahn nicht zu den Briefen. Sie legt ihn zurück in seine Hand.
@@ -1287,13 +1220,6 @@ szenen:
       antwort:
       - Die Asche schwebt bis knapp über den Boden. Dann biegt sie scharf zur Seite ab. Ein dünner grauer Faden zeichnet die Kante einer Bodenplatte nach. Unter der Platte läuft ein Riemen.
       - Von jedem Kleiderhaken führt eine Schnur zu ihm. Wenn ein Mantel schwer genug ist, hebt sich gegenüber eine Klappe. Hinter der ersten liegt ein zusammengerolltes Handtuch. Hinter der zweiten ein Kamm. Malve nimmt beides heraus und legt es wieder an seinen Platz. Veit sieht einen dritten Haken.
-  hallegut:
-    text:
-    - Die Asche schwebt bis knapp über den Boden. Dann biegt sie scharf zur Seite ab. Ein dünner grauer Faden zeichnet die Kante einer Bodenplatte nach. Unter der Platte läuft ein Riemen.
-    - Von jedem Kleiderhaken führt eine Schnur zu ihm. Wenn ein Mantel schwer genug ist, hebt sich gegenüber eine Klappe. Hinter der ersten liegt ein zusammengerolltes Handtuch. Hinter der zweiten ein Kamm. Malve nimmt beides heraus und legt es wieder an seinen Platz. Veit sieht einen dritten Haken.
-    optionen:
-    - text: der Spur folgen
-      nach: halleaus
   halleaus:
     text:
     - Veit zieht an einem leeren Haken. Hinter der dritten Klappe liegt ein ganzer Kinderanzug. Die Knie sind mit rotem Zeltstoff geflickt. Linde hebt den Stoff hoch. „@linde Der war meiner. Ich habe immer geglaubt, sie hätten ihn verkauft.“
@@ -1373,16 +1299,6 @@ szenen:
       tut:
       - setze:
           herdvor: true
-  herdgut:
-    text:
-    - Malve gießt den Rest aus ihrem Kessel dazu. Das Brot saugt sich voll. Als es zerfällt, steigen ein paar vergessene Pfefferkörner an die Oberfläche. Sie stellt die Schüsseln zusammen, sodass jeder an den Tisch heranreicht.
-    - Beim Essen nimmt Malve die Schellen ab. In jeder steckt ein Stück Stoff. „@malve Damit die Leute nachts weiterschlafen können. Briefe machen genug Lärm, auch wenn sie nicht klingeln.“ Aus der letzten fällt ein kleiner Zettel. Darauf stehen Namen. Hinter jedem Namen eine Zahl. Im Herdzug kratzt etwas.
-    optionen:
-    - text: näher treten
-      nach: herdkampf
-      tut:
-      - setze:
-          herdvor: true
   herdaus:
     text:
     - Linde erkennt die Schrift. „@linde Das sind die Leute, denen mein Onkel Geld schuldete.“ Malve schüttelt den Kopf. „@malve Dann wäre ich sehr reich. Das sind Nächte. So oft habe ich hier gekocht. Manche brauchten nur ein Bett, andere zwei Schüsseln.“
@@ -1423,13 +1339,6 @@ szenen:
       antwort:
       - Die Decke fällt in sich zusammen. Ein leiser Pfiff kommt aus der Wand. Dann hörst du jemanden sehr deutlich bis drei zählen. „@fink Eins. Zwei. Drei. Ist da jemand?“
       - Es ist Fink. Er spricht vom Bach aus in einen Trichter. „@fink Ich habe gewartet, bis einer antwortet. In der Nacht der Flut haben meine Eltern hier um Hilfe gerufen. Damals war ich viel zu klein, um bis an den Rand zu reichen.“ Das Gewicht hielt die Leitung offen, solange noch jemand im Bett lag. Rike legt die Hand auf die Wand und wartet auf die nächste Nachricht.
-  bettgut:
-    text:
-    - Die Decke fällt in sich zusammen. Ein leiser Pfiff kommt aus der Wand. Dann hörst du jemanden sehr deutlich bis drei zählen. „@fink Eins. Zwei. Drei. Ist da jemand?“
-    - Es ist Fink. Er spricht vom Bach aus in einen Trichter. „@fink Ich habe gewartet, bis einer antwortet. In der Nacht der Flut haben meine Eltern hier um Hilfe gerufen. Damals war ich viel zu klein, um bis an den Rand zu reichen.“ Das Gewicht hielt die Leitung offen, solange noch jemand im Bett lag. Rike legt die Hand auf die Wand und wartet auf die nächste Nachricht.
-    optionen:
-    - text: der Spur folgen
-      nach: bettaus
   bettaus:
     text:
     - Fink ruft durch die Leitung. „@fink Im unteren Gang steigt das Wasser. Wenn ihr jetzt weitermacht, passt auf die Stufen auf.“ Dann rauscht es nur noch.
@@ -1508,16 +1417,6 @@ szenen:
       tut:
       - setze:
           flutvor: true
-  flutgut:
-    text:
-    - Das Rad wird langsamer. Zwischen zwei Schlägen bleibt gerade genug Zeit für einen Schritt. Rike zieht einen langen Draht aus ihrem Gürtel. Veit bleibt mit dem Fuß auf der ersten trockenen Bohle stehen.
-    - Die Gestalt hat Räder unter den Füßen. Die Spur führt vom Wasser bis zu einem Korb am anderen Ende. Dort hat früher jemand gesessen und die Schrauben nachgezogen. Auf dem Sitz liegt ein gefalteter Zettel. Rike sieht einen Moment lang nur auf den Sitz. Dann hebt sich das Schlagwerk wieder.
-    optionen:
-    - text: näher treten
-      nach: flutkampf
-      tut:
-      - setze:
-          flutvor: true
   flutaus:
     text:
     - Es ist eine Rechnung. Vier Winter Arbeit, bezahlt mit vier Wintern Unterkunft. Rike unterschreibt mit dem Finger in der Luft. „@rike Meine Mutter. Die hat so unterschrieben. Den ersten Strich hat sie mir beigebracht, als ich noch nicht an die Werkbank reichte.“
@@ -1562,13 +1461,6 @@ szenen:
       antwort:
       - Die Tür schwingt nach innen. An ihrer Rückseite hängt ein schmaler Spiegel. Wer den Handschuh anzieht, sieht die eigene Hand über der Schulter eines anderen. Veit betrachtet das Bild einen Augenblick, dann nimmt er Malve die Tasche ab.
       - Darin steckt ein Bogen mit einem einzigen Satz. Ich habe die Tafel am Bach umgedreht, damit du früher zu mir heimkommst. Darunter ein Fleck von einem Apfel. Veit faltet das Papier klein zusammen. Malve reicht ihm die Tasche wieder, ohne nach dem Bogen zu greifen.
-  torgut:
-    text:
-    - Die Tür schwingt nach innen. An ihrer Rückseite hängt ein schmaler Spiegel. Wer den Handschuh anzieht, sieht die eigene Hand über der Schulter eines anderen. Veit betrachtet das Bild einen Augenblick, dann nimmt er Malve die Tasche ab.
-    - Darin steckt ein Bogen mit einem einzigen Satz. Ich habe die Tafel am Bach umgedreht, damit du früher zu mir heimkommst. Darunter ein Fleck von einem Apfel. Veit faltet das Papier klein zusammen. Malve reicht ihm die Tasche wieder, ohne nach dem Bogen zu greifen.
-    optionen:
-    - text: der Spur folgen
-      nach: toraus
   toraus:
     text:
     - Linde legt die drei Brettchen vor ihm auf den Schemel. „@linde Fink hat zwei Wochen gewartet.“ Veit nickt. „@veit Ich weiß.“ Er öffnet die gefaltete Seite wieder und liest den Satz stumm bis zum Ende.
