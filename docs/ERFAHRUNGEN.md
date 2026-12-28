@@ -30,6 +30,7 @@ Was sich in mindestens drei Modulen bestätigt hat, übernimmt der Engine-Agent 
 
 | Vorgehen | Was passierte | Besser so | Beleg | Bestätigt von |
 |---|---|---|---|---|
+| Sehr knappe Szenen mit häufiger Auswahl | Auswahl und Antwort dauern etwa so lange wie die Erzählung davor. Es fühlt sich nach Warten an. | Mehr erzählen, was die Handlung voranbringt, und seltener fragen: im Schnitt 60 bis 90 neue Wörter je Entscheidung. | Spieler; Werkzeug: gemessen 19 (weitgrund) und 32 (modul-eins) neue Wörter je Entscheidung | weitgrund, modul-eins |
 
 ## Gemessene Richtwerte
 

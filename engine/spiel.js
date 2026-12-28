@@ -8,6 +8,7 @@ import { pruefeAntwort } from './raetsel.js';
 import { falte, woerter, vergleiche, zahl, richtung, verb, VERBNAMEN, RICHTUNGSNAMEN } from './wortschatz.js';
 
 export const STAND_VERSION = 1;
+export const SPRECHER = /„@([\w:]+)\s*/g;
 const VERBESSERUNGEN = 3; // so viele stehen beim Stufenaufstieg zur Wahl
 // So viele Züge ruht ein abgelehnter Aufhänger, bevor er wieder auftaucht.
 const HAKEN_PAUSE = 12;
@@ -115,7 +116,8 @@ export class Spiel {
     if (t === undefined || t === null) return '';
     if (Array.isArray(t)) return t.map((x) => this.text(x, t._m ?? m)).filter(Boolean).join('\n\n');
     if (typeof t === 'object') return this.wahr(t.wenn, t._m ?? m) ? this.text(t.text, t._m ?? m) : this.text(t.sonst, t._m ?? m);
-    return String(t).replace(/\{(\w+)\}/g, (_, n) => this.variable(n, m));
+    // „@wirt Guten Abend“ sagt nur, wer spricht. Zu hören ist das nicht.
+    return String(t).replace(SPRECHER, '„').replace(/\{(\w+)\}/g, (_, n) => this.variable(n, m));
   }
   sag(t, m, art = 'text') {
     for (const a of this.text(t, m).split(/\n\s*\n/)) {
@@ -270,7 +272,7 @@ export class Spiel {
     const z = this.welt.orte[this.finde('orte', w.nach, w._m)];
     return z.hin || z.name;
   }
-  figuren() { return Object.values(this.welt.figuren).filter((f) => this.finde('orte', f.ort, f._m) === this.z.ort && this.wahr(f.wenn, f._m)); }
+  figuren() { return Object.values(this.welt.figuren).filter((f) => f.ort && this.finde('orte', f.ort, f._m) === this.z.ort && this.wahr(f.wenn, f._m)); }
   dinge() { return Object.entries(this.ort.dinge || {}).filter(([, d]) => this.wahr(d.wenn, d._m)).map(([k, d]) => ({ k, d })); }
   boden() { return this.posten(this.ort.gegenstaende, this.ort._m).filter((g) => !this.z.getan[`${this.z.ort}|boden|${g}`]); }
   // Liste von Gegenständen, jeder als Name oder als { gegenstand, wenn }.

@@ -7,6 +7,7 @@ Deutsche Text-Adventures zum Hören und Sprechen, gespielt als Web-App auf dem i
 | Deine Aufgabe | Lies |
 |---|---|
 | Ein Abenteuer schreiben | [docs/MODUL-ANLEITUNG.md](docs/MODUL-ANLEITUNG.md) |
+| Vorhandene Module überarbeiten (mehr Text, Stimmen) | [docs/UEBERARBEITUNG.md](docs/UEBERARBEITUNG.md) |
 | Gemeinsame Orte und Figuren anlegen | [docs/WELTAUSBAU.md](docs/WELTAUSBAU.md) |
 | Format nachschlagen | [docs/FORMAT.md](docs/FORMAT.md) |
 | Engine weiterentwickeln, Engine-Anfragen beantworten | [docs/ENGINE.md](docs/ENGINE.md) |

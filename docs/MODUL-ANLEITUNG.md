@@ -70,7 +70,7 @@ Du änderst die Engine nie selbst. Auch Notlösungen, die eine fehlende Funktion
 | Haltung von Figuren | Figuren merken sich, wie er mit ihnen umgeht, und verhalten sich anders | Variablen mit `plus`, bedingte Texte und Optionen |
 | Große Herausforderungen ohne Kampf | Verfolgung, Verhandlung oder Flucht in mehreren Schritten, mit hörbarem Fortschritt | eine Kette aus Szenen und Proben |
 | Tageszeiten und Zustände | Orte und Figuren sind nachts anders als am Tag | Variablen und bedingte Texte im eigenen Modul |
-| Inszenierung fürs Ohr | gezielte Pausen, verschiedene Stimmen, kurze Geräusche | Absätze, nach jedem folgt eine kurze Pause |
+| Inszenierung fürs Ohr | gezielte Pausen, kurze Geräusche | Absätze, nach jedem folgt eine kurze Pause. Stimmen legst du mit `stimme` fest |
 
 Reicht die rechte Spalte, nimm sie. Leidet die Idee darunter, stell die Anfrage.
 
@@ -235,7 +235,7 @@ Es zählt, was der Spieler auf seinem Weg **hört und tut**, nicht, was du gesch
 
 Der Testspieler schätzt die Dauer aus allem, was zum ersten Mal zu hören ist, ohne Nachdenken. Es bleibt eine Schätzung.
 
-**Als Beispiel**, nicht als Pflicht, eine gemischte Zwei-Stunden-Geschichte: 25 bis 35 Orte, 40 bis 60 Szenen, 9.000 bis 12.000 geschriebene Wörter, 6 bis 10 Gegnerarten, zwei Dungeons mit je 6 bis 12 Räumen. Eine Ermittlung, eine Reise oder ein Rätselhaus sieht anders aus und ist genauso willkommen. Fülle nichts auf, nur um Zahlen zu erreichen.
+**Als Beispiel**, nicht als Pflicht, eine gemischte Zwei-Stunden-Geschichte: 25 bis 35 Orte, 40 bis 60 Szenen, 12.000 bis 18.000 geschriebene Wörter, 6 bis 10 Gegnerarten, zwei Dungeons mit je 6 bis 12 Räumen. Eine Ermittlung, eine Reise oder ein Rätselhaus sieht anders aus und ist genauso willkommen. Lieber weniger Stationen, die etwas zu erzählen haben, als viele knappe.
 
 ### Was jedes Abenteuer braucht
 
@@ -256,6 +256,38 @@ Der Testspieler schätzt die Dauer aus allem, was zum ersten Mal zu hören ist, 
 
 ## 8. Schreiben fürs Ohr
 
+### Mehr erzählen, seltener fragen
+
+**Wunsch des Spielers:** mehr Text zwischen den Entscheidungen. Eine Auswahl kostet ihn gut zehn Sekunden: vorlesen, überlegen, antworten. Ist die Erzählung davor genauso kurz, besteht das Spiel aus Warten.
+
+| Moment | Neuer Text bis zur nächsten Auswahl |
+|---|---|
+| kleine Handlung, Nachfrage | 25 bis 50 Wörter |
+| normale Szene, neuer Ort | 60 bis 120 Wörter |
+| Ankunft, Enthüllung, Wendepunkt, Ende | 150 bis 250 Wörter in mehreren Absätzen |
+| zweiter Besuch, Wiederholung | ein Satz |
+
+**Im Schnitt sollen es 60 bis 90 Wörter sein.** `npm run bot` misst das für jedes Modul und warnt darunter.
+
+- **Text bringt die Geschichte voran.** In jeder längeren Passage passiert etwas: Jemand handelt, verrät etwas, irrt sich, die Lage kippt. Drei Sätze Wetter sind keine Handlung.
+- **Lass mehr geschehen, bevor du fragst.** Führt eine Szene nur mit „weiter“ in die nächste, fasse beide zusammen. Eine Auswahl gibt es, wenn sie etwas bedeutet.
+- **Der Held entscheidet trotzdem selbst.** Erzähle Folgen, Begegnungen und Beobachtungen, aber nimm ihm keine wichtige Entscheidung ab und schreibe ihm keine Gefühle vor.
+- **Farbe darf sein:** eine Marotte, ein Gerücht, ein alter Streit, ein komischer Augenblick. Am besten verrät sie etwas über Welt oder Figuren.
+- **Was man zum Handeln braucht, steht am Ende**, nicht in der Mitte eines langen Textes.
+
+### Figuren sprechen lassen
+
+Figuren bekommen eigene Stimmen. **Direkte Rede ist deshalb die erste Wahl**, wenn jemand etwas zu sagen hat: nicht „Er warnt dich vor dem Keller“, sondern „Geh da nicht runter. Mein Bruder ist auch nur kurz gegangen.“
+
+- **Jede Figur bekommt eine `stimme`** (siehe [Stimmen](FORMAT.md#stimmen)). Geschlecht und Alter müssen zum Text passen. Figuren am selben Ort sollen sich in mindestens einer Angabe unterscheiden.
+- **Charakter steckt in der Sprechweise.** Überleg dir für jede wichtige Figur, bevor du schreibst: Was will sie? Was verschweigt sie? Woran erkennt man sie nach einem Satz? Etwa: redet in halben Sätzen, antwortet mit Gegenfragen, übertreibt, zählt alles nach. Ein bis zwei Merkmale genügen, und sie bleiben.
+- **`tempo` und `klang` folgen dem Wesen:** bedächtig und müde ist `ruhig`, aufgeregt und neugierig `lebhaft`.
+- **Eine Person behält ihre ID.** Daraus entsteht ihre Stimme. Brauchst du sie unter einer zweiten ID, nimm `stimme: {wie: …}`.
+- **Weltfiguren gehören der Welt.** Fehlt ihnen eine Stimme oder passt sie nicht, melde das in der Engine-Anfrage unter „Bedarf an der Welt“.
+- **Gespräche dürfen leben:** Zwei Figuren fallen sich ins Wort, streiten, lügen. Mehr als drei Stimmen in einer Szene verwirren.
+- **Repliken von ein bis vier Sätzen**, dazwischen eine Geste oder ein Geräusch. Wichtige Reden dürfen länger sein.
+- **Der Held bekommt keine Stimme.** Was er sagt, erzählst du kurz oder lässt es weg.
+
 ### Rhythmus einer Szene
 
 1. **Was man wahrnimmt:** ein Eindruck, gern ein Geräusch oder Geruch.
@@ -269,7 +301,7 @@ Nach einer Entscheidung kommt sofort die Antwort der Welt, dann erst die neue La
 ### Regeln
 
 - **Kurze Sätze**, einer nach dem anderen. Ein Absatz höchstens 70 Wörter, besser 40. Nach jedem Absatz macht die Engine eine Pause.
-- Lange Erzählpassagen sind erlaubt, wo sie es wert sind: mehrere Absätze, höchstens etwa 200 Wörter am Stück.
+- **Längere Passagen sind erwünscht**, in mehreren Absätzen und höchstens etwa 250 Wörter am Stück.
 - **Nenne alles Benutzbare im Text**, mit genau dem Wort aus `name`. Der Spieler sieht es nicht. Das gilt auch für `kurz`, wenn das Ding noch wichtig ist.
 - **Höchstens drei bis vier Dinge** je Raum, und zusammen mit Wegen und Figuren nicht mehr als sechs. Höchstens drei neue Optionen je Szene. Die App liest immer alle Optionen am Stück vor, auch die anderer Module am selben Ort. Halte sie deshalb kurz, und blende mit `wenn` und `einmal` aus, was erledigt ist.
 - **Keine Frage am Ende des Textes**, wenn danach Optionen kommen. Die Engine fragt selbst.
@@ -278,7 +310,7 @@ Nach einer Entscheidung kommt sofort die Antwort der Welt, dann erst die neue La
 - **Optionen** sind kurze Handlungen von höchstens acht Wörtern, die verschieden klingen und Verschiedenes bedeuten: „den Wächter ablenken“, nicht „Ich versuche, den Wächter irgendwie abzulenken“. Keine Verneinungen, die man überhören kann.
 - **Rätsel** lassen sich im Kopf lösen, ohne Zettel. Höchstens drei Teile merken. Lass den Hinweis wiederholen. Für die ein, zwei wichtigsten nimm die freie Antwort (`raetsel` in FORMAT.md): Die Frage zielt auf ein einzelnes Wort, das der Spieler schon gehört hat, und es gibt einen Ersatzweg.
 - **Namen** aus vertrauten deutschen Wörtern, die am selben Ort verschieden klingen. Keine Apostrophe und keine Fantasieschreibweisen.
-- Im Gespräch zuerst sagen, wer spricht. Kurze Repliken.
+- Im Gespräch zuerst sagen, wer spricht, auch wenn die Stimmen verschieden sind.
 - Keine Sonderzeichen, Klammern, Abkürzungen oder Aufzählungen im Spieltext.
 - Beim zweiten Besuch reicht ein Satz (`kurz`).
 - Tonfall: WELTBAU.md, Teil B, Abschnitt 9.
@@ -289,6 +321,8 @@ Nach einer Entscheidung kommt sofort die Antwort der Welt, dann erst die neue La
 
 - [ ] `npm run check -- weitgrund --alles`: null Fehler, jede Warnung behoben oder begründet
 - [ ] `npm run bot -- weitgrund`: mindestens drei Viertel der Läufe geschafft, jedes Ende und jede Klasse dabei
+- [ ] Der Testspieler meldet für dein Modul mindestens 60 neue Wörter je Entscheidung, oder du begründest, warum nicht
+- [ ] Unter den Hinweisen von `--alles` steht für dein Modul keine Figur ohne `stimme` und keine wörtliche Rede ohne Sprecher
 - [ ] `npm test` läuft durch
 
 **Selbst gespielt**, mit `npm run play` und Sätzen, wie man sie spricht

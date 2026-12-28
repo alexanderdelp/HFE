@@ -365,13 +365,49 @@ figuren:
 | Feld | Bedeutung |
 |---|---|
 | `name` ●, `synonyme` | |
-| `ort` ● | wo sie ist |
+| `ort` ● | wo sie ist. Darf fehlen, wenn sie eine `stimme` hat: Dann spricht sie nur in Szenen und steht nirgends herum |
+| `stimme` | wie sie klingt, siehe [Stimmen](#stimmen) |
 | `mit` | für „mit der Müllerin reden“ |
 | `wenn` | sonst ist sie nicht da |
 | `hier` | Satz, der in Räumen vorgelesen wird |
 | `gespraech` / `sagt` | Szene / ein einzelner Satz. Eins von beiden |
 | `geruechte` | kann Aufhänger anderer Module vermitteln |
 | `waren` | für den Effekt `handel`. Eintrag: `heiltrank` oder `{gegenstand: heiltrank, wenn: …}` |
+
+### Stimmen
+
+```yaml
+figuren:
+  muellerin:
+    name: Müllerin Grete
+    ort: muehlhof
+    gespraech: muellerin
+    stimme: {geschlecht: weiblich, alter: alt, klang: tief, tempo: ruhig}
+  stimme_im_brunnen:            # ohne ort: ist nur in Szenen zu hören
+    name: Stimme im Brunnen
+    stimme: {geschlecht: neutral, alter: kind}
+```
+
+| Feld in `stimme` | Bedeutung |
+|---|---|
+| `geschlecht` ● | weiblich maennlich neutral |
+| `alter` ● | kind jung erwachsen alt |
+| `klang` | tief mittel hoch |
+| `tempo` | ruhig mittel lebhaft |
+| `variante` | ganze Zahl ab 1. Wählt eine andere Stimme aus derselben Gruppe, wenn zwei Figuren zu ähnlich klingen |
+| `wie` | statt aller anderen Felder: spricht wie diese Figur. Für dieselbe Person unter einer zweiten ID, etwa an einem anderen Ort |
+
+Welche Stimme es genau wird, berechnet die Engine fest aus diesen Angaben und der ID. **Dieselbe ID klingt deshalb immer gleich, in jedem Modul. Ändere sie nicht mehr.**
+
+**Wer spricht?** Alles außerhalb von „…“ spricht der Erzähler. Wörtliche Rede in „…“ spricht die Figur, mit der man gerade redet, also in der Szene unter `gespraech` und allem, was über Optionen, Proben und `nach` daraus folgt. Überall sonst und sobald mehrere sprechen, steht die ID mit `@` direkt nach dem öffnenden Anführungszeichen. Zu hören ist sie nicht:
+
+```yaml
+text: |
+  Der Wirt stellt den Krug ab. „@wirt Lass den Gast erst einmal sitzen.“
+  Am Ofen lacht jemand. „@muellerin Der sitzt doch längst.“
+```
+
+Der Prüfer nennt mit `--alles` Figuren ohne `stimme` und wörtliche Rede ohne Sprecher. **Stand:** Die Angaben werden geprüft, zu hören sind die verschiedenen Stimmen noch nicht. Bis dahin liest eine Stimme alles vor, der Text muss also auch so verständlich sein.
 
 ## gegenstaende
 

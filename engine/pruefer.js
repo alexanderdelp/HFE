@@ -3,7 +3,7 @@ import { besuche } from './ausdruck.js';
 import { finde } from './lader.js';
 import { falte, klang, abstand, VERBEN, RICHTUNGSNAMEN, zahl } from './wortschatz.js';
 import * as K from './kampf.js';
-import { PLAETZE, META, Spiel, neuerZustand } from './spiel.js';
+import { PLAETZE, META, SPRECHER, Spiel, neuerZustand } from './spiel.js';
 import { pruefeAntwort } from './raetsel.js';
 import { P } from './phrasen.js';
 
@@ -16,7 +16,8 @@ export const FELDER = {
   aktion: 'verb mit wenn text sonst tut einmal geheim',
   gegenstand: 'id name synonyme text platz bonus eigenschaft passiv schutz_gegen heilt wirkung preis beute benutzen beim_nehmen verkauf_wenn bild',
   gegner: 'id name artikel text hinweis leben staerke schutz fliegend schwaeche resistenz angriffsart besonders rang stufe ep gold beute sieg flucht angriff runden bild',
-  figur: 'id name mit synonyme ort wenn hier gespraech sagt geruechte waren bild',
+  figur: 'id name mit synonyme ort wenn hier gespraech sagt geruechte waren bild stimme',
+  stimme: 'geschlecht alter klang tempo variante wie',
   szene: 'id text tut optionen nach bild raetsel',
   raetsel: 'loesung richtig falsch irrtuemer hilfen gehen',
   irrtum: 'worte text nach',
@@ -42,6 +43,7 @@ export const EFFEKTE = 'text setze plus gib nimm gold ep heile schade staerke le
 export const FUNKTIONEN = { hat: 'gegenstaende', gelernt: 'faehigkeiten', besucht: 'orte', besiegt: 'gegner', auftrag: 'auftraege', erledigt: 'auftraege', begonnen: null, laeuft: null, fertig: null, herkunft: 'herkuenfte', klasse: 'klassen', folge: null };
 const EINGEBAUT = ['stufe', 'gold', 'leben', 'kraft', 'geschick', 'geist'];
 const MAX_ABSATZ = 70;
+const STIMME = { geschlecht: ['weiblich', 'maennlich', 'neutral'], alter: ['kind', 'jung', 'erwachsen', 'alt'], klang: ['tief', 'mittel', 'hoch'], tempo: ['ruhig', 'mittel', 'lebhaft'] };
 
 export function pruefe(welt) {
   const fehler = [...welt.fehler], warnungen = [], hinweise = [];
@@ -85,6 +87,8 @@ export function pruefe(welt) {
     for (const [, n] of t.matchAll(/\{(\w+)\}/g)) if (!EINGEBAUT.includes(n) && !finde(welt, 'variablen', n, m)) F(wo, `Platzhalter {${n}} ist unbekannt`);
     for (const a of t.split(/\n\s*\n/)) { const n = a.trim().split(/\s+/).length; if (n > MAX_ABSATZ) W(wo, `Absatz mit ${n} Wörtern, zum Hören zu lang (höchstens ${MAX_ABSATZ})`); }
     if (/[*#_`<>[\]]|https?:/.test(t)) W(wo, 'Text enthält Zeichen, die beim Vorlesen stören');
+    for (const [, w] of t.matchAll(SPRECHER)) { const id = ref('figuren', w, m, wo); if (id && !welt.figuren[id].stimme) W(wo, `@${w} spricht, hat aber keine "stimme"`); }
+    if (t.replace(SPRECHER, '').includes('@')) W(wo, '"@" steht nur direkt nach dem öffnenden Anführungszeichen: „@wirt Guten Abend.“');
   };
   const effekte = (l, m, wo) => {
     for (const e of liste(l, wo, 'tut')) {
@@ -134,7 +138,7 @@ export function pruefe(welt) {
       }
     }
     if (proben && o.length && o.every((x) => x.wenn || x.einmal || x.probe)) W(wo, 'jede Option hat eine Bedingung. Bleibt keine übrig, endet die Szene still');
-    if (o.length > 5) W(wo, `${o.length} Optionen, ab fünf werden nur drei auf einmal vorgelesen`);
+    if (o.length > 5) W(wo, `${o.length} Optionen. Alle werden am Stück vorgelesen, das dauert zu lange (höchstens 5)`);
     verwechselbar(o.filter((x) => x.text).map((x) => ({ n: x.text })), wo, true);
   };
   const raetsel = (s, wo) => {
@@ -343,7 +347,7 @@ export function pruefe(welt) {
       erhaeltlich.add(id);
       if (id) namen.push({ n: welt.gegenstaende[id].name || '' });
     }
-    for (const f of Object.values(welt.figuren)) if (finde(welt, 'orte', f.ort, f._m) === o.id && f.name) namen.push({ n: f.name });
+    for (const f of Object.values(welt.figuren)) if (f.ort && finde(welt, 'orte', f.ort, f._m) === o.id && f.name) namen.push({ n: f.name });
     if (o.typ === 'ort') for (const w of wege) { const z = welt.orte[finde(welt, 'orte', w.nach, w._m ?? m)]; if (z?.name) namen.push({ n: w.name || z.name }); }
     verwechselbar(namen, wo);
     for (const g of liste(o.gegner, wo, 'gegner')) { felder(g, 'ortsgegner', wo); ref('gegner', g.gegner, g._m ?? m, wo); bedingung(g.wenn, g._m, wo); }
@@ -377,12 +381,28 @@ export function pruefe(welt) {
     if (f.ab_stufe) erhaeltlich.add(f.id);
     passivOk(f.passiv, wo, F); bedingung(f.wenn, f._m, wo); text(f.text, f._m, wo); text(f.ohne_wirkung, f._m, wo);
   }
+  const stimme = (f, wo) => {
+    const s = f.stimme;
+    if (s === undefined) return hinweise.push(`${wo}: hat keine "stimme"`);
+    if (!s || typeof s !== 'object') return F(wo, '"stimme" braucht Felder, etwa {geschlecht: weiblich, alter: alt}');
+    felder(s, 'stimme', wo);
+    if (s.wie) {
+      const id = ref('figuren', s.wie, f._m, wo);
+      if (id === f.id || id && (!welt.figuren[id].stimme || welt.figuren[id].stimme.wie)) F(wo, `stimme.wie: ${s.wie} braucht eine eigene Stimme ohne "wie"`);
+      if (Object.keys(s).filter((k) => !k.startsWith('_')).length > 1) W(wo, 'neben stimme.wie zählt nichts anderes');
+      return;
+    }
+    for (const k of ['geschlecht', 'alter']) if (!s[k]) F(wo, `stimme.${k} fehlt`);
+    for (const [k, l] of Object.entries(STIMME)) if (s[k] !== undefined && !l.includes(s[k])) F(wo, `stimme.${k}: "${s[k]}" gibt es nicht, möglich: ${l.join(', ')}`);
+    if (s.variante !== undefined && !(Number.isInteger(s.variante) && s.variante > 0)) F(wo, 'stimme.variante muss eine ganze Zahl ab 1 sein');
+  };
   for (const f of Object.values(welt.figuren)) {
     const wo = `${f._datei}, Figur ${f.id}`;
     felder(f, 'figur', wo);
     if (!f.name) F(wo, '"name" fehlt');
-    ref('orte', f.ort, f._m, wo); bedingung(f.wenn, f._m, wo); text(f.hier, f._m, wo); text(f.sagt, f._m, wo);
-    if (f.gespraech) ref('szenen', f.gespraech, f._m, wo); else if (!f.sagt) W(wo, 'hat weder "gespraech" noch "sagt"');
+    if (f.ort) ref('orte', f.ort, f._m, wo); else if (!f.stimme) F(wo, '"ort" fehlt. Ohne Ort geht es nur mit "stimme", dann spricht die Figur nur in Szenen');
+    stimme(f, wo); bedingung(f.wenn, f._m, wo); text(f.hier, f._m, wo); text(f.sagt, f._m, wo);
+    if (f.gespraech) ref('szenen', f.gespraech, f._m, wo); else if (f.ort && !f.sagt) W(wo, 'hat weder "gespraech" noch "sagt"');
     for (const x of f.waren || []) {
       const eigenes = typeof x === 'string', w = eigenes ? x : x.gegenstand;
       if (!eigenes) { felder(x, 'posten', wo); bedingung(x.wenn, x._m, wo); }
@@ -492,10 +512,24 @@ export function pruefe(welt) {
   const heim = new Set(), los = welt.start ? [welt.start.ort] : [];
   while (los.length) { const o = los.pop(); if (!heim.has(o)) { heim.add(o); los.push(...(zurueck.get(o) || [])); } }
   for (const o of erreicht) if (!heim.has(o)) W(`Ort ${o}`, 'von hier führt kein Weg zurück in die Welt, nur Szenen könnten hinausführen');
+  // Wörtliche Rede ohne @ spricht die Figur, mit der man gerade redet. Gibt es keine oder mehrere, weiß es niemand.
+  const redner = {};
+  for (const f of Object.values(welt.figuren)) if (f.gespraech) {
+    const gesehen = new Set(), weiter = [finde(welt, 'szenen', f.gespraech, f._m)];
+    for (let id; (id = weiter.pop());) {
+      const s = welt.szenen[id]; if (!s || gesehen.has(id)) continue;
+      gesehen.add(id); (redner[id] ??= new Set()).add(f.stimme?.wie ? finde(welt, 'figuren', f.stimme.wie, f._m) : f.id);
+      const zu = (r, m) => { if (r) weiter.push(finde(welt, 'szenen', r, m)); };
+      zu(s.nach, s._m);
+      for (const o of s.optionen || []) for (const r of [o.nach, o.probe?.gelungen, o.probe?.misslungen]) zu(r, o._m ?? s._m);
+    }
+  }
+  const stumm = (x) => (typeof x === 'string' ? /„(?!@)/.test(x) : x && typeof x === 'object' && Object.entries(x).some(([k, v]) => !k.startsWith('_') && stumm(v)));
+  for (const [art, l] of [['Szene', welt.szenen], ['Ort', welt.orte]]) for (const x of Object.values(l)) if (redner[x.id]?.size !== 1 && stumm(x)) hinweise.push(`${x._datei}, ${art} ${x.id}: wörtliche Rede ohne Sprecher, schreib „@figur …“`);
   for (const s of Object.keys(welt.szenen)) if (!benutzt.has('szenen|' + s)) W(`Szene ${s}`, 'wird nie benutzt');
   for (const g of Object.keys(welt.gegenstaende)) if (!erhaeltlich.has(g)) W(`Gegenstand ${g}`, 'ist nirgends zu bekommen');
   for (const g of Object.keys(welt.faehigkeiten)) if (!erhaeltlich.has(g)) W(`Fähigkeit ${g}`, 'ist nirgends zu lernen');
-  for (const o of Object.values(welt.orte)) if (welt.module[o._m].typ === 'welt' && (o.merkmale || []).includes('taverne') && !Object.values(welt.figuren).some((f) => f.geruechte && finde(welt, 'orte', f.ort, f._m) === o.id)) W(`Ort ${o.id}`, 'hat das Merkmal "taverne", aber keine Figur mit "geruechte: true"');
+  for (const o of Object.values(welt.orte)) if (welt.module[o._m].typ === 'welt' && (o.merkmale || []).includes('taverne') && !Object.values(welt.figuren).some((f) => f.geruechte && f.ort && finde(welt, 'orte', f.ort, f._m) === o.id)) W(`Ort ${o.id}`, 'hat das Merkmal "taverne", aber keine Figur mit "geruechte: true"');
   // Für jede Stufe, die der Held erreichen kann, sollte es ein Abenteuer geben.
   const abenteuer = Object.values(welt.module).filter((m) => m.typ === 'abenteuer' && Array.isArray(m.stufen));
   if (abenteuer.length) for (let s = 1; s < Math.max(...abenteuer.map((m) => m.stufen[1])); s++) if (!abenteuer.some((m) => m.stufen[0] <= s && m.stufen[1] > s)) hinweise.push(`Stufe ${s}: kein Abenteuer führt von hier weiter`);

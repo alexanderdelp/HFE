@@ -4,14 +4,14 @@ import { fileURLToPath } from 'node:url';
 import { lade } from './laden.mjs';
 import { Spiel, neuerZustand } from '../engine/spiel.js';
 
-const WORT_JE_SEKUNDE = 2.4, JE_EINGABE = 4, JE_ABSATZ = 0.7;
+const WORT_JE_SEKUNDE = 2.4, JE_EINGABE = 4, JE_ABSATZ = 0.7, ERZAEHLUNG = 60;
 export function laufe(welt, saat, maxZuege = 4000, nr = saat) {
   let t = saat + 1;
   const rnd = () => { t = (t * 48271) % 2147483647; return t / 2147483647; };
   const s = new Spiel(welt, neuerZustand(welt, saat)), z = s.z, probiert = new Map();
   const abenteuer = Object.values(welt.module).filter((m) => m.typ === 'abenteuer').map((m) => m.id);
   let sekunden = 0, zuege = 0, ohnmachten = 0;
-  const kampf = {}, fertigNach = {}, beginnNach = {}, enden = {}, gewinn = {}, raetsel = {}, gehoert = new Set();
+  const kampf = {}, fertigNach = {}, beginnNach = {}, enden = {}, gewinn = {}, raetsel = {}, gehoert = new Set(), takt = {};
   // Merkt sich die letzte Szene, damit man sieht, welches Ende erreicht wurde.
   let letzteSzene = null, neu = 0;
   const szene = s.szene.bind(s);
@@ -21,6 +21,11 @@ export function laufe(welt, saat, maxZuege = 4000, nr = saat) {
     // Ein Mensch läuft nicht im Kreis: Für ihn zählt nur, was er zum ersten Mal hört, und jeder Kampf.
     const frisch = aus.filter((a) => a.art === 'text' && !gehoert.has(a.text));
     if (frisch.length || z.kampf) neu += JE_EINGABE + [...frisch, ...aus.filter((a) => a.art === 'optionen' || z.kampf && a.art === 'text' && !frisch.includes(a))].reduce((n, a) => n + (a.art === 'optionen' ? a.liste.map((o) => o.text).join(' ') : a.text).split(/\s+/).length / WORT_JE_SEKUNDE + JE_ABSATZ, 0);
+    // Wie viel Erzählung kommt, bevor der Spieler wieder wählen muss?
+    if (frisch.length && !z.kampf && !z.handel) {
+      const woerter = (l) => l.join(' ').split(/\s+/).filter(Boolean).length;
+      (takt[z.szene ? welt.szenen[z.szene]._m : welt.orte[z.ort]._m] ??= []).push([woerter(frisch.map((a) => a.text)), woerter(aus.filter((a) => a.art === 'optionen').flatMap((a) => a.liste.map((o) => `${o.nr} ${o.text}`)))]);
+    }
     frisch.forEach((a) => gehoert.add(a.text));
     for (const a of aus) {
       const w = a.art === 'optionen' ? a.liste.map((o) => o.nr + ' ' + o.text).join(' ') : a.text || '';
@@ -70,7 +75,7 @@ export function laufe(welt, saat, maxZuege = 4000, nr = saat) {
     if (w.frei && z.szene === war && !(z.kampf || z.handel)) throw new Error(`Rätsel ${war}: Lösung "${w.sage}" hat nichts bewirkt`);
     if (abenteuer.length && abenteuer.every((x) => z.abenteuer[x] === 'fertig')) break;
   }
-  return { saat, zuege, minuten: sekunden / 60, stufe: z.held.stufe, ohnmachten, beginnNach, fertigNach, enden, gewinn, raetsel, klasse: z.held.klasse, herkunft: z.held.herkunft, orte: Object.keys(z.besuche).length, besuche: Object.keys(z.besuche), abenteuer };
+  return { saat, zuege, minuten: sekunden / 60, stufe: z.held.stufe, ohnmachten, beginnNach, fertigNach, enden, gewinn, raetsel, takt, klasse: z.held.klasse, herkunft: z.held.herkunft, orte: Object.keys(z.besuche).length, besuche: Object.keys(z.besuche), abenteuer };
 }
 const schluessel = (z, x) => [z.szene || z.handel || z.ort, x.label, Object.keys(z.vars).length].join('|');
 
@@ -89,6 +94,10 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   for (const s of Object.values(welt.szenen).filter((x) => x.raetsel)) {
     const l = r.map((x) => x.raetsel[s.id]).filter(Boolean), n = (k) => l.filter((x) => x[k]).length;
     console.log(`Rätsel ${s.id}: in ${l.length} Läufen gehört, in ${n('frei')} mit eigener Antwort gelöst, in ${n('eigene')} eine andere Option genutzt${n('frei') ? '' : '. Achtung, nie gelöst'}`);
+  }
+  for (const m of [...new Set(r.flatMap((x) => Object.keys(x.takt)))]) {
+    const l = r.flatMap((x) => x.takt[m] || []), schnitt = (i) => Math.round(l.reduce((a, x) => a + x[i], 0) / l.length);
+    console.log(`Erzählung ${m}: im Schnitt ${schnitt(0)} neue Wörter je Entscheidung, danach ${schnitt(1)} Wörter Auswahl${schnitt(0) < ERZAEHLUNG ? `. Achtung, zu wenig (Ziel: ${ERZAEHLUNG} bis 90)` : ''}`);
   }
   let ok = true;
   for (const a of r[0].abenteuer) {

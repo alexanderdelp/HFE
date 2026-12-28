@@ -81,3 +81,7 @@ Dann gilt derselbe Weg wie bei Abenteuern: Anfrage nach [VORLAGE.md](anfragen/VO
 ## 6. Übergeben
 
 Wie in der MODUL-ANLEITUNG, Schritt 5. Commit-Nachricht: „Weltausbau“. Melde nur: „Der Weltausbau ist fertig“ und was offen blieb.
+
+## Text und Stimmen
+
+Für Welttexte gilt dasselbe wie für Abenteuer: [Mehr erzählen, seltener fragen](MODUL-ANLEITUNG.md#mehr-erzählen-seltener-fragen) und [Figuren sprechen lassen](MODUL-ANLEITUNG.md#figuren-sprechen-lassen). Beim ersten Besuch darf ein Ort ausführlich sein. `kurz` bleibt ein Satz, denn durch die Welt läuft man oft. Jede Weltfigur braucht eine `stimme`. Sie gilt für alle Module, also leg sie mit Bedacht fest.

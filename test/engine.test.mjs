@@ -66,6 +66,19 @@ test('Alle Möglichkeiten werden auf einmal vorgelesen', () => {
     const l = new Spiel(w, neuerZustand(w, 1)).beginne().find((a) => a.art === 'optionen'); assert.equal(l.liste.length, n);
   }
 });
+test('Stimmen: @ nennt den Sprecher und ist nie zu hören, der Prüfer kennt Figuren ohne Ort', () => {
+  const mit = (figuren, text) => klein(`{modul: {id: a, titel: A, typ: welt, start: {ort: x}}, orte: {x: {name: X, typ: ort, lager: true, text: "${text}", optionen: [{text: warten, bleib: true}]}}, figuren: ${figuren}}`);
+  const w = mit('{geist: {name: Geist, stimme: {geschlecht: neutral, alter: alt, tempo: ruhig, variante: 2}}, echo: {name: Echo, stimme: {wie: geist}}}', 'Es wird kalt. „@geist Wer ist da?“ „@a:echo Ist da?“');
+  assert.deepEqual(pruefe(w).fehler, []); assert.doesNotMatch(pruefe(w).warnungen.join(), /@|stimme/);
+  assert.ok(new Spiel(w, neuerZustand(w, 1)).beginne().some((a) => a.text === 'Es wird kalt. „Wer ist da?“ „Ist da?“'));
+  const p = (f, t) => { const e = pruefe(mit(f, t)); return [...e.fehler, ...e.warnungen, ...e.hinweise].join('\n'); };
+  assert.match(p('{}', '„@niemand Hallo.“'), /figuren.niemand, das gibt es nicht/);
+  assert.match(p('{}', '„Hallo.“'), /wörtliche Rede ohne Sprecher/);
+  assert.match(p('{}', 'Hallo @ alle.'), /"@" steht nur/);
+  assert.match(p('{g: {name: G}}', 'T.'), /"ort" fehlt/);
+  assert.match(p('{g: {name: G, stimme: {geschlecht: frau}}}', 'T.'), /stimme.alter fehlt[^]*"frau" gibt es nicht/);
+  assert.match(p('{g: {name: G, stimme: {wie: g}}}', 'T.'), /braucht eine eigene Stimme/);
+});
 test('Heldenfrage lässt sich nicht überspringen', () => {
   const s = technik(); s.beginne(); s.eingabe('zum Brunnen');
   assert.ok(s.z.frage); assert.equal(s.z.held.herkunft, null);
