@@ -4,6 +4,8 @@ import { baueWelt } from '../engine/lader.js';
 import { Spiel, neuerZustand, STAND_VERSION } from '../engine/spiel.js';
 import { falte } from '../engine/wortschatz.js';
 import { Stimme, Ohr } from './stimme.js';
+import { Aufnahmen, Spieler } from './aufnahmen.js';
+import { ZAHL } from './tonteile.js';
 import { log, umgebung, protokolltext } from './protokoll.js';
 
 const $ = (id) => document.getElementById(id);
@@ -11,9 +13,9 @@ const speicher = {
   lies(k) { try { return JSON.parse(localStorage.getItem('hfe:' + k)); } catch { return null; } },
   schreib(k, v) { try { localStorage.setItem('hfe:' + k, JSON.stringify(v)); return true; } catch { return false; } },
 };
-const einst = { text: false, vorlesen: true, freihand: true, haeppchen: false, ton: true, tempo: 1, pause: 0.75, vorlauf: 1.6, stimme: '', ...speicher.lies('einstellungen') };
+const einst = { text: false, vorlesen: true, freihand: true, haeppchen: false, ton: true, tempo: 1, pause: 0.75, vorlauf: 1.6, stimme: '', aufnahmen: true, ...speicher.lies('einstellungen') };
 delete einst['nachlauf']; // hieß bis zur vorigen Version so
-const stimme = new Stimme(einst), ohr = new Ohr();
+const aufnahmen = new Aufnahmen(einst), stimme = new Stimme(einst, aufnahmen, new Spieler()), ohr = new Ohr();
 let spiel = null, aktuell = null, warteschlange = [], lage = 'still', leer = 0, neuBestaetigen = false, gesperrt = false, tonwerk = null, wach = null;
 
 // ---------- Laden ----------
@@ -56,7 +58,7 @@ async function los(s, neu) {
   $('startinfo').textContent = 'Einen Moment …';
   aktuell = s;
   log('Spiel', s.id, neu ? 'neu' : 'fortgesetzt');
-  const welt = await ladeWelt(s), z = neu ? null : stand(s);
+  const [welt] = await Promise.all([ladeWelt(s), aufnahmen.lade(s.id)]), z = neu ? null : stand(s);
   spiel = new Spiel(welt, z || neuerZustand(welt));
   $('start').hidden = true;
   $('spiel').hidden = false;
@@ -96,6 +98,7 @@ function appBefehl(t) {
     meldung(`Der Vorlauf vor dem Vorlesen ist jetzt ${String(einst.vorlauf).replace('.', ',')} Sekunden lang.`);
     return true;
   }
+  if (/^(neue|alte|eingebaute|aufgenommene) stimmen?$/.test(f)) { const an = /^(neue|aufg)/.test(f); stelle('aufnahmen', an); aufnahmen.arbeite(); meldung(an ? 'Ich benutze die neuen Stimmen.' : 'Ich benutze die eingebaute Stimme.'); return true; }
   if (/^haeppchen (an|aus)$/.test(f)) { stelle('haeppchen', f.endsWith('an')); meldung(`Häppchen sind ${f.endsWith('an') ? 'an' : 'aus'}.`); return true; }
   if (/^(neues spiel|neu starten|von vorn(e)?( anfangen)?)$/.test(f)) { neuBestaetigen = true; meldung('Willst du wirklich von vorn beginnen? Dein Spielstand geht verloren. Sag ja oder nein.'); return true; }
   return false;
@@ -117,7 +120,19 @@ function ich(text) {
   while (v.children.length > 120) v.firstChild.remove();
   schreibe(text, 'ich');
 }
-const ZAHL = ['', 'Eins', 'Zwei', 'Drei', 'Vier', 'Fünf', 'Sechs', 'Sieben', 'Acht', 'Neun', 'Zehn', 'Elf', 'Zwölf'];
+// Was von einem Element zu hören ist, in den Stücken, in denen es aufgenommen wurde.
+const gesprochen = (x) => (x.art === 'kampf' ? [] : x.art === 'optionen' ? x.liste.flatMap((o) => [`${ZAHL[o.nr] || o.nr}:`, `${o.text}.`]) : [x.art === 'ort' ? x.text + '.' : x.text]);
+// Spielt jede Möglichkeit einmal im Verborgenen durch, damit deren Aufnahmen schon da sind, wenn man sie wählt.
+function schaueVoraus() {
+  clearTimeout(vorausZeit);
+  if (!aufnahmen.an || !aufnahmen.offen.length) return;
+  vorausZeit = setTimeout(() => {
+    const a = spiel.ansicht(), kopie = JSON.stringify(spiel.z), texte = [];
+    for (const o of [...a.optionen, ...a.tippen]) try { texte.push(...new Spiel(spiel.welt, JSON.parse(kopie)).tue(o.aktion).flatMap(gesprochen)); } catch { /* dann eben ohne */ }
+    aufnahmen.vorrang(texte);
+  }, 200);
+}
+let vorausZeit;
 function zeige(aus) {
   speicher.schreib('stand:' + aktuell.id, spiel.z);
   const a = spiel.ansicht(), stuecke = [];
@@ -125,7 +140,7 @@ function zeige(aus) {
   for (const x of aus) {
     if (x.art === 'ort') { if (x.bild) bild(a); stuecke.push({ text: x.text + '.', pause: 0.3 }); continue; }
     if (x.art === 'kampf') continue;
-    if (x.art === 'optionen') { stuecke.push({ text: x.liste.map((o) => `${ZAHL[o.nr] || o.nr}: ${o.text}.`).join(' '), wahl: true }); continue; }
+    if (x.art === 'optionen') { stuecke.push({ text: x.liste.map((o) => `${ZAHL[o.nr] || o.nr}: ${o.text}.`).join(' '), teile: gesprochen(x), wahl: true }); continue; }
     const p = schreibe(x.text);
     erster ??= p;
     stuecke.push({ text: x.text, p, pause: x.art === 'text' ? einst.pause : 0.2, wahl: x.art !== 'text' });
@@ -134,7 +149,9 @@ function zeige(aus) {
   $('leben').textContent = `${a.held.leben} von ${a.held.max} Leben, Stufe ${a.held.stufe}`;
   waehlbar(aus.find((x) => x.art === 'optionen'), a);
   (erster || $('verlauf').lastElementChild)?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  aufnahmen.vorrang(aus.flatMap(gesprochen));
   lies(stuecke);
+  schaueVoraus();
 }
 function waehlbar(o, a) {
   const knopf = (label, aktion, nr) => {
@@ -253,11 +270,19 @@ function zeigeEinstellungen() {
   $('e-tempo').value = einst.tempo; $('a-tempo').textContent = Math.round(einst.tempo * 100) + ' %';
   $('e-pause').value = einst.pause; $('a-pause').textContent = String(einst.pause).replace('.', ',') + ' s';
   $('e-vorlauf').value = einst.vorlauf; $('a-vorlauf').textContent = String(einst.vorlauf).replace('.', ',') + ' s';
+  $('e-aufnahmen').checked = einst.aufnahmen;
+  zeigeAufnahmen();
   const s = stimme.stimmen();
   $('e-stimme').replaceChildren(...(s.length ? s : [{ name: 'Standardstimme', voiceURI: '' }]).map((x) => new Option(x.name, x.voiceURI, false, x.voiceURI === einst.stimme)));
   $('mikroinfo').textContent = ohr.geht && !gesperrt ? '' : ohr.grund + ' Tippen und das Mikrofon der Tastatur gehen trotzdem.';
 }
 for (const k of ['text', 'vorlesen', 'freihand', 'haeppchen', 'ton']) $('e-' + k).onchange = (e) => { stelle(k, e.target.checked); if (k === 'text') $('verlauf').lastElementChild?.scrollIntoView({ block: 'end' }); };
+function zeigeAufnahmen() {
+  const { gesamt, da } = aufnahmen;
+  $('tonstand').textContent = !gesamt ? (spiel ? 'Für dieses Spiel gibt es keine Aufnahmen.' : '') : da.size >= gesamt ? 'Alle Aufnahmen sind auf dem Gerät.' : `${Math.floor((da.size / gesamt) * 100)} % der Aufnahmen sind geladen, der Rest kommt beim Spielen.`;
+}
+aufnahmen.onStand = () => { if ($('menue').open) zeigeAufnahmen(); };
+$('e-aufnahmen').onchange = (e) => { stelle('aufnahmen', e.target.checked); aufnahmen.arbeite(); };
 for (const k of ['tempo', 'pause', 'vorlauf']) $('e-' + k).oninput = (e) => stelle(k, Number(e.target.value));
 $('e-stimme').onchange = (e) => { stelle('stimme', e.target.value); stimme.sprich([{ text: 'So klinge ich.' }]); };
 if (stimme.geht) speechSynthesis.addEventListener?.('voiceschanged', zeigeEinstellungen);

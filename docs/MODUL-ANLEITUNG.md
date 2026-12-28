@@ -329,7 +329,7 @@ Nach einer Entscheidung kommt sofort die Antwort der Welt, dann erst die neue La
 - **Namen** aus vertrauten deutschen Wörtern, die am selben Ort verschieden klingen. Keine Apostrophe und keine Fantasieschreibweisen.
 - Im Gespräch zuerst sagen, wer spricht, auch wenn die Stimmen verschieden sind.
 - Keine Sonderzeichen, Klammern, Abkürzungen oder Aufzählungen im Spieltext.
-- Beim zweiten Besuch reicht ein Satz (`kurz`).
+- **Jeder Ort hat eine lange und eine kurze Beschreibung.** `text` kommt beim ersten Besuch und darf schwelgen, `kurz` bei jedem weiteren: ein Satz, höchstens 15 Wörter, mit allem, was dort noch wichtig ist. So reist man zügig durch Bekanntes. Die lange Fassung holt sich der Spieler mit „umsehen“. Schreib `text` deshalb so, dass er auch beim zweiten Hören stimmt, und lass Einmaliges dort in einem Ereignis geschehen.
 - Tonfall: WELTBAU.md, Teil B, Abschnitt 9.
 
 ## 9. Abnahme

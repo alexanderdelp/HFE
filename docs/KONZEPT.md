@@ -75,7 +75,9 @@ Wer mehr will, nennt eine Fähigkeit oder Kampfart einfach beim Namen, etwa „F
 
 ## 3. Sprache
 
-- **Vorlesen und Zuhören** über die eingebauten Funktionen des Browsers, ohne Zusatzkosten.
+- **Vorlesen** mit vorab aufgenommenen Stimmen: ein Erzähler und für jede Figur eine eigene, die sich nie ändert. Die App lädt die Aufnahmen im Voraus, damit niemand wartet. Fehlt eine, springt die eingebaute Stimme des Browsers ein.
+- **Zuhören** über die Spracherkennung des Browsers, ohne Zusatzkosten.
+- **Erzählen ausführlich, entscheiden knapp:** viel Text, wenn etwas passiert, wenige kurze Möglichkeiten, wenn der Spieler dran ist.
 - **Für unterwegs:** immer nur eine Frage, und alle Möglichkeiten werden am Stück vorgelesen. Deshalb sollen es wenige sein, am besten drei bis vier.
 - **Bildschirm:** Er zeigt nur Knöpfe, und zwar alle auf einmal, vor allem im Querformat. Der vorgelesene Text ist ausgeblendet und lässt sich im Menü einschalten.
 - **Lange Erzähltexte sind erlaubt**, mit kurzer Pause nach jedem Absatz. Als Einstellung gibt es Häppchen, die auf „weiter“ warten.
@@ -152,15 +154,6 @@ Ausführlich in [REVIEW.md](REVIEW.md), A01 bis A07. Vieles geht schon mit Varia
 - **Mehrstufige Herausforderungen** ohne Kampf, etwa eine Verfolgung oder Verhandlung
 - **Tageszeiten** und andere Zustände, die Orte verändern
 - **Pausen, Stimmen und Geräusche** gezielt einsetzen
-
-### Bessere Stimmen (in Arbeit, noch nicht gebaut)
-
-Hörproben liegen unter `stimmen/`. Noch offen sind die Wahl der Stimme und die Frage, ob das iPhone nach einer Aufnahme zuverlässig weiter zuhört (Technikprobe auf derselben Seite).
-
-- **Aufnahmen vorab erzeugen oder auf dem iPhone sprechen lassen:** Empfohlen sind fertige Aufnahmen, die die App im Voraus lädt. Dann gibt es keine Wartezeit, und das iPhone muss kein Sprachmodell im Speicher halten. Sätze mit wechselnden Zahlen brauchen eine eigene Lösung. Fehlt eine Aufnahme, spricht die eingebaute Stimme.
-- **Eigene Stimme je Figur:** Eine Figur bekommt Angaben zu Geschlecht und Alter, auf Wunsch auch zu Klang und Tempo. Das Format dafür steht schon (`stimme` in FORMAT.md). Daraus ergibt sich die Gruppe passender Stimmen. Welche davon sie bekommt und wie Höhe und Tempo leicht abweichen, wird fest aus ihrer ID berechnet. Dieselbe Figur klingt so in jedem Modul und nach jedem Neustart gleich.
-- **Nachhelfen:** Klingen zwei Figuren zu ähnlich, wählt `variante` eine andere Stimme aus derselben Gruppe. Später soll der Prüfer solche Paare am selben Ort melden.
-- **Wer spricht:** Nur wörtliche Rede in „…“ bekommt die Stimme der Figur, alles andere spricht der Erzähler. Sprechen mehrere in einer Szene, steht `@id` am Anfang der Rede.
 
 ### Kampf mit Karten statt Würfeln
 

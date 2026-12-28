@@ -79,6 +79,14 @@ test('Stimmen: @ nennt den Sprecher und ist nie zu hören, der Prüfer kennt Fig
   assert.match(p('{g: {name: G, stimme: {geschlecht: frau}}}', 'T.'), /stimme.alter fehlt[^]*"frau" gibt es nicht/);
   assert.match(p('{g: {name: G, stimme: {wie: g}}}', 'T.'), /braucht eine eigene Stimme/);
 });
+test('Bekannte Orte werden kurz beschrieben, auf Wunsch wieder ausführlich', () => {
+  const w = klein('{modul: {id: a, titel: A, typ: welt, start: {ort: x}}, orte: {x: {name: X, typ: ort, lager: true, text: Lang und breit., kurz: Knapp., wege: [{nach: y, name: rüber}]}, y: {name: Y, typ: ort, text: Drüben., kurz: Da., wege: [{nach: x, name: zurück}]}}}');
+  const s = new Spiel(w, neuerZustand(w, 1)), hoert = (l) => l.filter((x) => x.art === 'text').map((x) => x.text).join(' ');
+  assert.match(hoert(s.beginne()), /Lang und breit/); s.eingabe('rüber');
+  const zurueck = hoert(s.eingabe('zurück')); assert.match(zurueck, /^Knapp\. .*Sag umsehen/); assert.doesNotMatch(zurueck, /Lang/);
+  for (const t of ['umsehen', 'beschreib mir den Ort', 'Beschreibe mir den Ort noch einmal ausführlich', 'ausführlich bitte', 'genauer']) assert.match(hoert(s.eingabe(t)), /Lang und breit/, t);
+  s.eingabe('rüber'); assert.equal(hoert(s.eingabe('zurück')), 'Knapp.', 'der Hinweis kommt nur einmal');
+});
 test('Heldenfrage lässt sich nicht überspringen', () => {
   const s = technik(); s.beginne(); s.eingabe('zum Brunnen');
   assert.ok(s.z.frage); assert.equal(s.z.held.herkunft, null);

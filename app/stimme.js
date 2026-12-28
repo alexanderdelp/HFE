@@ -1,36 +1,54 @@
 // Vorlesen und Zuhören mit den eingebauten Schnittstellen des Browsers.
 // Beide Teile fangen die bekannten Eigenheiten von iOS ab, damit die App nie stumm hängen bleibt.
 import { log } from './protokoll.js';
+import { schluessel } from './tonteile.js';
 const synth = globalThis.speechSynthesis;
 const Erkennung = globalThis.SpeechRecognition || globalThis.webkitSpeechRecognition;
 
 export class Stimme {
-  constructor(einst) { this.e = einst; this.lauf = 0; this.geht = Boolean(synth && globalThis.SpeechSynthesisUtterance); }
+  // aufnahmen und spieler sind freiwillig. Ohne sie liest die eingebaute Stimme alles.
+  constructor(einst, aufnahmen, spieler) { this.e = einst; this.aufnahmen = aufnahmen; this.spieler = spieler; this.lauf = 0; this.geht = Boolean(synth && globalThis.SpeechSynthesisUtterance); }
   stimmen() {
     if (!this.geht) return [];
     const guete = (s) => (/premium|enhanced|erweitert|natural|neural/i.test(s.name) ? 3 : 0) + (/anna|petra|markus|google|katja/i.test(s.name) ? 1 : 0) + (s.lang === 'de-DE' ? 1 : 0);
     return synth.getVoices().filter((s) => /^de\b/i.test(s.lang.replace('_', '-'))).sort((a, b) => guete(b) - guete(a));
   }
   // iOS spricht nur, wenn die erste Ausgabe direkt aus einem Tippen kommt.
-  entsperre() { if (this.geht) { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; synth.speak(u); } }
-  // stuecke: [{ text, pause }]. onStueck(i) beim Beginn jedes Stücks. Ergebnis: true, wenn alles gesprochen wurde.
+  entsperre() { this.spieler?.entsperre(); if (this.geht) { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; synth.speak(u); } }
+  // stuecke: [{ text, teile, pause }]. teile: derselbe Text in kleineren Stücken, etwa jede Möglichkeit einzeln. onStueck(i) beim Beginn jedes Stücks. Ergebnis: true, wenn alles gesprochen wurde.
   // bereit: wird abgewartet, bevor der erste Ton kommt, damit der Anfang nicht im Umschalten des Mikrofons untergeht.
   async sprich(stuecke, onStueck, bereit) {
     const lauf = ++this.lauf;
     await bereit?.();
     if (lauf !== this.lauf) return false;
     if (synth?.speaking || synth?.pending) { synth.cancel(); await warte(120); }
-    await this.oeffneKanal(lauf);
+    const plan = stuecke.map((s) => { const l = (s.teile || [s.text]).flatMap((t) => this.aufnahmen?.plan(t) || [{ text: t, ids: null }]); return l.some((x) => x.ids) ? l : [{ text: s.text, ids: null }]; });
+    if (!plan[0]?.[0].ids) await this.oeffneKanal(lauf);
+    else if (this.e.vorlauf) { await this.spieler.spiele('app/vorlauf.mp3', { hoechstens: this.e.vorlauf }); if (lauf === this.lauf) log('Spieler', `Vorlauf ${this.e.vorlauf} s`); }
     for (let i = 0; i < stuecke.length; i++) {
       if (lauf !== this.lauf) return false;
       onStueck?.(i);
-      for (const satz of teile(stuecke[i].text)) {
-        await this.satz(satz, lauf);
+      for (const x of plan[i]) {
+        await this.einheit(x, lauf);
         if (lauf !== this.lauf) return false;
       }
       if (i < stuecke.length - 1) await warte((stuecke[i].pause ?? 0) * 1000);
     }
     return lauf === this.lauf;
+  }
+  async einheit(x, lauf) {
+    if (x.ids) {
+      const l = await this.aufnahmen.bereit(x.ids);
+      if (lauf !== this.lauf) return;
+      if (!l) log('!Aufnahmen', 'nicht rechtzeitig geladen', x.ids.join(' '));
+      for (let i = 0; i < (l?.length || 0); i++) {
+        const wie = await this.spieler.spiele(l[i], { tempo: this.e.tempo });
+        if (lauf !== this.lauf) return;
+        if (wie === 'fehler') { l.length = 0; break; }
+      }
+      if (l?.length) return;
+    } else if (this.aufnahmen?.an) log('Aufnahmen', 'fehlt für', schluessel(x.text), `${x.text.length} Zeichen`);
+    for (const satz of teile(x.text)) { await this.satz(satz, lauf); if (lauf !== this.lauf) return; }
   }
   // CarPlay und Bluetooth öffnen den Tonkanal erst, wenn etwas gesprochen wird, und verschlucken dabei den Anfang.
   // Deshalb spricht die App erst fast lautlos, über denselben Weg wie danach den Text. Stille allein öffnet nichts.
@@ -68,7 +86,7 @@ export class Stimme {
       synth.speak(u);
     });
   }
-  stopp() { this.lauf++; synth?.cancel(); this.abbruch?.(); }
+  stopp() { this.lauf++; this.spieler?.stopp(); synth?.cancel(); this.abbruch?.(); }
 }
 
 // Lange Sätze am Stück brechen manche Browser ab, deshalb wird an Satzgrenzen geteilt.

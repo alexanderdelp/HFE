@@ -8,6 +8,7 @@ import { pruefeAntwort } from './raetsel.js';
 import { falte, woerter, vergleiche, zahl, richtung, verb, VERBNAMEN, RICHTUNGSNAMEN } from './wortschatz.js';
 
 export const STAND_VERSION = 1;
+const goldstuecke = (n) => (n === 1 ? 'ein Goldstück' : `${n} Goldstücke`);
 export const SPRECHER = /„@([\w:]+)\s*/g;
 const VERBESSERUNGEN = 3; // so viele stehen beim Stufenaufstieg zur Wahl
 // So viele Züge ruht ein abgelehnter Aufhänger, bevor er wieder auftaucht.
@@ -406,6 +407,8 @@ export class Spiel {
     this.merke(o._m);
     this.aus.push({ art: 'ort', text: o.name, id: ziel, bild: o.bild || null });
     this.beschreibe(neu);
+    // Einmal im Spiel: Wie man die lange Beschreibung noch einmal bekommt.
+    if (!neu && o.kurz && !leise && !z.kenntUmsehen) { z.kenntUmsehen = true; this.sag(this.P.umsehen); }
     if (leise) return;
     this.geschehen();
   }
@@ -595,7 +598,7 @@ export class Spiel {
           break;
         }
         case 'nimm': for (const g of [].concat(wert)) this.verliere(this.finde('gegenstaende', g, m)); break;
-        case 'gold': if (wert > 0 && !this.einmalig(e)) break; h.gold = Math.max(0, h.gold + wert); this.sag(wert > 0 ? `Du bekommst ${wert} Goldstücke.` : `Du gibst ${-wert} Goldstücke aus.`); break;
+        case 'gold': if (wert > 0 && !this.einmalig(e)) break; h.gold = Math.max(0, h.gold + wert); this.sag(wert > 0 ? `Du bekommst ${goldstuecke(wert)}.` : `Du gibst ${goldstuecke(-wert)} aus.`); break;
         case 'ep': if (this.einmalig(e)) h.ep += wert; break;
         case 'heile': h.leben = wert === 'voll' ? h.max : Math.min(h.max, h.leben + wert); break;
         case 'schade': h.leben = Math.max(1, h.leben - wert); this.sag(`Das kostet dich Kraft. Du hast noch ${h.leben} Leben.`); break;
@@ -616,7 +619,7 @@ export class Spiel {
           break;
         case 'gehe': this.betritt(this.finde('orte', wert, m)); break;
         case 'szene': this.szene(this.finde('szenen', wert, m)); break;
-        case 'handel': z.szene = null; z.handel = this.finde('figuren', wert, m); this.sag(`Du hast ${h.gold} Goldstücke.`); break;
+        case 'handel': z.szene = null; z.handel = this.finde('figuren', wert, m); this.sag(`Du hast ${goldstuecke(h.gold)}.`); break;
         case 'kampf': {
           z.szene = null;
           const k = typeof wert === 'string' ? { gegner: wert } : wert;
@@ -858,7 +861,7 @@ export class Spiel {
     }
     if (h.leben < h.max) {
       h.leben = Math.min(h.max, h.leben + Math.ceil(h.max * K.START.erholung));
-      this.sag(`Du verschnaufst und hast ${h.leben} von ${h.max} Leben.`);
+      this.sag(`Du verschnaufst und hast jetzt ${h.leben} Leben, von höchstens ${h.max}.`);
     }
     if (k.sieg) this.szene(k.sieg);
     else if (k.platz) this.geschehen();
@@ -880,17 +883,17 @@ export class Spiel {
   }
   kaufe(id) {
     const g = this.welt.gegenstaende[id], h = this.z.held;
-    if (h.gold < g.preis) return this.sag(`Das kostet ${g.preis} Goldstücke, du hast nur ${h.gold}.`);
+    if (h.gold < g.preis) return this.sag(`Das kostet ${goldstuecke(g.preis)}, du hast nur ${h.gold}.`);
     h.gold -= g.preis;
     this.erhalte(id);
     this.sag(g.text, g._m);
-    this.sag(`Du hast noch ${h.gold} Goldstücke.`);
+    this.sag(`Du hast noch ${goldstuecke(h.gold)}.`);
   }
   verkaufe() {
     let summe = 0;
     for (const [i, n] of this.beute()) { summe += n * this.welt.gegenstaende[i].preis; delete this.z.inventar[i]; }
     this.z.held.gold += summe;
-    this.sag(`Du bekommst ${summe} Goldstücke und hast jetzt ${this.z.held.gold}.`);
+    this.sag(`Du bekommst ${goldstuecke(summe)}, jetzt hast du ${this.z.held.gold}.`);
   }
 
   // ---------- Fragen der Engine ----------
@@ -916,12 +919,12 @@ export class Spiel {
       case 'inventar': {
         const l = Object.entries(z.inventar).map(([i, n]) => (n > 1 ? `${n} mal ${this.welt.gegenstaende[i].name}` : this.welt.gegenstaende[i].name));
         this.sag(l.length ? `Du trägst bei dir: ${l.join(', ')}.` : 'Dein Rucksack ist leer.');
-        this.sag(`Dazu ${h.gold} Goldstücke.`);
+        this.sag(`Dazu ${goldstuecke(h.gold)}.`);
         break;
       }
       case 'werte':
         if (h.herkunft || h.klasse) this.sag([this.welt.klassen[h.klasse]?.name, this.welt.herkuenfte[h.herkunft]?.name].filter(Boolean).join(', ') + '.');
-        this.sag(`Du bist Stufe ${h.stufe} und hast ${h.leben} von ${h.max} Leben. Kraft ${this.wert('kraft')}, Geschick ${this.wert('geschick')}, Geist ${this.wert('geist')}.`);
+        this.sag(`Du bist Stufe ${h.stufe}. Du hast jetzt ${h.leben} Leben, von höchstens ${h.max}. Kraft ${this.wert('kraft')}, Geschick ${this.wert('geschick')}, Geist ${this.wert('geist')}.`);
         for (const [p, name] of Object.entries(PLAETZE)) if (z.ausruestung[p]) this.sag(`${name}: ${this.welt.gegenstaende[z.ausruestung[p]].name}.`);
         if (z.kann.length) this.sag(`Fähigkeiten: ${z.kann.map((f) => this.welt.faehigkeiten[f].name).join(', ')}.`);
         break;
@@ -1085,7 +1088,7 @@ export const META = [
   [/^(bitte )?(noch ?mal|noch einmal|wiederhol\w*|wie bitte|was hast du gesagt|wie war das)( bitte)?$/, 'nochmal'],
   [/^(nochmal |noch einmal |wiederhole )?(die )?(optionen|auswahl|moeglichkeiten)( bitte)?$/, 'optionen'],
   [/^(was kann ich( hier)?( alles)?( tun| machen)?|was geht hier|was jetzt|was gibt es hier)$/, 'optionen'],
-  [/^(wo bin ich( gerade)?|was (sehe|seh) ich( hier| gerade)?|umsehen|umschauen|(schau|sieh|sehe|schaue|gucke?)( ich)? (dich |mich )?um|ich (sehe|schaue) mich um|umgebung)$/, 'wo'],
+  [/^(wo bin ich( gerade)?|was (sehe|seh) ich( hier| gerade)?|umsehen|umschauen|(schau|sieh|sehe|schaue|gucke?)( ich)? (dich |mich )?um|ich (sehe|schaue) mich um|umgebung|(bitte )?beschreib(e|ung)?( mir)?( bitte)?( den ort| alles| es| die umgebung| das)?( noch ?mal| noch einmal)?( bitte)?( ganz)?( genau(er)?| ausfuehrlich(er)?)?|(noch ?mal |bitte )?(ausfuehrlich|genauer)( bitte)?|(lange|ausfuehrliche|ganze) beschreibung)$/, 'wo'],
   [/^(inventar|rucksack|tasche|gepaeck|was habe ich( dabei)?|ausruestung)$/, 'inventar'],
   [/^(charakter|werte|meine werte|status|leben|lebenspunkte|wie geht es mir)$/, 'werte'],
   [/^(auftrag|auftraege|tagebuch|aufgabe|aufgaben|quest|quests|ziel|was (muss|soll) ich( hier| jetzt| eigentlich| denn| nochmal)*( tun| machen)?|was ist mein auftrag)$/, 'auftrag'],

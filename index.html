@@ -57,7 +57,9 @@
   <label>Pause zwischen Absätzen <output id="a-pause"></output><input type="range" id="e-pause" min="0" max="3" step="0.25"></label>
   <label>Vorlauf vor dem Vorlesen <output id="a-vorlauf"></output><input type="range" id="e-vorlauf" min="0" max="5" step="0.2"></label>
   <p class="klein">Fehlt dir der Anfang beim Vorlesen, stell das höher. Im Auto und mit Bluetooth braucht es oft mehr. Du kannst auch „länger warten“ oder „kürzer warten“ sagen.</p>
-  <label>Stimme <select id="e-stimme"></select></label>
+  <label class="schalter"><input type="checkbox" id="e-aufnahmen"> Aufgenommene Stimmen benutzen</label>
+  <p class="klein"><span id="tonstand"></span> Du kannst auch „alte Stimme“ oder „neue Stimme“ sagen.</p>
+  <label>Eingebaute Stimme <select id="e-stimme"></select></label>
   <h3>Probleme mit Ton oder Mikrofon</h3>
   <p class="klein">Teste zuerst die Sprache, kopiere dann das Protokoll und schick es weiter. Es enthält, was du gesagt und getippt hast, aber keine Spieltexte.</p>
   <div class="reihe"><button id="sprachtest">Sprache testen</button><button id="protokollkopieren">Protokoll kopieren</button></div>

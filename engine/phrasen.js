@@ -11,6 +11,7 @@ export const P = {
   nichts: ['Das bringt hier nichts.', 'Nichts passiert.', 'So kommst du hier nicht weiter.'],
   nichtMitnehmen: 'Das kannst du nicht mitnehmen.',
   nichtsBesonderes: 'Du bemerkst nichts Besonderes.',
+  umsehen: 'Orte, die du schon kennst, beschreibe ich nur kurz. Sag umsehen, wenn du alles noch einmal hören willst.',
   keinWeg: 'Dort geht es nicht weiter.',
   ohnmacht: 'Dir wird schwarz vor Augen.\n\nAls du wieder zu dir kommst, liegst du am letzten Lagerplatz. Jemand hat dich hergebracht und zugedeckt. Du hast nichts verloren.',
   ausgeruht: 'Du ruhst dich aus, bis die Müdigkeit aus den Knochen ist. Deine Lebenskraft ist wieder voll.',

@@ -8,9 +8,10 @@
   "scripts": {
     "check": "node tools/pruefen.mjs",
     "test": "node --test test/*.test.mjs",
-    "test:browser": "node test/browser.cjs",
+    "test:browser": "node test/browser.cjs && node test/ton.cjs",
     "play": "node tools/spielen.mjs",
     "bot": "node tools/bot.mjs",
+    "ton": "node tools/ton.mjs",
     "serve": "node tools/server.mjs"
   }
 }

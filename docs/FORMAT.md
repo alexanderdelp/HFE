@@ -115,7 +115,7 @@ orte:
 | `text` ● | Text | beim ersten Besuch und bei „wo bin ich“ |
 | `typ` ● | `ort`, `raum` | `ort`: vorgelesene Auswahl. `raum`: freie Bewegung |
 | `hin` | Zeichenkette | bei `typ: ort` nötig. So steht der Ort in der Auswahl: „zum Mühlhof“ |
-| `kurz` | Text | bei weiteren Besuchen, sonst kommt `text` |
+| `kurz` | Text | bei weiteren Besuchen, sonst kommt `text`. Mit „umsehen“ oder „beschreib mir den Ort“ hört der Spieler den langen Text jederzeit wieder |
 | `zusatz` | Text-Liste | hängt immer hinten an, wenn die Bedingung stimmt |
 | `synonyme` | Liste | weitere Namen |
 | `region`, `merkmale` | Wort, Liste | für Aufhänger. Üblich: stadt, dorf, taverne, markt, wildnis, strasse |
@@ -407,7 +407,7 @@ text: |
   Am Ofen lacht jemand. „@muellerin Der sitzt doch längst.“
 ```
 
-Der Prüfer nennt mit `--alles` Figuren ohne `stimme` und wörtliche Rede ohne Sprecher. **Stand:** Die Angaben werden geprüft, zu hören sind die verschiedenen Stimmen noch nicht. Bis dahin liest eine Stimme alles vor, der Text muss also auch so verständlich sein.
+Der Prüfer nennt mit `--alles` Figuren ohne `stimme` und wörtliche Rede ohne Sprecher. **Aufnahmen:** Die Stimmen werden vorab aufgenommen, siehe [ENGINE.md](ENGINE.md#aufnahmen). Für neuen oder geänderten Text gibt es zunächst keine Aufnahme, dann liest die eingebaute Stimme alles vor. Der Text muss also auch ohne verschiedene Stimmen verständlich sein. Sag beim Übergeben, dass sich Texte geändert haben.
 
 ## gegenstaende
 

@@ -45,7 +45,8 @@ const EINGEBAUT = ['stufe', 'gold', 'leben', 'kraft', 'geschick', 'geist'];
 const MAX_ABSATZ = 70;
 const STIMME = { geschlecht: ['weiblich', 'maennlich', 'neutral'], alter: ['kind', 'jung', 'erwachsen', 'alt'], klang: ['tief', 'mittel', 'hoch'], tempo: ['ruhig', 'mittel', 'lebhaft'] };
 
-export function pruefe(welt) {
+// jederText(text, modul, wo) bekommt auf Wunsch jeden Text der Welt, damit tools/ton ihn aufnehmen kann.
+export function pruefe(welt, jederText) {
   const fehler = [...welt.fehler], warnungen = [], hinweise = [];
   const F = (wo, was) => fehler.push(`${wo}: ${was}`), W = (wo, was) => warnungen.push(`${wo}: ${was}`);
   const offen = [];
@@ -84,6 +85,7 @@ export function pruefe(welt) {
     if (Array.isArray(t)) return t.forEach((x) => text(x, x?._m ?? m, wo));
     if (typeof t === 'object') { felder(t, 'text', wo); bedingung(t.wenn, t._m ?? m, wo); text(t.text, t._m ?? m, wo); return text(t.sonst, t._m ?? m, wo); }
     if (typeof t !== 'string') return F(wo, `Text erwartet, gefunden: ${JSON.stringify(t)} (in Anführungszeichen setzen)`);
+    jederText?.(t, m, wo);
     for (const [, n] of t.matchAll(/\{(\w+)\}/g)) if (!EINGEBAUT.includes(n) && !finde(welt, 'variablen', n, m)) F(wo, `Platzhalter {${n}} ist unbekannt`);
     for (const a of t.split(/\n\s*\n/)) { const n = a.trim().split(/\s+/).length; if (n > MAX_ABSATZ) W(wo, `Absatz mit ${n} Wörtern, zum Hören zu lang (höchstens ${MAX_ABSATZ})`); }
     if (/[*#_`<>[\]]|https?:/.test(t)) W(wo, 'Text enthält Zeichen, die beim Vorlesen stören');
@@ -534,7 +536,7 @@ export function pruefe(welt) {
   const abenteuer = Object.values(welt.module).filter((m) => m.typ === 'abenteuer' && Array.isArray(m.stufen));
   if (abenteuer.length) for (let s = 1; s < Math.max(...abenteuer.map((m) => m.stufen[1])); s++) if (!abenteuer.some((m) => m.stufen[0] <= s && m.stufen[1] > s)) hinweise.push(`Stufe ${s}: kein Abenteuer führt von hier weiter`);
   for (const v of gelesen) if (!gesetzt.has(v)) W(`Variable ${v}`, 'wird abgefragt, aber nie gesetzt');
-  return { fehler, warnungen: [...new Set(warnungen)], hinweise };
+  return { fehler, warnungen: [...new Set(warnungen)], hinweise, redner };
 }
 function passivOk(p, wo, F) {
   for (const k of Object.keys(p || {})) if (!['schaden', 'werte', 'abwehr', 'ausweichen', 'erstschuss', 'schutz', 'leben'].includes(k)) F(wo, `passiv.${k} gibt es nicht`);
