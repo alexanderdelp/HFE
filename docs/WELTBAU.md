@@ -1,6 +1,6 @@
 # Initiales Worldbuilding
 
-Status: **offen** (nach getaner Arbeit auf „fertig“ setzen)
+Status: **fertig**
 
 Teil A ist der Auftrag an einen Agenten. Teil B füllt der Agent aus. Auf Teil B baut danach die Charaktererstellung der Engine auf.
 
@@ -76,52 +76,100 @@ Alle Namen werden von einer deutschen Computerstimme vorgelesen und vom Spieler 
 
 | Frage | Antwort |
 |---|---|
-| *offen* | *offen* |
+| Welche Grundstimmung soll die Welt haben? | Geheimnisvoll, atmosphärisch und stellenweise düster, aber nicht bedrückend. |
+| Welche Rolle soll Magie spielen? | Äußerst selten und beinahe legendär. |
+| Wie vertraut soll sich die Fantasywelt anfühlen? | Eine Mischung aus klassischen und eigenständigen Elementen und Völkern. |
+| Was soll beim Erkunden überwiegen? | Eine ausgewogene Mischung aus Siedlungen und Wildnis, mit leichter Tendenz zur Wildnis. Ausdrücklicher Zusatzwunsch: untergegangene Völker oder Zivilisationen. |
 
 ## 2. Die Welt in Kürze
 
-*Name der Welt oder des Kontinents, Grundstimmung, was sie besonders macht. Höchstens zehn Sätze.*
+Der bereisbare Landstrich heißt Weitgrund. Zwischen seinen bewohnten Gegenden liegen weite Wälder, unwegsame Berge und Landschaften, in denen man tagelang keinem Menschen begegnet. Die heutigen Bewohner haben gelernt, mit den Überresten mehrerer untergegangener Kulturen zu leben, ohne deren Geschichte vollständig zu kennen. Vieles, was früher für selbstverständlich gehalten wurde, gilt heute als Aberglaube oder unerklärliches Wunder. Menschen, Zwerge, Elfen und das eigenständige Volk der Saumleute leben in allen vier Regionen, wenn auch in unterschiedlicher Zahl. Saumleute sind menschenähnliche Bewohner mit schillernden, feinen Hautzeichnungen; sie gelten weder als grundsätzlich magisch begabt noch als einheitliche Gemeinschaft. Alte Baukunst, Wildnis und die unterschiedlichen Überlieferungen der Bewohner laden dazu ein, hinter vermeintlich Vertrautem immer wieder etwas Neues zu entdecken. Die Welt ist geheimnisvoll und gelegentlich bedrohlich, bietet aber ebenso Geborgenheit, Humor und Gelegenheit zu guten Taten.
 
 ## 3. Magie
 
-*Woher sie kommt, wie häufig sie ist, was sie nicht kann, wie die Leute dazu stehen.*
+Magie entsteht aus dem Nachklang: einer verborgenen Eigenschaft von Stoffen und Lebewesen, deren Wirkung durch erlernte Zeichen, Atem und Konzentration vorübergehend gelenkt werden kann. Die alten Kulturen kannten teilweise Techniken, die heute verloren sind. Ihre Hinterlassenschaften können nachwirken, auch wenn niemand mehr weiß, wie sie hergestellt wurden.
+
+Bewusste Zauberei ist äußerst selten. Die wenigen Ausübenden kennen oft nur einzelne Techniken; einfache Talente können durch Übung, einen geeigneten Fokus und sachkundige Anleitung erlernt werden, unabhängig von Volk oder Herkunft. Weltliche Kämpfer brauchen keine Magie, um erfolgreich zu sein. Magie kann Gegenstände und Lebewesen auf begrenzte Weise beeinflussen, aber weder Tote erwecken noch die Zeit zurückdrehen, Wissen aus dem Nichts erschaffen oder den Willen anderer vollständig beherrschen. Viele halten Berichte über Zauberei für übertrieben; andere fürchten Missbrauch, verehren einzelne Kundige oder suchen neugierig nach Beweisen. Es gibt keine alltägliche magische Infrastruktur.
 
 ## 4. Länder und Regionen
 
-*Je Land ein Abschnitt nach diesem Muster:*
+### Kornsaum
 
-### *Name*
+- **Landschaft:** Fruchtbare Flusstäler, Heckenland und bewaldete Hügel, durchzogen von Handelswegen.
+- **Menschen und Völker:** Gemischte Bevölkerung; Menschen stellen in vielen größeren Siedlungen die Mehrheit.
+- **Wovon man lebt:** Landwirtschaft, Handwerk, Märkte und Flusshandel.
+- **Verhältnis zu den Nachbarn:** Reges Miteinander, gelegentliche Auseinandersetzungen über Wege und Zölle.
+- **Stoff für Abenteuer:** Gerüchte, alte Fundstücke im Ackerland, verschollene Reisende und Streit um gemeinsame Güter.
 
-- **Landschaft:** *offen*
-- **Menschen und Völker:** *offen*
-- **Wovon man lebt:** *offen*
-- **Verhältnis zu den Nachbarn:** *offen*
-- **Stoff für Abenteuer:** *offen*
+### Schiefergrat
+
+- **Landschaft:** Hochgebirge, steile Täler, Bergwiesen und weitverzweigte natürliche Höhlen.
+- **Menschen und Völker:** Kleine Talgemeinschaften verschiedener Völker; viele zwergische Familien pflegen hier ihre Handwerkstraditionen.
+- **Wovon man lebt:** Bergbau, Stein- und Metallhandwerk, Viehzucht sowie Begleitung von Reisenden über die Pässe.
+- **Verhältnis zu den Nachbarn:** Braucht Handel und sichere Verkehrswege, schützt aber die Selbstständigkeit seiner Täler.
+- **Stoff für Abenteuer:** Unbekannte Tiefen, alte Stollen, gefährdete Übergänge und rätselhafte Bauwerke im Fels.
+
+### Nebelhain
+
+- **Landschaft:** Tiefe Mischwälder, Moore, lichte Höhen und verstreute Siedlungen.
+- **Menschen und Völker:** Elfen, Saumleute und Menschen gehören zu den zahlreichen Bewohnern; Waldgemeinschaften unterscheiden sich stark voneinander.
+- **Wovon man lebt:** Holz- und Kräuterkunde, Jagd, Verarbeitung von Naturstoffen und Tauschhandel.
+- **Verhältnis zu den Nachbarn:** Gastfreundschaft und Austausch, begleitet von unterschiedlichen Vorstellungen über die Nutzung der Wildnis.
+- **Stoff für Abenteuer:** Vergessene Pfade, überwachsene Spuren früherer Kulturen, schwer erklärbare Tierwanderungen und verschwundene Wegzeichen.
+
+### Salzbogen
+
+- **Landschaft:** Windige Küsten, Flussmündungen, Gezeitenmarschen und trockene Hügel im Hinterland.
+- **Menschen und Völker:** Vielsprachige, gemischte Gemeinschaften mit engen Verbindungen zu Händlern und Reisenden aus allen Regionen.
+- **Wovon man lebt:** Fischfang, Salzgewinnung, Schiffbau und Küstenhandel.
+- **Verhältnis zu den Nachbarn:** Auf offene Handelswege angewiesen; unterschiedliche Interessen bei der Nutzung von Flüssen und Küstengewässern.
+- **Stoff für Abenteuer:** Gestrandete Ladungen, verlassene Küstenbefestigungen, Gezeitenfunde und ungeklärte Berichte von Reisenden.
 
 ## 5. Grobe Lage zueinander
 
-*Wer grenzt an wen, in Himmelsrichtungen. Wo der Held am besten startet und warum.*
+Kornsaum liegt in der Mitte, mit Schiefergrat im Norden, Nebelhain im Westen und Salzbogen im Süden und Südosten. Schiefergrat grenzt im Nordwesten auch an Nebelhain; dessen südliche Ausläufer reichen bis an Salzbogen. Alle vier Regionen bilden einen zusammenhängenden, über gewöhnliche Wege ohne besondere Ausrüstung bereisbaren Raum. Schwierige Abkürzungen und entlegene Gebiete dürfen zusätzliche Fähigkeiten erfordern; keine Region als Ganzes bleibt dadurch unzugänglich.
+
+Der Held startet grundsätzlich in einer gut erreichbaren Siedlung seiner Herkunftsregion, mit sicheren Wegen zu den Nachbarn, Grundversorgung und frühen Aufgaben für jede Kampfart. Kornsaum eignet sich als zentraler Rückfall- oder Alternativstart bei technisch zunächst nur einem Startgebiet, da von dort alle Regionen leicht erreichbar sind. Die Klasse beeinflusst den konkreten Einstieg und die ersten verfügbaren Lehrmöglichkeiten, nicht die Bereisbarkeit oder den Schwierigkeitsgrad des Startgebiets.
 
 ## 6. Offene Spannungen
 
-*Zwei bis vier Konflikte oder Rätsel, ohne Auflösung.*
+- Untergegangene Kulturen hinterließen widersprüchliche Zeugnisse. Niemand besitzt eine verlässliche Gesamtdarstellung darüber, wie sie sich zueinander verhielten oder warum sie verschwanden. Verschiedene Überlieferungen bleiben als mögliche, nicht abschließend bestätigte Antworten offen.
+- Einige aufgefundene Werkstücke zeigen unerwartete Wirkungen, andere gleiche Spuren ohne jede Wirkung. Gelehrte, Handwerker und vorsichtige Behörden streiten über Untersuchung, Bewahrung und Verwendung.
+- Handelsgemeinschaften wollen Verkehrswege ausbauen; Bewohner der Wildnis fürchten die Folgen. Beide Seiten haben berechtigte Anliegen, die regional sehr unterschiedlich ausfallen.
+- Markierungen in alten Bauwerken stimmen teilweise mit natürlichen Landmarken überein, teilweise nicht. Ob sie der Orientierung, einer vergangenen Handwerkstradition oder einem anderen Zweck dienten, bleibt ungeklärt.
 
 ## 7. Herkünfte
 
 | Name | Land | Stärke in Worten | Anknüpfung in der Welt | Text für den Spieler |
 |---|---|---|---|---|
-| *offen* | *offen* | *offen* | *offen* | *offen* |
+| Feldläufer | Kornsaum | Aufmerksamkeit auf belebten Wegen; erkennt kleine Unstimmigkeiten bei gewöhnlichen Reisehinweisen. | Märkte, Reisende, Landwirte und Handwerker. | Du bist zwischen Feldern und Handelswegen aufgewachsen. Du hast ein gutes Auge für ungewöhnliche Spuren am Wegesrand. |
+| Berggeboren | Schiefergrat | Trittsicher; bemerkt häufig günstige Wege über schwierigen Untergrund. | Bergleute, Hirten und Passbegleiter. | Du kennst steile Hänge und steinige Pfade. Schwieriges Gelände bringt dich nicht so schnell aus der Ruhe. |
+| Hainwanderer | Nebelhain | Findet sich besonders gut in dichtem Bewuchs zurecht. | Waldgemeinschaften, Sammler und Holzhandwerker. | Seit deiner Kindheit kennst du stille Wälder und verborgene Pfade. Auch abseits breiter Straßen findest du dich gut zurecht. |
+| Küstenkind | Salzbogen | Erkennt kleine Veränderungen von Wind, Wetter und Wasserstand besonders gut. | Fischer, Händler und Schiffsleute. | Du bist am Wasser und mit wechselndem Wetter groß geworden. Du kannst natürliche Warnzeichen oft früh erkennen. |
+
+Alle Herkunftsvorteile sind kleine, nicht exklusive Orientierungshilfen. Keine Herkunft bindet den Helden an ein Volk, eine Gesinnung oder eine Kampfart; jede erhält in allen Regionen vergleichbar häufig Gelegenheit, ihre Stärke einzusetzen.
 
 ## 8. Klassen
 
 | Name | Kampfart | Stärke in Worten | Startausrüstung | Eine typische Fähigkeit | Text für den Spieler |
 |---|---|---|---|---|---|
-| *offen* | *offen* | *offen* | *offen* | *offen* | *offen* |
+| Eisenwacht | Nahkampf (Kraft) | Standfest und geübt in kontrollierten Nahkampfangriffen. | Kurzes Schwert, einfache schützende Reisekleidung. | Wuchtstoß (aktiv): kontrollierter kräftiger Hieb mit verstärkter Wirkung. | Du hast gelernt, im Nahkampf ruhig zu bleiben und dich gegen Hiebe zu behaupten. Du beginnst mit einem Schwert. |
+| Pfadschütze | Fernkampf (Geschick) | Ruhige Hand und gutes Gespür für günstige Schussgelegenheiten. | Einfacher Bogen, leichte schützende Reisekleidung. | Zielschuss (aktiv): sorgfältig gesetzter Schuss mit erhöhter Treffsicherheit. | Du bist geübt darin, Ziele aus der Entfernung zu treffen. Zu deiner Ausrüstung gehört ein Bogen. |
+| Zeichenkundiger | Magie (Geist) | Kann einen schwachen Nachklang gezielt formen und gegen gewöhnliche Rüstung nutzen. | Einfacher Stein als Zauberfokus, leichte schützende Reisekleidung. | Druckwelle (aktiv): kurzer gerichteter magischer Stoß, der gewöhnliche Rüstung teilweise umgeht. | Du kennst einige seltene Zeichen und kannst ihre Kraft mit einem einfachen Fokus lenken. Mit Übung wird deine Kunst vielseitiger. |
+
+Jede Startausrüstung belegt nur die passenden Ausrüstungsplätze. Grundlegende Reiseausrüstung kann für alle gleich sein. Jede Klasse ist unabhängig von der Herkunft erlernbar; spätere Lehrer, Funde und Fortschrittsmöglichkeiten stehen allen Klassen offen. Die drei aktiven Fähigkeiten sind jeweils einmal pro Kampf nutzbar. Deren konkrete Wirkung, Schadenshöhe, Startwerte und Rüstungswerte legt die Engine fest, nicht der Weltbau.
 
 ## 9. Tonfall und Namensregeln
 
-*Wie in dieser Welt erzählt und benannt wird, damit spätere Agenten im selben Stil schreiben.*
+Klar, sinnlich und ruhig erzählen; Geheimnisvolles durch Beobachtungen und Widersprüche vermitteln, nicht durch dauernde bedeutungsschwere Andeutungen. Dunkle Passagen mit Wärme, Humor und alltäglichem Leben ausgleichen. Gerüchte, Überzeugungen und gesichertes Wissen sprachlich unterscheiden. Dinge aus vergangenen Zeiten zunächst über ihre sichtbaren Eigenschaften beschreiben; eine genaue Erklärung muss nicht sofort folgen.
+
+Namen bevorzugt aus kurzen, vertrauten deutschen Wortteilen bilden. Für gemeinsam angebotene Auswahlmöglichkeiten unterschiedliche Anlaute und einen deutlich unterschiedlichen Klang verwenden. Keine Apostrophe, überladenen Titel, bloßen Nummern oder Zungenbrecher in Eigennamen; beim Einsprechen gebräuchliche Kurzformen als Synonyme zulassen. Neue Regionen, Völker und historische Kulturen dürfen ergänzt werden, ohne bestehende Regeln zu überschreiben oder alle Rätsel auf eine einzige Ursache zurückzuführen.
 
 ## 10. Hinweise an die Engine
 
-*Was die Engine für diese Welt können sollte. Widersprüche zum Konzept. Sonst „keine“.*
+- Die Charaktererstellung muss vier Herkünfte und drei Klassen in jeweils einer konzeptionellen Auswahl abbilden. Für die vier Herkünfte lässt sich die Sprachregel von höchstens drei gleichzeitigen Optionen etwa durch eine Option „weitere Herkunft“ mit Rücksprung einhalten. Alternativ kann jede Herkunft auch direkt beim Namen gewählt werden. Kein Wert oder Volk schränkt eine Klasse ein.
+- Herkunftsvorteile möglichst als gleichwertige, situationsabhängige Hinweise ohne exklusive Pflichtpfade abbilden. Reiseaufhänger und Lehrmöglichkeiten in jeder Startregion für alle drei Klassen vorsehen; bei Magie sind seltene kundige Personen, vereinzelte Funde und Selbststudium ebenso denkbar wie Unterricht.
+- Die Kombination von Herkunft und Klasse darf den Einstieg bestimmen, aber keine Kombination benachteiligen. Die Kampfprüfung sollte alle zwölf Startkombinationen abdecken, mit der im Konzept geforderten Siegchance gegen Anfangsgegner.
+- Die Wiederkehr am letzten Lagerplatz nach einer Niederlage ist eine Spielregel und kein Beleg dafür, dass Figuren innerhalb der Welt Tote erwecken können. Keine Handlung sollte diese Spielregel als verfügbare Zauberkunst behandeln.
+- Magische Fertigkeiten sind erlernbar, dürfen jedoch im Weltalltag selten bleiben. Der Held ist kein notwendiges Schicksalswesen. Alte Überreste und Gerüchte sind optionale Aufhänger; ihre Untersuchung darf keine globale Hauptgeschichte erzwingen.
+- Keine weiteren Widersprüche zum Konzept festgestellt.
