@@ -1,0 +1,14 @@
+{
+  "name": "hfe",
+  "version": "0.1.0",
+  "description": "High Fantasy Engine: sprachgesteuerte Text-Adventures aus YAML-Modulen",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "check": "node tools/pruefen.mjs && node tools/dateien.mjs",
+    "test": "node --test test/*.test.mjs",
+    "play": "node tools/spielen.mjs",
+    "bot": "node tools/bot.mjs",
+    "serve": "node tools/server.mjs"
+  }
+}
