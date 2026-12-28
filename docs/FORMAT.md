@@ -294,7 +294,7 @@ Die Lösung wird nie vorgelesen und steht auf keinem Knopf. Ein vollständiges B
 
 **Was die Engine von selbst tut:**
 
-- Sie bietet „einen Hinweis hören“ (nur mit `hilfen`), dann deine Optionen, zuletzt „später antworten“. Ab drei eigenen Optionen steht das Letzte erst hinter „mehr“, gesagt werden kann es immer.
+- Sie bietet „einen Hinweis hören“ (nur mit `hilfen`), dann deine Optionen, zuletzt „später antworten“. Vorgelesen werden immer alle.
 - Falsche Antworten kosten nichts und beliebig viele sind erlaubt. Die Engine sagt dazu, was sie verstanden hat.
 - „Nochmal“ wiederholt die Frage und alle schon gehörten Hinweise, ebenso das Laden des Spielstands. Gehörte Hinweise bleiben auch nach dem Weggehen gemerkt.
 - „Tipp“ nennt weiterhin den Tipp des Auftrags, „Hinweis“ und „Hilfe“ den nächsten Hinweis des Rätsels. Die übrigen Befehle gehen wie immer.

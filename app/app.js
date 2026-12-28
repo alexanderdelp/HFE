@@ -125,7 +125,7 @@ function zeige(aus) {
   for (const x of aus) {
     if (x.art === 'ort') { if (x.bild) bild(a); stuecke.push({ text: x.text + '.', pause: 0.3 }); continue; }
     if (x.art === 'kampf') continue;
-    if (x.art === 'optionen') { stuecke.push({ text: x.liste.map((o) => `${ZAHL[o.nr] || o.nr}: ${o.text}.`).join(' ') + (x.mehr ? ' Oder sag: mehr.' : ''), wahl: true }); continue; }
+    if (x.art === 'optionen') { stuecke.push({ text: x.liste.map((o) => `${ZAHL[o.nr] || o.nr}: ${o.text}.`).join(' '), wahl: true }); continue; }
     const p = schreibe(x.text);
     erster ??= p;
     stuecke.push({ text: x.text, p, pause: x.art === 'text' ? einst.pause : 0.2, wahl: x.art !== 'text' });

@@ -30,7 +30,7 @@ spiel.tue(aktion);                        // Aktion aus ansicht(), für Knöpfe 
 spiel.ansicht();                          // Ort, Bild mit Bereichen, Optionen, Antippbares, Held, Kampf
 ```
 
-`beginne`, `setzeFort`, `eingabe` und `tue` liefern eine Liste von Elementen: `text`, `ort`, `kampf`, `frage`, `optionen` (`liste`, `mehr`, `ab`), `ausgaenge`. Sprache, Tippen und Klicken enden immer in derselben Aktion. Eine grafische Oberfläche oder Point-and-Click braucht deshalb nur eine andere Darstellung.
+`beginne`, `setzeFort`, `eingabe` und `tue` liefern eine Liste von Elementen: `text`, `ort`, `kampf`, `frage`, `optionen` (`liste`, immer vollständig), `ausgaenge`. Sprache, Tippen und Klicken enden immer in derselben Aktion. Eine grafische Oberfläche oder Point-and-Click braucht deshalb nur eine andere Darstellung.
 
 ## Was sich der Spielstand merkt
 

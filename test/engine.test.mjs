@@ -57,13 +57,13 @@ test('Alle zwölf Helden lassen sich erschaffen, auch über "mehr"', () => {
     assert.equal(s.wert('kraft') + s.wert('geschick') + s.wert('geist'), 5, 'alle gleich stark');
   }
 });
-test('Vier Möglichkeiten werden vollständig vorgelesen, erst ab fünf gibt es "mehr"', () => {
+test('Alle Möglichkeiten werden auf einmal vorgelesen', () => {
   const s = technik(), aus = s.beginne(), o = aus.find((a) => a.art === 'optionen');
-  assert.equal(o.liste.length, 4); assert.equal(o.mehr, false);
+  assert.equal(o.liste.length, 4);
   for (const h of Object.values(s.welt.herkuenfte)) assert.ok(aus.some((a) => a.art === 'text' && a.text.startsWith(h.name + '. ')), h.name);
-  for (const [n, liste, mehr] of [[4, 4, false], [5, 3, true]]) {
-    const w = klein(`{modul: {id: a, titel: A, typ: welt, start: {ort: x}}, orte: {x: {name: X, typ: ort, lager: true, text: T., optionen: [${Array.from({ length: n }, (_, i) => `{text: Sache ${'abcde'[i]}, bleib: true}`)}]}}}`);
-    const l = new Spiel(w, neuerZustand(w, 1)).beginne().find((a) => a.art === 'optionen'); assert.equal(l.liste.length, liste); assert.equal(l.mehr, mehr);
+  for (const n of [4, 5, 6, 9]) {
+    const w = klein(`{modul: {id: a, titel: A, typ: welt, start: {ort: x}}, orte: {x: {name: X, typ: ort, lager: true, text: T., optionen: [${Array.from({ length: n }, (_, i) => `{text: Sache ${'abcdefghi'[i]}, bleib: true}`)}]}}}`);
+    const l = new Spiel(w, neuerZustand(w, 1)).beginne().find((a) => a.art === 'optionen'); assert.equal(l.liste.length, n);
   }
 });
 test('Heldenfrage lässt sich nicht überspringen', () => {

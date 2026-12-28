@@ -59,7 +59,7 @@ Immer höchstens drei Möglichkeiten:
 2. **Die passendste Fähigkeit oder der passendste Gegenstand:** Die Engine schlägt eine Sache vor, bei wenig Leben zum Beispiel den Heiltrank.
 3. **Fliehen.**
 
-Wer mehr will, nennt eine Fähigkeit oder Kampfart einfach beim Namen, etwa „Feuerball“ oder „mit dem Bogen“, oder sagt „mehr“. Nötig ist das nie.
+Wer mehr will, nennt eine Fähigkeit oder Kampfart einfach beim Namen, etwa „Feuerball“ oder „mit dem Bogen“. Nötig ist das nie.
 
 #### Tempo und Fairness
 
@@ -76,7 +76,7 @@ Wer mehr will, nennt eine Fähigkeit oder Kampfart einfach beim Namen, etwa „F
 ## 3. Sprache
 
 - **Vorlesen und Zuhören** über die eingebauten Funktionen des Browsers, ohne Zusatzkosten.
-- **Für unterwegs:** höchstens drei, ausnahmsweise vier Möglichkeiten auf einmal, immer nur eine Frage.
+- **Für unterwegs:** immer nur eine Frage, und alle Möglichkeiten werden am Stück vorgelesen. Deshalb sollen es wenige sein, am besten drei bis vier.
 - **Bildschirm:** Er zeigt nur Knöpfe, und zwar alle auf einmal, vor allem im Querformat. Der vorgelesene Text ist ausgeblendet und lässt sich im Menü einschalten.
 - **Lange Erzähltexte sind erlaubt**, mit kurzer Pause nach jedem Absatz. Als Einstellung gibt es Häppchen, die auf „weiter“ warten.
 - **Jederzeit möglich:** nochmal, wo bin ich, was kann ich tun, Rucksack, Charakter, Auftrag, Tipp, was bisher geschah.

@@ -271,7 +271,7 @@ Nach einer Entscheidung kommt sofort die Antwort der Welt, dann erst die neue La
 - **Kurze Sätze**, einer nach dem anderen. Ein Absatz höchstens 70 Wörter, besser 40. Nach jedem Absatz macht die Engine eine Pause.
 - Lange Erzählpassagen sind erlaubt, wo sie es wert sind: mehrere Absätze, höchstens etwa 200 Wörter am Stück.
 - **Nenne alles Benutzbare im Text**, mit genau dem Wort aus `name`. Der Spieler sieht es nicht. Das gilt auch für `kurz`, wenn das Ding noch wichtig ist.
-- **Höchstens drei bis vier Dinge** je Raum, und zusammen mit Wegen und Figuren nicht mehr als sechs. Höchstens drei neue Optionen je Szene.
+- **Höchstens drei bis vier Dinge** je Raum, und zusammen mit Wegen und Figuren nicht mehr als sechs. Höchstens drei neue Optionen je Szene. Die App liest immer alle Optionen am Stück vor, auch die anderer Module am selben Ort. Halte sie deshalb kurz, und blende mit `wenn` und `einmal` aus, was erledigt ist.
 - **Keine Frage am Ende des Textes**, wenn danach Optionen kommen. Die Engine fragt selbst.
 - **Dinge nicht wie Gegenstände nennen**, vor allem nicht wie die Startausrüstung (Schwert, Bogen, Stein).
 - **An Orten mit `typ: ort`** werden Dinge nicht vorgelesen, nur auf „was kann ich tun“. Was wichtig ist, legst du dort zusätzlich als Option an.

@@ -8,7 +8,7 @@ import { pruefeAntwort } from './raetsel.js';
 import { falte, woerter, vergleiche, zahl, richtung, verb, VERBNAMEN, RICHTUNGSNAMEN } from './wortschatz.js';
 
 export const STAND_VERSION = 1;
-export const SEITE = 3;
+const VERBESSERUNGEN = 3; // so viele stehen beim Stufenaufstieg zur Wahl
 // So viele Züge ruht ein abgelehnter Aufhänger, bevor er wieder auftaucht.
 const HAKEN_PAUSE = 12;
 // So viele Züge liegen mindestens zwischen zwei verschiedenen Angeboten.
@@ -23,7 +23,7 @@ export function neuerZustand(welt, saat = Date.now() % 2147483647) {
     version: STAND_VERSION, saat, ort: welt.start.ort, vorher: null, lager: welt.start.ort,
     held: { leben: K.START.leben, max: K.START.leben, kraft: 1, geschick: 1, geist: 1, stufe: 1, ep: 0, gold: 10, herkunft: null, klasse: null },
     vars: {}, inventar: {}, ausruestung: {}, kann: [], besuche: {}, besiegt: {}, belohnt: {}, hinweise: {}, getan: {}, gesehen: {}, gewarnt: {},
-    auftraege: {}, chronik: [], haken: {}, hakenZeit: {}, abenteuer: {}, aktuell: null, weltlager: null, szene: null, kampf: null, frage: null, handel: null, seite: 0, unklar: 0, zuege: 0, letzte: [],
+    auftraege: {}, chronik: [], haken: {}, hakenZeit: {}, abenteuer: {}, aktuell: null, weltlager: null, szene: null, kampf: null, frage: null, handel: null, unklar: 0, zuege: 0, letzte: [],
   };
 }
 
@@ -193,7 +193,7 @@ export class Spiel {
     const z = this.z, merken = aktion.typ !== 'meta';
     z.unklar = 0;
     this.anlass = null;
-    if (merken) { z.zuege++; z.seite = 0; }
+    if (merken) z.zuege++;
     if (z.frage && aktion.typ !== 'antwort' && merken) { if (z.frage.fest) return this.schluss(false); z.frage = null; }
     this.fuehre(aktion);
     return this.schluss(merken && aktion.typ !== 'rueckfrage');
@@ -253,7 +253,7 @@ export class Spiel {
     const stark = Object.keys(K.KAMPFARTEN).sort((a, b) => h[K.KAMPFARTEN[b]] - h[K.KAMPFARTEN[a]])[0];
     const rang = new Map(lernbar.map((f) => [f, this.zufall() + (f.kampf?.art === stark || f.passiv?.schaden?.[stark] ? 0.6 : 0)]));
     const faehig = lernbar.sort((a, b) => rang.get(b) - rang.get(a)).slice(0, 2);
-    const werte = Object.keys(WERTE).sort((a, b) => h[b] - h[a]).slice(0, SEITE - faehig.length);
+    const werte = Object.keys(WERTE).sort((a, b) => h[b] - h[a]).slice(0, VERBESSERUNGEN - faehig.length);
     z.frage = { text: 'Was willst du verbessern?', fest: true, optionen: [
       ...werte.map((w) => ({ text: `${WERTE[w]}, ${WERTHILFE[w]}`, worte: [WERTE[w]], aktion: { typ: 'stufe', wert: w } })),
       ...faehig.map((f) => ({ text: `${f.name}, ${this.text(f.kurz || f.text, f._m).replace(/[.!]$/, '')}`, worte: [f.name, ...(f.synonyme || [])], aktion: { typ: 'stufe', faehigkeit: f.id } }))] };
@@ -307,15 +307,12 @@ export class Spiel {
     const z = this.z;
     const alle = this.optionen();
     if (alle.length) {
-      if (z.seite * SEITE >= alle.length) z.seite = 0;
-      // Eine einzelne vierte Möglichkeit hinter "mehr" zu verstecken, lohnt nicht. Beim Erschaffen des Helden hört man immer alles.
-      const alles = alle.length <= SEITE + 1 || z.frage?.fest, ab = alles ? 0 : z.seite * SEITE, bis = alles ? alle.length : ab + SEITE;
-      const teil = alle.slice(ab, bis), rest = alle.length > bis;
+      // Immer alles auf einmal: Wer im Auto nur zuhört, kann nur wählen, was er gehört hat.
       if (z.frage) {
-        for (const o of z.frage.optionen.slice(ab, bis)) if (o.hilfe) this.sag(`${o.text}. ${o.hilfe}`);
+        for (const o of z.frage.optionen) if (o.hilfe) this.sag(`${o.text}. ${o.hilfe}`);
         this.aus.push({ art: 'frage', text: z.frage.text });
       } else if (this.raetsel) this.aus.push({ art: 'frage', text: this.P.raetsel.antwort });
-      this.aus.push({ art: 'optionen', ab, liste: teil.map((o, i) => ({ nr: ab + i + 1, text: o.label })), mehr: rest || ab > 0, alle: alle.map((o, i) => ({ nr: i + 1, text: o.label, aktion: o.aktion })) });
+      this.aus.push({ art: 'optionen', liste: alle.map((o, i) => ({ nr: i + 1, text: o.label, aktion: o.aktion })) });
     } else if (this.ort.typ !== 'ort') {
       const wege = this.wege().map(({ w }) => (w.richtung ? RICHTUNGSNAMEN[w.richtung] : this.wegname(w)));
       this.aus.push({ art: 'ausgaenge', liste: wege, text: wege.length === 1 ? `Ausgang: ${wege[0]}.` : `Ausgänge: ${wege.slice(0, -1).join(', ')} und ${wege.at(-1)}.` });
@@ -877,7 +874,7 @@ export class Spiel {
     const summe = this.beute().reduce((a, [i, n]) => a + n * this.welt.gegenstaende[i].preis, 0);
     if (summe) l.unshift({ label: `Beute verkaufen für ${summe} Gold`, namen: ['beute verkaufen', 'verkaufen'], aktion: { typ: 'verkaufen' } });
     const fertig = { label: 'fertig', namen: ['fertig', 'nichts', 'tschüss', 'gehen', 'raus', 'danke'], aktion: { typ: 'handelsende' } };
-    return [...l.slice(0, SEITE - 1), fertig, ...l.slice(SEITE - 1)];
+    return [...l, fertig];
   }
   kaufe(id) {
     const g = this.welt.gegenstaende[id], h = this.z.held;
@@ -909,7 +906,7 @@ export class Spiel {
       case 'nochmal': if (this.raetsel) { this.stelleFrage(); break; }
         for (const t of z.letzte) this.aus.push({ art: 'text', text: t }); break;
       case 'optionen': this.moeglichkeiten(); break;
-      case 'mehr': z.seite++; break;
+      case 'mehr': break; // Die Möglichkeiten folgen ohnehin noch einmal.
       case 'wo':
         if (z.kampf) this.sag(beuge(`Du kämpfst: {der} steht vor dir.`, this.welt.gegner[z.kampf.gegner]));
         else { this.sag(`Du bist hier: ${this.ort.name}.`); if (!z.szene) this.beschreibe(true); }
