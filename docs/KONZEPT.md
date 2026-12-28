@@ -15,7 +15,7 @@ Zum Spielen braucht es keine KI, keinen API-Key und keinen Server.
 - **High Fantasy, offene Welt**, im Stil von Sandbox-Spielbüchern.
 - **Zwei Arten der Bewegung:** An großen Orten wählst du aus vorgelesenen Möglichkeiten. In Höhlen und Gebäuden gehst du frei von Raum zu Raum.
 - **Nahtlose Abenteuer:** Du läufst durch die Welt, besuchst Städte, rüstest dich aus. Aufhänger wie Gerüchte, Begegnungen oder Funde ziehen dich in ein Abenteuer, ohne Ladebildschirm oder Ansage.
-- **Ein Held für alles:** Werte, Ausrüstung und Folgen deiner Entscheidungen wandern von Abenteuer zu Abenteuer mit.
+- **Ein Held für alles:** Kartendeck, Ausrüstung und Folgen deiner Entscheidungen wandern von Abenteuer zu Abenteuer mit.
 
 ### Keine Sackgassen
 
@@ -23,6 +23,22 @@ Zum Spielen braucht es keine KI, keinen API-Key und keinen Server.
 - Aus jedem Kampf kann man fliehen.
 - Wer stirbt, wacht am letzten Lagerplatz auf und verliert nichts.
 - Fortschritt kommt vor allem durch Fähigkeiten und Gegenstände, die neue Wege öffnen, weniger durch hohe Zahlen.
+
+### Kampf mit Karten
+
+Vorgabe: ein erweitertes Stein-Schere-Papier mit Karten, die zufällig gezogen werden, und einem Deck, das nach und nach wächst. Ganz entfernt angelehnt an Slay the Spire. Die Ausgestaltung darunter ist ein Vorschlag.
+
+- **Drei Kartenarten:** Wucht schlägt Finte, Finte schlägt Abwehr, Abwehr schlägt Wucht.
+- **Eine Runde:** Die Engine zieht drei Karten und liest sie vor. Du spielst eine, der Gegner spielt seine.
+    - Gewonnen: Deine Karte wirkt voll, die des Gegners verpufft.
+    - Gleiche Art: Beide wirken halb.
+    - Verloren: Nur die Karte des Gegners wirkt.
+- **Die Erweiterung:** Karten haben eine Stärke und manche einen Zusatzeffekt, etwa heilen, eine Karte mehr ziehen oder die nächste Karte verstärken.
+- **Kein reines Raten:** Der Gegner lässt vorher anklingen, was er vorhat. Jeder Gegner hat eigene Gewohnheiten, die man lernen kann.
+- **Kein Pech ohne Ausweg:** Unter den drei Karten sind immer mindestens zwei Arten, solange das Deck es hergibt. Fliehen geht jederzeit.
+- **Das Deck wächst:** Du beginnst mit wenigen einfachen Karten. Nach Siegen wählst du eine von drei neuen oder verzichtest. Karten gibt es auch durch Ausrüstung, Fähigkeiten, Händler und Funde. Am Lagerplatz kannst du Karten ablegen.
+- **Fürs Ohr gemacht:** Karten haben kurze, klar unterscheidbare Namen und höchstens einen Zusatzeffekt. Vorgelesen wird zum Beispiel: „Eins: Hammerschlag, Wucht drei.“ Ein Kampf dauert etwa drei bis sechs Runden.
+- **Für Story-Agenten:** Karten und Gegner sind Daten im Modul. Die Regeln stecken in der Engine, der Prüfer simuliert Kämpfe und warnt vor unfairen Gegnern.
 
 ## 3. Sprache
 
@@ -84,8 +100,9 @@ Der Prüfer warnt unter anderem bei toten Verweisen, Sackgassen, unerreichbaren 
 
 | Nr. | Frage | Vorschlag |
 |---|---|---|
-| 1 | Wie laufen Kämpfe ab? | Kurz, mit Würfeln, zwei bis vier Runden. Die Engine würfelt und rechnet. |
-| 2 | Wie entsteht der Held? | Die Engine unterstützt eine Frage zur Herkunft am Anfang, die Stärken und Startausrüstung bestimmt. Die Inhalte liefert das Weltmodul. |
+| 1 | Kündigt der Gegner an, was er vorhat? | Ja, als Andeutung im Text. |
+| 2 | Hat der Held außer Leben und Deck noch Werte wie Kraft oder Geschick? | Nein. Das Deck ist der Fortschritt, Fähigkeiten öffnen Wege. |
+| 3 | Wie entsteht der Held? | Eine Frage zur Herkunft am Anfang bestimmt das Startdeck. Die Inhalte liefert das Weltmodul. |
 
 ## 10. Risiko
 
