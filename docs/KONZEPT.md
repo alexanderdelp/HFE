@@ -147,7 +147,6 @@ Nicht Teil der ersten Version und nicht zugesagt. Gebaut wird etwas davon erst, 
 Ausführlich in [REVIEW.md](REVIEW.md), A01 bis A07. Vieles geht schon mit Variablen und bedingten Texten. Die Autoren kennen die Liste aus der MODUL-ANLEITUNG und können etwas davon anfragen.
 
 - **Hinweise sammeln** und auf „welche Hinweise habe ich“ vorlesen lassen
-- **Rätselantworten frei sprechen**, statt sie aus einer Auswahl zu nehmen
 - **Haltung von Figuren**, die sich merkt, wie man mit ihnen umgeht
 - **Mehrstufige Herausforderungen** ohne Kampf, etwa eine Verfolgung oder Verhandlung
 - **Tageszeiten** und andere Zustände, die Orte verändern

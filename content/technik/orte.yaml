@@ -35,6 +35,10 @@ orte:
       - text: über den Brunnenrand springen
         worte: [springen, sprung]
         probe: {wert: geschick, schwer: 8, hilft: trittsicher, gelungen: sprung_gut, misslungen: sprung_schlecht}
+      - text: die Testfrage hören
+        worte: [testfrage, frage]
+        wenn: nicht frage_beantwortet
+        nach: testfrage
     wege:
       - {nach: startplatz}
 

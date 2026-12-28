@@ -4,6 +4,7 @@ import { auswerten } from './ausdruck.js';
 import { finde } from './lader.js';
 import { P, beuge } from './phrasen.js';
 import * as K from './kampf.js';
+import { pruefeAntwort } from './raetsel.js';
 import { falte, woerter, vergleiche, zahl, richtung, verb, VERBNAMEN, RICHTUNGSNAMEN } from './wortschatz.js';
 
 export const STAND_VERSION = 1;
@@ -21,7 +22,7 @@ export function neuerZustand(welt, saat = Date.now() % 2147483647) {
   return {
     version: STAND_VERSION, saat, ort: welt.start.ort, vorher: null, lager: welt.start.ort,
     held: { leben: K.START.leben, max: K.START.leben, kraft: 1, geschick: 1, geist: 1, stufe: 1, ep: 0, gold: 10, herkunft: null, klasse: null },
-    vars: {}, inventar: {}, ausruestung: {}, kann: [], besuche: {}, besiegt: {}, belohnt: {}, getan: {}, gesehen: {}, gewarnt: {},
+    vars: {}, inventar: {}, ausruestung: {}, kann: [], besuche: {}, besiegt: {}, belohnt: {}, hinweise: {}, getan: {}, gesehen: {}, gewarnt: {},
     auftraege: {}, chronik: [], haken: {}, hakenZeit: {}, abenteuer: {}, aktuell: null, weltlager: null, szene: null, kampf: null, frage: null, handel: null, seite: 0, unklar: 0, zuege: 0, letzte: [],
   };
 }
@@ -166,7 +167,8 @@ export class Spiel {
     this.sag('Willkommen zurück.');
     const c = this.z.chronik, zuletzt = c.filter((x) => x.m === this.z.aktuell).at(-1) || c.at(-1);
     if (zuletzt) this.sag('Zuletzt: ' + zuletzt.t);
-    if (this.z.kampf || this.z.szene || this.z.handel || this.z.frage?.fest) for (const t of this.z.letzte) this.aus.push({ art: 'text', text: t });
+    if (this.raetsel) this.stelleFrage();
+    else if (this.z.kampf || this.z.szene || this.z.handel || this.z.frage?.fest) for (const t of this.z.letzte) this.aus.push({ art: 'text', text: t });
     else this.beschreibe(true);
     return this.schluss(false);
   }
@@ -214,6 +216,7 @@ export class Spiel {
       case 'verkaufen': this.verkaufe(); break;
       case 'handelsende': z.handel = null; this.sag('Ihr verabschiedet euch.'); break;
       case 'hinweis': this.sag(aktion.text); break;
+      case 'raetsel': this.rate(aktion); break;
       case 'rueckfrage': z.frage = { text: 'Was meinst du?', optionen: aktion.optionen }; break;
       case 'erschaffen': this.praege(aktion); break;
       case 'stufe':
@@ -283,7 +286,8 @@ export class Spiel {
     if (z.kampf) return this.kampfoptionen();
     if (z.szene) {
       const s = this.welt.szenen[z.szene];
-      return this.sichtbar(s.optionen).map((o) => this.alsOption(o, z.szene));
+      const l = this.sichtbar(s.optionen).map((o) => this.alsOption(o, z.szene));
+      return this.raetsel ? this.raetseloptionen(l) : l;
     }
     if (z.handel) return this.handelsoptionen();
     if (this.ort.typ !== 'ort') return [];
@@ -309,7 +313,7 @@ export class Spiel {
       if (z.frage) {
         for (const o of z.frage.optionen.slice(ab, ab + SEITE)) if (o.hilfe) this.sag(`${o.text}. ${o.hilfe}`);
         this.aus.push({ art: 'frage', text: z.frage.text });
-      }
+      } else if (this.raetsel) this.aus.push({ art: 'frage', text: this.P.raetsel.antwort });
       this.aus.push({ art: 'optionen', ab, liste: teil.map((o, i) => ({ nr: ab + i + 1, text: o.label })), mehr: rest || ab > 0, alle: alle.map((o, i) => ({ nr: i + 1, text: o.label, aktion: o.aktion })) });
     } else if (this.ort.typ !== 'ort') {
       const wege = this.wege().map(({ w }) => (w.richtung ? RICHTUNGSNAMEN[w.richtung] : this.wegname(w)));
@@ -482,7 +486,7 @@ export class Spiel {
   }
   szenenende(s, id) {
     const z = this.z;
-    if (this.sichtbar(s.optionen).length) return;
+    if (s.raetsel || this.sichtbar(s.optionen).length) return;
     z.szene = null;
     if (s.nach) this.szene(this.finde('szenen', s.nach, s._m));
   }
@@ -508,6 +512,61 @@ export class Spiel {
     if (z.kampf || z.handel || z.ort !== vorOrt || (z.szene && z.szene !== quelle)) return;
     if (nach) this.szene(this.finde('szenen', nach, o._m));
     else if (inSzene && o.bleib) this.szenenende(halter, quelle);
+  }
+
+  // ---------- Rätsel mit freier Antwort ----------
+  get raetsel() {
+    const z = this.z;
+    return (z.szene && !z.kampf && !z.frage && !z.handel && this.welt.szenen[z.szene]?.raetsel) || null;
+  }
+  hilfen() { const s = this.welt.szenen[this.z.szene]; return [].concat(s.raetsel.hilfen || []).map((h) => this.text(h, s._m)).filter(Boolean); }
+  raetseloptionen(eigene) {
+    const p = this.P.raetsel, n = this.hilfen().length, gehoert = this.z.hinweise[this.z.szene] || 0, l = [...eigene];
+    if (n) l.unshift({ label: gehoert < n ? p.hinweis : p.wieder, namen: [gehoert < n ? p.hinweis : p.wieder], aktion: { typ: 'raetsel', art: gehoert < n ? 'hinweis' : 'wieder' } });
+    l.push({ label: p.gehen, namen: [p.gehen, 'später', 'abbrechen', 'aufhören', 'gehen', 'weggehen', 'weitergehen', 'zurück', 'verlassen', 'raus'], aktion: { typ: 'raetsel', art: 'gehen' } });
+    return l;
+  }
+  // Frage und alle schon gehörten Hinweise, für "nochmal" und nach dem Laden.
+  stelleFrage() {
+    const s = this.welt.szenen[this.z.szene];
+    this.sag(s.text, s._m);
+    for (const h of this.hilfen().slice(0, this.z.hinweise[this.z.szene] || 0)) this.sag(h);
+  }
+  rate({ art, i, gehoert }) {
+    const z = this.z, id = z.szene, s = this.welt.szenen[id], r = this.raetsel, p = this.P.raetsel;
+    if (!r) return;
+    this.merke(s._m);
+    const echo = () => { if (gehoert && gehoert.split(/\s+/).length <= 8) this.sag(p.gehoert.replace('{}', () => gehoert)); };
+    const weiter = (n) => { z.szene = null; this.szene(this.finde('szenen', n, s._m)); };
+    if (art === 'richtig') weiter(r.richtig);
+    else if (art === 'gehen') { z.szene = null; this.sag(r.gehen || p.gegangen, s._m); }
+    else if (art === 'hinweis') { const l = this.hilfen(), n = Math.min(z.hinweise[id] || 0, l.length - 1); if (n >= 0) { this.sag(l[n]); z.hinweise[id] = n + 1; } }
+    else if (art === 'wieder') for (const h of this.hilfen().slice(0, z.hinweise[id] || 0)) this.sag(h);
+    else if (art === 'irrtum') { const x = r.irrtuemer[i]; this.sag(x.text, s._m); if (x.nach) weiter(x.nach); }
+    else if (art === 'kurz') this.sag(p.kurz);
+    else if (art === 'ratlos') this.sag(this.hilfen().length ? p.ratlosHinweis : p.ratlos);
+    else { echo(); this.sag(r.falsch || this.eines(p.falsch), s._m); }
+  }
+  // Erst die Lösung, dann Befehle und Auswahl. Alles andere ist ein Versuch.
+  deuteRaetsel(roh, f) {
+    const treffer = (aktion, punkte) => ({ aktion, punkte }), rate = (art, punkte, mehr) => treffer({ typ: 'raetsel', art, ...mehr }, punkte);
+    const a = pruefeAntwort(roh, this.raetsel), opt = this.optionen(), n = f.split(' ').length;
+    if (a.art === 'richtig') return rate('richtig', 0.99);
+    if (this.hilfen().length && ((/\bhinweise?n?\b/.test(f) && n <= 7) || /^(bitte |ich brauche |kannst du mir |gib mir )?(bitte |mal )?(hilfe|hilf mir|helfen)( bitte| mal| weiter)*$/.test(f))) {
+      return rate(this.z.hinweise[this.z.szene] && /wiederhol|nochmal|noch mal|noch einmal|\balle\b|bisher/.test(f) ? 'wieder' : 'hinweis', 0.97);
+    }
+    // Wer nur weiterhören will, soll nicht versehentlich weggehen.
+    if (/^(weiter|ja|okay|ok)$/.test(f)) return treffer({ typ: 'meta', name: 'optionen' }, 0.9);
+    const nr = zahl(f);
+    if (nr && opt[nr - 1]) return treffer(opt[nr - 1].aktion, 0.97);
+    const o = vergleiche(f, opt)[0];
+    if (o?.punkte > 0.93) return treffer(o.k.aktion, 0.96);
+    const befehl = META.find(([m]) => m.test(f)) || (n <= 6 && LOSE.find(([m, name]) => ['nochmal', 'wo', 'optionen', 'auftrag', 'tipp', 'rueckblick'].includes(name) && m.test(f)));
+    if (befehl) return treffer({ typ: 'meta', name: befehl[1] }, 0.95);
+    if (a.art === 'irrtum') return rate('irrtum', 0.9, { i: a.i });
+    // Eine Antwort soll nicht versehentlich eine Auswahl auslösen, nur weil ein Wort passt.
+    if (o?.punkte >= 0.45 && o.eingabe >= 0.7) return treffer(o.k.aktion, Math.min(0.9, o.punkte));
+    return rate(a.art, { ratlos: 0.5, kurz: 0.4 }[a.art] || 0.3, { gehoert: String(roh).trim() });
   }
   rede(id) {
     const f = this.welt.figuren[id];
@@ -846,7 +905,8 @@ export class Spiel {
   meta(name) {
     const z = this.z, h = z.held;
     switch (name) {
-      case 'nochmal': for (const t of z.letzte) this.aus.push({ art: 'text', text: t }); break;
+      case 'nochmal': if (this.raetsel) { this.stelleFrage(); break; }
+        for (const t of z.letzte) this.aus.push({ art: 'text', text: t }); break;
       case 'optionen': this.moeglichkeiten(); break;
       case 'mehr': z.seite++; break;
       case 'wo':
@@ -906,6 +966,7 @@ export class Spiel {
   deute(roh) {
     const f = falte(roh);
     if (!f) return null;
+    if (this.raetsel) return this.deuteRaetsel(roh, f);
     const z = this.z, treffer = (aktion, punkte) => ({ aktion, punkte });
     const genau = META.find(([m]) => m.test(f));
     const opt = this.optionen();
@@ -1020,7 +1081,7 @@ const ARTWORTE = {
   nahkampf: ['nahkampf', 'im nahkampf', 'schwert', 'zuschlagen', 'mit der faust'], fernkampf: ['fernkampf', 'schießen', 'schieß', 'bogen', 'pfeil'],
   magie: ['magie', 'zauber', 'zaubern', 'mit magie'],
 };
-const META = [
+export const META = [
   [/^(bitte )?(noch ?mal|noch einmal|wiederhol\w*|wie bitte|was hast du gesagt|wie war das)( bitte)?$/, 'nochmal'],
   [/^(nochmal |noch einmal |wiederhole )?(die )?(optionen|auswahl|moeglichkeiten)( bitte)?$/, 'optionen'],
   [/^(was kann ich( hier)?( alles)?( tun| machen)?|was geht hier|was jetzt|was gibt es hier)$/, 'optionen'],

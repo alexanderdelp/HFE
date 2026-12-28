@@ -11,7 +11,7 @@ export function laufe(welt, saat, maxZuege = 4000, nr = saat) {
   const s = new Spiel(welt, neuerZustand(welt, saat)), z = s.z, probiert = new Map();
   const abenteuer = Object.values(welt.module).filter((m) => m.typ === 'abenteuer').map((m) => m.id);
   let sekunden = 0, zuege = 0, ohnmachten = 0;
-  const kampf = {}, fertigNach = {}, beginnNach = {}, enden = {}, gewinn = {}, gehoert = new Set();
+  const kampf = {}, fertigNach = {}, beginnNach = {}, enden = {}, gewinn = {}, raetsel = {}, gehoert = new Set();
   // Merkt sich die letzte Szene, damit man sieht, welches Ende erreicht wurde.
   let letzteSzene = null, neu = 0;
   const szene = s.szene.bind(s);
@@ -34,7 +34,9 @@ export function laufe(welt, saat, maxZuege = 4000, nr = saat) {
   };
   hoere(s.beginne());
   while (zuege++ < maxZuege) {
-    const a = s.ansicht(), wahl = [...a.optionen, ...a.tippen];
+    const a = s.ansicht(), wahl = [...a.optionen, ...a.tippen], r = s.raetsel;
+    // Freie Antworten stehen nicht in der Auswahl. Der Testspieler liest sie aus dem Modul und spricht sie aus.
+    if (r) wahl.push({ label: 'Lösung', frei: true, sage: r.loesung[Math.floor(rnd() * r.loesung.length)] }, ...(r.irrtuemer || []).map((x, i) => ({ label: `Irrtum ${i}`, sage: x.worte[0] })), { label: 'falsche Antwort', sage: 'Quarkspeise' });
     if (!wahl.length) throw new Error(`Festgefahren in ${z.ort} (Szene ${z.szene}, Saat ${saat})`);
     let w;
     if (z.frage?.optionen[0].aktion.typ === 'erschaffen') {
@@ -48,8 +50,8 @@ export function laufe(welt, saat, maxZuege = 4000, nr = saat) {
     } else {
       const gewicht = wahl.map((x) => {
         const n = probiert.get(schluessel(z, x)) || 0;
-        const rast = x.aktion.typ === 'rasten' ? (z.held.leben < z.held.max * 0.7 ? 40 : 0.1) : 1;
-        return rast / (1 + n) ** 2 * (x.aktion.typ === 'hinweis' ? 0.3 : 1);
+        const rast = x.aktion?.typ === 'rasten' ? (z.held.leben < z.held.max * 0.7 ? 40 : 0.1) : 1;
+        return rast / (1 + n) ** 2 * (x.aktion?.typ === 'hinweis' ? 0.3 : 1);
       });
       let r = rnd() * gewicht.reduce((p, q) => p + q, 0), i = 0;
       while ((r -= gewicht[i]) > 0 && i < wahl.length - 1) i++;
@@ -60,10 +62,15 @@ export function laufe(welt, saat, maxZuege = 4000, nr = saat) {
     sekunden += JE_EINGABE;
     // Spielstand muss jederzeit speicherbar sein.
     if (zuege % 50 === 0) s.z = Object.assign(s.z, JSON.parse(JSON.stringify(s.z)));
-    hoere(s.tue(w.aktion));
+    const war = r && z.szene;
+    if (war) raetsel[war] ??= { frei: 0, eigene: 0 };
+    if (war && w.frei) raetsel[war].frei++;
+    else if (war && w.aktion?.typ === 'option') raetsel[war].eigene++;
+    hoere(w.sage ? s.eingabe(w.sage) : s.tue(w.aktion));
+    if (w.frei && z.szene === war && !(z.kampf || z.handel)) throw new Error(`Rätsel ${war}: Lösung "${w.sage}" hat nichts bewirkt`);
     if (abenteuer.length && abenteuer.every((x) => z.abenteuer[x] === 'fertig')) break;
   }
-  return { saat, zuege, minuten: sekunden / 60, stufe: z.held.stufe, ohnmachten, beginnNach, fertigNach, enden, gewinn, klasse: z.held.klasse, herkunft: z.held.herkunft, orte: Object.keys(z.besuche).length, besuche: Object.keys(z.besuche), abenteuer };
+  return { saat, zuege, minuten: sekunden / 60, stufe: z.held.stufe, ohnmachten, beginnNach, fertigNach, enden, gewinn, raetsel, klasse: z.held.klasse, herkunft: z.held.herkunft, orte: Object.keys(z.besuche).length, besuche: Object.keys(z.besuche), abenteuer };
 }
 const schluessel = (z, x) => [z.szene || z.handel || z.ort, x.label, Object.keys(z.vars).length].join('|');
 
@@ -79,6 +86,10 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   console.log(`${n} Läufe, reihum mit allen Klassen. Orte gesehen: ${mitte(r.map((x) => x.orte))} von ${dabei.length}, Ohnmachten je Lauf: ${mitte(r.map((x) => x.ohnmachten))}`);
   const nie = dabei.filter((o) => !r.some((x) => x.besuche.includes(o)));
   if (nie.length) console.log(`Achtung, nie besucht: ${nie.join(', ')}`);
+  for (const s of Object.values(welt.szenen).filter((x) => x.raetsel)) {
+    const l = r.map((x) => x.raetsel[s.id]).filter(Boolean), n = (k) => l.filter((x) => x[k]).length;
+    console.log(`Rätsel ${s.id}: in ${l.length} Läufen gehört, in ${n('frei')} mit eigener Antwort gelöst, in ${n('eigene')} eine andere Option genutzt${n('frei') ? '' : '. Achtung, nie gelöst'}`);
+  }
   let ok = true;
   for (const a of r[0].abenteuer) {
     const fertig = r.filter((x) => x.fertigNach[a]), je = (l) => Object.entries(l.reduce((o, k) => ({ ...o, [k]: (o[k] || 0) + 1 }), {})).map(([k, v]) => `${k.split(':').at(-1)} ${v}`).join(', ');

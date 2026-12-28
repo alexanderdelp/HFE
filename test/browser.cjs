@@ -36,6 +36,12 @@ const path = require('node:path');
     await sage('nach Norden'); await ort('Kampf: Übungspuppe'); await hoert(); await bild('4-kampf');
     await sage('fliehen'); await ort('Raum A');
     assert.ok((await p.evaluate(() => window.gesagt)).some((t) => /Eins: angreifen/.test(t)), 'Auswahl wird vorgelesen');
+    // Rätsel mit freier Antwort: kein Knopf verrät die Lösung
+    await sage('raus'); await sage('zum Brunnen'); await ort('Brunnen'); await sage('die Testfrage'); await hoert();
+    assert.doesNotMatch(await p.textContent('#wahl'), /töpfer/i);
+    await sage('Schmieden'); await hoert(); await sage('Ich denke, das ist Töpfern'); await hoert();
+    assert.match(await p.textContent('#verlauf'), /Die Form passt/);
+    await sage('zum Startplatz'); await sage('ins Testgebäude'); await ort('Raum A');
     // Häppchen
     await sage('Häppchen an'); await sage('raus'); await sage('wo bin ich'); await hoert();
     assert.equal(await p.textContent('#mikrotext'), 'Ich höre zu'); assert.match(await p.textContent('#gehoert'), /weiter/);

@@ -1,6 +1,11 @@
 // Alle Sätze, die die Engine selbst spricht.
 export const P = {
   unklar: ['Das habe ich nicht verstanden.', 'Das konnte ich nicht zuordnen.', 'Wie meinst du das?'],
+  raetsel: {
+    antwort: 'Sag deine Antwort. Oder wähle:', gehoert: 'Ich habe „{}“ verstanden.', falsch: ['Das passt nicht.', 'Das ist es nicht.', 'Das führt nicht weiter.'],
+    kurz: 'Sag mir nur deine Antwort, am besten in ein oder zwei Wörtern.', ratlos: 'Das macht nichts. Du kannst jederzeit später weiterraten.', ratlosHinweis: 'Das macht nichts. Sag Hinweis, dann bekommst du Hilfe.',
+    hinweis: 'einen Hinweis hören', wieder: 'die Hinweise wiederholen', gehen: 'später antworten', gegangen: 'Du lässt die Frage vorerst offen.',
+  },
   hilfeKurz: 'Du kannst sagen: nochmal, wo bin ich, was kann ich tun, Rucksack, Auftrag oder Tipp.',
   anleitung: 'An großen Orten nenne ich dir nummerierte Möglichkeiten. Sag die Nummer oder sag einfach, was du willst.\n\nIn Höhlen und Gebäuden bewegst du dich frei: Sag eine Richtung, zum Beispiel Norden, oder untersuche etwas, nimm etwas, öffne etwas.\n\nJederzeit gehen: nochmal, wo bin ich, was kann ich tun, Rucksack, Charakter, Auftrag, Tipp und was bisher geschah.\n\nDu kannst aus jedem Kampf fliehen. Wer zu Boden geht, wacht am letzten Lagerplatz wieder auf und verliert nichts.',
   nichts: ['Das bringt hier nichts.', 'Nichts passiert.', 'So kommst du hier nicht weiter.'],

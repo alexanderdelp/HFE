@@ -67,7 +67,6 @@ Du änderst die Engine nie selbst. Auch Notlösungen, die eine fehlende Funktion
 | Möglichkeit | Was der Spieler erlebt | Was heute schon geht |
 |---|---|---|
 | Hinweise sammeln | Er fragt „Welche Hinweise habe ich?“ und hört, was er herausgefunden hat | Variablen und ein `tipp`, der sich ändert |
-| Frei gesprochene Lösungen | Er sagt die Antwort auf ein Rätsel selbst, statt sie aus einer Auswahl zu nehmen | Optionen mit `worte`, die Auswahl wird aber vorgelesen |
 | Haltung von Figuren | Figuren merken sich, wie er mit ihnen umgeht, und verhalten sich anders | Variablen mit `plus`, bedingte Texte und Optionen |
 | Große Herausforderungen ohne Kampf | Verfolgung, Verhandlung oder Flucht in mehreren Schritten, mit hörbarem Fortschritt | eine Kette aus Szenen und Proben |
 | Tageszeiten und Zustände | Orte und Figuren sind nachts anders als am Tag | Variablen und bedingte Texte im eigenen Modul |
@@ -102,7 +101,7 @@ Hilfen beim Probespielen, beliebig kombinierbar:
 --ort modul:ort                  direkt an einen Ort
 ```
 
-**Was die Werkzeuge nicht können:** Der Prüfer zählt alle Wege zusammen und kennt keine Bedingungen. Der Testspieler tippt auf Knöpfe, statt zu sprechen, und versteht keine Rätsel. Erreicht er ein Ende nie oder schafft er weniger als drei Viertel der Läufe, such den Grund. Dass sich das Abenteuer gut anhört, merkst du nur beim Selbstspielen.
+**Was die Werkzeuge nicht können:** Der Prüfer zählt alle Wege zusammen und kennt keine Bedingungen. Der Testspieler tippt auf Knöpfe, statt zu sprechen. Bei freien Rätselantworten liest er die Lösung aus dem Modul, ob ein Mensch darauf kommt, weiß er nicht. Erreicht er ein Ende nie oder schafft er weniger als drei Viertel der Läufe, such den Grund. Dass sich das Abenteuer gut anhört, merkst du nur beim Selbstspielen.
 
 Danach arbeitest du die [Abnahme](#9-abnahme) ab.
 
@@ -277,7 +276,7 @@ Nach einer Entscheidung kommt sofort die Antwort der Welt, dann erst die neue La
 - **Dinge nicht wie Gegenstände nennen**, vor allem nicht wie die Startausrüstung (Schwert, Bogen, Stein).
 - **An Orten mit `typ: ort`** werden Dinge nicht vorgelesen, nur auf „was kann ich tun“. Was wichtig ist, legst du dort zusätzlich als Option an.
 - **Optionen** sind kurze Handlungen von höchstens acht Wörtern, die verschieden klingen und Verschiedenes bedeuten: „den Wächter ablenken“, nicht „Ich versuche, den Wächter irgendwie abzulenken“. Keine Verneinungen, die man überhören kann.
-- **Rätsel** lassen sich im Kopf lösen, ohne Zettel. Höchstens drei Teile merken. Lass den Hinweis wiederholen.
+- **Rätsel** lassen sich im Kopf lösen, ohne Zettel. Höchstens drei Teile merken. Lass den Hinweis wiederholen. Für die ein, zwei wichtigsten nimm die freie Antwort (`raetsel` in FORMAT.md): Die Frage zielt auf ein einzelnes Wort, das der Spieler schon gehört hat, und es gibt einen Ersatzweg.
 - **Namen** aus vertrauten deutschen Wörtern, die am selben Ort verschieden klingen. Keine Apostrophe und keine Fantasieschreibweisen.
 - Im Gespräch zuerst sagen, wer spricht. Kurze Repliken.
 - Keine Sonderzeichen, Klammern, Abkürzungen oder Aufzählungen im Spieltext.

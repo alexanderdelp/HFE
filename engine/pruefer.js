@@ -1,9 +1,10 @@
 // Prüft eine geladene Welt. Liefert { fehler, warnungen, hinweise }. Fehler verhindern die Veröffentlichung.
 import { besuche } from './ausdruck.js';
 import { finde } from './lader.js';
-import { falte, klang, abstand, VERBEN, RICHTUNGSNAMEN } from './wortschatz.js';
+import { falte, klang, abstand, VERBEN, RICHTUNGSNAMEN, zahl } from './wortschatz.js';
 import * as K from './kampf.js';
-import { PLAETZE, Spiel, neuerZustand } from './spiel.js';
+import { PLAETZE, META, Spiel, neuerZustand } from './spiel.js';
+import { pruefeAntwort } from './raetsel.js';
 import { P } from './phrasen.js';
 
 // Zugleich die verbindliche Liste aller Felder. docs/FORMAT.md muss jedes davon beschreiben (siehe Tests).
@@ -16,7 +17,9 @@ export const FELDER = {
   gegenstand: 'id name synonyme text platz bonus eigenschaft passiv schutz_gegen heilt wirkung preis beute benutzen beim_nehmen verkauf_wenn bild',
   gegner: 'id name artikel text hinweis leben staerke schutz fliegend schwaeche resistenz angriffsart besonders rang stufe ep gold beute sieg flucht angriff runden bild',
   figur: 'id name mit synonyme ort wenn hier gespraech sagt geruechte waren bild',
-  szene: 'id text tut optionen nach bild',
+  szene: 'id text tut optionen nach bild raetsel',
+  raetsel: 'loesung richtig falsch irrtuemer hilfen gehen',
+  irrtum: 'worte text nach',
   option: 'id text worte wenn einmal antwort tut nach bleib probe zuletzt',
   text: 'wenn text sonst',
   zweig: 'wenn dann sonst',
@@ -134,6 +137,39 @@ export function pruefe(welt) {
     if (o.length > 5) W(wo, `${o.length} Optionen, vorgelesen werden immer nur drei auf einmal`);
     verwechselbar(o.filter((x) => x.text).map((x) => ({ n: x.text })), wo, true);
   };
+  const raetsel = (s, wo) => {
+    const r = s.raetsel, m = s._m, vorher = fehler.length;
+    if (!r || typeof r !== 'object' || Array.isArray(r)) return F(wo, '"raetsel" ist unlesbar');
+    felder(r, 'raetsel', wo);
+    const worte = (x, feld) => { const l = liste(x, wo, feld); if (!l.length) F(wo, `${feld} fehlt oder ist leer`); return l.filter((w) => { const ok = typeof w === 'string' && falte(w); if (!ok) F(wo, `${feld}: "${w}" muss Text sein (in Anführungszeichen setzen)`); return ok; }); };
+    const loesung = worte(r.loesung, 'raetsel.loesung'), irrtuemer = liste(r.irrtuemer, wo, 'raetsel.irrtuemer'), hilfen = liste(r.hilfen, wo, 'raetsel.hilfen');
+    if (!s.text) F(wo, 'Rätsel ohne "text", die Frage fehlt');
+    if (!r.richtig) F(wo, 'raetsel.richtig fehlt'); else ref('szenen', r.richtig, m, wo);
+    if (s.nach) F(wo, 'Eine Szene mit "raetsel" braucht kein "nach", sie bleibt offen');
+    text(r.falsch, m, wo); text(r.gehen, m, wo); text(r.hilfen, m, wo);
+    for (const [i, x] of irrtuemer.entries()) {
+      const w = `${wo}, Irrtum ${i + 1}`;
+      if (!x || typeof x !== 'object') { F(w, 'ist unlesbar'); continue; }
+      felder(x, 'irrtum', w); worte(x.worte, `irrtuemer ${i + 1}.worte`); text(x.text, m, w);
+      if (x.nach) ref('szenen', x.nach, m, w);
+      if (!x.text && !x.nach) F(w, 'braucht "text" oder "nach"');
+    }
+    if (loesung.length === 1) hinweise.push(`${wo}: nur eine Lösung. Denk an Synonyme, Mehrzahl und Tätigkeit`);
+    if (!hilfen.length) W(wo, 'Rätsel ohne "hilfen", wer feststeckt, bekommt keinen Hinweis');
+    if (!(s.optionen || []).length) W(wo, 'Rätsel ohne eigene Option. Gibt es anderswo einen Weg für alle, die nicht darauf kommen?');
+    if (fehler.length > vorher) return;
+    const nur = { loesung }, verraet = (t) => typeof t === 'string' && pruefeAntwort(t.replace(/[,.;:!?]|\b(nicht|kein\w*|nie|oder|sondern)\b/gi, ' '), nur).art === 'richtig';
+    const alle = (t) => (typeof t === 'string' ? verraet(t) : t && typeof t === 'object' && (Array.isArray(t) ? t.some(alle) : alle(t.text) || alle(t.sonst)));
+    for (const l of loesung) {
+      if (pruefeAntwort(l, r).art !== 'richtig') F(wo, `Lösung "${l}" wird nicht erkannt, ein Irrtum oder "oder" kommt ihr in die Quere`);
+      const f = falte(l);
+      if (zahl(f) || META.some(([x]) => x.test(f)) || /^(weiter|ja|nein|stopp?|pause|ruhe|moment|warte|langsamer|schneller)$/.test(f)) W(wo, `Lösung "${l}" ist auch ein Befehl oder eine Nummer. Nimm lieber ein anderes Wort`);
+    }
+    for (const x of irrtuemer) for (const w of x.worte) if (pruefeAntwort(w, r).art !== 'irrtum') F(wo, `Irrtum "${w}" wird nicht erkannt, die Lösung oder ein anderer Irrtum kommt ihm in die Quere`);
+    for (const o of s.optionen || []) if ([o.text, ...(o.worte || [])].some(alle)) F(wo, `Option "${o.text}" enthält die Lösung`);
+    if (alle(s.text)) W(wo, 'Die Frage nennt die Lösung');
+    if (alle([r.hilfen, r.falsch, r.gehen, irrtuemer.map((x) => x.text)])) W(wo, 'Ein Hinweis oder eine Rückmeldung nennt die Lösung');
+  };
   const verwechselbar = (l, wo, saetze) => {
     for (let i = 0; i < l.length; i++) for (let j = i + 1; j < l.length; j++) {
       const a = falte(l[i].n), b = falte(l[j].n);
@@ -195,7 +231,7 @@ export function pruefe(welt) {
     const sammle = (x, mm) => {
       if (!x || typeof x !== 'object') return;
       const n = x._m ?? mm;
-      for (const k of ['nach', 'szene', 'sieg', 'flucht', 'gelungen', 'misslungen']) if (typeof x[k] === 'string') folgeszenen(x[k], n, besucht);
+      for (const k of ['nach', 'szene', 'sieg', 'flucht', 'gelungen', 'misslungen', 'richtig']) if (typeof x[k] === 'string') folgeszenen(x[k], n, besucht);
       Object.values(x).forEach((y) => sammle(y, n));
     };
     sammle(welt.szenen[id], welt.szenen[id]._m);
@@ -358,7 +394,8 @@ export function pruefe(welt) {
   for (const s of Object.values(welt.szenen)) {
     const wo = `${s._datei}, Szene ${s.id}`;
     felder(s, 'szene', wo);
-    text(s.text, s._m, wo); effekte(s.tut, s._m, wo); optionen(s.optionen, s._m, wo, !s.nach);
+    text(s.text, s._m, wo); effekte(s.tut, s._m, wo); optionen(s.optionen, s._m, wo, !s.nach && !s.raetsel);
+    if (s.raetsel !== undefined) raetsel(s, wo);
     if (s.nach) ref('szenen', s.nach, s._m, wo);
   }
   for (const a of Object.values(welt.auftraege)) {

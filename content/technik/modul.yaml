@@ -13,3 +13,4 @@ modul:
 
 variablen:
   schalter_an: false
+  frage_beantwortet: false

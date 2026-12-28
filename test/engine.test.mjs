@@ -4,6 +4,7 @@ import { baueWelt } from '../engine/lader.js';
 import { Spiel, neuerZustand } from '../engine/spiel.js';
 import { auswerten } from '../engine/ausdruck.js';
 import { zahl, verb, richtung, klang } from '../engine/wortschatz.js';
+import { pruefeAntwort } from '../engine/raetsel.js';
 import { readFileSync } from 'node:fs';
 import { pruefe, FELDER, EFFEKTE, FUNKTIONEN } from '../engine/pruefer.js';
 import { lade, spiele } from '../tools/laden.mjs';
@@ -332,3 +333,44 @@ for (const s of spiele()) {
     }
   });
 }
+
+test('Rätsel: freie Antwort, ohne die Lösung zu verraten', () => {
+  const frage = () => { const s = held(); s.eingabe('zum Brunnen'); s.eingabe('die Testfrage'); assert.equal(s.z.szene, 'technik:testfrage'); return s; };
+  for (const x of ['Töpfern', 'töpfer', 'Ich denke, das ist Töpfern.', 'Keramik', 'die haben da Ton gebrannt oder so, also Töpferei', 'nicht Schmieden, sondern Töpfern', 'Ton Waren', 'Töpfern, oder?']) {
+    const s = frage(); assert.match(text(s.eingabe(x)), /Die Form passt/, x); assert.equal(s.z.szene, null); assert.ok(s.z.vars['technik:frage_beantwortet']);
+  }
+  for (const x of ['Töpfe', 'Topf', 'Tropfen', 'Tonne', 'Schmieden', 'kein Töpfern', 'Töpfern oder Schmieden', 'Schmieden Töpfern', 'rhabarber', 'sie gehen zum Markt', 'ja', 'weiter', 'sieben', 'mehr Geld']) {
+    const s = frage(), aus = text(s.eingabe(x));
+    assert.equal(s.z.szene, 'technik:testfrage', x); assert.doesNotMatch(aus.replace(/„.*?“/g, ''), /töpfer|keramik/i, x); assert.match(aus, /später antworten/, x);
+  }
+  assert.match(text(frage().eingabe('Schmiede')), /was will ein Schmied/);
+  assert.match(text(frage().eingabe(['tropfen', 'töpfern'])), /Die Form passt/);
+  assert.doesNotMatch(JSON.stringify(frage().ansicht()), /töpfer|keramik/i);
+  const r = { loesung: ['Tonwaren', 'rote Erde', 'niemand gestört'], irrtuemer: [{ worte: ['Erde'] }, { worte: ['Eisen', 'Kupfer'] }] };
+  for (const [x, art] of [['Ton Waren', 'richtig'], ['die Erde ist die rote', 'richtig'], ['es hat niemanden gestört', 'richtig'], ['Erde', 'irrtum'], ['Eisen oder Kupfer', 'irrtum'], ['Eimer', 'falsch'], ['Erbse', 'falsch'], ['Eisenbahn', 'falsch'], ['weiß ich nicht', 'ratlos']]) assert.equal(pruefeAntwort(x, r).art, art, x);
+});
+test('Rätsel: Hinweise, Befehle, Weggehen, Laden und Ersatzweg', () => {
+  const s = held(); s.eingabe('zum Brunnen'); s.eingabe('die Testfrage');
+  assert.match(text(s.eingabe('gib mir bitte einen Hinweis')), /ohne Steine/); assert.match(text(s.eingabe('Hilfe')), /mit dem Fuß/);
+  assert.match(text(s.eingabe('Hinweise wiederholen')), /ohne Steine[^]*mit dem Fuß/);
+  const nochmal = text(s.eingabe('nochmal')); assert.match(nochmal, /Drei Spuren[^]*ohne Steine[^]*mit dem Fuß/); assert.doesNotMatch(nochmal, /hart/);
+  assert.match(text(s.eingabe('Tipp')), /Wirtshäusern/); assert.match(text(s.eingabe('was bisher geschah')), /Geschichte/); assert.match(text(s.eingabe('keine Ahnung')), /Sag Hinweis/);
+  assert.equal(s.z.szene, 'technik:testfrage');
+  const n = new Spiel(s.welt, JSON.parse(JSON.stringify(s.z))); assert.match(text(n.setzeFort()), /Drei Spuren[^]*mit dem Fuß/);
+  assert.match(text(n.eingabe('später')), /vorerst offen/); assert.equal(n.z.szene, null); assert.equal(n.z.ort, 'technik:brunnen');
+  n.eingabe('die Testfrage'); n.eingabe('Hinweis'); assert.match(text(n.eingabe('nochmal')), /hart/);
+  assert.match(text(n.eingabe('die Scherben')), /ein Krug/); assert.doesNotMatch(text(n.eingabe('was kann ich tun')), /Testfrage/);
+  const alt = JSON.parse(JSON.stringify(s.z)); delete alt.hinweise; assert.match(text(new Spiel(s.welt, alt).eingabe('Hinweis')), /ohne Steine/);
+});
+test('Prüfer: Rätsel mit Fehlern fallen auf', () => {
+  const p = (r, o = '{text: umkehren}', t = 'Was ist es?') => { const e = pruefe(klein(`{modul: {id: a, titel: A, typ: welt, start: {ort: x}}, orte: {x: {name: X, typ: ort, text: T., optionen: [{text: fragen, nach: f}]}}, szenen: {f: {text: "${t}", raetsel: ${r}, optionen: [${o}]}, g: {text: Ja.}}}`)); return [...e.fehler, ...e.warnungen].join('\n'); };
+  const gut = '{loesung: [rote Erde, Lehm], richtig: g, hilfen: [Denk nach.], irrtuemer: [{worte: [Erde], text: Fast.}]}';
+  assert.doesNotMatch(p(gut), /Lösung|Irrtum|raetsel|Rätsel/);
+  assert.match(p('{loesung: [Erde], hilfen: [H.]}'), /richtig fehlt/);
+  assert.match(p('{loesung: [Erde], richtig: weg, hilfen: [H.]}'), /weg, das gibt es nicht/);
+  assert.match(p('{loesung: [Erde], richtig: g, hilfen: [H.], irrtuemer: [{worte: [Erde], text: Nein.}]}'), /wird nicht erkannt/);
+  assert.match(p(gut, '{text: die rote Erde zeigen}'), /enthält die Lösung/);
+  assert.match(p(gut, '{text: umkehren}', 'Ist es eine rote Erde?'), /Frage nennt die Lösung/);
+  assert.match(p('{loesung: [drei, viele], richtig: g, hilfen: [H.]}'), /Befehl oder eine Nummer/);
+  assert.match(p('{loesung: [Erde, Lehm], richtig: g}'), /ohne "hilfen"/);
+});

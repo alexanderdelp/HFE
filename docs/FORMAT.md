@@ -231,6 +231,7 @@ szenen:
 | `tut` | Effekte direkt nach dem Text |
 | `optionen` | Auswahl |
 | `nach` | nächste Szene, wenn keine Option übrig ist |
+| `raetsel` | Frage mit frei gesprochener Antwort, siehe unten |
 
 | Feld der Option | Bedeutung |
 |---|---|
@@ -259,6 +260,56 @@ Zwei Würfel plus Wert müssen `schwer` erreichen. `hilft` nennt eine Fähigkeit
 | 7, leicht | 72 % | 92 % | 100 % | 100 % |
 | 9, mittel | 42 % | 72 % | 92 % | 92 % |
 | 11, hart | 17 % | 42 % | 72 % | 72 % |
+
+### Rätsel mit freier Antwort
+
+```yaml
+szenen:
+  testfrage:
+    text: Eine drehbare Scheibe, ein Ofen und feuchter Lehm. Welches Handwerk war das?
+    raetsel:
+      loesung: [Töpfern, Töpferei, Keramik, Ton brennen]
+      richtig: frage_geloest
+      falsch: Das passt nicht zu allen drei Spuren.
+      irrtuemer:
+        - {worte: [Schmieden, Schmiede], text: Was will ein Schmied mit Lehm?}
+      hilfen:
+        - Der Lehm ist fein und ohne Steine.
+        - Die Scheibe dreht sich, wenn man unten tritt.
+    optionen:
+      - text: alle Scherben zusammensetzen
+        nach: frage_umweg
+```
+
+Die Lösung wird nie vorgelesen und steht auf keinem Knopf. Ein vollständiges Beispiel ist `testfrage` in `content/technik/dinge.yaml`.
+
+| Feld von `raetsel` | Bedeutung |
+|---|---|
+| `loesung` ● | Liste aller gültigen Antworten |
+| `richtig` ● | Szene nach der richtigen Antwort. Belohnung und Variablen stehen dort |
+| `falsch` | Text bei jeder anderen Antwort, auch mit `wenn`. Sonst ein Standardsatz |
+| `irrtuemer` | naheliegende falsche Antworten: `worte` ● und `text` oder `nach` (Szene, etwa für Folgen) |
+| `hilfen` | Hinweise, jedes Mal einer mehr. Auch mit `wenn`, etwa für eine Herkunft |
+| `gehen` | Text beim Weggehen. Sonst ein Standardsatz |
+
+**Was die Engine von selbst tut:**
+
+- Sie bietet „einen Hinweis hören“ (nur mit `hilfen`), dann deine Optionen, zuletzt „später antworten“. Mit zwei eigenen Optionen steht das Letzte erst hinter „mehr“, gesagt werden kann es immer.
+- Falsche Antworten kosten nichts und beliebig viele sind erlaubt. Die Engine sagt dazu, was sie verstanden hat.
+- „Nochmal“ wiederholt die Frage und alle schon gehörten Hinweise, ebenso das Laden des Spielstands. Gehörte Hinweise bleiben auch nach dem Weggehen gemerkt.
+- „Tipp“ nennt weiterhin den Tipp des Auftrags, „Hinweis“ und „Hilfe“ den nächsten Hinweis des Rätsels. Die übrigen Befehle gehen wie immer.
+
+**So wird eine Antwort erkannt:**
+
+- Es reicht, wenn die Lösung in einem Satz vorkommt: „Ich denke, das ist Töpfern.“ Bei mehreren Wörtern müssen alle vorkommen, die Reihenfolge ist egal.
+- Groß- und Kleinschreibung, einfache Beugung (Schmied, Schmiede, Schmieden), getrennt oder zusammen (Ton Waren, Tonwaren) und gleich gesprochene Schreibweisen (Seite, Saite) sind egal.
+- **Bloß ähnliche Wörter zählen nicht:** Töpfe ist nicht Töpfer, Wand ist nicht Sand. Trag deshalb Synonyme, Mehrzahl mit Umlaut (Ofen, Öfen), Tätigkeit und Person selbst ein. Auch ein Wortteil zählt nicht, „Tonkrug“ brauchst du neben „Ton“.
+- Mehrere Antworten auf einmal („Schmieden oder Töpfern“) und Verneinungen („kein Töpfern“) zählen nicht, der Spieler wird um eine kurze Antwort gebeten. Nach „sondern“ gilt, was folgt.
+- Passen Lösung und Irrtum zugleich, gilt der genauere Eintrag: „rote Erde“ vor „Erde“.
+
+**Was bei dir liegt:** Setz in der Szene `richtig` eine Variable und sperr damit den Zugang, sonst lässt sich die Frage erneut stellen (die Belohnung gibt es trotzdem nur einmal). Biete einen Ersatzweg als Option an, mit oder ohne `wenn`. Zahlen und Befehlswörter sind als Lösung ungeeignet.
+
+Der Prüfer meldet Lösungen, die nicht erkannt werden, und Fragen, Hinweise oder Optionen, die die Lösung nennen. Der Testspieler spricht richtige und falsche Antworten aus, nutzt auch deine Optionen und zeigt am Ende, wie oft was vorkam.
 
 ## Effekte (`tut`)
 

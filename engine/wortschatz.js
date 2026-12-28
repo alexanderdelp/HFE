@@ -84,7 +84,7 @@ export function aehnlich(a, b) {
   return r;
 }
 
-// kandidaten: [{ namen: [string], ... }]. Liefert absteigend [{ k, punkte }].
+// kandidaten: [{ namen: [string], ... }]. Liefert absteigend [{ k, punkte, eingabe }], eingabe: wie viel vom Gesagten zum Namen passt.
 export function vergleiche(eingabe, kandidaten) {
   const ein = woerter(eingabe);
   if (!ein.length) return [];
@@ -94,7 +94,7 @@ export function vergleiche(eingabe, kandidaten) {
   listen.forEach((ls) => new Set(ls.flat().map(stamm)).forEach((w) => haeufig.set(w, (haeufig.get(w) || 0) + 1)));
   const gewicht = (w) => 1 / Math.sqrt(haeufig.get(stamm(w)) || 1);
   return kandidaten.map((k, i) => {
-    let punkte = 0;
+    let punkte = 0, anteil = 0;
     for (const liste of listen[i]) {
       let treffer = 0, summe = 0;
       const benutzt = new Map();
@@ -110,9 +110,9 @@ export function vergleiche(eingabe, kandidaten) {
       const vomNamen = treffer / summe;
       const vonEingabe = [...benutzt.values()].reduce((a, b) => a + b, 0) / ein.length;
       const p = 0.6 * Math.max(vomNamen, vonEingabe) + 0.4 * Math.min(vomNamen, vonEingabe);
-      if (p > punkte) punkte = p;
+      if (p > punkte) { punkte = p; anteil = vonEingabe; }
     }
-    return { k, punkte };
+    return { k, punkte, eingabe: anteil };
   }).sort((a, b) => b.punkte - a.punkte);
 }
 

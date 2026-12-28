@@ -7,6 +7,7 @@ Für den Engine-Agenten. Wer Module schreibt, braucht diese Datei nicht.
 | Datei | Aufgabe |
 |---|---|
 | `engine/lader.js` | legt Module zu einer Welt zusammen, löst Verweise auf, wendet `erweitert` an |
+| `engine/raetsel.js` | Strenge Erkennung frei gesprochener Rätselantworten |
 | `engine/spiel.js` | Kern: Zustand, Aktionen, Szenen, Effekte, Verstehen der Eingabe |
 | `engine/kampf.js` | Kampfregeln ohne Text. Austauschbar, der Prüfer benutzt dieselben Funktionen |
 | `engine/wortschatz.js` | Deutsch: Wortstämme, Klangähnlichkeit, Verben, Zahlen, Richtungen |
@@ -37,6 +38,7 @@ Der Lader gibt Optionen, Ereignissen, Gegnern an Orten, Aktionen und Belohnungen
 | Feld | Inhalt |
 |---|---|
 | `getan` | benutzte Optionen, Ereignisse, Aktionen, aufgehobene Gegenstände |
+| `hinweise` | je Rätselszene, wie viele Hinweise schon gehört sind |
 | `belohnt` | Stellen, deren Belohnung schon ausgezahlt ist |
 | `besiegt` | Gegnerarten und Gegner an einem Ort |
 | `chronik` | `{t: Satz, m: Modul}` |

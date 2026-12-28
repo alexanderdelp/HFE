@@ -68,6 +68,33 @@ szenen:
       - text: wieder gehen
         zuletzt: true
         worte: [tschüss, nichts, ende]
+  # Rätsel mit freier Antwort: Die Lösung steht nirgends in der Auswahl.
+  testfrage:
+    text: |
+      Drei Spuren zeigen, welches Handwerk hier betrieben wurde: eine drehbare Scheibe, ein Ofen und feuchter Lehm.
+
+      Welches Handwerk war das? Sag es mit eigenen Worten.
+    raetsel:
+      loesung: [Töpfern, Töpferei, Töpferhandwerk, Tonwaren, Keramik, Ton brennen]
+      richtig: frage_geloest
+      falsch: Das passt nicht zu allen drei Spuren.
+      irrtuemer:
+        - {worte: [Schmieden, Schmiede, Schmiedekunst], text: "Der Ofen würde passen, aber was will ein Schmied mit Lehm?"}
+        - {worte: [Backen, Bäcker, Bäckerei], text: Feuchter Lehm ist kein Teig.}
+      hilfen:
+        - Der Lehm ist fein und ohne Steine. Jemand hat ihn sorgfältig geknetet.
+        - Die Scheibe dreht sich schnell, wenn man unten mit dem Fuß tritt.
+        - Was hier geformt wurde, kam danach in den Ofen und wurde hart.
+    optionen:
+      - text: alle Scherben zusammensetzen
+        worte: [scherben, zusammensetzen]
+        nach: frage_umweg
+  frage_geloest:
+    text: Die Form passt. Jetzt erklärt sich auch der Abdruck im Lehm.
+    tut: [{ep: 2}, {setze: {frage_beantwortet: true}}]
+  frage_umweg:
+    text: Du setzt geduldig Scherbe an Scherbe. Am Ende steht ein Krug vor dir, und die Frage ist beantwortet.
+    tut: [{setze: {frage_beantwortet: true}}]
   sprung_gut:
     text: Du landest sicher auf der anderen Seite.
     tut: [{ep: 2}]
