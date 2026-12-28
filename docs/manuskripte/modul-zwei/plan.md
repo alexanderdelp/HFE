@@ -1,6 +1,6 @@
 # modul-zwei — Plan
 
-**Stand: Schritt 2: Plan nach Lektorat Runde 2 überarbeitet; weiter mit Lektorat Runde 3, danach Setzer.**
+**Stand: Schritt 2, Lektorat abgeschlossen (trägt); weiter mit der technischen Planprüfung durch den Setzer.**
 
 > Nur für die Arbeitsrollen. Nicht dem Spieler zeigen.
 
