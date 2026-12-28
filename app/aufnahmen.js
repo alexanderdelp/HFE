@@ -1,28 +1,40 @@
 // Aufgenommene Stimmen: weiß, welche Aufnahme zu welchem Text gehört, und lädt sie im Voraus aufs Gerät.
+// Die Welt wird immer geladen, ein Abenteuer erst, wenn es beginnt. Ist es vorbei, wird sein Platz wieder frei.
 import { log } from './protokoll.js';
 import { schluessel, saetze, klauseln } from './tonteile.js';
 
 const LAGER = 'ton-1', GLEICHZEITIG = 4;
 export class Aufnahmen {
-  constructor(einst) { this.e = einst; this.karte = {}; this.offen = []; this.da = new Set(); this.gesamt = 0; this.laufend = new Map(); this.arbeiter = 0; }
+  constructor(einst) { this.e = einst; this.karte = {}; this.offen = []; this.da = new Set(); this.soll = []; this.gesamt = 0; this.laufend = new Map(); this.arbeiter = 0; }
   get an() { return this.gesamt > 0 && this.e.aufnahmen !== false; }
   // Fehlt die Liste, hat das Spiel keine Aufnahmen und die eingebaute Stimme liest vor.
   async lade(spiel) {
-    this.karte = {}; this.offen = []; this.gesamt = 0; this.da = new Set();
+    this.karte = {}; this.offen = []; this.soll = []; this.gesamt = 0; this.da = new Set(); this.basis = []; this.pakete = {}; this.lage = null;
     if (!self.HFE.dateien.includes(`ton/${spiel}.json`)) return;
     try {
-      const { texte, laden } = await (await fetch(`ton/${spiel}.json`)).json(), alle = new Set(laden);
-      this.karte = texte; this.gesamt = alle.size;
+      const { texte, laden, pakete = {} } = await (await fetch(`ton/${spiel}.json`)).json(), alle = new Set([laden, ...Object.values(pakete)].flat());
+      this.karte = texte; this.basis = laden; this.pakete = pakete; this.gesamt = alle.size;
       this.lager = await globalThis.caches?.open(LAGER);
       for (const k of (await this.lager?.keys()) || []) {
         const id = k.url.split('/').at(-1).slice(0, -4);
         if (alle.has(id)) this.da.add(id); else this.lager.delete(k);
       }
-      this.offen = laden.filter((id) => !this.da.has(id));
-      log('Aufnahmen', `${this.da.size} von ${this.gesamt} auf dem Gerät`);
-      this.arbeite();
     } catch (e) { log('!Aufnahmen', 'Liste nicht geladen', e.message); }
   }
+  // abenteuer: { modul: 'laeuft' | 'fertig' } aus dem Spielstand
+  passeAn(abenteuer) {
+    const lage = JSON.stringify(abenteuer), start = this.lage === null;
+    if (!this.gesamt || lage === this.lage) return;
+    this.lage = lage;
+    const mit = (wie) => Object.keys(this.pakete).filter((m) => abenteuer[m] === wie);
+    this.soll = [...new Set([...mit('laeuft').flatMap((m) => this.pakete[m]), ...this.basis])];
+    this.offen = this.soll.filter((id) => !this.da.has(id));
+    // Nicht mitten im Spiel aufräumen, die letzten Sätze sind vielleicht noch zu hören.
+    if (start) for (const id of mit('fertig').flatMap((m) => this.pakete[m])) if (this.da.delete(id)) this.lager?.delete(`ton/${id}.mp3`);
+    log('Aufnahmen', `${this.geladen} von ${this.soll.length} auf dem Gerät`, mit('laeuft').join(', ') || 'nur Welt');
+    this.arbeite();
+  }
+  get geladen() { return this.soll.filter((id) => this.da.has(id)).length; }
   // Teilt einen Text in Einheiten { text, ids }. ids ist null, wenn es keine Aufnahme gibt.
   plan(text) {
     const eins = (t) => { const ids = this.karte[schluessel(t)]; return ids ? { text: t, ids } : null; };
@@ -34,7 +46,7 @@ export class Aufnahmen {
   }
   // Was gleich gebraucht werden könnte, kommt zuerst dran.
   vorrang(texte) {
-    if (!this.an || !this.offen.length) return;
+    if (!this.an) return;
     const zuerst = new Set(texte.flatMap((t) => this.plan(t)).flatMap((x) => x.ids || []).filter((id) => !this.da.has(id)));
     if (zuerst.size) this.offen = [...zuerst, ...this.offen.filter((id) => !zuerst.has(id))];
     this.arbeite();
@@ -51,7 +63,7 @@ export class Aufnahmen {
           this.onStand?.();
         }
         this.arbeiter--;
-        if (!this.offen.length && !this.arbeiter) log('Aufnahmen', `${this.da.size} von ${this.gesamt} geladen`);
+        if (!this.offen.length && !this.arbeiter) log('Aufnahmen', `${this.geladen} von ${this.soll.length} geladen`);
         // Funkloch: später von selbst weiter.
         else if (fehler) { clearTimeout(this.spaeter); this.spaeter = setTimeout(() => this.arbeite(), 20000); }
       })();

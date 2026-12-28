@@ -37,7 +37,7 @@ const path = require('node:path');
     ['Eins:', 'Zwei:', 'Drei:', 'Vier:', 'Woher kommst du?', 'Was hast du gelernt?'].forEach(da);
     for (let i = 0; i < 40; i++) laden.push('x' + i), karte['fremd' + i] = ['x' + i];
     await p.route('**/dateien.js', async (r) => { const a = await r.fetch(); await r.fulfill({ response: a, body: (await a.text()).replace('"dateien": [', '"dateien": ["ton/technik.json",') }); });
-    await p.route('**/ton/*.json', (r) => r.fulfill({ json: { texte: karte, laden } }));
+    await p.route('**/ton/*.json', (r) => r.fulfill({ json: { texte: karte, laden, pakete: { 'technik-abenteuer': ['p1', 'p2', 'p3'] } } }));
     await p.route('**/ton/*.mp3', (r) => { geholt.push(r.request().url().split('/').pop().slice(0, -4)); return r.fulfill({ body: ton, contentType: 'audio/mpeg' }); });
     const hoert = () => p.waitForFunction(() => window.hoerer, null, { timeout: 15000 }), sage = async (t) => { await hoert(); await p.evaluate((x) => window.sage(x), t); }, lage = () => p.evaluate(() => ({ gesagt: window.gesagt.splice(0), gespielt: window.gespielt.splice(0) }));
     await p.goto(`http://localhost:${port}/`);
@@ -61,7 +61,13 @@ const path = require('node:path');
     assert.ok(l.gespielt.includes('aufnahme'));
     // Beim nächsten Start kommt nichts noch einmal aus dem Netz
     geholt.length = 0; await p.reload(); await p.getByRole('button', { name: /^(Techniktest: )?Weiterspielen$/ }).click(); await hoert();
-    assert.deepEqual(geholt, []); assert.deepEqual(fehler, []);
+    assert.deepEqual(geholt, []);
+    // Ein Abenteuer lädt seine Stimmen erst, wenn es beginnt, und gibt den Platz nach dem Ende beim nächsten Start frei
+    const weiter = async (wie) => { await p.evaluate((w) => { const z = JSON.parse(localStorage.getItem('hfe:stand:technik')); z.abenteuer = { 'technik-abenteuer': w }; localStorage.setItem('hfe:stand:technik', JSON.stringify(z)); }, wie); await p.reload(); await p.getByRole('button', { name: /Weiterspielen$/ }).click(); await hoert(); };
+    const lager = (n) => p.waitForFunction((x) => caches.open('ton-1').then((k) => k.keys()).then((k) => k.length === x), n);
+    await weiter('laeuft'); await lager(laden.length + 3); assert.deepEqual(geholt.sort(), ['p1', 'p2', 'p3']);
+    geholt.length = 0; await weiter('fertig'); await lager(laden.length); assert.deepEqual(geholt, []);
+    assert.deepEqual(fehler, []);
     console.log('Tontest bestanden');
   } finally { await b.close(); server.kill(); }
 })().catch((e) => { console.error(e); process.exit(1); });

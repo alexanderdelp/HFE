@@ -125,7 +125,7 @@ const gesprochen = (x) => (x.art === 'kampf' ? [] : x.art === 'optionen' ? x.lis
 // Spielt jede Möglichkeit einmal im Verborgenen durch, damit deren Aufnahmen schon da sind, wenn man sie wählt.
 function schaueVoraus() {
   clearTimeout(vorausZeit);
-  if (!aufnahmen.an || !aufnahmen.offen.length) return;
+  if (!aufnahmen.an) return;
   vorausZeit = setTimeout(() => {
     const a = spiel.ansicht(), kopie = JSON.stringify(spiel.z), texte = [];
     for (const o of [...a.optionen, ...a.tippen]) try { texte.push(...new Spiel(spiel.welt, JSON.parse(kopie)).tue(o.aktion).flatMap(gesprochen)); } catch { /* dann eben ohne */ }
@@ -149,6 +149,7 @@ function zeige(aus) {
   $('leben').textContent = `${a.held.leben} von ${a.held.max} Leben, Stufe ${a.held.stufe}`;
   waehlbar(aus.find((x) => x.art === 'optionen'), a);
   (erster || $('verlauf').lastElementChild)?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  aufnahmen.passeAn(spiel.z.abenteuer);
   aufnahmen.vorrang(aus.flatMap(gesprochen));
   lies(stuecke);
   schaueVoraus();
@@ -278,8 +279,8 @@ function zeigeEinstellungen() {
 }
 for (const k of ['text', 'vorlesen', 'freihand', 'haeppchen', 'ton']) $('e-' + k).onchange = (e) => { stelle(k, e.target.checked); if (k === 'text') $('verlauf').lastElementChild?.scrollIntoView({ block: 'end' }); };
 function zeigeAufnahmen() {
-  const { gesamt, da } = aufnahmen;
-  $('tonstand').textContent = !gesamt ? (spiel ? 'Für dieses Spiel gibt es keine Aufnahmen.' : '') : da.size >= gesamt ? 'Alle Aufnahmen sind auf dem Gerät.' : `${Math.floor((da.size / gesamt) * 100)} % der Aufnahmen sind geladen, der Rest kommt beim Spielen.`;
+  const { gesamt, soll, geladen } = aufnahmen;
+  $('tonstand').textContent = !gesamt ? (spiel ? 'Für dieses Spiel gibt es keine Aufnahmen.' : '') : (geladen >= soll.length ? 'Alles, was du gerade brauchst, ist auf dem Gerät.' : `${Math.floor((geladen / soll.length) * 100)} % sind geladen, der Rest kommt beim Spielen.`) + ' Die Stimmen eines Abenteuers werden geladen, sobald du es beginnst, und danach wieder gelöscht.';
 }
 aufnahmen.onStand = () => { if ($('menue').open) zeigeAufnahmen(); };
 $('e-aufnahmen').onchange = (e) => { stelle('aufnahmen', e.target.checked); aufnahmen.arbeite(); };

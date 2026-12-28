@@ -89,5 +89,6 @@ npm run check
 
 - `app/tonteile.js` legt fest, wie Text in Aufnahmen zerfällt. App und Werkzeug benutzen dieselben Regeln: erst der ganze Absatz, sonst einzelne Sätze, bei wechselnden Zahlen Satzteile an Komma und Doppelpunkt. Sätze der Engine haben deshalb höchstens **eine Zahl je Satzteil**.
 - Der Name einer Aufnahme ergibt sich aus Text und Stimme. Unverändertes wird nie neu aufgenommen.
-- Die App lädt alles im Hintergrund auf das Gerät, zuerst das, was nach den möglichen nächsten Schritten zu hören wäre. Dafür spielt sie jede Möglichkeit im Verborgenen durch.
+- `ton/<spiel>.json` teilt die Aufnahmen auf: `laden` gehört zur Welt, `pakete` enthält je Abenteuer, was nur dort zu hören ist. Texte aller Abenteuer sind immer auf dem Gerät. **Die Stimmen eines Abenteuers lädt die App, sobald es beginnt**, und löscht sie beim nächsten Start, wenn es beendet ist. Was davor oder danach zu hören ist, etwa das Angebot, holt sie einzeln.
+- Geladen wird im Hintergrund, zuerst das, was nach den möglichen nächsten Schritten zu hören wäre. Dafür spielt sie jede Möglichkeit im Verborgenen durch.
 - Fehlt eine Aufnahme oder lädt sie nicht rechtzeitig, liest die eingebaute Stimme den Teil. Im Protokoll steht dann „fehlt für“ mit dem Schlüssel des Textes.
