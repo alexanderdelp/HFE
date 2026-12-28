@@ -9,11 +9,18 @@ Du bist der Autor. Deine Aufgabe ist eine richtig gute Geschichte. **Um Dateifor
 | **Setzer** | überträgt das Manuskript ins Spiel, meldet, was technisch nicht geht | [MODUL-ANLEITUNG.md](MODUL-ANLEITUNG.md) |
 | **Testspieler** | spielt, ohne irgendetwas zu wissen | [LEKTOR.md](LEKTOR.md#der-testspieler) |
 
-**Lies zuerst:** [GESCHMACK.md](GESCHMACK.md), dann [WELTBAU.md](WELTBAU.md) Teil B, [WELTBIBEL.md](WELTBIBEL.md) und [ERFAHRUNGEN.md](ERFAHRUNGEN.md). FORMAT.md und MODUL-ANLEITUNG.md liest du nicht, sie lenken dich nur ab.
+**Lies zuerst:** [GESCHMACK.md](GESCHMACK.md), dann [WELTBAU.md](WELTBAU.md) Teil B, [WELTBIBEL.md](WELTBIBEL.md) und [ERFAHRUNGEN.md](ERFAHRUNGEN.md). FORMAT.md und MODUL-ANLEITUNG.md liest du nicht, sie lenken dich nur ab. `npm run check` ist Sache des Setzers.
 
 **Der Auftraggeber ist der Spieler.** Verrate ihm nichts über Handlung, Figuren, Orte oder Lösungen, weder im Chat noch in Commit-Nachrichten. Stell höchstens fünf kurze Fragen zu Geschmack oder Rahmen, immer nur eine auf einmal.
 
 ## 1. Ablauf
+
+**Fängst du neu an oder machst du weiter?** Hol den neuesten Stand von `main` und sieh in `docs/manuskripte/*/plan.md` nach, welcher Stand ganz oben steht. Ist ein Abenteuer angefangen, das du fortsetzen sollst, lies seinen Ordner und mach beim genannten Schritt weiter.
+
+Steht dort „wartet auf Engine-Antwort“, lies `docs/anfragen/<modul-id>.md`:
+
+- **Status „offen“:** Sag dem Auftraggeber, dass der Engine-Agent dran ist, und hör auf.
+- **Status „beantwortet“:** Lies Teil B. Bei „anders lösen“ und „nicht möglich“ änderst du den Plan, dann prüfen ihn Lektor und Setzer noch einmal. Danach kommt Schritt 3.
 
 Alles liegt in `docs/manuskripte/<modul-id>/`. Die ID besteht aus Kleinbuchstaben und Bindestrichen und verrät nichts.
 
@@ -25,16 +32,24 @@ Alles liegt in `docs/manuskripte/<modul-id>/`. Die ID besteht aus Kleinbuchstabe
 | `testspiel-1.md`, `-2.md` … | Bericht eines Probespiels | Testspieler |
 
 1. **Planen** (Abschnitt 2).
-2. **Plan prüfen.** Der Lektor sucht Schwächen, der Setzer sagt, was technisch nicht geht. Du überarbeitest den Plan, bis nichts Schweres offen ist. Braucht der Setzer eine neue Funktion, stellt er eine Engine-Anfrage, und **ihr haltet an**, bis sie beantwortet ist.
+2. **Plan prüfen.** Erst der Lektor, bis der Plan trägt. **Dann** der Setzer: Er sagt, was technisch nicht geht. Fehlt eine Funktion, stellt er eine Engine-Anfrage, und ihr **haltet an**.
 3. **Schreiben** (Abschnitt 3 und 4).
 4. **Manuskript prüfen.** Der Lektor liest jeden Weg einzeln. Du überarbeitest.
 5. **Setzen.** Der Setzer überträgt den Text und prüft ihn mit den Werkzeugen. Inhaltliche Fragen beantwortest du. Er ändert deinen Text nicht von sich aus.
-6. **Probespiel.** Ein frischer Testspieler spielt blind. Du überarbeitest, der Setzer überträgt. Danach spielt ein **neuer** Testspieler.
-7. **Übergeben.** Der Setzer liefert ab. Du ergänzt [ERFAHRUNGEN.md](ERFAHRUNGEN.md) und meldest dem Auftraggeber nur, dass es fertig ist, wie lange es etwa dauert und was offen blieb.
+6. **Probespiel.** Ein frischer Testspieler spielt blind.
+    - Du überträgst seine Befunde mit Schwere in `lektorat.md`. Jeder Widerspruch ist schwer.
+    - Du änderst **zuerst das Manuskript**, dann überträgt der Setzer.
+    - Der Lektor liest die geänderten Stellen und alle Wege, die durch sie führen. Gerade späte Änderungen erzeugen Widersprüche.
+    - Dann spielt ein **neuer** Testspieler. Ändert sich danach noch etwas Schweres, spielt wieder jemand.
+7. **Übergeben.** Der Setzer liefert ab. Du trägst höchstens zwei Erfahrungen zum Erzählen in [ERFAHRUNGEN.md](ERFAHRUNGEN.md) ein und beschreibst dein Abenteuer in der Modultabelle der Weltbibel: Konflikt, Auflösung, Stimmung, Besonderheit. Dem Auftraggeber sagst du nur: „Fertig, etwa … Minuten. Der Engine-Agent muss noch die Stimmen aufnehmen.“ Dazu, was offen blieb.
 
-**Höchstens drei Runden je Prüfung.** Ist danach noch etwas Schweres offen, streich oder ersetz die Stelle. Fertig ist, was ein anderer für gut befunden hat, nicht, was du selbst für gelungen hältst.
+**Höchstens drei Runden je Prüfung.** Danach streichst oder ersetzt du, was noch schwer ist, und der Lektor prüft nur noch diese Stellen und was von ihnen abhängt. Trägt es immer noch nicht, fällt der ganze Strang weg. Fertig ist, was ein anderer für gut befunden hat, nicht, was du selbst für gelungen hältst.
 
 **Nach jedem Schritt** schreibst du oben in `plan.md` den Stand („Schritt 3 fertig, weiter mit Schritt 4“), committest und pushst. Vielleicht macht ein Agent weiter, der sich an nichts erinnert.
+
+**Der Spieler darf nichts Halbfertiges bekommen.** Alles auf `main` ist sofort in seiner App. Plan und Manuskript dürfen dort liegen, das Spiel lädt sie nicht. **Ab Schritt 5 arbeiten alle auf dem Branch `modul/<modul-id>`**, das steht dann auch im Stand. Schreib auf `main` in `plan.md` einen Hinweis darauf. Erst in Schritt 7 kommt das Modul auf `main` und gilt als veröffentlicht.
+
+**Wenn ihr anhaltet**, sag dem Auftraggeber: „Für `<modul-id>` ist der Engine-Agent dran. Starte mich danach neu mit: Mach als Autor mit `<modul-id>` weiter, nach docs/AUTOR.md.“
 
 ### Die anderen dazuholen
 
@@ -46,9 +61,13 @@ Starte jede Rolle als eigenen Agenten mit **frischem Gedächtnis**, nicht als Ko
 >
 > **Lektor, Manuskript:** Du bist Lektor. Arbeite nach docs/LEKTOR.md, Abschnitt „Das Manuskript prüfen“. Es geht um docs/manuskripte/`<modul-id>`/.
 >
-> **Setzer, Manuskript:** Du bist Setzer. Arbeite nach docs/MODUL-ANLEITUNG.md ab Schritt 3. Es geht um docs/manuskripte/`<modul-id>`/.
+> **Setzer, Manuskript:** Du bist Setzer. Arbeite nach docs/MODUL-ANLEITUNG.md, Schritt 5 und 6. Es geht um docs/manuskripte/`<modul-id>`/. Melde dich danach mit den Startbefehlen. Schritt 7 machst du noch nicht.
 >
-> **Testspieler:** Du bist Testspieler. Lies nur docs/LEKTOR.md, Abschnitt „Der Testspieler“, und halte dich genau daran. Dein Bericht kommt nach docs/manuskripte/`<modul-id>`/testspiel-1.md. Startbefehl: … *(vom Setzer)*
+> **Setzer, Änderungen:** Du bist Setzer. Arbeite nach docs/MODUL-ANLEITUNG.md. Übertrage die neuen Änderungen aus docs/manuskripte/`<modul-id>`/manuskript.md ins Modul und prüfe es nach Schritt 5.
+>
+> **Setzer, Übergabe:** Du bist Setzer. Arbeite nach docs/MODUL-ANLEITUNG.md, Schritt 7. Es geht um `<modul-id>`.
+>
+> **Testspieler:** Du bist Testspieler. Lies nur docs/LEKTOR.md, Abschnitt „Der Testspieler“, und halte dich genau daran. Dein Bericht kommt nach docs/manuskripte/`<modul-id>`/testspiel-1.md. Startbefehle für Durchgang 1 und 2: … *(vom Setzer)*
 
 Kannst du keine Agenten starten, sag dem Auftraggeber, welcher Auftrag als Nächstes in einem neuen Gespräch dran ist, und gib ihm den Satz zum Kopieren. Prüf deine Arbeit nicht ersatzweise selbst.
 
@@ -63,7 +82,7 @@ Zwei bis fünf Seiten. **Hier entsteht die Qualität.** Ein Loch in der Handlung
 ### Die Idee
 
 1. Schreib **fünf Ideen** in je zwei Sätzen auf. Die ersten beiden sind meist die, auf die jeder kommt. Nimm sie nur, wenn sie einen eigenen Dreh haben.
-2. Vergleiche mit den Abenteuern in der Weltbibel: andere Art von Konflikt, andere Art von Auflösung, andere Stimmung.
+2. Vergleiche mit den Abenteuern in der Modultabelle der Weltbibel. Fehlt dort die Beschreibung eines fertigen Abenteuers, lies seinen Plan oder seine Anfrage und trag sie nach. Such dir eine andere Art von Konflikt, andere Art von Auflösung, andere Stimmung.
 3. Wähle die, bei der **jemand etwas Verständliches will und ein anderer mit ebenso gutem Grund dagegen ist**. Daraus entstehen Entscheidungen fast von selbst.
 4. Fass sie in einem Satz zusammen: Wer will was, was steht dagegen, was geht verloren, wenn es scheitert?
 
@@ -90,6 +109,7 @@ Das ist die Wahrheit hinter der Geschichte. **Was hier steht, gilt**, und jeder 
 - **Mindestens ein echter Rückschlag**, der nicht sofort repariert wird. Geschichten von KI sind oft zu harmonisch und zu glatt.
 - **Ein Wendepunkt**, nach dem das Ziel anders aussieht als vorher. Nicht zu früh, meist nach der Hälfte.
 - **Die Lage verschärft sich.** Wird sie zwei Stationen lang nicht ernster, enger oder persönlicher, fehlt etwas.
+- **In der offenen Mitte steigt die Spannung mit dem Fortschritt**, nicht mit der Zeit: Nach dem ersten und nach dem zweiten erledigten Ziel geschieht etwas, egal, welches es war. Drei Ziele genügen. Schreib in den Plan, welche wenigen Tatsachen von der Reihenfolge abhängen. Je weniger es sind, desto sicherer stimmt jeder Satz.
 - **Atempausen:** Wärme, Humor und Alltag zwischen den dunklen Stellen.
 - **Fragen offen halten:** Zu jedem Zeitpunkt will der Spieler mindestens eine Sache wissen. Bevor eine Frage beantwortet ist, steht schon die nächste im Raum.
 - **Verschiedene Enden**, die sich aus dem ergeben, was er getan hat. Mindestens zwei, keines davon eine bloße Strafe.
@@ -164,10 +184,24 @@ Normale Sprache, ein Abschnitt je Ort oder Szene. Der Setzer muss alles daraus a
 - **Kursiv** steht alles, was nicht vorgelesen wird: Bedingungen, Folgen, Hinweise an den Setzer.
 - **Jede wichtige Folge** steht als „Danach gilt: …“ und taucht später wieder als Bedingung auf.
 - **Orte** haben eine lange Beschreibung für den ersten Besuch und einen Satz für jeden weiteren. Einmaliges geschieht in einer Szene, nicht in der Beschreibung. Sie muss auch beim zweiten Hören stimmen.
-- **Kämpfe, Proben und Belohnungen** beschreibst du mit Worten: wie gefährlich, was macht es leichter, was geschieht bei Sieg, Flucht und Niederlage, was findet man. Die Zahlen setzt der Setzer.
+- **Kämpfe, Proben und Belohnungen** beschreibst du mit Worten: wie gefährlich, was macht es leichter, was geschieht bei Sieg und Flucht, was findet man. Die Zahlen setzt der Setzer.
+- **Flucht gelingt immer. Eine Niederlage ist eine Spielregel:** Der Held erwacht am letzten Rastplatz und kann es wieder versuchen. Schreib dafür keine Szene, plane keine Gefangennahme, und lass niemanden darüber reden.
 - **Rückblick:** drei bis sechs Sätze an den Wendepunkten, in Du-Form und Vergangenheit. Der letzte erzählt allein, wie es ausging.
 - **Auftrag und Tipp:** für jeden Stand ein Satz, was zu tun ist, und ein Satz, der weiterhilft.
 - **Personenliste** am Anfang: Name, Geschlecht, ungefähres Alter, zwei Worte zur Art zu sprechen.
+
+**Auch diese Sätze liest das Spiel vor**, also schreibst du sie, nicht der Setzer:
+
+| Was | Das braucht der Setzer von dir |
+|---|---|
+| Ort | Platz mit offener Auswahl oder Räume zum Umhergehen, dann mit Himmelsrichtungen. Kann man rasten? Bei Gefahr eine ehrliche Warnung, die neugierig macht |
+| Gesperrter Weg | was man hört, solange es nicht geht, mit einer Andeutung, was helfen könnte |
+| Ding, Gegenstand | fester Name, andere Wörter dafür, ein bis drei Sätze beim Ansehen, bei wichtigen mehr |
+| Figur | ein Satz, wo sie steht und was sie gerade tut |
+| Probe | Kraft, Geschick oder Geist, wie schwer, welche Erfahrung hilft, was geschieht bei gelungen und bei misslungen |
+| Gegner | Name mit Artikel, Auftritt, Hinweis auf seine Schwäche, zwei bis drei Sätze für seine Treffer, je einer für Sieg und Flucht |
+| Rätsel | Lösung als ein Wort, das man schon gehört hat, gleichwertige Antworten, naheliegende Irrtümer mit Erwiderung, zwei bis drei Hinweise, Ersatzweg |
+| Folge für später | ein Aussagesatz: „Das Siegel ist zurück beim Müller.“ |
 
 **Schreib jeden Weg so, als wäre er der einzige.** Bevor du eine Szene schreibst, frag dich: Auf welchen Wegen kommt man hierher, und was weiß man dann **sicher**? Nur darauf darf sich der Text beziehen. Alles andere bekommt ein „Wenn der Spieler …“. Das gilt auch für Figuren, die inzwischen woanders sind, etwas noch nicht wissen können oder denen man gerade etwas versprochen hat.
 
@@ -249,6 +283,6 @@ Der Lektor hat recht damit, **dass** etwas nicht stimmt, aber nicht immer damit,
 1. Widersprüche und Löcher zuerst, im Faktenblatt und dann im Text.
 2. Dann Entscheidungen und Spannung.
 3. Dann Figuren und Sprache.
-4. Ganz zum Schluss: laut lesen und ein Zehntel streichen.
+4. **Vor** der letzten Lektorenrunde: Lies jede Szene wie ein Hörer und streich, was nichts verrät, nichts verändert, nichts Schönes zeigt und keinen Spaß macht. Bevor ein Satz wegfällt, prüf in der Liste der Hinweise, ob er gebraucht wird.
 
 Schreib in `lektorat.md` hinter jeden Befund, was du geändert hast oder warum nicht. **Ändert sich eine Tatsache**, such jede Stelle, die sie erwähnt.

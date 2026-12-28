@@ -6,7 +6,7 @@ Status: **offen**
 <!-- offen (Engine-Agent ist dran) → beantwortet (Setzer und Autor sind dran) → erledigt (Modul ist geprüft)
      Neuer Punkt oder Einwand: zurück auf offen. Alte Punkte und Antworten bleiben stehen. -->
 
-**Wer hier neu einsteigt:** Diese Datei enthält alles, was bisher vereinbart ist. Der Ablauf steht in [MODUL-ANLEITUNG.md](../MODUL-ANLEITUNG.md), Schritt 2, für den Engine-Agenten in [ENGINE.md](../ENGINE.md).
+**Wer hier neu einsteigt:** Diese Datei enthält alles, was bisher vereinbart ist. Der Ablauf steht für den Autor in [AUTOR.md](../AUTOR.md), für den Setzer in [MODUL-ANLEITUNG.md](../MODUL-ANLEITUNG.md), Schritt 2, für den Engine-Agenten in [ENGINE.md](../ENGINE.md).
 
 ---
 

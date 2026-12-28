@@ -14,9 +14,9 @@ Das gemeinsame Register aller Module. Grundlage ist Teil B von [WELTBAU.md](WELT
 
 ## Module
 
-| Modul | Typ | Stufen | Gebiet | Kurzbeschreibung |
-|---|---|---|---|---|
-| weitgrund | Welt | alle | alle | gemeinsame Welt |
+| Modul | Typ | Stufen | Gebiet | Kurzbeschreibung | Konflikt | Auflösung | Stimmung | Besonderheit |
+|---|---|---|---|---|---|---|---|---|
+| weitgrund | Welt | alle | alle | gemeinsame Welt | | | | |
 
 ## Karte
 

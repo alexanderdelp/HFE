@@ -22,7 +22,7 @@ Ein Text-Adventure zum Hören und Sprechen, für unterwegs. Der Spieler hört zu
 | `docs/WELTBIBEL.md` | ergänzen | ergänzen |
 | `docs/ERFAHRUNGEN.md` | ergänzen | ergänzen |
 | `docs/anfragen/<modul-id>.md` | ja | ja |
-| `docs/manuskripte/<modul-id>/` | Autor, Lektor, bei Absprache der Setzer | nein |
+| `docs/manuskripte/<modul-id>/` | Autor, Lektor und Testspieler ihre Dateien, der Setzer `lektorat.md` und Rechtschreibung im Manuskript | nein |
 | `docs/GESCHMACK.md` | nur der Autor den Erzählton | nein |
 | `dateien.js` | erzeugt `npm run check`, mit committen | ebenso |
 | alles andere | nein | nein |
@@ -41,15 +41,15 @@ Den gesamten Ablauf mit allen Rollen beschreibt [AUTOR.md](AUTOR.md#1-ablauf). D
 
 ### Schritt 2: Plan prüfen und Engine-Anfrage
 
-Hol den aktuellen Stand von `main` und lies den Plan. Vergleiche ihn mit [FORMAT.md](FORMAT.md) und den Abschnitten 4 und 5 hier: **Kann die Engine alles, was die Geschichte braucht?** Passt der Umfang zu Dauer und Stufen? Gibt es Orte, an denen der Spieler feststecken könnte? Schreib deine Befunde in `lektorat.md`, mit einem Vorschlag, wie es stattdessen ginge.
+Du bist dran, sobald der Lektor den Plan mit „trägt“ beurteilt hat. Hol den aktuellen Stand von `main` und lies ihn. Vergleiche den Plan mit [FORMAT.md](FORMAT.md) und den Abschnitten 4 und 5 hier: **Kann die Engine alles, was die Geschichte braucht?** Passt der Umfang zu Dauer und Stufen? Gibt es Orte, an denen der Spieler feststecken könnte? Schreib deine Befunde in dieselbe Tabelle in `lektorat.md` wie der Lektor, mit einem Vorschlag, wie es stattdessen ginge. Dein Urteil: **geht**, **geht mit Änderungen** oder **braucht Engine-Anfrage**.
 
 Fehlt der Engine etwas, stellst du eine Anfrage. Geht alles, ist der Autor wieder dran.
 
 Du änderst die Engine nie selbst. Auch Notlösungen, die eine fehlende Funktion umständlich nachbauen, sind nicht erlaubt.
 
 1. Kopiere [anfragen/VORLAGE.md](anfragen/VORLAGE.md) nach `docs/anfragen/<modul-id>.md` und fülle Teil A aus.
-2. Committe und pushe die Anfrage zusammen mit dem Plan. Melde: „Engine-Anfrage für `<modul-id>` liegt bereit.“ Mehr nicht.
-3. **Halte an.** Die Antwort kann die ganze Idee verändern.
+2. Committe und pushe die Anfrage zusammen mit dem Plan. Im Stand von `plan.md` steht jetzt „wartet auf Engine-Antwort“. Melde dem Autor: „Engine-Anfrage für `<modul-id>` liegt bereit.“
+3. **Haltet an.** Die Antwort kann die ganze Idee verändern.
 4. Der Engine-Agent beantwortet jeden Punkt in Teil B. Danach startet der Auftraggeber den Autor neu, vielleicht ohne dass sich jemand an etwas erinnert. Deshalb muss alles Nötige in Plan und Anfrage stehen.
 
 | Antwort | Bedeutung für dich |
@@ -83,6 +83,8 @@ Passt eine Antwort nicht oder fehlt später noch etwas, füge in Teil A einen ne
 
 Fang erst an, wenn der Lektor das Manuskript mit „trägt“ beurteilt hat.
 
+**Arbeite ab hier auf dem Branch `modul/<modul-id>`**, angelegt vom neuesten `main`. Was auf `main` liegt, bekommt der Spieler sofort. Bis Schritt 7 darfst du IDs und Optionstexte noch ändern.
+
 Bewährte Reihenfolge: `modul.yaml` mit Variablen und Aufträgen, dann Orte und Wege, dann Szenen, dann Gegner und Belohnungen, zuletzt Aufhänger. Trag dein Modul früh in `content/spiele.yaml` ein, im Spiel `weitgrund`, hinter allen Modulen, die es braucht. Prüfe nach jedem Abschnitt.
 
 - **Jedes „Danach gilt“ im Manuskript wird eine Variable**, jedes „Wenn der Spieler“ eine Bedingung. Hak beide im Manuskript ab, damit nichts verloren geht.
@@ -115,20 +117,20 @@ Danach arbeitest du die [Abnahme](#9-abnahme) ab.
 
 ### Schritt 6: Probespiel vorbereiten
 
-Gib dem Autor einen Startbefehl für den Testspieler: mit fester Saat, passendem Helden und, wenn der Einstieg weit weg ist, einem Ort in der Nähe. Der Befehl darf nichts verraten.
+Gib dem Autor **zwei** Startbefehle für den Testspieler: mit fester Saat, verschiedener Klasse und verschiedenem Einstieg, wenn nötig mit einem Ort in der Nähe. Spiel beide selbst an, bis dein Abenteuer angeboten wird, und prüf, dass sich dort kein anderes vordrängt. Der Befehl darf nichts verraten.
 
 ```
-npm run -s play -- weitgrund --saat 7 --held kuestenkind,eisenwacht < /tmp/zug.txt | tail -40
+npm run -s play -- weitgrund --saat 7 --held kuestenkind,eisenwacht < /tmp/durchgang1.txt | tail -40
 ```
 
-Änderungen, die der Autor danach macht, überträgst du und prüfst erneut mit den Werkzeugen.
+Ab jetzt wird jede Änderung zuerst im Manuskript gemacht. Du überträgst sie und prüfst erneut mit den Werkzeugen.
 
 ### Schritt 7: Übergeben
 
-1. [WELTBIBEL.md](WELTBIBEL.md) ergänzen (Abschnitt 6), [ERFAHRUNGEN.md](ERFAHRUNGEN.md) ergänzen, Engine-Anfrage auf „erledigt“ setzen.
-2. Neuesten Stand von `main` holen und deine Änderungen darauf setzen. Danach `npm run check` und `npm test` noch einmal. Gibt es Konflikte in `dateien.js`, erzeugt `npm run check` die Datei neu.
+1. [WELTBIBEL.md](WELTBIBEL.md) ergänzen (Abschnitt 6), in [ERFAHRUNGEN.md](ERFAHRUNGEN.md) Messwerte und Technisches eintragen, Engine-Anfrage auf „erledigt“ setzen.
+2. Neuesten Stand von `main` holen und den Branch `modul/<modul-id>` darauf setzen. Danach `npm run check` und `npm test` noch einmal. Gibt es Konflikte in `dateien.js`, erzeugt `npm run check` die Datei neu.
 3. `git status` ansehen: Nur Dateien aus Abschnitt 2 dürfen dabei sein.
-4. Prüf, dass Manuskript und Modul denselben Text haben. Dann committen mit spoilerfreier Nachricht, etwa „Modul `<modul-id>` hinzugefügt“, und auf `main` pushen. Ohne Schreibzugriff gibst du deine Dateien als Archiv zurück.
+4. Vergleich Manuskript und Modul mit einem kleinen Skript außerhalb des Repositorys, Absatz für Absatz, ohne Kursives und Sprecherangaben. Dann committen mit spoilerfreier Nachricht, etwa „Modul `<modul-id>` hinzugefügt“, auf `main` pushen und den Branch löschen. Ohne Schreibzugriff gibst du deine Dateien als Archiv zurück.
 5. Melde dem Autor die geschätzte Dauer und was offen blieb. Der Auftraggeber erfährt nur das und dass es fertig ist.
 
 ## 4. Das Abenteuer in die Welt einbauen
@@ -239,6 +241,7 @@ Beim Rückblick hört der Spieler die letzten Sätze des laufenden Abenteuers un
 
 [WELTBIBEL.md](WELTBIBEL.md) ist das gemeinsame Register. Trage ein, was andere wissen müssen: freigegebene Folgen, dauerhafte Gegenstände und Fähigkeiten, Namen und Tatsachen. Die Einzelheiten bleiben in deinem Modul.
 
+- **Modultabelle:** Der Setzer trägt das Abenteuer ein, der Autor beschreibt es in einem Satz je Spalte. So wiederholt sich keine Geschichte.
 - Unterscheide **Tatsache**, **Gerücht** und **offene Frage**. Ein Gerücht darf falsch sein, eine Tatsache nicht.
 - Was nur nach einem bestimmten Ausgang stimmt, ist eine Folge, keine Tatsache.
 - Fehler in alten Einträgen löschst du nicht. Setz den Status auf „überholt“ und schreib den richtigen Eintrag darunter.

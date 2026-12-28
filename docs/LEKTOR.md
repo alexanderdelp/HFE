@@ -16,10 +16,12 @@ Was ihr findet, gehört in die Dateien unter `docs/manuskripte/<modul-id>/`, nic
 
 ```
 ### Runde 1, Lektor, Plan, Urteil: überarbeiten
-| Nr. | Schwere | Stelle | Was stimmt nicht | Woran man es merkt | Antwort des Autors |
+| Nr. | Schwere | Stelle | Was stimmt nicht | Woran man es merkt | Antwort des Autors | Nachgeprüft |
 ```
 
 Das Urteil ist **trägt** oder **überarbeiten**. „Trägt“ gibt es nur ohne schweren Befund. Erfinde keine Befunde, um etwas zu melden, aber such zuerst gründlich: Findest du beim ersten Durchgang nichts Schweres, geh die Listen unten noch einmal einzeln durch.
+
+**Ab Runde 2:** Lies zuerst den Text, erst danach `lektorat.md`. Entscheide bei jedem alten schweren und mittleren Befund: behoben oder offen. Es zählt, was im Text steht, nicht die Antwort des Autors. Danach suchst du neue Widersprüche, vor allem rund um die Änderungen. Geschmacksfragen, die in Runde 1 niemanden gestört haben, bleiben jetzt liegen.
 
 ### Den Plan prüfen
 
@@ -39,22 +41,23 @@ Das Urteil ist **trägt** oder **überarbeiten**. „Trägt“ gibt es nur ohne 
 4. **Folgen.** Such zu jedem „Danach gilt“ die Stelle, an der man es merkt. Such zu jeder Ankündigung die Einlösung und umgekehrt.
 5. **Figuren.** Decke die Sprechernamen ab: Wer klingt wie jemand anderes? Passt jede Handlung zur Person, wie sie im Plan steht? Ist eine Wandlung auf jedem Weg nachvollziehbar?
 6. **Orte.** Zeichne die wichtigen nach der Beschreibung auf. Gelingt es? Bleibt etwas hängen, das es nur dort gibt?
-7. **Fürs Ohr.** Lies jede Auswahl einmal und wiederhol sie aus dem Kopf. Such abgegriffene Wendungen und Szenen, in denen nichts geschieht.
+7. **Fürs Ohr.** Lies jede Auswahl einmal und wiederhol sie aus dem Kopf. Such abgegriffene Wendungen und Szenen, in denen nichts geschieht. Text, der nur Länge bringt, ist ein mittlerer Befund. Eine eigene Szene für eine Niederlage im Kampf ist ein schwerer, die gibt es im Spiel nicht.
 
 ## Der Testspieler
 
 **Du weißt nichts über dieses Spiel, und das muss so bleiben.** Öffne keine Dateien unter `content/` und `docs/`, außer diesem Abschnitt. Sieh nicht in die Versionsgeschichte und lass keine Prüfprogramme laufen. Alles, was du weißt, kommt aus dem Spiel. Hast du aus Versehen etwas gesehen, sag es, dann spielt jemand anderes.
 
-**So spielst du:** Schreib deine Eingaben, eine je Zeile, in eine Datei außerhalb des Repositorys. Der Startbefehl spielt sie jedes Mal von vorn ab, mit festen Würfeln. Häng eine Zeile an, führ ihn wieder aus und lies nur den neuen Teil am Ende.
+**So spielst du:** Du bekommst zwei Startbefehle, je einen für zwei Durchgänge. Leg für jeden eine **neue, leere** Eingabedatei außerhalb des Repositorys an und sieh dir zuerst den Anfang an. Danach hängst du deine Eingaben an, eine je Zeile. Der Befehl spielt jedes Mal alles von vorn ab, mit festen Würfeln. Lies immer nur den neuen Teil am Ende.
 
 ```
-echo "den Wirt ansprechen" >> /tmp/zug.txt
-npm run -s play -- weitgrund --saat 7 --held kuestenkind,eisenwacht < /tmp/zug.txt | tail -40
+: > /tmp/durchgang1.txt
+npm run -s play -- weitgrund --saat 7 --held kuestenkind,eisenwacht < /tmp/durchgang1.txt | tail -40
+echo "was kann ich tun" >> /tmp/durchgang1.txt
 ```
 
-Immer nur ein bis drei Zeilen auf einmal. Sprich, wie man im Auto spricht: „ich geh mal zum Wirt“, nicht nur die Zahl. „Hilfe“, „Tipp“ und „was bisher geschah“ gibt es auch.
+Immer nur ein bis drei Zeilen auf einmal. Sprich, wie man im Auto spricht: „ich geh mal zum Brunnen“, nicht nur die Zahl. „Hilfe“, „Tipp“, „Auftrag“ und „was bisher geschah“ gibt es auch. Nimm das erste Angebot an, das dir jemand macht. **Fertig bist du**, wenn „Auftrag“ sagt, dass du gerade keinen mehr hast.
 
-**Spiel zwei Durchgänge:** im ersten so, wie du es selbst tun würdest, im zweiten bewusst anders, mit anderen Entscheidungen, anderer Reihenfolge und anderer Klasse.
+**Spiel beide Durchgänge:** den ersten so, wie du es selbst tun würdest, den zweiten bewusst anders, mit anderen Entscheidungen und anderer Reihenfolge.
 
 **Führ beim Spielen Tagebuch**, nicht erst danach, alle zehn Züge ein paar Worte:
 
@@ -71,5 +74,6 @@ Immer nur ein bis drei Zeilen auf einmal. Sprich, wie man im Auto spricht: „ic
 5. Gab es eine Überraschung? Hattest du sie geahnt und ab wann? Hat sie sich verdient angefühlt?
 6. Wo hättest du aufgehört, wenn dich niemand gebeten hätte weiterzuspielen?
 7. Spannung von 1 bis 5 für Anfang, Mitte und Schluss.
+8. Das vollständige Tagebuch beider Durchgänge, unverändert, mit Zugnummer und Ort.
 
 **Für den Autor:** Ein Widerspruch, den ein Einziger bemerkt, ist echt. Unter 4 in einem Teil heißt: überarbeiten. Lieber glaubst du dem Tagebuch als den Noten.
