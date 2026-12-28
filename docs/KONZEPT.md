@@ -17,6 +17,15 @@ Zum Spielen braucht es keine KI, keinen API-Key und keinen Server.
 - **Nahtlose Abenteuer:** Du läufst durch die Welt, besuchst Städte, rüstest dich aus. Aufhänger wie Gerüchte, Begegnungen oder Funde ziehen dich in ein Abenteuer, ohne Ladebildschirm oder Ansage.
 - **Ein Held für alles:** Werte, Ausrüstung und Folgen deiner Entscheidungen wandern von Abenteuer zu Abenteuer mit.
 
+### Der Held am Anfang
+
+Entschieden: Das Spiel fragt zu Beginn nach der Herkunft und leitet daraus zusammen mit einer Klasse den Startpunkt des Helden ab.
+
+- **Herkunft:** woher der Held kommt, mit kleinem Vorteil und Anknüpfungspunkten in der Welt.
+- **Klasse:** was er gelernt hat. Sie bestimmt die bevorzugte Kampfart und die Startausrüstung.
+- **Zwei kurze Fragen**, danach geht es los.
+- Welche Herkünfte und Klassen es gibt, erarbeitet ein eigener Agent nach dem Auftrag in [WELTBAU.md](WELTBAU.md). Darauf baut die Charaktererstellung auf.
+
 ### Keine Sackgassen
 
 - Gefährliche Gebiete werden deutlich angekündigt.
@@ -38,7 +47,7 @@ Zum Spielen braucht es keine KI, keinen API-Key und keinen Server.
 | Fernkampf | Geschick | Trifft als Erster, bevor der Gegner heran ist. |
 | Magie | Geist | Durchdringt Rüstung und nutzt Schwächen am besten aus. |
 
-- **Mischen ist erlaubt:** Es gibt keine festen Klassen.
+- **Mischen ist erlaubt:** Herkunft und Klasse bestimmen nur den Startpunkt. Später kann der Held alle Kampfarten lernen.
 - **Ausrüstung:** je ein Platz für Nahkampfwaffe, Fernkampfwaffe, Zauberfokus, Rüstung und Schmuck. Stücke haben einen Bonus und manche eine Eigenschaft, etwa Feuer oder Schutz vor Gift.
 - **Aktive Fähigkeiten:** starke Aktionen, je einmal pro Kampf. So muss man keine Mana-Punkte im Kopf behalten.
 - **Passive Fähigkeiten:** wirken von selbst, etwa ein zusätzlicher erster Schuss oder besseres Abwehren.
@@ -122,11 +131,9 @@ Der Prüfer warnt unter anderem bei toten Verweisen, Sackgassen, unerreichbaren 
 
 **Nicht dabei:** Welt, Geschichte, Figuren und spielbare Abenteuer.
 
-## 9. Offene Entscheidungen
+## 9. Noch offen
 
-| Nr. | Frage | Vorschlag |
-|---|---|---|
-| 1 | Wie entsteht der Held? | Eine Frage zur Herkunft am Anfang bestimmt, ob er eher mit Nahkampf, Fernkampf oder Magie beginnt, samt Startausrüstung. Die Inhalte liefert das Weltmodul. |
+- **Herkünfte und Klassen:** warten auf das Ergebnis des Weltbau-Agenten in [WELTBAU.md](WELTBAU.md). Danach legt die Engine Zahlen und Ablauf der Charaktererstellung fest.
 
 ## 10. Risiko
 
