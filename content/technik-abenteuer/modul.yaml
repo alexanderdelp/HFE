@@ -3,7 +3,11 @@ modul:
   id: technik-abenteuer
   titel: Techniktest Abenteuer
   typ: abenteuer
-  braucht: [technik]
+  braucht: [technik, weitgrund]
+  stufen: [1, 1]
+  dauer: 5
+  folgen:
+    knopf_gedrueckt: Der Testknopf wurde gedrückt.
 
 variablen:
   knopf_gedrueckt: false

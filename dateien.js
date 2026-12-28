@@ -1,6 +1,6 @@
 // Erzeugt von "npm run check", nicht von Hand ändern.
 self.HFE = {
- "version": "49ab2f6db09b",
+ "version": "8f78f870a902",
  "dateien": [
   "index.html",
   "manifest.webmanifest",

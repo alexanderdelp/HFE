@@ -7,6 +7,7 @@
   "scripts": {
     "check": "node tools/pruefen.mjs && node tools/dateien.mjs",
     "test": "node --test test/*.test.mjs",
+    "test:browser": "node test/browser.cjs",
     "play": "node tools/spielen.mjs",
     "bot": "node tools/bot.mjs",
     "serve": "node tools/server.mjs"

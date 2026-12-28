@@ -119,7 +119,7 @@ function zeige(aus) {
     erster ??= p;
     stuecke.push({ text: x.text, p, pause: x.art === 'text' ? einst.pause : 0.2, wahl: x.art !== 'text' });
   }
-  $('ort').textContent = a.kampf ? `Kampf: ${a.kampf.name}` : a.ort.name;
+  $('ort').textContent = spiel.z.frage?.fest && !spiel.z.zuege ? 'Dein Held' : a.kampf ? `Kampf: ${a.kampf.name}` : a.ort.name;
   $('leben').textContent = `${a.held.leben} von ${a.held.max} Leben, Stufe ${a.held.stufe}`;
   waehlbar(aus.find((x) => x.art === 'optionen'), a);
   (erster || $('verlauf').lastElementChild)?.scrollIntoView({ block: 'start', behavior: 'smooth' });

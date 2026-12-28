@@ -77,6 +77,8 @@ export class Spiel {
       case 'begonnen': return Boolean(z.abenteuer[a]);
       case 'fertig': return z.abenteuer[a] === 'fertig';
       case 'herkunft': return z.held.herkunft === this.finde('herkuenfte', a, m);
+      // Folge aus einem anderen Abenteuer. Ist das Modul nicht geladen, gilt sie als nicht eingetreten.
+      case 'folge': return a in this.z.vars ? this.z.vars[a] : this.welt.variablen[a] ?? false;
       case 'klasse': return z.held.klasse === this.finde('klassen', a, m);
       default: throw new Error(`Unbekannte Funktion ${name}`);
     }

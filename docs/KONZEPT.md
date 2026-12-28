@@ -1,7 +1,5 @@
 # HFE – High Fantasy Engine: Konzept
 
-Stand: Entwurf, noch nicht freigegeben.
-
 **Abgrenzung:** Hier entstehen nur die Engine und die Anleitungen. Welt, Geschichte und Abenteuer schreiben später andere Agenten.
 
 ## 1. Was es wird
@@ -24,7 +22,7 @@ Entschieden: Das Spiel fragt zu Beginn nach der Herkunft und leitet daraus zusam
 - **Herkunft:** woher der Held kommt, mit kleinem Vorteil und Anknüpfungspunkten in der Welt.
 - **Klasse:** was er gelernt hat. Sie bestimmt die bevorzugte Kampfart und die Startausrüstung.
 - **Zwei kurze Fragen**, danach geht es los.
-- Welche Herkünfte und Klassen es gibt, erarbeitet ein eigener Agent nach dem Auftrag in [WELTBAU.md](WELTBAU.md). Darauf baut die Charaktererstellung auf.
+- Die Herkünfte und Klassen stammen aus dem Weltbau in [WELTBAU.md](WELTBAU.md).
 
 ### Keine Sackgassen
 
@@ -37,7 +35,7 @@ Entschieden: Das Spiel fragt zu Beginn nach der Herkunft und leitet daraus zusam
 
 **Vorgaben:** Nahkampf, Fernkampf und Magie. Neue Fähigkeiten kommen im Lauf des Spiels dazu. Ausrüstung und Fähigkeiten machen einen spürbaren Unterschied. Im Kampf gibt es trotzdem nur wenige Möglichkeiten. Kämpfe gehen flott und sind nicht von Anfang an tödlich.
 
-**Leitgedanke:** Die Tiefe steckt in der Vorbereitung, nicht in der Bedienung. Die Einzelheiten darunter sind ein Vorschlag.
+**Leitgedanke:** Die Tiefe steckt in der Vorbereitung, nicht in der Bedienung.
 
 #### Was den Helden ausmacht
 
@@ -102,17 +100,23 @@ Weil jede Eingabe zur selben Aktion wird, zum Beispiel „untersuche Truhe“, l
 - Abenteuer dürfen die Welt **erweitern, aber nie überschreiben**. So kommen sie sich nicht in die Quere.
 - **Eigenes YAML-Format** statt Ink oder Inform: Keine der Erzählsprachen deckt Spielbuch, begehbare Räume und deutsche Sprachsteuerung zusammen ab.
 
-## 6. Anleitungen für Agenten
+## 6. Module von Agenten schreiben lassen
 
-Im Repository liegen Markdown-Dateien, mit denen ein Agent ohne Rückfragen ein neues Abenteuer schreiben kann:
+Ein Agent bekommt [MODUL-ANLEITUNG.md](MODUL-ANLEITUNG.md) und schreibt damit ein Abenteuer. Dazu gehören [FORMAT.md](FORMAT.md) als Nachschlagewerk und [WELTBIBEL.md](WELTBIBEL.md) als gemeinsames Gedächtnis der Welt.
 
-- **Einstieg:** Arbeitsablauf und Regeln.
-- **Format:** alle Felder mit Beispielen.
-- **Weltbibel:** eine leere Vorlage für Regeln der Welt, Karte, Figuren und Tonfall. Die Story-Agenten füllen sie und halten sie aktuell.
-- **Aufbau eines Abenteuers:** Umfang planen (Richtwert zwei Stunden), Aufhänger setzen, offene Reihenfolge, keine Sackgassen, faire Gefahren.
-- **Schreibregeln fürs Hören:** kurze Sätze, gut erkennbare Namen, keine ähnlich klingenden Namen am selben Ort.
+**In die Welt einfügen:** Abenteuer hängen sich über Gerüchte und Begegnungen an vorhandene Orte. Dauerhafte Orte und Figuren gehören ins Weltmodul, alles andere ins Abenteuer.
 
-Der Prüfer warnt unter anderem bei toten Verweisen, Sackgassen, unerreichbaren Orten und verwechselbaren Namen. Ein Testspieler-Programm spielt jedes Abenteuer automatisch durch.
+**Ein Held über alle Module:** Jedes Abenteuer nennt die Stufe, mit der der Held kommt und geht. Richtwert ist ein Aufstieg je Stunde. Der Prüfer rechnet Erfahrung, Gold und Ausrüstung nach. Nichts Mitgebrachtes wird weggenommen, nichts wird vorausgesetzt.
+
+**Folgen:** Ein Abenteuer gibt wichtige Entscheidungen frei, andere greifen sie auf. Keines setzt ein anderes voraus.
+
+**Fehlt eine Funktion in der Engine:**
+
+1. Der Modul-Agent legt Abenteueridee und Bedarf zusammen als Engine-Anfrage ab und hält an.
+2. Der Engine-Agent prüft jeden Punkt und antwortet: geht schon, eingebaut, anders lösen oder nicht möglich.
+3. Danach arbeitet der Modul-Agent das Abenteuer aus.
+
+Der Prüfer meldet unter anderem tote Verweise, Sackgassen, unerreichbare Orte und verwechselbare Namen. Ein Testspieler spielt jedes Abenteuer automatisch durch.
 
 ## 7. Technik und Veröffentlichung
 
@@ -131,9 +135,10 @@ Der Prüfer warnt unter anderem bei toten Verweisen, Sackgassen, unerreichbaren 
 
 **Nicht dabei:** Welt, Geschichte, Figuren und spielbare Abenteuer.
 
-## 9. Noch offen
+## 9. Stand
 
-- **Herkünfte und Klassen:** warten auf das Ergebnis des Weltbau-Agenten in [WELTBAU.md](WELTBAU.md). Danach legt die Engine Zahlen und Ablauf der Charaktererstellung fest.
+- **Fertig:** Engine, Web-App, Prüfer, Testspieler, Technikmodul und die Charaktererstellung mit den Herkünften und Klassen aus [WELTBAU.md](WELTBAU.md).
+- **Als Nächstes:** Test auf dem iPhone, dann der erste Weltausbau mit Orten, Figuren und Startort.
 
 ## 10. Risiko
 

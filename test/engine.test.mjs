@@ -157,9 +157,17 @@ test('Prüfer findet typische Fehler', () => {
 });
 test('Abenteuer dürfen die Welt nicht überschreiben', () => {
   const w = klein(MINI, `
-modul: {id: n, titel: N, typ: abenteuer, braucht: [m]}
+modul: {id: n, titel: N, typ: abenteuer, braucht: [m], stufen: [1, 1]}
 erweitert: {orte: {a: {name: Neu, zusatz: [Noch etwas.]}}}`);
   assert.match(w.fehler.join(), /nie überschreiben/); assert.equal(w.orte['m:a'].name, 'Halle'); assert.equal(w.orte['m:a'].zusatz.length, 1);
+});
+
+test('Folgen wirken über Module hinweg, auch wenn das andere Modul fehlt', () => {
+  const q = MINI.replace('text: Eine Halle.', 'text: Eine Halle.\n    zusatz: [{wenn: "folge(n:gerettet)", text: Man grüßt dich.}]');
+  const n = 'modul: {id: n, titel: N, typ: abenteuer, braucht: [m], stufen: [1, 1], folgen: {gerettet: x}}\nvariablen: {gerettet: false}';
+  const ohne = new Spiel(klein(q), null); ohne.beginne(); assert.doesNotMatch(text(ohne.eingabe('wo bin ich')), /grüßt/);
+  const mit = new Spiel(klein(q, n), null); mit.beginne(); mit.z.vars['n:gerettet'] = true; assert.match(text(mit.eingabe('wo bin ich')), /grüßt/);
+  assert.match(pruefe(klein(q, n.replace('folgen: {gerettet: x}', 'folgen: {}'))).fehler.join(), /nicht unter "folgen"/);
 });
 
 for (const s of spiele()) {

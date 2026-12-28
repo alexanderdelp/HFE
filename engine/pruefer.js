@@ -7,7 +7,7 @@ import { PLAETZE, Spiel, neuerZustand } from './spiel.js';
 import { P } from './phrasen.js';
 
 const FELDER = {
-  modul: 'id titel typ braucht start beschreibung autor version',
+  modul: 'id titel typ braucht start beschreibung stufen dauer folgen',
   ort: 'id name hin synonyme typ region merkmale text kurz zusatz bild bereiche wege dinge gegenstaende gegner ereignisse optionen lager rast gefahr warnung',
   weg: 'nach richtung name synonyme wenn sonst sichtbar text tut',
   ding: 'name synonyme text wenn versteckt aktionen bild',
@@ -24,7 +24,7 @@ const FELDER = {
   ereignis: 'name wenn einmal text tut',
 };
 const EFFEKTE = 'text setze plus gib nimm gold ep heile schade staerke lerne auftrag erledigt chronik beginne beende gehe szene handel kampf'.split(' ');
-const FUNKTIONEN = { hat: 'gegenstaende', gelernt: 'faehigkeiten', besucht: 'orte', besiegt: 'gegner', auftrag: 'auftraege', erledigt: 'auftraege', begonnen: null, fertig: null, herkunft: 'herkuenfte', klasse: 'klassen' };
+const FUNKTIONEN = { hat: 'gegenstaende', gelernt: 'faehigkeiten', besucht: 'orte', besiegt: 'gegner', auftrag: 'auftraege', erledigt: 'auftraege', begonnen: null, fertig: null, herkunft: 'herkuenfte', klasse: 'klassen', folge: null };
 const EINGEBAUT = ['stufe', 'gold', 'leben', 'kraft', 'geschick', 'geist'];
 const MAX_ABSATZ = 70;
 
@@ -52,7 +52,11 @@ export function pruefe(welt) {
         if (k.art === 'funktion') {
           if (!(k.name in FUNKTIONEN)) F(wo, `Funktion "${k.name}" gibt es nicht`);
           else if (FUNKTIONEN[k.name]) ref(FUNKTIONEN[k.name], k.args[0], m, wo);
-          else if (!welt.module[k.args[0]]) W(wo, `Modul "${k.args[0]}" ist nicht geladen`);
+          else if (k.name === 'folge') {
+            const [mod, name] = String(k.args[0]).split(':');
+            if (!name) F(wo, `folge(${mod}) braucht die Form modul:variable`);
+            else if (welt.module[mod] && !(name in (welt.module[mod].folgen || {}))) F(wo, `Modul "${mod}" gibt "${name}" nicht unter "folgen" frei`);
+          } else if (!welt.module[k.args[0]]) hinweise.push(`${wo}: Modul "${k.args[0]}" ist nicht geladen`);
         }
       });
     } catch (e) { F(wo, e.message); }
@@ -116,11 +120,46 @@ export function pruefe(welt) {
     }
   };
 
+  // Passt der Zuwachs an Erfahrung, Gold und Ausrüstung zu den angegebenen Stufen?
+  const bilanz = (id, m) => {
+    const [von, bis] = m.stufen, eigen = (t) => Object.values(welt[t]).filter((x) => x._m === id);
+    let ep = eigen('gegner').reduce((n, g) => n + (g.ep || 0), 0), gold = eigen('gegner').reduce((n, g) => n + (g.gold || 0), 0);
+    const nehmen = new Set(), geben = new Set();
+    const zaehle = (x) => {
+      if (!x || typeof x !== 'object') return;
+      if (typeof x.ep === 'number' && Object.keys(x).length === 1) ep += x.ep;
+      if (typeof x.gold === 'number' && x.gold > 0 && Object.keys(x).length === 1) gold += x.gold;
+      if (x.nimm) [].concat(x.nimm).forEach((g) => nehmen.add(finde(welt, 'gegenstaende', g, id)));
+      if (x.gib) [].concat(x.gib).forEach((g) => geben.add(finde(welt, 'gegenstaende', g, id)));
+      Object.values(x).forEach(zaehle);
+    };
+    ['szenen', 'orte'].forEach((t) => eigen(t).forEach(zaehle));
+    let soll = 0;
+    for (let s = von; s < bis; s++) soll += 10 * s;
+    hinweise.push(`${id}: Stufe ${von} bis ${bis} braucht ${soll} EP, zu holen sind höchstens etwa ${ep} EP und ${gold} Gold`);
+    if (bis > von && ep < soll) W(id, `nur ${ep} EP im Modul, für Stufe ${bis} braucht es ${soll}`);
+    if (ep > soll * 1.6 + 15) W(id, `${ep} EP im Modul, das hebt den Helden weit über Stufe ${bis} (Richtwert ${soll})`);
+    if (gold > 40 * (bis - von + 1)) W(id, `${gold} Gold im Modul, Richtwert höchstens ${40 * (bis - von + 1)}`);
+    const grenze = 2 + Math.floor(bis / 2);
+    for (const g of eigen('gegenstaende')) {
+      if ((g.bonus || 0) > grenze) W(id, `${g.name}: Bonus ${g.bonus} ist zu stark, bis Stufe ${bis} höchstens ${grenze}`);
+      if (!g.platz && !g.heilt && !g.beute && !nehmen.has(g.id)) hinweise.push(`${id}: ${g.name} bleibt für immer im Rucksack, am Ende mit "nimm" einsammeln?`);
+    }
+    for (const g of eigen('gegner')) if (g.stufe < von - 1 || g.stufe > bis + 1) W(id, `Gegner ${g.name} ist für Stufe ${g.stufe}, das Modul für ${von} bis ${bis}`);
+    if (von > 1) for (const h of eigen('aufhaenger')) if (!/stufe\s*>=?/.test(h.wenn || '')) W(id, `Aufhänger ${h.id} braucht "wenn: stufe >= ${von}", sonst startet das Abenteuer zu früh`);
+  };
+
   for (const [id, m] of Object.entries(welt.module)) {
     felder(m, 'modul', id);
     if (!['welt', 'abenteuer'].includes(m.typ)) F(id, 'modul.typ muss "welt" oder "abenteuer" sein');
     for (const b of m.braucht || []) if (!welt.module[b]) F(id, `braucht Modul "${b}", das nicht geladen ist`);
+    for (const [v, t] of Object.entries(m.folgen || {})) {
+      if (!((id + ':' + v) in welt.variablen)) F(id, `folgen.${v}: Variable ist nicht angelegt`);
+      if (!t) F(id, `folgen.${v} braucht eine kurze Beschreibung`);
+    }
     if (m.typ === 'abenteuer') {
+      if (!Array.isArray(m.stufen) || m.stufen.length !== 2 || !(m.stufen[0] >= 1) || m.stufen[1] < m.stufen[0]) F(id, 'modul.stufen fehlt, zum Beispiel [1, 3]: Stufe des Helden am Anfang und am Ende');
+      else bilanz(id, m);
       if (!Object.values(welt.aufhaenger).some((h) => h._m === id)) F(id, 'Abenteuer ohne Aufhänger, niemand würde es finden');
       const alles = JSON.stringify([welt.szenen, welt.orte].map((t) => Object.values(t).filter((x) => x._m === id)));
       if (!alles.includes(`"beginne":"${id}"`)) F(id, `Effekt "beginne: ${id}" fehlt`);
