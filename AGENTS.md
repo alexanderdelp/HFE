@@ -13,7 +13,7 @@ Deutsche Text-Adventures zum Hören und Sprechen, gespielt als Web-App auf dem i
 | Engine weiterentwickeln, Engine-Anfragen beantworten | [docs/ENGINE.md](docs/ENGINE.md) |
 | Verstehen, warum etwas so ist | [docs/KONZEPT.md](docs/KONZEPT.md) |
 
-Welt und Abenteuer schreibt nie der Engine-Agent. Wer Module schreibt, ändert nichts unter `engine/`, `app/`, `tools/` und `test/`. Fehlt eine Funktion, gibt es dafür die Engine-Anfrage.
+Welt und Abenteuer schreibt nie der Engine-Agent. Wer Module schreibt, ändert nichts unter `engine/`, `app/`, `tools/`, `test/` und `ton/` und kümmert sich nicht um Sprachausgabe. **Aufnahmen macht allein der Engine-Agent.** Fehlt eine Funktion, gibt es dafür die Engine-Anfrage.
 
 **Was verbindlich ist:** FORMAT.md für das Dateiformat, WELTBAU.md Teil B und danach WELTBIBEL.md für die Welt, MODUL-ANLEITUNG.md für den Ablauf. KONZEPT.md erklärt Ziele und Gründe, verspricht aber keine Funktionen.
 

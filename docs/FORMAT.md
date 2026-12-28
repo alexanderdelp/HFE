@@ -394,7 +394,7 @@ figuren:
 | `alter` ● | kind jung erwachsen alt |
 | `klang` | tief mittel hoch |
 | `tempo` | ruhig mittel lebhaft |
-| `variante` | ganze Zahl ab 1. Wählt eine andere Stimme aus derselben Gruppe, wenn zwei Figuren zu ähnlich klingen |
+| `variante` | setzt nur der Engine-Agent, wenn zwei Figuren zu ähnlich klingen: ganze Zahl ab 1 |
 | `wie` | statt aller anderen Felder: spricht wie diese Figur. Für dieselbe Person unter einer zweiten ID, etwa an einem anderen Ort |
 
 Welche Stimme es genau wird, berechnet die Engine fest aus diesen Angaben und der ID. **Dieselbe ID klingt deshalb immer gleich, in jedem Modul. Ändere sie nicht mehr.**
@@ -407,7 +407,7 @@ text: |
   Am Ofen lacht jemand. „@muellerin Der sitzt doch längst.“
 ```
 
-Der Prüfer nennt mit `--alles` Figuren ohne `stimme` und wörtliche Rede ohne Sprecher. **Aufnahmen:** Die Stimmen werden vorab aufgenommen, siehe [ENGINE.md](ENGINE.md#aufnahmen). Für neuen oder geänderten Text gibt es zunächst keine Aufnahme, dann liest die eingebaute Stimme alles vor. Der Text muss also auch ohne verschiedene Stimmen verständlich sein. Sag beim Übergeben, dass sich Texte geändert haben.
+Der Prüfer nennt mit `--alles` Figuren ohne `stimme` und wörtliche Rede ohne Sprecher. **Um die Aufnahmen kümmert sich der Engine-Agent.** Du beschreibst nur, wie eine Figur klingt. Bis neuer Text aufgenommen ist, liest eine einzige Stimme alles vor, er muss also auch so verständlich sein.
 
 ## gegenstaende
 

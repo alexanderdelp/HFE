@@ -294,6 +294,8 @@ Nicht so: „Du könntest über die alte Brücke gehen, die zwar morsch aussieht
 
 ### Figuren sprechen lassen
 
+**Du schreibst die Geschichte, nicht die Technik.** Von dir kommen nur die Rede selbst und unter `stimme` ein paar Angaben zur Person. Mit Sprachausgabe, Aufnahmen und Tonwerkzeugen hast du nichts zu tun.
+
 Figuren bekommen eigene Stimmen. **Direkte Rede ist deshalb die erste Wahl**, wenn jemand etwas zu sagen hat: nicht „Er warnt dich vor dem Keller“, sondern „Geh da nicht runter. Mein Bruder ist auch nur kurz gegangen.“
 
 - **Jede Figur bekommt eine `stimme`** (siehe [Stimmen](FORMAT.md#stimmen)). Geschlecht und Alter müssen zum Text passen. Figuren am selben Ort sollen sich in mindestens einer Angabe unterscheiden.

@@ -78,7 +78,7 @@ Anfragen liegen unter `docs/anfragen/`. Für jede mit Status „offen“:
 
 Vorgelesen wird mit fertigen Aufnahmen unter `ton/`. Aufgenommen wird mit Supertonic 3 (Modell unter OpenRAIL-M) auf einem Rechner, nicht auf dem iPhone. Den Erzähler spricht Stimme 9, die Figuren bekommen ihre Stimme aus `tools/tonstimmen.mjs`, fest berechnet aus `stimme` und ID.
 
-**Nach jeder Textänderung in einem Modul:**
+**Das ist allein Aufgabe des Engine-Agenten.** Story-Agenten liefern Text und die Angaben unter `stimme`, mehr nicht. Nach jeder Textänderung in einem Modul:
 
 ```
 npm run ton                                    nennt, was fehlt, und schreibt ton-liste.json
