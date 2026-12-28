@@ -108,6 +108,7 @@ Ein Agent bekommt [MODUL-ANLEITUNG.md](MODUL-ANLEITUNG.md) und schreibt damit ei
 - **Ein Held über alle Module:** Nichts Mitgebrachtes wird weggenommen, nichts wird vorausgesetzt. Jedes Abenteuer nennt die Stufe, ab der es geeignet ist. Darunter ist die Reihenfolge frei.
 - **Folgen:** Ein Abenteuer gibt wichtige Entscheidungen frei, andere greifen sie auf. Keines setzt ein anderes voraus.
 - **Robust statt streng:** Was die Engine selbst absichern kann, muss kein Autor beachten. Belohnungen zahlt sie nur einmal aus, zwei Abenteuer am selben Ort hält sie auseinander.
+- **Lernen über die Module hinweg:** Was sich bewährt, sammeln die Autoren in [ERFAHRUNGEN.md](ERFAHRUNGEN.md). Bestätigt es sich mehrfach, wird es Teil der Anleitung.
 - **Fehlt eine Funktion**, legt der Modul-Agent Idee und Bedarf als Anfrage ab und hält an. Der Engine-Agent prüft und antwortet, erst dann wird geschrieben.
 
 ## 7. Technik und Veröffentlichung
@@ -142,7 +143,7 @@ Nicht Teil der ersten Version und nicht zugesagt. Gebaut wird etwas davon erst, 
 
 ### Wünsche aus dem Review
 
-Ausführlich in [REVIEW.md](REVIEW.md), A01 bis A07. Vieles geht schon mit Variablen und bedingten Texten.
+Ausführlich in [REVIEW.md](REVIEW.md), A01 bis A07. Vieles geht schon mit Variablen und bedingten Texten. Die Autoren kennen die Liste aus der MODUL-ANLEITUNG und können etwas davon anfragen.
 
 - **Hinweise sammeln** und auf „welche Hinweise habe ich“ vorlesen lassen
 - **Rätselantworten frei sprechen**, statt sie aus einer Auswahl zu nehmen

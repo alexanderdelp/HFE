@@ -2,7 +2,7 @@
 
 Für Agenten, die gemeinsame Orte und Figuren im Weltmodul `content/weitgrund/` anlegen. Abenteuer entstehen hier nicht.
 
-**Lies in dieser Reihenfolge:** Abschnitte 1, 2, 5 und 8 der [MODUL-ANLEITUNG.md](MODUL-ANLEITUNG.md), Teil B von [WELTBAU.md](WELTBAU.md), [WELTBIBEL.md](WELTBIBEL.md), dann [FORMAT.md](FORMAT.md).
+**Lies in dieser Reihenfolge:** Abschnitte 1, 2, 5 und 8 der [MODUL-ANLEITUNG.md](MODUL-ANLEITUNG.md), Teil B von [WELTBAU.md](WELTBAU.md), [WELTBIBEL.md](WELTBIBEL.md), [ERFAHRUNGEN.md](ERFAHRUNGEN.md), dann [FORMAT.md](FORMAT.md).
 
 **Der Auftraggeber ist der Spieler.** Kein Wort über Orte, Figuren oder Geheimnisse, weder im Chat noch in Commit-Nachrichten. Rückfragen sind in der Regel unnötig, seine Wünsche stehen in WELTBAU.md, Teil B, Abschnitt 1.
 
@@ -76,6 +76,7 @@ Dann gilt derselbe Weg wie bei Abenteuern: Anfrage nach [VORLAGE.md](anfragen/VO
 - [ ] mit jeder Figur gesprochen und das Gespräch wieder verlassen
 - [ ] die Texte einmal laut gelesen, Namen an einem Ort klingen verschieden
 - [ ] Orte, Figuren, Gegenstände, neue Merkmale und die Karte in der Weltbibel eingetragen
+- [ ] was sich beim Schreiben bewährt hat, in ERFAHRUNGEN.md eingetragen
 
 ## 6. Übergeben
 

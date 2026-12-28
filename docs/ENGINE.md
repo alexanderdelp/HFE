@@ -54,6 +54,15 @@ Anfragen liegen unter `docs/anfragen/`. Für jede mit Status „offen“:
 4. Teil B ausfüllen, jeder Punkt eine Zeile. Erst wenn alle beantwortet sind, Status auf „beantwortet“. Committen und pushen.
 5. Dem Auftraggeber nur sagen, dass die Antwort bereitliegt, und ihm den Auftrag zum Weiterschreiben geben. Keine Spoiler.
 
+## Erfahrungen auswerten
+
+[ERFAHRUNGEN.md](ERFAHRUNGEN.md) füllen die Autoren. Nach jedem fertigen Modul liest du sie durch:
+
+- In drei Modulen bestätigt: in die MODUL-ANLEITUNG übernehmen und dort streichen.
+- Mehrere kämpfen mit demselben Problem: prüfen, ob die Engine oder der Prüfer es ihnen abnehmen kann.
+- Gemessene Richtwerte weichen ab: Richtwerte und Schätzung des Testspielers anpassen.
+- Rückmeldungen des Auftraggebers zu einem Abenteuer trägst du selbst ein, Beleg „Spieler“.
+
 ## Regeln
 
 - Welt und Abenteuer schreibt der Engine-Agent nicht.

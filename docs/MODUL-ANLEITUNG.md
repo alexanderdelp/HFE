@@ -2,7 +2,7 @@
 
 Für Agenten, die ein Abenteuer schreiben. Du brauchst dafür keinen Engine-Code zu lesen. Wer die gemeinsame Welt ausbaut, arbeitet nach [WELTAUSBAU.md](WELTAUSBAU.md) und kommt von dort hierher zurück.
 
-**Lies in dieser Reihenfolge:** diese Datei, dann Teil B von [WELTBAU.md](WELTBAU.md) (Grundlage der Welt), dann [WELTBIBEL.md](WELTBIBEL.md) (was seither feststeht). [FORMAT.md](FORMAT.md) ist die verbindliche Referenz beim Schreiben, `content/technik-abenteuer/` das kleinste vollständige Beispiel.
+**Lies in dieser Reihenfolge:** diese Datei, dann Teil B von [WELTBAU.md](WELTBAU.md) (Grundlage der Welt), dann [WELTBIBEL.md](WELTBIBEL.md) (was seither feststeht) und [ERFAHRUNGEN.md](ERFAHRUNGEN.md) (was sich bei anderen bewährt hat). [FORMAT.md](FORMAT.md) ist die verbindliche Referenz beim Schreiben, `content/technik-abenteuer/` das kleinste vollständige Beispiel.
 
 ## 1. Was für ein Spiel das ist
 
@@ -18,6 +18,7 @@ Ein Text-Adventure zum Hören und Sprechen, für unterwegs. Der Spieler hört zu
 | `content/weitgrund/` | nein | ja, ergänzen statt umschreiben |
 | `content/spiele.yaml` | nur dein Modul eintragen | nur das Spiel `weitgrund` |
 | `docs/WELTBIBEL.md` | ergänzen | ergänzen |
+| `docs/ERFAHRUNGEN.md` | ergänzen | ergänzen |
 | `docs/anfragen/<modul-id>.md` | ja | ja |
 | `dateien.js` | erzeugt `npm run check`, mit committen | ebenso |
 | alles andere | nein | nein |
@@ -61,6 +62,19 @@ Du änderst die Engine nie selbst. Auch Notlösungen, die eine fehlende Funktion
 | beantwortet | jeder Punkt hat eine Antwort, Modul-Agent ist dran | Engine-Agent |
 | erledigt | Modul ist fertig und geprüft | Modul-Agent |
 
+**Was du dir wünschen darfst:** Diese Funktionen gibt es **noch nicht**. Sie sind aber schon angedacht und werden gebaut, sobald ein Abenteuer sie wirklich braucht. Lass dich davon anregen. Auch ganz andere Ideen sind willkommen.
+
+| Möglichkeit | Was der Spieler erlebt | Was heute schon geht |
+|---|---|---|
+| Hinweise sammeln | Er fragt „Welche Hinweise habe ich?“ und hört, was er herausgefunden hat | Variablen und ein `tipp`, der sich ändert |
+| Frei gesprochene Lösungen | Er sagt die Antwort auf ein Rätsel selbst, statt sie aus einer Auswahl zu nehmen | Optionen mit `worte`, die Auswahl wird aber vorgelesen |
+| Haltung von Figuren | Figuren merken sich, wie er mit ihnen umgeht, und verhalten sich anders | Variablen mit `plus`, bedingte Texte und Optionen |
+| Große Herausforderungen ohne Kampf | Verfolgung, Verhandlung oder Flucht in mehreren Schritten, mit hörbarem Fortschritt | eine Kette aus Szenen und Proben |
+| Tageszeiten und Zustände | Orte und Figuren sind nachts anders als am Tag | Variablen und bedingte Texte im eigenen Modul |
+| Inszenierung fürs Ohr | gezielte Pausen, verschiedene Stimmen, kurze Geräusche | Absätze, nach jedem folgt eine kurze Pause |
+
+Reicht die rechte Spalte, nimm sie. Leidet die Idee darunter, stell die Anfrage.
+
 Passt eine Antwort nicht oder brauchst du beim Schreiben noch etwas, füge in Teil A einen neuen Punkt mit der nächsten Nummer hinzu, setz den Status auf „offen“ und halte wieder an. Alte Punkte und Antworten bleiben stehen.
 
 ### Schritt 3: Schreiben
@@ -94,7 +108,7 @@ Danach arbeitest du die [Abnahme](#9-abnahme) ab.
 
 ### Schritt 5: Übergeben
 
-1. [WELTBIBEL.md](WELTBIBEL.md) ergänzen (Abschnitt 6), Engine-Anfrage auf „erledigt“ setzen.
+1. [WELTBIBEL.md](WELTBIBEL.md) ergänzen (Abschnitt 6), [ERFAHRUNGEN.md](ERFAHRUNGEN.md) ergänzen, Engine-Anfrage auf „erledigt“ setzen.
 2. Neuesten Stand von `main` holen und deine Änderungen darauf setzen. Danach `npm run check` und `npm test` noch einmal. Gibt es Konflikte in `dateien.js`, erzeugt `npm run check` die Datei neu.
 3. `git status` ansehen: Nur Dateien aus Abschnitt 2 dürfen dabei sein.
 4. Committen mit spoilerfreier Nachricht, etwa „Modul `<modul-id>` hinzugefügt“, und auf `main` pushen. Ohne Schreibzugriff gibst du deine Dateien als Archiv zurück.
@@ -294,6 +308,7 @@ Nach einer Entscheidung kommt sofort die Antwort der Welt, dann erst die neue La
 - [ ] zwei bis drei Aufhänger, alle ablehnbar
 - [ ] nichts vorausgesetzt, nichts weggenommen, Rucksack aufgeräumt
 - [ ] Folgen, dauerhafte Gegenstände und Fähigkeiten in der Weltbibel eingetragen
+- [ ] Erfahrungen und gemessene Werte in ERFAHRUNGEN.md eingetragen
 - [ ] keine Datei geändert, die in Abschnitt 2 nicht erlaubt ist
 
 Was du nicht prüfen konntest, etwa den Klang auf einem echten iPhone, nennst du beim Übergeben als offen.
