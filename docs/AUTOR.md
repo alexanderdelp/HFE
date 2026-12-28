@@ -75,6 +75,9 @@ Das ist die Wahrheit hinter der Geschichte. **Was hier steht, gilt**, und jeder 
 - **Regeln:** Was kann das Ungewöhnliche, was kann es nicht, was kostet es? Was folgt daraus für den Alltag der Leute? Warum hat noch niemand das Problem gelöst?
 - **Orte:** Wer kommt wie hinein, wie weit ist es, was sieht man von wo?
 - **Figuren**, je wichtige Figur: Was will sie? Wovor hat sie Angst? Was verschweigt sie und warum? Was weiß sie, woher und seit wann? Was tut sie, wenn der Spieler nichts tut? Woran erkennt man sie nach einem Satz?
+- **Persönlichkeit:** Zwei, drei Eigenschaften, die sich auch reiben dürfen, etwa großzügig und nachtragend. Zu jeder gehört eine **Handlung**, an der man sie erkennt, und eine Art zu reden. Frag dich in jeder Szene: Was würde genau diese Person jetzt tun, und was täte sie nie?
+- **Wandlung**, nur wenn sie sich anbietet, höchstens bei ein oder zwei Figuren mit einem längeren Strang. Dann stehen hier mindestens vier Stufen: wie sie anfangs denkt, was daran rüttelt, wann sie zurückfällt oder zögert, woran man sieht, dass sie anders handelt. Jede Stufe hat einen Anlass, den der Spieler miterlebt, und liegt auf jedem Weg. Sie bleibt dabei dieselbe Person: Ihre Art zu reden ändert sich höchstens ein wenig. Hat der Spieler Einfluss auf die Wandlung, darf sie auch ausbleiben.
+- **Orte, die in Erinnerung bleiben:** Zwei bis vier Schauplätze, die beeindrucken sollen. Was ist an jedem einmalig, und warum ist es so geworden?
 - **Meinung ist keine Wahrheit:** Irrt sich eine Figur oder lügt sie, steht es hier.
 
 ### Die Handlung
@@ -185,7 +188,7 @@ Eine Auswahl kostet ihn gut zehn Sekunden: vorlesen, überlegen, antworten. Ist 
 
 Im Schnitt sollen es 60 bis 90 Wörter sein, der Setzer misst das nach.
 
-- **Jede längere Passage bringt die Geschichte voran:** Jemand handelt, verrät etwas, irrt sich, die Lage kippt. Drei Sätze Wetter sind keine Handlung.
+- **Jede längere Passage bringt die Geschichte voran:** Jemand handelt, verrät etwas, irrt sich, die Lage kippt. Beliebiges Wetter ist keine Handlung. Eindrucksvolle Orte dürfen sich trotzdem Zeit nehmen, siehe unten.
 - **Lass mehr geschehen, bevor du fragst.** Führt eine Szene nur mit „weiter“ in die nächste, fass beide zusammen.
 - **Der Held entscheidet selbst.** Erzähl Folgen und Beobachtungen, aber nimm ihm keine wichtige Entscheidung ab.
 - **Farbe darf sein:** eine Marotte, ein alter Streit, ein komischer Augenblick. Am besten verrät sie etwas über Welt oder Figuren.
@@ -201,6 +204,19 @@ Im Schnitt sollen es 60 bis 90 Wörter sein, der Setzer misst das nach.
 - **Der letzte Satz vor der Auswahl ist kurz** und sagt, worum es geht: „Die Brücke hält nicht mehr lange.“ Keine Frage, die stellt das Spiel.
 - **Zwei bis drei Möglichkeiten sind ideal**, mehr als vier nur, wenn es nicht anders geht.
 - **Jede beginnt anders**, ist ohne die übrigen verständlich und enthält keine Verneinung, die man überhören kann.
+
+### Orte und Dinge beschreiben
+
+**Wunsch des Spielers:** schön, ausführlich, nachvollziehbar, beeindruckend. Beim ersten Besuch darfst du schwelgen, bei besonderen Orten 150 bis 250 Wörter in mehreren Absätzen.
+
+- **Führ das Ohr hindurch**, in einer festen Reihenfolge: vom Ganzen zum Einzelnen, von unten nach oben oder so, wie man hineingeht. Man soll den Ort danach aufzeichnen können.
+- **Größe durch Vergleich**, nicht durch Beiwörter: „Der Torbogen ist so hoch, dass oben Krähen nisten, die man nicht hört“ statt „ein riesiger, gewaltiger Torbogen“.
+- **Mindestens zwei Sinne** neben dem Sehen: wie es klingt, riecht, sich anfühlt.
+- **Etwas bewegt sich**, oder jemand hat Spuren hinterlassen. Ein Ort erzählt, wer hier lebt oder lebte und was geschehen ist.
+- **Eine Sache, die es nur hier gibt**, bleibt für den Schluss oder die Mitte aufgehoben.
+- **Alles hat einen Grund.** Wer hat das gebaut, wovon lebt man hier, warum ist es verlassen? Du weißt es, auch wenn du es nicht aussprichst.
+- **Nicht jeder Ort ist großartig.** Ein schlichter Flur bekommt zwei Sätze, dann wirkt die Halle dahinter.
+- **Wichtige Gegenstände** beschreibst du genauso: woraus, wie alt, woran man sieht, wem sie gehörten.
 
 ### Figuren sprechen lassen
 

@@ -6,7 +6,9 @@ Für alle, die an Geschichten schreiben oder sie prüfen. Bei jeder Abwägung z�
 2. **Es ist spannend erzählt.**
 3. **Entscheidungen haben Bedeutung.** Man merkt, dass man etwas bewirkt hat.
 4. **Alles ist nachvollziehbar.** Man versteht, warum etwas geschieht. Es ergibt eine Geschichte und keine Reihe seltsamer Ereignisse.
-5. **Plot-Twists, wenn sie gut sind.** Es muss nicht überall einer sein. Lieber keiner als ein schlechter.
+5. **Figuren mit erkennbarer Persönlichkeit**, die sich in dem zeigt, was sie tun und was sie sagen. Ab und zu macht jemand über einen längeren Strang eine Wandlung durch, und die ist dann auch schlüssig. Das ist keine Vorgabe für jede Figur.
+6. **Schön beschriebene Orte und Dinge:** ausführlich, nachvollziehbar, beeindruckend.
+7. **Plot-Twists, wenn sie gut sind.** Es muss nicht überall einer sein. Lieber keiner als ein schlechter.
 
 **Beim Hören:** ausführlich erzählen, zum Entscheiden kurz und knapp. Mehr direkte Rede, Figuren mit eigenem Charakter. An bekannten Orten kurz fassen.
 

@@ -26,9 +26,10 @@ Das Urteil ist **trägt** oder **überarbeiten**. „Trägt“ gibt es nur ohne 
 1. **Stimmigkeit.** Erzähl die wahre Geschichte aus Sicht jeder wichtigen Figur nach. Ergibt ihr Handeln Sinn, mit dem, was sie in diesem Moment weiß und will? Warum geht sie nicht den einfachen Weg? Passt alles zu den Regeln und zur Zeitfolge? Passt es zu Weltbau und Weltbibel?
 2. **Ursache und Wirkung.** Streich in Gedanken jede Station. Fehlt sie, oder merkt man nichts?
 3. **Spannung.** Was will der Spieler an jeder Station wissen? Wo geht etwas schief? Wird es ernster? Wo würdest du ausschalten?
-4. **Entscheidungen.** Vertritt bei jeder die Möglichkeit, die schwächer wirkt. Fällt dir kein ehrlicher Grund ein, ist es eine Scheinentscheidung. Wo hört man später etwas davon?
-5. **Eigenständigkeit.** Was davon hast du schon hundertmal gelesen? Ähnelt es einem vorhandenen Abenteuer?
-6. **Twist**, falls es einen gibt: Geh die Liste in AUTOR.md Punkt für Punkt durch. Ist auch nur einer nicht erfüllt, ist das ein schwerer Befund. Prüf auch, ob die Geschichte ohne ihn besser wäre.
+4. **Figuren.** Beschreib jede wichtige Figur, ohne Beruf und Aussehen zu nennen. Geht das nicht, hat sie keine Persönlichkeit. Macht jemand eine Wandlung durch: Hat jede Stufe einen Anlass, den man miterlebt, oder kippt die Figur einfach?
+5. **Entscheidungen.** Vertritt bei jeder die Möglichkeit, die schwächer wirkt. Fällt dir kein ehrlicher Grund ein, ist es eine Scheinentscheidung. Wo hört man später etwas davon?
+6. **Eigenständigkeit.** Was davon hast du schon hundertmal gelesen? Ähnelt es einem vorhandenen Abenteuer?
+7. **Twist**, falls es einen gibt: Geh die Liste in AUTOR.md Punkt für Punkt durch. Ist auch nur einer nicht erfüllt, ist das ein schwerer Befund. Prüf auch, ob die Geschichte ohne ihn besser wäre.
 
 ### Das Manuskript prüfen
 
@@ -36,8 +37,9 @@ Das Urteil ist **trägt** oder **überarbeiten**. „Trägt“ gibt es nur ohne 
 2. **Jeden Weg einzeln.** Schreib dir auf, welche Wege es gibt, auch die ungewöhnlichen: Einstieg über den anderen Aufhänger, umgekehrte Reihenfolge in der Mitte, etwas ausgelassen, gescheitert, geflohen, zurückgekehrt. Geh jeden durch und führ Buch: Was weiß der Spieler, was hat er dabei, wer weiß was, wer ist wo, was wurde versprochen? **Jeder Satz muss auf jedem Weg stimmen, der zu ihm führt.** Vor allem an Stellen, an denen Wege zusammenlaufen.
 3. **Gegen das Faktenblatt.** Namen, Zeiten, Entfernungen, Verletzungen, Gegenstände, Verwandtschaft, Wissen.
 4. **Folgen.** Such zu jedem „Danach gilt“ die Stelle, an der man es merkt. Such zu jeder Ankündigung die Einlösung und umgekehrt.
-5. **Stimmen.** Decke die Sprechernamen ab. Wer klingt wie jemand anderes?
-6. **Fürs Ohr.** Lies jede Auswahl einmal und wiederhol sie aus dem Kopf. Such abgegriffene Wendungen und Szenen, in denen nichts geschieht.
+5. **Figuren.** Decke die Sprechernamen ab: Wer klingt wie jemand anderes? Passt jede Handlung zur Person, wie sie im Plan steht? Ist eine Wandlung auf jedem Weg nachvollziehbar?
+6. **Orte.** Zeichne die wichtigen nach der Beschreibung auf. Gelingt es? Bleibt etwas hängen, das es nur dort gibt?
+7. **Fürs Ohr.** Lies jede Auswahl einmal und wiederhol sie aus dem Kopf. Such abgegriffene Wendungen und Szenen, in denen nichts geschieht.
 
 ## Der Testspieler
 
@@ -65,7 +67,7 @@ Immer nur ein bis drei Zeilen auf einmal. Sprich, wie man im Auto spricht: „ic
 1. Die Geschichte in fünf Sätzen, wie du sie verstanden hast. Warum ist es so gekommen?
 2. Jeder Widerspruch, auch wenn du unsicher bist.
 3. Jede Entscheidung, an die du dich erinnerst: Hast du gezögert? Hast du später etwas davon gemerkt? War es im zweiten Durchgang spürbar anders?
-4. Die drei stärksten und die drei schwächsten Stellen.
+4. Die drei stärksten und die drei schwächsten Stellen. Welchen Ort siehst du noch vor dir? Welche Figur würdest du wiedererkennen und woran? Hat sich jemand verändert, und war das glaubhaft?
 5. Gab es eine Überraschung? Hattest du sie geahnt und ab wann? Hat sie sich verdient angefühlt?
 6. Wo hättest du aufgehört, wenn dich niemand gebeten hätte weiterzuspielen?
 7. Spannung von 1 bis 5 für Anfang, Mitte und Schluss.
