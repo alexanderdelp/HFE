@@ -14,6 +14,6 @@ Text-Adventures zum Hören und Sprechen, für unterwegs. Läuft als Web-App auf 
 1. Die Seite in Safari öffnen und das Mikrofon erlauben.
 2. Zum Installieren: Teilen, dann „Zum Home-Bildschirm“.
 
-Hört die App vom Homescreen nicht zu, spiele im normalen Safari-Tab oder benutze das Mikrofon der Tastatur. Bessere Stimmen gibt es in den iOS-Einstellungen unter Bedienungshilfen, Gesprochene Inhalte, Stimmen.
+Meldet die App, dass die Spracherkennung nicht freigegeben ist, schalte in den iOS-Einstellungen Siri und unter Allgemein, Tastatur die Diktierfunktion ein. Hört die App vom Homescreen nicht zu, spiele im normalen Safari-Tab oder benutze das Mikrofon der Tastatur. Bessere Stimmen gibt es in den iOS-Einstellungen unter Bedienungshilfen, Gesprochene Inhalte, Stimmen.
 
 js-yaml in `vendor/` steht unter der MIT-Lizenz.

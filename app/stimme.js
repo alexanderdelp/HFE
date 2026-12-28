@@ -83,7 +83,10 @@ export class Ohr {
       };
       r.onerror = (e) => {
         if (e.error === 'no-speech' || e.error === 'aborted') return ende({ nichts: true });
-        if (e.error === 'not-allowed' || e.error === 'service-not-allowed') return ende({ fehler: 'Die Spracherkennung ist hier nicht erlaubt.', dauerhaft: true });
+        // Zwei verschiedene Ursachen: Safari verweigert der Seite das Mikrofon, oder iOS gibt die Spracherkennung nicht frei.
+        const code = [e.error, e.message].filter(Boolean).join(', ');
+        if (e.error === 'not-allowed') return ende({ fehler: 'Das Mikrofon ist für diese Seite nicht freigegeben.', gesperrt: true, code, hilfe: 'So gibst du das Mikrofon frei: Öffne in Safari das Seitenmenü neben der Adresse, dann Website-Einstellungen, und erlaube das Mikrofon. Lade die Seite danach neu.' });
+        if (e.error === 'service-not-allowed') return ende({ fehler: 'Dein Gerät gibt die Spracherkennung nicht frei.', gesperrt: true, code, hilfe: 'Auf dem iPhone brauchst du dafür Siri und die Diktierfunktion. Schau in den Einstellungen unter Allgemein, Tastatur, ob „Diktierfunktion aktivieren“ an ist, und ob Siri eingeschaltet ist. Prüfe auch Datenschutz & Sicherheit, Spracherkennung. Lade die Seite danach neu.' });
         if (e.error === 'network') return ende({ fehler: 'Die Spracherkennung braucht gerade Internet.' });
         ende({ fehler: 'Das Mikrofon ist gerade nicht verfügbar.' });
       };

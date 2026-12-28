@@ -56,7 +56,11 @@ const path = require('node:path');
     await p.getByRole('button', { name: /^(Techniktest: )?Weiterspielen$/ }).click(); await ort('Laden');
     // Ohne Mikrofon-Erlaubnis bleibt das Spiel bedienbar
     await hoert(); await p.evaluate(() => window.hoerer.onerror({ error: 'service-not-allowed' }));
-    assert.match(await p.textContent('#gehoert'), /tippen/); await p.click('#wahl button >> nth=1'); await ort('Startplatz');
+    await p.waitForFunction(() => /Sprechen/.test(document.getElementById('gehoert').textContent));
+    assert.match(await p.textContent('#verlauf'), /Diktierfunktion[^]*service-not-allowed/);
+    // Ein Tippen auf Sprechen versucht es noch einmal
+    await p.click('#mikro'); await hoert(); await p.evaluate(() => window.hoerer.onerror({ error: 'not-allowed' }));
+    await p.waitForFunction(() => /nicht freigegeben/.test(document.getElementById('gehoert').textContent)); await p.click('#wahl button >> nth=1'); await ort('Startplatz');
     assert.deepEqual(fehler, []);
     console.log('Browsertest bestanden');
   } finally { await b.close(); server.kill(); }

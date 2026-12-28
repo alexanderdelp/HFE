@@ -12,7 +12,7 @@ const speicher = {
 };
 const einst = { vorlesen: true, freihand: true, haeppchen: false, ton: true, tempo: 1, pause: 0.75, stimme: '', ...speicher.lies('einstellungen') };
 const stimme = new Stimme(einst), ohr = new Ohr();
-let spiel = null, aktuell = null, warteschlange = [], lage = 'still', leer = 0, neuBestaetigen = false, tonwerk = null, wach = null;
+let spiel = null, aktuell = null, warteschlange = [], lage = 'still', leer = 0, neuBestaetigen = false, gesperrt = false, tonwerk = null, wach = null;
 
 // ---------- Laden ----------
 async function hole(pfad) {
@@ -176,7 +176,7 @@ async function lies(stuecke) {
   }
   setzeLage(warteschlange.length ? 'weiter' : 'still');
   if (warteschlange.length) $('gehoert').textContent = 'Sag „weiter“, wenn du bereit bist.';
-  if (einst.vorlesen && einst.freihand && ohr.geht && !document.hidden && !$('menue').open && $('zeile').hidden) hoere();
+  if (einst.vorlesen && einst.freihand && ohr.geht && !gesperrt && !document.hidden && !$('menue').open && $('zeile').hidden) hoere();
 }
 async function hoere() {
   stimme.stopp();
@@ -186,6 +186,7 @@ async function hoere() {
   setzeLage('hoert');
   const e = await ohr.hoere((t) => { $('gehoert').textContent = t; });
   if (e.aus) return;
+  if (!e.fehler) gesperrt = false;
   setzeLage(warteschlange.length ? 'weiter' : 'still');
   if (e.texte) return eingabe(e.texte);
   if (e.nichts) {
@@ -195,8 +196,11 @@ async function hoere() {
     $('gehoert').textContent = 'Ich höre gerade nicht zu. Tippe auf Sprechen.';
     return;
   }
-  $('gehoert').textContent = e.fehler + ' Du kannst tippen oder das Mikrofon der Tastatur benutzen.';
-  if (e.dauerhaft) { ohr.geht = false; ohr.grund = e.fehler + ' In Safari findest du die Erlaubnis unter Website-Einstellungen. Auf dem Homescreen geht sie auf manchen Geräten gar nicht, dann hilft der normale Safari-Tab.'; setzeLage('still'); }
+  $('gehoert').textContent = e.fehler + ' Tippe auf Sprechen, um es noch einmal zu versuchen, oder auf Tippen.';
+  if (!e.gesperrt) return;
+  // Nicht von selbst weiter versuchen. Ein Tippen auf Sprechen probiert es aber jederzeit neu.
+  if (gesperrt !== e.code) { schreibe(`${e.hilfe} (Meldung: ${e.code})`, 'klein').scrollIntoView({ block: 'nearest' }); ohr.grund = `${e.fehler} ${e.hilfe} (Meldung: ${e.code})`; }
+  gesperrt = e.code;
 }
 function ruhe() { stimme.stopp(); ohr.stopp(); document.querySelector('.jetzt')?.classList.remove('jetzt'); setzeLage(warteschlange.length ? 'weiter' : 'still'); }
 function piep() {
@@ -229,7 +233,7 @@ function zeigeEinstellungen() {
   $('e-pause').value = einst.pause; $('a-pause').textContent = String(einst.pause).replace('.', ',') + ' s';
   const s = stimme.stimmen();
   $('e-stimme').replaceChildren(...(s.length ? s : [{ name: 'Standardstimme', voiceURI: '' }]).map((x) => new Option(x.name, x.voiceURI, false, x.voiceURI === einst.stimme)));
-  $('mikroinfo').textContent = ohr.geht ? '' : ohr.grund + ' Tippen und das Mikrofon der Tastatur gehen trotzdem.';
+  $('mikroinfo').textContent = ohr.geht && !gesperrt ? '' : ohr.grund + ' Tippen und das Mikrofon der Tastatur gehen trotzdem.';
 }
 for (const k of ['vorlesen', 'freihand', 'haeppchen', 'ton']) $('e-' + k).onchange = (e) => stelle(k, e.target.checked);
 for (const k of ['tempo', 'pause']) $('e-' + k).oninput = (e) => stelle(k, Number(e.target.value));
