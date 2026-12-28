@@ -389,3 +389,336 @@ Er stellt die Kanne auf den Tisch, lächelt kurz und schaut dann wieder zur Plat
 Bent: „Wir holen sie herüber. Aber wir müssen wissen, was trägt.“
 
 *Zielwege erst nach diesem Ereignis wieder wählbar.*
+
+## Ziel A — Wasserweg
+
+*Erst nach E8 und verarbeitetem Rückkehrmeilenstein. Wege vom Schuppen zur Kreidespur und zurück, weiter über Strandpfad, Felsschulter, Bucht, Wasserabsatz, Strandhütte. Sichere Umwege immer zugänglich. Kein zeitabhängiger Wasserstand als Bedingung; Beobachtungen gelten dauerhaft. Nach Zielabschluss sind die Orte frei wiederbesuchbar, aber der Abschluss ist nicht mehr wählbar.*
+
+### Ort 7: Kreidespur
+
+*Vom Arbeitsschuppen hierher, zurück oder weiter zum Strandpfad. Lager nein.*
+
+Auf der niedrigen Mauer hat Hella eine Reihe weißer Striche hinterlassen. Sie enden an einem Gesteinsbrocken, in dessen runder Vertiefung Wasser steht. Vor dir wird der Boden sandig und fällt allmählich ab. Zwischen dem Sand liegen einzelne schwarze Steine, scharfe, splitterige Stücke, die unversehrt aussehen, obwohl der Wind sie längst blank gerieben hat.
+
+*Wiederbesuch:* Die Kreidespur weist vom Arbeitsschuppen hinunter zum Strandpfad.
+
+*Herkunft Küstenkind, beim ersten Besuch zusätzlich:* An den windgeschützten Vertiefungen liegt deutlich weniger Schaum als am offenen Ufer. Du erkennst, dass der von der offenen See abgewandte Felsarm das Wasser hinter ihm schützt.
+*Andere Herkunft:* Die Vertiefungen hier sind vor direkter Brandung geschützt. Die Schaumsäume liegen auf der dem Meer zugewandten Seite.
+
+*Ding Kreidestriche (Spur, Kreide):* Sie markieren keinen gemessenen Wasserstand. Hella hat mit ihnen nur den Beginn des festen Pfads gekennzeichnet.
+
+### Ort 8: Strandpfad
+
+*Vom Kreidestrich; Rückweg dorthin. Offene sichere Strecke zur geschützten Bucht, Abzweig zur Felsschulter. Warnung vor Gefahr auf Schulter:* Der obere Pfad endet an einer nassen Felsstufe; der untere Strandweg ist länger, hat aber festen Boden.
+
+Der Strandpfad verläuft hinter einem schrägen Felsrücken. Er ist so schmal, dass zwei Menschen hier nur an manchen Stellen aneinander vorbeikommen würden. Unten liegt eine langgezogene Kiesspur zwischen Fels und Wasser. Rechts macht der Rücken einen Bogen. Von dort oben könnte man den ganzen Verlauf der Bucht sehen; eine steile, nasse Stufe trennt dich von diesem Aussichtspunkt.
+
+*Wiederbesuch:* Am Strandpfad verzweigen sich der sichere untere Weg und die steile Felsschulter.
+
+*Handlung „Hella nach der Stufe fragen“ → A1; weitere Wege wie oben.*
+
+### A1: Zwei Wege
+
+Hella, die ein Stück weiter unten den Sand mit einem Stock prüft, bleibt neben der Stufe stehen.
+
+Hella: „Von oben können wir den Verlauf der Felsen auf einmal sehen. Aber da ist es glatt. Ich habe eine kurze Sicherung und eine Ersatzklammer hier. Du kannst versuchen, dich an der Stufe nach oben zu ziehen. Wenn das nicht gelingt, ist das Werkzeug vielleicht beschädigt. Wir gehen dann unten herum. Der sichere Strandpfad kostet mehr Zeit und einige Schritte zurück, ich zeig dir dort auch die alte Ausladung.“
+
+Sie legt ein Stück Tau neben einen breiten Stein. Die Wahl ist eine Frage des Weges, nicht des Mutes.
+
+*Auswahl:*
+- Felsstufe gesichert erklimmen → A2 (Geschick, mäßig; mit Wettersinn oder Trittsicherheit leichter, falls vorhanden; beide Ausgänge).
+- den Strandpfad nehmen → A4.
+
+### Ort 9: Felsschulter
+
+*Zugang nach gelungenen A2, ansonsten gesperrt mit „Die glatte Stufe ist noch nicht sicher überwunden. Du kannst über den Strandpfad gehen.“ Rückweg über Strandpfad. Sichere Schulter selbst, kein weiterer Abstieg ins Wasser; kein Lager. Aussicht und Durchgang zum trockenen Wasserabsatz über den zurückführenden Pfad oder direkt Bucht. Nach A-Ziel Zugang nur bei erstmalig gesichertem Felsweg.*
+
+Von hier oben erkennst du den Verlauf des Felsrückens besonders gut. Auf der dir zugewandten Seite läuft der Wasserweg in zwei kurzen Bögen. Er wird von einer beinahe senkrechten Wand begrenzt. Gegenüber endet er am Fuß der großen Felsplatte. Unterhalb des Vorsprungs liegt ein flacher Absatz, auf den ein Mensch ohne Klettern hinuntergehen kann. Daneben sitzt eine dunkle Öffnung im Gestein.
+
+*Wiederbesuch:* Die Felsschulter bietet einen Überblick über den geschützten Wasserweg.
+
+*Ding Steinlinie (Felslinie):* Sie zieht sich waagerecht bis zu der Öffnung gegenüber. Von hier lässt sich erkennen, welche der Öffnungen zur Landseite weist.
+
+### A2: Die Stufe
+
+*Geschickprobe mittels Sicherung, nicht wiederholbar; nach Misserfolg nur sichere Alternative. Keine Kampfgefahr.*
+
+*Gelungen → A3:* Du legst die Sicherung um den breiten Stein und prüfst ihren Halt. Auf der glatten Stelle passen gerade deine Fußspitzen neben die längste Rinne. Eine kleine Bewegung nach links bringt dich auf festen Boden. Erst jetzt schiebst du die Klammer zurück in Hellas Tasche.
+
+*Misslungen → A4:* Der Fuß findet zwischen den nassen Rinnen keinen Halt. Die Sicherung hält dich; dabei verbiegt sich die Ersatzklammer. Hella zieht das Tau wieder ein und legt das beschädigte Stück daneben.
+
+Hella: „Du warst gesichert, das ist gut. Die Klammer kann ich nicht wieder benutzen. Wir nehmen den Weg unten.“
+
+*Danach gilt: Zusatzklammer im ersten Fall erhalten, im zweiten verbraucht; kein Schaden oder Sperren des sicheren Weges. Überschüssige Klammer wird im gelungenen Fall mit einer kleinen späteren Belohnung anerkannt. Bei Erfolg Felsweg und Felsschulter zugänglich.*
+
+### A3: Der Blick über die Bucht
+
+*Ort Felsschulter nach gelungener Probe.*
+
+Hella steigt nicht hinterher. Sie bleibt am unteren Ende der Stufe und wartet, bis du wieder sichtbar bist.
+
+Von der Schulter aus siehst du nun die ganze Bucht. Der helle Felsarm hält das bewegte Wasser draußen. Unterhalb der offenen See zeichnet sich trotzdem eine Linie aus kleinen Blasen ab, wo sich die Wellen teilen. Ganz hinten ist der Wasserweg von zwei dunklen Felszungen eingefasst. Neben dem tieferen Absatz drüben führt eine glatte, helle Steinfläche seitlich zu der Öffnung im Fels. Von deiner Position aus kannst du die gedachte Linie zwischen der Öffnung und der oberen Kante verfolgen.
+
+In einer natürlichen Schale unter dir liegt eine Schnalle im Sand. Hella ruft herauf, dass du sie mitnehmen darfst. Sie gehört offensichtlich zu keiner laufenden Arbeit.
+
+*Danach gilt: Zusatzfund bei gelungenem Weg (einmalig, gewöhnliche kleine verkäufliche Beute). Die Kenntnis allein zählt A noch nicht als erledigt, der sichere Absatz und die Bucht werden gemeinsam bestätigt. Weiter zur Bucht oder zurück zum Strandpfad.*
+
+### A4: Der lange Strandweg
+
+*Vom Strandpfad über sicheres niedriges Gelände, kein Kampf nötig; bei gescheiterter A2 erwähnte Klammer nicht noch einmal verlieren.*
+
+Hella geht zuerst. Sie setzt jeden Fuß auf die runden Steine, die flach auf dem Boden liegen, und wartet, bis du die Stelle hinter ihr erreicht hast. Dann bleibt sie an einer tiefen, halbrunden Kerbe im Fels stehen. In ihrem Grund sitzt noch ein Rest einer hölzernen Walze.
+
+Hella: „Hier haben die Leute früher Lasten über den Strand gezogen, bevor die Arbeitsbühne gebaut wurde. Hat lange gedauert. Deshalb steht oben jetzt der Schuppen.“
+
+Sie tritt einen Schritt zurück. Eine kleine Welle läuft unter der Felsnase vorbei, ohne euch zu erreichen. Auf der gegenüberliegenden Seite wird eine helle Steinfläche sichtbar.
+
+Hella: „Da. Von unten sehen wir den Absatz auch. Merke dir die helle Linie neben der dunklen Öffnung.“
+
+*Danach weiterer sicherer Weg zur geschützten Bucht. Bei Wiederbesuch des Wegs nur: Der untere Strandpfad führt an der alten Walzenmulde zur Bucht.*
+
+### Ort 10: Geschützte Bucht
+
+*Vom Strandpfad oder Felsschulter, zurück; weiter zum Wasserabsatz über sicheren trockenen Rand. Optionaler Abzweig zu einem niedrigen Felsloch mit Krabbe, kein separater Raum. Danger nur für Aktion „Felsloch erkunden“, der sichere Durchgang zum Absatz ist offen. Rast nein; sicherer Rastort Strandhütte unmittelbar hinter dem Absatz erreichbar. Warnung:* Zwischen den Steinen des Felslochs kratzt etwas Hartes über den Kies. Wenn du ihm aus dem Weg gehst, hält es den Strandpfad nicht auf.
+
+Vor dir öffnet sich die Bucht wie ein quer ins Land geschnittener Keil. Links und rechts steigen helle Gesteinswände auf. Ihre unteren Teile sind dunkel und voller schmaler waagerechter Linien, weiter oben wachsen zwischen den Sprüngen kleine gelbe Pflanzen. Im hintersten Bogen ragt eine Felszunge über das Wasser, und dahinter führt der schmale Wasserweg weiter.
+
+Du stehst auf einer Spur aus feinem Muschelkies. Jeder Schritt knirscht. Aus einer der Felsspalten riecht es nach Tang, der schon länger hier liegt. Die offene See kannst du nicht sehen, aber du hörst das tiefe Rollen der Wellen. In der Bucht dagegen schlägt nur ab und zu eine kleine Wasserkante gegen den Kies.
+
+An den steilen Wänden im hinteren Bogen verlaufen mehrere tiefe Kratzscharten, teils unter der Wasserkante, teils deutlich darüber. Ein schmales, flach gebautes Boot könnte durchpassen. Für einen breiten Kiel wäre es zu eng. Und jeder vorspringende Teil am oberen Rand eines Boots würde sich im Stein verhaken.
+
+*Wiederbesuch:* Zwischen den scharfkantigen Felsen führt der Wasserweg zur Platte.
+
+*Ding Scharten (Kratzspuren, Rillen):* Die Kratzspuren stammen von Holz und Metall, die zwischen diesen schmalen Felsen gerieben haben. Einige enden in Fasersplittern. Hella kann hier die nötige Breite abschätzen.
+*Ding Felsloch (Spalte):* Ein seitliches kleines Loch führt ins Dunkel. Das Kratzen kommt von dort, nicht vom sicheren Strandweg. Nur freiwillige Annäherung.*
+
+*Aktion „Felsloch erkunden“ → A5, solange Begegnung nicht erledigt. Alternative: direkt trockenen Rand nehmen; kein Kampf und keine niedrigere Kernbelohnung.*
+
+### A5: Seitlicher Strandbewohner
+
+*Optionaler Kampfeinstieg; der Gegner ist die große Felskrabbe, kein fantastisches Magiewesen. Gefahr niedrig bis mäßig, geeignet für alle drei Klassen; sichere Ausweichstrecke sofort verfügbar. Der Sieg darf keine doppelte Zielbelohnung geben. Gegnertext:*
+
+Ein helles Stück Schale ragt aus der Spalte. Als du näher kommst, schiebt sich eine breite Krabbe seitlich über den Kies. Ihre vordere Schere ist fast so lang wie dein Unterarm. Sie richtet sich auf, hebt die Scheren und schiebt sich in den schmalen Raum vor dem Felsloch. Hinter ihrem Panzer glänzt der Sand, auf dem sie ihre Beine abstützt. Wenn sie sich bewegt, sind die weicheren Gelenke unter der Schale kurz frei.
+
+Die Krabbe zieht ihr Revier nicht über den trockenen Strandrand hinaus. Du kannst dich zurückziehen, ohne ihr den sicheren Weg zu versperren.
+
+*Auswahl:*
+- Krabbe vertreiben → freiwilliger Kampf A6.
+- Felsloch in Ruhe lassen → Bucht, sicherer Rand frei.
+
+*Gegner „die Felskrabbe“. Auftritt wie oben. Treffertexte (abwechselnd):* Eine Schere schnappt seitlich nach dir. / Die Krabbe fegt einen Regen aus kleinen Kieseln über den Boden und drückt ihren Panzer vor. / Ihre beiden Scheren kommen kurz gleichzeitig nach vorn.
+*Siegesfolge A6:* Die Krabbe zieht ihre Scheren an den Leib und weicht in die tiefe Spalte zurück. Der Kies kommt zur Ruhe. Du lässt sie in ihrem Versteck.
+*Fluchttext A7:* Du hältst Abstand zum Felsloch und gehst auf dem trockenen Rand weiter. Das Kratzen hinter dir bleibt in der Spalte.
+*Danach gilt: Bei Sieg Begegnung erledigt, kleine gewöhnliche verkäufliche Schalenfragmente von bereits abgeworfenen Schalen als Zusatzbeute, keine zusätzliche EP über A hinaus. Bei Flucht Begegnung nicht erledigt, direkter Rückweg und erneute freiwillige Aktion möglich. Keine besondere Niederlagenszene. Die Alternative bleibt immer offen.*
+
+### Ort 11: Wasserabsatz
+
+*Von Bucht; zurück Bucht oder Strandhütte. Der Absatz ist eine landseitige sichere Aussichtsposition und NICHT der Absatz der gegenüberliegenden Platte. Kein Sprung/Schwimmen. Lager nein.*
+
+Ein flacher Stein reicht hier wie eine breite Stufe bis ans Wasser. Auf seiner Oberfläche sind zwei kurze Striche eingeritzt. Gegenüber liegt ein ähnlicher Absatz deutlich höher als die Wellenlinie. Eine Treppe verbindet ihn mit der Platte. Dahinter steht eine niedrige Felswand mit zwei dunklen Öffnungen. An der einen endet die helle Steinlinie, die du auf dem Weg erkennen konntest. Die andere liegt seitlich davon und weist ins offene Meer.
+
+*Wiederbesuch:* Vom Wasserabsatz aus sind die niedrige Treppe und die beiden Öffnungen gegenüber sichtbar.
+
+*Ding Striche (Marken, Kratzer):* Die zwei Striche kennzeichnen den Platz, an dem die alten Arbeiter einen Fuß neben den anderen auf festen Stein setzen konnten. Von dort gegenüber lässt sich die sichere Liegestelle erreichen.
+*Ding Öffnungen (Felsöffnungen):* Die eine dunkle Öffnung liegt auf der gedachten Linie zur Landseite, die zweite weiter außen. Nur die erste ist mit der alten Sprechstelle auf dieser Seite ausgerichtet.
+
+*Wenn noch nicht A-erledigt, Aktion „Wasserweg mit Hella prüfen“ → A8. Falls Hella im vorher gewählten Weg nicht sichtbar war, kommt sie über Strandpfad.*
+
+### A8: Die beiden Öffnungen
+
+Hella stellt eine kleine Messlatte auf die flache Stufe.
+
+Hella: „Von hier aus können die Leute drüben uns sehen. Da drüben ist der Absatz. Die Treppe ist noch ganz. Wenn ich später mein Boot bis dorthin ziehe, können sie hineinsteigen.“
+
+Sie hält ihre Hand so, dass zwei ausgestreckte Finger die dunkle Öffnung am gegenüberliegenden Fels einrahmen.
+
+Hella: „Und das ist die richtige Öffnung für die Sprechstelle. Siehst du den hellen Strich im Stein? Der läuft vom Absatz fast genau darauf zu. Die andere Öffnung führt zur rauen Seite. Wenn wir die Leute bitten, zu der richtigen zu gehen, können wir uns dort vielleicht endlich verständigen.“
+
+Sie senkt die Hand.
+
+Hella: „Wenn wir von oben eine Vorleine werfen, stehen sie auf diesem Stück Platte sicher aus dem Weg. Auch wenn wir statt des Kahns später den hohen Lastzug bauen.“
+
+Der Wasserweg und der richtige Absatz sind jetzt bekannt. Wie das Wasser beim eigentlichen Übergang steht, wird Hella erst dann beurteilen.
+
+*Danach gilt: Ziel A vollständig; einmalige angemessene Erfahrung, Zusatzbelohnung bei erhaltener Klammer nur einmal. Zielzahl +1, Auftrag auf Rückkehr aktualisiert. Nicht erneut als Ziel wählbar. Keine automatische Rückreise; Rückweg Bucht–Strandpfad–Kreidespur–Zentrale oder erst Rast in Strandhütte.*
+
+### Ort 12: Strandhütte
+
+*Von Wasserabsatz; Rückweg dorthin. Rast erlaubt. Keine Gefahr.*
+
+Ein windschiefes Dach schützt eine niedrige Bank vor dem Wind. Darunter hängen trockene Taustücke. An der Wand steht eine mit Steinen beschwerte Wasserkaraffe, sodass sie nicht umfallen kann, selbst wenn eine Böe durch die Tür fährt. Von dem kleinen Fenster aus ist nicht die Kluft zu sehen, sondern lediglich ein schmaler Streifen grauen Himmels. Das Rauschen draußen klingt hier ganz weich.
+
+*Wiederbesuch:* In der Strandhütte kannst du geschützt rasten.
+
+*Ding Tauwerk (Tau, Seilstücke):* Die Taue sind kurz und trocken. Sie reichen für leichte Sicherungen innerhalb der Bucht, aber nicht für einen Übergang bis zur Platte. Nichts davon ist ein benötigter Inventargegenstand.
+
+## Ziel B — Zugweg
+
+*Vom Schuppen zur Lasttreppe und zurück; Seilboden, Hakensteg, Werkzeugnische, Hochstein, Zugplatz. Kein Betreten der losen alten Brücke. Alle verpflichtenden Wege sicher; Kampf und Kraftprobe freiwillig. B braucht weder A noch C. Die geborgenen Leinen bleiben in der Zentrale trocken bereit, nicht als Inventar.*
+
+### Ort 13: Alte Lasttreppe
+
+Die unteren Stufen sitzen tief im Fels, die oberen sind direkt aus dem Stein geschlagen. An manchen Stellen glänzen die Kanten, glatt poliert von zahllosen Sohlen. Wenn du nach hinten schaust, liegt das Dach des Schuppens schon deutlich unter dir. Vor dir verschwindet die Stufe in einem kleinen überdachten Vorraum, und seitlich führt ein Weg an einer Reihe eiserner Haken vorbei.
+
+*Wiederbesuch:* Die Lasttreppe führt zum Seilboden und zum Hakensteg.
+*Wege:* Abwärts Arbeitsschuppen, aufwärts Seilboden, seitlich Hakensteg.
+*Für Berggeborene zusätzlich:* An der höheren Seite ist jeder Tritt im Fels besser als auf den glatt getretenen Außenkanten.
+
+### Ort 14: Seilboden
+
+*Von Lasttreppe; weiter Werkzeugnische; zurück Lasttreppe; Rast erlaubt. Der nächste eigene Weg ist sicher, nicht der Hakensteg. Figur Bent an seinen Aufgaben in B-Szenen; sonst kein Übergangszwang.*
+
+Der Seilboden ist fast ganz unter einem Felsüberhang gebaut. Große hölzerne Spulen hängen an zwei Balken verteilt, die allein durch ihre Schwere ruhig bleiben. Zwischen den Brettern verteilt liegt feiner Kies. Das gewöhnliche kurze Tau hängt in zwei Bündeln an einer sauberen Stelle. In der Rückwand endet der Boden an einer Nische, deren Tür von einem flachen Deckstein versperrt wird.
+
+*Wiederbesuch:* Am Seilboden liegen die kurzen Sicherungsleinen bereit.
+*Ding Kurze Leinen (Stricke, Taue):* Für die Sicherung einzelner Menschen und für das spätere Anreichen der Vorleine geeignet. Keine ist lang genug, um die Kluft selbst zu überbrücken.
+*Ding Spulen (Seilspulen):* Die großen Spulen haben Wellen für gewöhnliche Lastseile. Eine ist leer. Ein letztes Stück Fasern am Rand erinnert an die verlorene alte Windenleine.
+
+### Ort 15: Hakensteg
+
+*Seitlicher sicherer Aussichtssteg von Lasttreppe, zurück oder zum Hochstein nach beseitigter Blockade bzw. über sicheren Durchgang dort. Kein Zugang zur Platte. Der Haken am Ufer unten ist nicht derselbe wie die fest verankerten alten Haken hier, klar benennen. Gefährliche optionale Nische außen ist gesichert; keine Pflicht. Warnung:* In der trockenen Felsnische am Rand hat sich ein Tier verkrochen. Der Weg zum Hochstein bleibt abseits der Nische frei.
+
+Der Hakensteg verläuft seitlich über einem niedrigen Einschnitt. In regelmäßigen Abständen stecken eiserne Haken oberhalb des Weges in der Wand, fest im Stein verankert. Auf der anderen Seite der Kluft erkennst du oben auf der Felsnase eine Rolle. Unter ihr führt eine schräge Rinne im Fels nach unten. Ihre glatte Fläche ist heller als der übrige Stein.
+
+*Wiederbesuch:* Am Hakensteg führt der sichere Weg hoch zum alten Lastplatz.
+*Ding Schleifspur (Rinne, Spur):* Die Rinne verläuft von einem etwa waagerechten Punkt des Plattenrandes schräg nach unten und zurück in die Kluft. Sie stammt von der früheren Vorderkante der beweglichen Bühne. Die Rolle saß darüber und zog die Kante beim Anheben nach außen.
+*Feldläufer zusätzlich:* An der alten Rinne erkennst du, dass die jüngsten Scharten am oberen Ende nach außen weisen, im unteren Abschnitt zur Kluft zurück.
+
+*Ding Haken (Wandhaken):* Mehrere intakte Wandhaken sind fest im Fels verschraubt. Sie gehören zum älteren Laststeg, nicht zum später abgebrochenen Brückenrest an der Uferkante.
+*Aktion „Trockene Felsnische erkunden“ → B1, optional; sicherer Weg bleibt offen.*
+
+### B1: Ein Bewohner im Fels
+
+*Optionaler Kampf, nicht bei erledigtem Gegner. Gegenstand in Nische ist nicht für Ziel nötig.*
+
+Zwischen zwei Steinen liegt ein flaches Nest aus trockenem Gras. Ein langer, grauer Marder schlüpft zwischen den Halmen hindurch. Er hebt den Kopf und richtet sich auf, gerade als du in seinen geschützten Winkel trittst. Seine kleinen Zähne sind sichtbar. Das Tier ist wendig; wenn es seitlich in die Nische schlüpft, schützt es der Stein, im offenen Abschnitt ist es leichter zu treffen.
+
+Du kannst den schmalen Zugang zur Nische ohne Weiteres verlassen. Der feste Weg zum Hochstein bleibt frei.
+
+*Auswahl:*
+- Marder vertreiben → B2 Kampf.
+- die Nische verlassen → Hakensteg.
+
+*Gegner „der Felsmarder“, niedrig bis mäßig gefährlich, jede Kampfart. Auftritt wie oben. Treffertexte:* Der Marder schießt aus der Felsspalte und schnappt schnell nach dir. / Mit einem kurzen Satz springt das Tier über den Stein. Sein Angriff kommt von der Seite. / Der Marder fährt seine Krallen aus und drückt sich wieder unter den Vorsprung.
+*Siegesfolge:* Der Marder verschwindet mit einem letzten Satz in einer tieferen Spalte. Dort kommst du ihm nicht mehr in die Quere.
+*Fluchtfolge:* Du trittst auf den breiten Weg zurück. Der Marder bleibt im Gras am Eingang der Nische.
+*Danach bei Sieg: Begegnung erledigt, winziger lose herumliegender Kupferring aus der trockenen Nische als kleine Beute, nicht erforderlich. Bei Flucht: erneute freiwillige Begegnung möglich; sicherer Weg unverändert. Kein gesonderter Niederlagentext. Ziel-Erfahrung gleichwertig.*
+
+### Ort 16: Werkzeugnische
+
+*Vom Seilboden; zurück Seilboden oder nach Hochstein, letzterer als echter Zugang erst bei B-Kernaufgabe zur Leine gelöst. Ein Deckstein versperrt nur Kammer, nicht Wege zur Rast und Zentrale.*
+
+Der Eingang zur Werkzeugkammer ist niedrig und mit einem flachen Stein überspannt. Direkt davor liegt ein zweiter Stein schräg auf der Schwelle. Durch den verbleibenden Spalt erkennst du Holz und den hellen Rand einer großen Seilrolle. Die Schwere des Steins ist sichtbar: Er hat eine Markierung in den Boden gedrückt, die so breit ist wie deine Hand.
+
+*Wiederbesuch vor Lösung:* Der schräg liegende Deckstein versperrt die Werkzeugkammer.
+*Wiederbesuch danach:* Die Werkzeugkammer ist frei und das Ersatzlastseil geborgen.
+*Ding Deckstein (Stein, Abdeckung):* Er liegt nicht fest auf, sondern kippt ein wenig, wenn man ihn an der oberen Ecke bewegt. Ein direkter Versuch braucht eine gute Sicherung.
+*Ding Seilrolle (Ersatzseil, Lastseil):* Vor Lösung: Die Ersatzleine liegt trocken in der Kammer. Der Deckstein versperrt den Zugriff. / Nach Lösung: Die Ersatzleine ist geborgen, geprüft und an dem dafür vorgesehenen trockenen Platz bereitgelegt worden.
+*Aktion „Deckstein mit Bent prüfen“ → B3.*
+
+### B3: Die Abdeckung
+
+Bent steht neben dem schrägen Stein und hält drei kurze Holzstützen unter dem Arm.
+
+Bent: „Hundert Hände hätten wir gebraucht, wenn er flach aufläge. So reicht ein Hebel. Oder du hältst ihn an der oberen Kante fest, während ich eine Klammer schließe. Dann sparen wir uns die Stütze, und ich kann dir zeigen, was noch in der alten Arbeitsnische liegt. Wenn die Klammer sich verbiegt, müssen wir den Hebel eben doch benutzen.“
+
+Er legt die Holzstützen in eine Reihe.
+
+Bent: „Wir stehen dabei seitlich. Nicht unter dem Stein.“
+
+*Auswahl:*
+- Stein gemeinsam sichern → B4 Kraftprobe, mäßig.
+- Hebel und Stützen nutzen → B5.
+
+### B4: Die obere Kante
+
+*Probe Kraft, mäßig. Kein zusätzlicher Zwang.*
+
+*Gelungen:*
+Du setzt die Hände an die schräg aufliegende Kante und drückst so lange, bis Bent die Klammer daneben geschoben hat. Für einen Augenblick bewegt sich der Stein kaum merklich nach links. Dann sitzt die Klammer fest und Bent kann eine Stütze unter dem freien Rand platzieren. Der Stein kommt zum Stillstand.
+
+Bent: „Hat gehalten. Jetzt lässt er sich an der Seite vorbeiziehen.“
+
+Er zeigt auf eine kleine Nische.
+
+Bent: „Die Schnalle da hat keiner gebraucht. Nimm sie mit, wenn du willst.“
+
+*Danach: Deckstein sicher verschoben, B-Ersatzseil erreichbar, einmaliger verkäuflicher Zusatzfund, normale Zielbelohnung gleich. Weiter B6.*
+
+*Misslungen:*
+Der Stein kippt ein wenig weiter, als Bent erwartet hatte. Die Klammer verbiegt sich, bleibt aber zwischen Stein und Stütze, bis ihr beide wieder Abstand genommen habt. Bent hebt die Klammer auf, nachdem der Stein sich gesetzt hat.
+
+Bent: „Zu weich. Zum Glück haben wir den Hebel.“
+
+Er legt die drei Holzstützen neu zurecht.
+
+*Danach: Klammer als örtliches Verbrauchsmaterial verloren, keine Person verletzt; B5 sicher erreichbar, Probe nicht wiederholen.*
+
+### B5: Mit dem Hebel
+
+Bent legt die Stützen fächerförmig an die Schwelle. Du reichst sie ihm nacheinander, während er den langen Hebel in eine Lücke setzt. Bei jedem kleinen Hub schiebt er einen weiteren Klotz unter den Stein. Langsam wird der Rand des Decksteins so weit angehoben, dass ihr ihn gefahrlos zur Seite bewegen könnt.
+
+Bent: „Da. Man braucht nur genug kleine Schritte.“
+
+Auf der Innenseite des Eingangs finden sich eingekerbte Striche. Bent fährt mit dem Finger darüber.
+
+Bent: „Das sind alte Maße für Spulendurchmesser. Die beiden größten verwenden wir noch heute. Bei den kleinen weiß keiner mehr, wofür sie waren.“
+
+*Danach: Deckstein sicher verschoben, weiter B6. Kein Verbrauch eines dauerhaften Spielergegenstands.*
+
+### B6: Das Ersatzlastseil
+
+In der Werkzeugkammer riecht es nach trockenem Hanf und Holzteer. Von zwei leeren Haken hängt ein Rest einer Lederhülle herab. Gegenüber steht die volle Spule. Bent setzt beide Hände an das runde Holz und dreht es ein Stück. Ein dickes, gleichmäßig geschlagenes Seil kommt zum Vorschein.
+
+Bent: „Das haben wir damals mit der Winde zusammen gekauft. Noch nie benutzt. Die alte Windenleine war eine andere; die ist samt der Bühne unten in der Kluft.“
+
+Er zieht einen langen Abschnitt heraus und biegt ihn. Die Fasern schließen sich wieder, ohne aufzubrechen.
+
+Bent: „Das reicht bis zum jenseitigen Steinauge, auch wenn wir die niedrigeren Führungen nehmen. Aber wir müssen zuerst sehen, welche Auflager noch heil sind.“
+
+Gemeinsam legt ihr die Spule auf einen kleinen Wagen.
+
+*Danach: Ersatzleine geborgen, noch nicht Ziel B erfüllt. Freier Weg zum Hochstein und Zugplatz; nach Rückkehr/Zwischenrast bleibt Leine bereit, keine Wiederaufnahme nötig.*
+
+### Ort 17: Hochstein
+
+*Von Hakensteg (sicherer Weg) oder Werkzeugnische, Rückweg jeweils. Weiter Zugplatz. Hier sind die neuen festen Anker zu besichtigen, kein Übergang. Lager nein. Meilenstein 1 verändert nur andere Uferhaken, nicht diese Steinaugen.*
+
+Der Hochstein ist eine schmale Plattform aus gewachsenem Fels. Die letzten Schritte der Treppe liegen fast unter dem offenen Himmel. Erst hier oben öffnet sich die Kluft ganz. Du kannst ihren Verlauf vom seewärtigen Ende bis zu der kleinen geschützten Bucht verfolgen, während das Wasser weit unter dir nur noch in einzelnen hellen Streifen auftaucht. Der Fels auf deiner Seite steht deutlich höher als der große flache Teil gegenüber. Auf jener Seite sitzt über dem Absatz die alte Umlenkrolle, deren Bronze stumpf geworden ist.
+
+An der Plattform ist ein rundes Loch in den Fels getrieben. Es ist an seinem oberen Rand sorgfältig gerundet; daneben sind einige dunkle Metallreste in kleine Mauerlöcher eingelassen. Der Wind bringt die Reste zum Summen. Sie klingen leise und unregelmäßig, wie Saiten, die nicht ganz gestimmt sind.
+
+Drüben sitzt, in ähnlicher Höhe, ein zweites rundes Loch im Fels. Niemand hat es freigelegt oder neu geschaffen. Die Steinaugen waren schon da, bevor die heutige Bühne gebaut wurde. Unterhalb der gegenüberliegenden Wand steht der kleine Steinabsatz.
+
+*Wiederbesuch:* Die beiden Steinaugen sitzen hoch über der schmalen Kluft.
+*Ding Steinauge (Auge, Loch im Stein):* Seine gerundeten Ränder und die tiefe Lage im gewachsenen Fels lassen es für eine neue Leinenführung geeignet erscheinen. Hella und Bent müssen es noch prüfen, bevor jemand es belastet.
+*Ding Umlenkrolle:* Sie gehört zur früheren aufklappbaren Bühne und wird nicht für die neue Rettung verwendet.
+*Bei Feldläufer bzw. Berggeboren ergänzende nützliche Beobachtung, ohne exklusive Wege:* Von der sicheren Stufe erkennst du, wie die neue Leitung neben der alten Rinne am Fels geführt werden kann, ohne die beschädigte Rolle zu berühren.
+
+### Ort 18: Zugplatz
+
+*Vom Hochstein zurück dorthin. Zugang Abschluss B nur wenn Ersatzleine geborgen; sonst Aktion sagt:* Die Auflager sind erreichbar, aber die benötigte Ersatzleine liegt noch in der Kammer am Seilboden.
+
+Auf einer ebenen, breiten Stelle hinter dem Felsauge ist das Gestein mit vier unterschiedlich tiefen Aussparungen versehen. Ein kurzer Balken liegt quer darüber. Er passt genau in zwei der Aussparungen. Die übrigen sind frei. Du erkennst von hier die Richtung des gegenüberliegenden Steinauges und die offene Fläche der Platte. Der sichere Standplatz am Rand ist breit genug, um Werkzeug und Seil nebeneinander zu legen.
+
+*Wiederbesuch:* Vom Zugplatz aus lassen sich das Seil und die Auflager überprüfen.
+*Ding Aussparungen (Auflager, Steinlöcher):* Sie halten einen Balken quer zur Zugrichtung. Zwei sind unversehrt, die anderen vermutlich älter. Für den neuen Lastzug kommt nur das unbeschädigte Paar in Frage.
+*Aktion „Auflager mit Bent prüfen“ → B7, wenn Leine geborgen und Ziel noch offen.*
+
+### B7: Die gesicherte Leine
+
+Bent setzt den kurzen Balken in die beiden unbeschädigten Aussparungen. Er drückt erst mit dem Knie dagegen, dann seitlich mit beiden Händen. Der Balken bewegt sich nicht. Klaus hat aus dem Schuppen die neue geschlossene Bremse gebracht und stellt sie daneben. Bent schiebt die volle Ersatzspule an einen geschützten Platz.
+
+Bent: „Das Auge drüben gehört zur selben alten Anlage. Wir bleiben bei diesem Paar. Hella prüft den eigentlichen Zug erst, wenn wir wissen, wo die anderen stehen.“
+
+Klaus zieht eine dünnere Leine aus dem Bündel und rollt sie getrennt auf.
+
+Klaus: „Die Vorleine werfen wir später rüber. Die da ist lang genug, damit sie am anderen Ende über sicherem Boden ankommt.“
+
+Bent legt eine weitere kurze Leine mit zwei geschlossenen Schlingen an die Seite.
+
+Bent: „Und die brauchen wir am Sprechloch. Hella hat davon erzählt. Da kommt man ohne Sicherung nicht an den Rufpunkt.“
+
+Das Ersatzseil und die Sicherungsleinen sind bereit. Der alte Brückenzug wird nicht wieder benutzt.
+
+*Danach gilt: B erledigt, Zielzahl +1; einmalige angemessene Zielbelohnung. Rückkehr zur Zentrale, kein erneuter Abschluss. Hella und Klaus können danach an ihrer Zentrale wieder angetroffen werden; Bent ebenfalls.*
