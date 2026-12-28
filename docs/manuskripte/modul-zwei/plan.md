@@ -1,6 +1,6 @@
 # modul-zwei — Plan
 
-**Stand: Schritt 2, Lektorat abgeschlossen (trägt); weiter mit der technischen Planprüfung durch den Setzer.**
+**Stand: Schritt 2 abgeschlossen; weiter mit Schritt 3 (Manuskript schreiben).**
 
 > Nur für die Arbeitsrollen. Nicht dem Spieler zeigen.
 
@@ -16,7 +16,7 @@ Fünf Ansätze vor der Auswahl:
 
 Gewählt: 3. **Eine Bootsmeisterin will drei Menschen von der abgetrennten Felsplatte heimholen, während ein Salzarbeiter seine Gemeinschaft vor dem Verlust ihrer letzten Arbeitsmittel schützen will; ohne Einigung bleibt ein sicherer, aber auf Dauer unbewohnbarer Fels ihr Zufluchtsort.** Anders als modul-eins keine Schatz-/Schutzraumermittlung und keine Entscheidung über den Besitz einer alten Anlage. Praktische Rettung, körperliche Anstrengung und Vertrauen, ein begehbarer Küstenraum, eine alte Anlage als Werkzeug statt als Rätselgegenstand. Kein Weltgeheimnis wird gelöst.
 
-Etwa 120 Minuten für Anfänger (Stufen 1–3), 25–30 Orte, 12.000–18.000 geschriebene Wörter als Ziel. Salzbogen. Die zwei ablehnbaren Aufhänger: Nele in weitgrund:kajuete kennt ein Gesuch nach helfenden Händen; Ada in weitgrund:duenengasse hat den sichtbaren Schaden aus der Ferne bemerkt. Beide verweisen auf den gleichen eigenen Seitenweg ab weitgrund:salzwiesen. Die Weltfiguren bleiben am gewohnten Ort und sprechen in ihrer bekannten Art; sie kennen nur öffentliche Tatsachen. Der Seitenweg ist auch ohne Annahme der Gerüchte zugänglich. Kein früheres Abenteuer nötig, es gibt noch keine passenden verbindlichen Folgen eines früheren Moduls. Keine Änderung der Weltwege oder Weltorte; alle im Folgenden neu benannten Figuren und Orte gehören modul-zwei.
+Etwa 120 Minuten für Anfänger (Stufen 1–3), 25–30 Orte, 12.000–18.000 geschriebene Wörter als Ziel. Salzbogen. Die zwei ablehnbaren Aufhänger: Nele in weitgrund:kajuete kennt ein Gesuch nach helfenden Händen; Ada in weitgrund:duenengasse hat den sichtbaren Schaden aus der Ferne bemerkt. Beide verweisen auf den gleichen eigenen Seitenweg ab weitgrund:salzwiesen. Die Weltfiguren bleiben am gewohnten Ort und sprechen in ihrer bekannten Art; sie kennen nur öffentliche Tatsachen. Das erste ungefährliche Stück des Seitenwegs ist vor Annahme sichtbar und zugänglich. Dort bietet Klaus als dritter ablehnbarer Aufhänger direkt dieselbe Annahmeszene an; erst nach Annahme sind die weiteren Zugänge sichtbar. Der Rückweg bleibt immer offen. Kein früheres Abenteuer nötig, es gibt noch keine passenden verbindlichen Folgen eines früheren Moduls. Keine Änderung der Weltwege oder Weltorte; alle im Folgenden neu benannten Figuren und Orte gehören modul-zwei.
 
 ## Faktenblatt
 
@@ -107,7 +107,7 @@ Wendepunkt, kein behaupteter spektakulärer Twist: zwei früh sichtbare Hinweise
 
 Dauerhafte mögliche Folgen, jeweils höchstens eine pro Paar: `modul-zwei:boot` – Hellas Boot wurde für die Rettung aufgegeben, der Holzvorrat blieb erhalten; `modul-zwei:holz` – das Rinnenholz wurde für die Rettung aufgegeben, das Boot blieb. `modul-zwei:oeffentlich` – Gretas Aussage wurde öffentlich vernommen; `modul-zwei:buch` – die Beschäftigten wurden per sachlichem Aushang ohne Namen informiert; das Zeugnis steht wie bei der öffentlichen Aussprache im internen Arbeitsbuch. Spätere Module dürfen sie nur nach Abschluss verwenden, sie brauchen neutrale Texte. In unserem Modul ändern sich Schuppenhof und Materiallager/Strand entsprechend. Die übrigen Orte bleiben besuchbar, die finalen Rettungsszenen nicht wiederholbar. Keine globale Folgenlogik über WELTBIBEL hinaus.
 
-Rückblicke bei Annahme, Abrutsch, Meilenstein 3 und endgültigem Abschluss, jeweils 3–6 Sätze in Du-Form und Vergangenheit. Auftrag/Tipp nach Annahme, nach jedem Zielzustand (nur noch offene Aufgaben nennen), danach Rettung, danach soziale Entscheidung; nach Abschluss ausschließlich Ausgang, kein offener Auftrag. Gelöste Hinweise wiederholbar. Spielzeit: Abschnitte Einstieg ca. 12–15 min, 3 Ziele je ca. 20–25 min, Wendepunkt ca. 10 min, Finale/Abschluss ca. 25–30 min. Jeder Meilenstein und sichere Rastplatz ist ein guter Unterbrechungspunkt.
+Genau vier Chronikeinträge, je ein eigenständig verständlicher Satz in Du-Form und Vergangenheit: Annahme, Abrutsch, Meilenstein 3 und endgültiger Abschluss. Der letzte enthält beide Ausgänge. Längere Rückblicke werden innerhalb der Szenen erzählt. Auftrag/Tipp nach Annahme, nach jedem Zielzustand (nur noch offene Aufgaben nennen), danach Rettung, danach soziale Entscheidung; nach Abschluss ausschließlich Ausgang, kein offener Auftrag. Gelöste Hinweise wiederholbar. Spielzeit: Abschnitte Einstieg ca. 12–15 min, 3 Ziele je ca. 20–25 min, Wendepunkt ca. 10 min, Finale/Abschluss ca. 25–30 min. Jeder Meilenstein und sichere Rastplatz ist ein guter Unterbrechungspunkt.
 
 ## Prüffokus
 
