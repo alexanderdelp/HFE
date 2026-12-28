@@ -1,9 +1,10 @@
 # Weltmodul. Grundlage: docs/WELTBAU.md
-# Bisher enthält es nur, was die Charaktererstellung braucht. Orte, Figuren und Geschichte ergänzen die Story-Agenten.
+# Gemeinsame, frei bereisbare Welt ohne eigenes Abenteuer.
 modul:
   id: weitgrund
   titel: Weitgrund
   typ: welt
+  start: {ort: falkenfurt}
 
 phrasen:
   treffer:

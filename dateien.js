@@ -1,6 +1,6 @@
 // Erzeugt von "npm run check", nicht von Hand ändern.
 self.HFE = {
- "version": "c4f699301cc1",
+ "version": "18f6c0d247d2",
  "dateien": [
   "index.html",
   "manifest.webmanifest",
@@ -24,7 +24,11 @@ self.HFE = {
   "content/technik/modul.yaml",
   "content/technik/orte.yaml",
   "content/technik-abenteuer/modul.yaml",
+  "content/weitgrund/ausruestung.yaml",
+  "content/weitgrund/figuren.yaml",
   "content/weitgrund/helden.yaml",
-  "content/weitgrund/modul.yaml"
+  "content/weitgrund/modul.yaml",
+  "content/weitgrund/orte.yaml",
+  "content/weitgrund/wildnis.yaml"
  ]
 };

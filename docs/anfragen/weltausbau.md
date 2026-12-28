@@ -2,7 +2,7 @@
 
 > **Spoiler möglich.** Nicht für den Spieler.
 
-Status: **beantwortet**
+Status: **erledigt**
 <!-- offen (Engine-Agent ist dran) → beantwortet (Modul-Agent ist dran) → erledigt (Modul ist geprüft)
      Neuer Punkt oder Einwand: zurück auf offen. Alte Punkte und Antworten bleiben stehen. -->
 
@@ -51,3 +51,13 @@ Keiner an anderen Modulen; die gemeinsamen Inhalte werden im Weltausbau selbst e
 **Gut zu wissen:** Sobald `weitgrund` als erstes Spiel eingetragen ist, meinen `npm run play` und `npm run bot` ohne Angabe dieses Spiel. Den Techniktest erreichst du mit `-- technik`.
 
 **Weiter geht es** mit WELTAUSBAU.md, Abschnitt 1.
+
+
+## Abnahme durch den Welt-Agenten
+
+- Inhaltsprüfer: 0 Fehler und 0 Warnungen.
+- Testspieler: 20 Läufe, alle 12 Kombinationen, alle 28 Orte gesehen.
+- Engine-Tests: 35 von 35 bestanden.
+- Eigene Konsolenläufe: vier Herkünfte, alle drei Klassen, 24 Hin- und Rückreiseabschnitte, vier Lagerplätze mit Rast, vier Händler mit Kauf und Verkauf von Beute, alle 16 Figuren mit Gespräch und Abschied. Gesprochene Befehlsformulierungen, 318 Eingaben, überprüft mit `npm run play`.
+- Weltbibel und Erfahrungen ergänzt. Klangähnlichkeit der zusammen angebotenen Namen mit dem Prüfer und der Engine-Klangfunktion geprüft; alle Erzähltexte redaktionell geprüft.
+- Offen: akustisches Lautlesen/echte Sprachausgabe und Spracherkennung auf dem iPhone konnten in dieser Umgebung nicht verifiziert werden.

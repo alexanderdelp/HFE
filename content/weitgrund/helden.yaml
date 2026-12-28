@@ -2,21 +2,25 @@
 # Herkunft gibt eine Fähigkeit für Hinweise und Proben. Sie ist nie Pflicht und später für alle erlernbar.
 herkuenfte:
   feldlaeufer:
+    start: {ort: falkenfurt}
     name: Feldläufer
     synonyme: [feld, läufer, kornsaum]
     text: Du bist zwischen Feldern und Handelswegen aufgewachsen. Du hast ein gutes Auge für ungewöhnliche Spuren am Wegesrand.
     faehigkeiten: [spurenblick]
   berggeboren:
+    start: {ort: hammerwacht}
     name: Berggeboren
     synonyme: [berg, berge, gebirge, schiefergrat]
     text: Du kennst steile Hänge und steinige Pfade. Schwieriges Gelände bringt dich nicht so schnell aus der Ruhe.
     faehigkeiten: [trittsicher]
   hainwanderer:
+    start: {ort: lindenruh}
     name: Hainwanderer
     synonyme: [hain, wald, wanderer, nebelhain]
     text: Seit deiner Kindheit kennst du stille Wälder und verborgene Pfade. Auch abseits breiter Straßen findest du dich gut zurecht.
     faehigkeiten: [waldsinn]
   kuestenkind:
+    start: {ort: ankerwiek}
     name: Küstenkind
     synonyme: [küste, meer, wasser, salzbogen]
     text: Du bist am Wasser und mit wechselndem Wetter groß geworden. Du kannst natürliche Warnzeichen oft früh erkennen.

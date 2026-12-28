@@ -1,0 +1,53 @@
+gegner:
+  feldkeiler:
+    name: Feldkeiler
+    artikel: der
+    stufe: 1
+    rang: anfang
+    leben: 12
+    staerke: 1
+    text: Ein kleiner Keiler schmatzt am Trog. Als du näher kommst, stampft er auf und stürmt auf dich zu.
+    sieg: Der Keiler flüchtet ins Dickicht. Unter dem Trog liegen die Münzen aus einem gerissenen Beutel und eine alte Schnalle.
+    ep: 2
+    gold: 3
+    beute:
+      - messingschnalle
+  felsmarder:
+    name: Felsmarder
+    artikel: der
+    stufe: 1
+    rang: anfang
+    leben: 12
+    staerke: 1
+    text: Ein gedrungener Marder fährt aus den Ritzen. Er verteidigt den Packsack mit fauchenden Sprüngen.
+    sieg: Der Marder huscht außer Reichweite. Im zerrissenen Packsack findest du lose Münzen und einen kleinen Kupferbecher.
+    ep: 2
+    gold: 3
+    beute:
+      - kupferbecher
+  wurzelbeisser:
+    name: Wurzelbeißer
+    artikel: der
+    stufe: 1
+    rang: anfang
+    leben: 12
+    staerke: 1
+    text: Ein stämmiges, rattengroßes Tier mit breiten Vorderzähnen springt aus dem Korb. Es schnappt nach deinen Stiefeln.
+    sieg: Das Tier flitzt unter die Wurzeln. Im Korb liegen verstreute Münzen und eine kleine Zinnspange.
+    ep: 2
+    gold: 3
+    beute:
+      - zinnspange
+  strandkrabbe:
+    name: Strandkrabbe
+    artikel: die
+    stufe: 1
+    rang: anfang
+    leben: 12
+    staerke: 1
+    text: Eine ungewöhnlich große Krabbe hebt die Scheren von der Treibholzplanke. Beim Näherkommen schiebt sie sich quer auf dich zu.
+    sieg: Die Krabbe flüchtet unter die Planke. Im trockenen Sand findest du Münzen und einen kleinen Messingring.
+    ep: 2
+    gold: 3
+    beute:
+      - messingring

@@ -1,0 +1,382 @@
+figuren:
+  berta:
+    name: Berta
+    ort: krug
+    hier: Berta schiebt einen Stuhl zurück.
+    gespraech: berta
+    geruechte: true
+  jost:
+    name: Jost
+    ort: kornmarkt
+    hier: Jost schiebt die Waage beiseite.
+    gespraech: jost
+    waren:
+      - heiltrank
+      - langklinge
+      - eibenbogen
+      - zeichenstab
+      - kurzschwert
+      - einfacher_bogen
+      - fokusstein
+      - reisekleidung
+  mira:
+    name: Mira
+    ort: karrentor
+    hier: Mira pustet Späne von der Rinde.
+    gespraech: mira
+    geruechte: true
+  arn:
+    name: Arn
+    ort: weidenweg
+    hier: Arn sitzt am Brückenbogen und flickt ein Netz.
+    gespraech: arn
+  runa:
+    name: Runa
+    ort: herdstube
+    hier: Runa schöpft Eintopf.
+    gespraech: runa
+    geruechte: true
+  henk:
+    name: Henk
+    ort: warenstand
+    hier: Henk legt den Hammer weg.
+    gespraech: henk
+    waren:
+      - heiltrank
+      - langklinge
+      - eibenbogen
+      - zeichenstab
+      - kurzschwert
+      - einfacher_bogen
+      - fokusstein
+      - reisekleidung
+  ivo:
+    name: Ivo
+    ort: glockentor
+    hier: Ivo zieht an einem Gurt.
+    gespraech: ivo
+    geruechte: true
+  salka:
+    name: Salka
+    ort: felsbogen
+    hier: Salka stapelt Holz am Unterstand.
+    gespraech: salka
+  fenja:
+    name: Fenja
+    ort: laubhaus
+    hier: Fenja stellt einen Becher hin.
+    gespraech: fenja
+    geruechte: true
+  odo:
+    name: Odo
+    ort: tauschplatz
+    hier: Odo hebt zwei Riemen hoch.
+    gespraech: odo
+    waren:
+      - heiltrank
+      - langklinge
+      - eibenbogen
+      - zeichenstab
+      - kurzschwert
+      - einfacher_bogen
+      - fokusstein
+      - reisekleidung
+  lio:
+    name: Lio
+    ort: flechtzaun
+    hier: Lio biegt einen jungen Zweig zurecht. Feine Linien auf seiner Haut schillern im Licht.
+    gespraech: lio
+    geruechte: true
+  tessa:
+    name: Tessa
+    ort: moorsteg
+    hier: Tessa legt ein Bündel Binsen ab.
+    gespraech: tessa
+  nele:
+    name: Nele
+    ort: kajuete
+    hier: Nele wischt einen Tisch ab.
+    gespraech: nele
+    geruechte: true
+  bram:
+    name: Bram
+    ort: fischplatz
+    hier: Bram schließt den Fischkorb.
+    gespraech: bram
+    waren:
+      - heiltrank
+      - langklinge
+      - eibenbogen
+      - zeichenstab
+      - kurzschwert
+      - einfacher_bogen
+      - fokusstein
+      - reisekleidung
+  ada:
+    name: Ada
+    ort: duenengasse
+    hier: Ada zieht den Faden straff.
+    gespraech: ada
+    geruechte: true
+  wim:
+    name: Wim
+    ort: salzwiesen
+    hier: Wim prüft eine Kerbe an einem Holzpfahl.
+    gespraech: wim
+szenen:
+  berta:
+    text: Berta schiebt einen Stuhl zurück. „Setz dich, wenn deine Beine länger gearbeitet haben als dein Mund.“
+    optionen:
+      - text: nach Neuigkeiten fragen
+        antwort: Berta senkt die Stimme. „Ein Fuhrmann behauptet, die Kerben hier seien älter als die Schenke. Er behauptet auch, er könne bei Rückenwind schneller laufen als sein Pferd.“
+        bleib: true
+      - text: vom Fluss erzählen lassen
+        antwort: „Wenn das Wasser anschwillt, koche ich doppelt so viel. Die Reisenden bleiben dann eben bei mir. Beschwerden gab es bisher nur über die Zwiebeln.“
+        bleib: true
+      - text: sich verabschieden
+        worte:
+          - tschüss
+          - gehen
+          - danke
+        zuletzt: true
+  jost:
+    text: Jost schiebt die Waage beiseite. „Fester Preis, geprüfte Ware. Du kannst alles in Ruhe ansehen.“
+    optionen:
+      - text: Waren ansehen
+        worte:
+          - handeln
+          - einkaufen
+          - kaufen
+        tut:
+          - handel: jost
+      - text: nach den Preisen fragen
+        antwort: „Fünf Gold für einen Trank. Gute Arbeit kostet mehr. Beute nehme ich auch, solange sie nicht lebendig ist.“
+        bleib: true
+      - text: sich verabschieden
+        worte:
+          - tschüss
+          - gehen
+          - danke
+        zuletzt: true
+  mira:
+    text: Mira pustet Späne von der Rinde. „Siehst du, wie die Wege auseinanderlaufen? Auf die Karren ist mehr Verlass als auf Wegzeichen.“
+    optionen:
+      - text: nach den Landwegen fragen
+        antwort: „Hinter der Brücke geht es bergwärts. Von der Heckenhöhe erreichst du Wald und Küste. Nirgends musst du eine Gebühr zahlen.“
+        bleib: true
+      - text: die Rindenkarte betrachten
+        antwort: „Die schiefen Linien sind Hecken, die runden sind Brunnen. Ich zeichne lieber, was ich selbst gesehen habe.“
+        bleib: true
+      - text: sich verabschieden
+        worte:
+          - tschüss
+          - gehen
+          - danke
+        zuletzt: true
+  arn:
+    text: Arn sitzt am Brückenbogen und flickt ein Netz. „Die Brücke bleibt offen. Lass dem Wasser Platz, dann lässt es auch dir Platz.“
+    optionen:
+      - text: nach dem Brückenbogen fragen
+        antwort: „Der Bogen trägt seit Menschengedenken. Die Steinmetze finden keine Fuge im Schlussstein. Mehr weiß ich nicht.“
+        bleib: true
+      - text: nach der Rast fragen
+        antwort: „Hinter den Weiden bleibt es trocken. Ein guter Platz für eine Pause.“
+        bleib: true
+      - text: sich verabschieden
+        worte:
+          - tschüss
+          - gehen
+          - danke
+        zuletzt: true
+  runa:
+    text: Runa schöpft Eintopf. „Ein heißer Teller sagt mehr als ein langer Empfang. Hier ist genug für alle.“
+    optionen:
+      - text: nach Geschichten fragen
+        antwort: „Manche schwören, der Berg klinge bei Nebel anders. Ich höre dann nur Tropfen in den Dachrinnen. Beide Berichte können wahr sein.“
+        bleib: true
+      - text: nach den Tälern fragen
+        antwort: „Jedes Tal hat eigene Gewohnheiten. Wer zuerst zuhört, bekommt leichter ein Bett.“
+        bleib: true
+      - text: sich verabschieden
+        worte:
+          - tschüss
+          - gehen
+          - danke
+        zuletzt: true
+  henk:
+    text: Henk legt den Hammer weg. „Ich prüfe jeden Griff und jede Sehne. Mehr verspreche ich nicht.“
+    optionen:
+      - text: Waren ansehen
+        worte:
+          - handeln
+          - einkaufen
+          - kaufen
+        tut:
+          - handel: henk
+      - text: nach dem Metall fragen
+        antwort: „Gutes Metall federt ein wenig. Schlechtes bricht. Die Leute merken sich lieber den Namen der Klinge als den Unterschied.“
+        bleib: true
+      - text: sich verabschieden
+        worte:
+          - tschüss
+          - gehen
+          - danke
+        zuletzt: true
+  ivo:
+    text: Ivo zieht an einem Gurt. „Die hohen Wege sind nicht alle gleich. Die gewöhnlichen sind begehbar, auch ohne Seil.“
+    optionen:
+      - text: nach den Pässen fragen
+        antwort: „Der Felsbogen liegt auf dem Weg zum Fluss. Auf der Kammwiese zweigt ein Weg in den Wald ab.“
+        bleib: true
+      - text: nach der Glocke fragen
+        antwort: „Bei starkem Sturm läuten wir, damit man das Tor findet. Heute hängt sie still.“
+        bleib: true
+      - text: sich verabschieden
+        worte:
+          - tschüss
+          - gehen
+          - danke
+        zuletzt: true
+  salka:
+    text: Salka stapelt Holz am Unterstand. „Lass den Vorrat liegen und nimm nur trockenes Reisig. Wer nach dir kommt, wird sich freuen.“
+    optionen:
+      - text: über die Felsen sprechen
+        antwort: „Der Bogen ist natürlich. Die glatten Flächen daneben sehen manchmal wie bearbeitet aus. Das allein beweist nichts.“
+        bleib: true
+      - text: nach dem Wetter fragen
+        antwort: „Ein graues Band über den Gipfeln bringt Wind. Hier unten merkst du davon wenig.“
+        bleib: true
+      - text: sich verabschieden
+        worte:
+          - tschüss
+          - gehen
+          - danke
+        zuletzt: true
+  fenja:
+    text: Fenja stellt einen Becher hin. „Der erste Schluck ist bitter. Warte auf den zweiten.“
+    optionen:
+      - text: nach Gerüchten fragen
+        antwort: „Einige Sammler erzählen, dass Tiere an manchen alten Mauern umkehren. Vielleicht riecht es dort einfach anders. Ich habe es nicht gesehen.“
+        bleib: true
+      - text: über die Kräuter reden
+        antwort: „Der Aufguss ist gewöhnlicher Dost. Wer darin ein Wunder sucht, hat vermutlich heute noch nichts Warmes getrunken.“
+        bleib: true
+      - text: sich verabschieden
+        worte:
+          - tschüss
+          - gehen
+          - danke
+        zuletzt: true
+  odo:
+    text: Odo hebt zwei Riemen hoch. „Der schönere ist nicht der festere. Nimm lieber etwas, das hält.“
+    optionen:
+      - text: Waren ansehen
+        worte:
+          - handeln
+          - einkaufen
+          - kaufen
+        tut:
+          - handel: odo
+      - text: nach dem Tausch fragen
+        antwort: „Münzen nehme ich ebenso gern wie brauchbare Fundstücke. Für ein angeblich verzaubertes Blatt zahle ich nicht mehr als für ein Blatt.“
+        bleib: true
+      - text: sich verabschieden
+        worte:
+          - tschüss
+          - gehen
+          - danke
+        zuletzt: true
+  lio:
+    text: Lio biegt einen jungen Zweig zurecht. Feine Linien auf seiner Haut schillern im Licht. „Der Zaun wächst schneller als meine Geduld.“
+    optionen:
+      - text: nach den Waldwegen fragen
+        antwort: „Über den Moorsteg erreichst du die Ebene. Die Farnlichtung führt zu den Bergen und zur Küste. Bleib auf den breiten Wegen, wenn du es eilig hast.“
+        bleib: true
+      - text: nach dem Zaun fragen
+        antwort: „Lebende Zweige lassen wir stehen. Für einen Zaun muss nicht der halbe Wald fallen.“
+        bleib: true
+      - text: sich verabschieden
+        worte:
+          - tschüss
+          - gehen
+          - danke
+        zuletzt: true
+  tessa:
+    text: Tessa legt ein Bündel Binsen ab. „Die sichtbaren Bohlen sind fest. Was daneben liegt, überlassen wir lieber dem Moor.“
+    optionen:
+      - text: nach dem Moor fragen
+        antwort: „Manchmal ragen nach starkem Regen gerade Steinreihen aus dem Wasser. Ich lasse sie liegen. Sie gehören nicht mir.“
+        bleib: true
+      - text: nach dem Weg fragen
+        antwort: „Du kannst hier ausruhen. Der Hauptweg ist breit genug für zwei Wandernde nebeneinander.“
+        bleib: true
+      - text: sich verabschieden
+        worte:
+          - tschüss
+          - gehen
+          - danke
+        zuletzt: true
+  nele:
+    text: Nele wischt einen Tisch ab. „Wenn du Salz auf der Zunge hast, bist du hier richtig. Der Tee ist trotzdem süß.“
+    optionen:
+      - text: nach Neuigkeiten fragen
+        antwort: „Ein Fischer hat bei Ebbe ein Mauerstück gesehen. Andere meinen, er habe nur eine alte Mole erkannt. Das Wasser lässt sich nicht befragen.“
+        bleib: true
+      - text: vom Hafen erzählen lassen
+        antwort: „Wir leben vom Wind, aber niemand handelt mit ihm feste Lieferzeiten aus. Die Gäste müssen manchmal länger bleiben.“
+        bleib: true
+      - text: sich verabschieden
+        worte:
+          - tschüss
+          - gehen
+          - danke
+        zuletzt: true
+  bram:
+    text: Bram schließt den Fischkorb. „Das hier hält länger als der Fang von gestern. Schau ruhig nach Reisebedarf.“
+    optionen:
+      - text: Waren ansehen
+        worte:
+          - handeln
+          - einkaufen
+          - kaufen
+        tut:
+          - handel: bram
+      - text: nach haltbarer Ware fragen
+        antwort: „Wachs hält Wasser ab, gutes Leder hält Belastung aus. Ein trockener Griff ist mehr wert als Zierrat.“
+        bleib: true
+      - text: sich verabschieden
+        worte:
+          - tschüss
+          - gehen
+          - danke
+        zuletzt: true
+  ada:
+    text: Ada zieht den Faden straff. „Gute Segel und gute Wege müssen nicht schön sein. Sie müssen dich ans Ziel bringen.“
+    optionen:
+      - text: nach Landwegen fragen
+        antwort: „Die Salzwiesen haben einen festen Damm. Dahinter geht es ins Flussland. Über das Möwenkap erreichst du den Wald.“
+        bleib: true
+      - text: nach dem Segeltuch fragen
+        antwort: „Die Naht hat länger gehalten als der Mast. Das ist bei einem Sturm schon etwas.“
+        bleib: true
+      - text: sich verabschieden
+        worte:
+          - tschüss
+          - gehen
+          - danke
+        zuletzt: true
+  wim:
+    text: Wim prüft eine Kerbe an einem Holzpfahl. „Das Wasser ist heute niedrig. Der Damm bleibt auch bei Flut begehbar.“
+    optionen:
+      - text: nach den Kerben fragen
+        antwort: „Die oberen sind von meiner Hand. Die unteren waren schon da, als ich hier anfing.“
+        bleib: true
+      - text: nach der Rast fragen
+        antwort: „Hinter der Wand hast du Ruhe vor dem Wind. Lass den Damm selbst frei.“
+        bleib: true
+      - text: sich verabschieden
+        worte:
+          - tschüss
+          - gehen
+          - danke
+        zuletzt: true

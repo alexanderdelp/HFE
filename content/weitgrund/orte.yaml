@@ -1,0 +1,403 @@
+orte:
+  falkenfurt:
+    name: Falkenfurt
+    hin: nach Falkenfurt
+    typ: ort
+    region: kornsaum
+    merkmale:
+      - stadt
+    text: Ein Lastkahn stößt dumpf gegen die Bohlen am Fluss. Zwischen Speicherhäusern liegt das breite Pflaster von Falkenfurt. Rechts dringt Gelächter aus der Schenke zum Krug, vor dir liegt der Kornmarkt. Am Karrentor beginnen die Landwege. Unter den Arkaden ist Platz für Reisende.
+    kurz: Die Kähne liegen am Ufer von Falkenfurt. Schenke, Markt und Karrentor sind offen.
+    wege:
+      - nach: krug
+      - nach: kornmarkt
+      - nach: karrentor
+    lager: true
+    rast: Du breitest deine Decke unter den Arkaden aus. Über dir knarrt das Holz.
+  krug:
+    name: Schenke zum Krug
+    hin: zur Schenke
+    typ: ort
+    region: kornsaum
+    merkmale:
+      - taverne
+    text: Es riecht nach gerösteten Zwiebeln. Ein Krug wandert über eine lange Tafel. Berta hält mit dem Abtrocknen inne. An der Wand ist ein Feldstein eingemauert, auf dem noch drei Kerben zu sehen sind.
+    kurz: Berta steht an der Tafel. Die Kerben im Feldstein sind noch zu sehen.
+    wege:
+      - nach: falkenfurt
+  kornmarkt:
+    name: Kornmarkt
+    hin: zum Kornmarkt
+    typ: ort
+    region: kornsaum
+    merkmale:
+      - markt
+    text: Unter gestreiften Tüchern klappern Maßbecher. Händler Jost hat neben Säcken mit Saatgut auch Reisebedarf aufgebaut. Zwei Kinder handeln um einen schrumpeligen Apfel.
+    kurz: Jost ordnet seine Waren auf dem Kornmarkt.
+    wege:
+      - nach: falkenfurt
+  karrentor:
+    name: Karrentor
+    hin: zum Karrentor
+    typ: ort
+    region: kornsaum
+    merkmale:
+      - strasse
+    text: Ein Radmacher schlägt mit dem Holzhammer auf eine Nabe. Mira sitzt daneben und zeichnet Wegmarken in ein Stück Rinde. Hinter dem offenen Tor führt die Landstraße hinaus.
+    kurz: Mira sitzt am Karrentor. Die Landstraße liegt vor dir.
+    wege:
+      - nach: falkenfurt
+      - nach: weidenweg
+  weidenweg:
+    name: Weidenweg
+    hin: zum Weidenweg
+    typ: ort
+    region: kornsaum
+    merkmale:
+      - wildnis
+      - strasse
+    text: Weiden neigen sich über den Fluss. Das Wasser gluckst unter einer alten Steinbrücke. Ein trockener Rastplatz liegt unter ihrem Bogen. Der Weg gabelt sich hier Richtung Gebirge und zur Heckenhöhe.
+    kurz: Unter den Weiden gabelt sich die Straße. Am Brückenbogen ist es trocken.
+    wege:
+      - nach: karrentor
+      - nach: heckenhoehe
+      - nach: felsbogen
+    lager: true
+    rast: Du legst dich auf trockenes Gras. Das gleichmäßige Wasserrauschen übertönt die Straße.
+  heckenhoehe:
+    name: Heckenhöhe
+    hin: zur Heckenhöhe
+    typ: ort
+    region: kornsaum
+    merkmale:
+      - wildnis
+      - strasse
+    text: Hinter einer dornigen Hecke beginnt welliges Land. Ein alter, halb versunkener Wegstein steht am Rand. Die Straße teilt sich Richtung Wald und Küste. Ein schmaler Pfad führt zu einer Mulde.
+    kurz: Der Wegstein steht an der Heckenhöhe. Die Wege teilen sich.
+    wege:
+      - nach: weidenweg
+      - nach: moorsteg
+      - nach: salzwiesen
+      - nach: aehrenmulde
+    lager: true
+    rast: Du ruhst hinter der Hecke, außer Sicht der Straße.
+    optionen:
+      - text: Wegstein betrachten
+        antwort:
+          - wenn: gelernt(spurenblick)
+            text: Spurenblick hilft dir, die jüngeren Fuhrspuren von den alten Rillen am Stein zu unterscheiden.
+            sonst: Die Rillen laufen quer zur heutigen Straße. Niemand hat die Zeichen frisch nachgezogen.
+  aehrenmulde:
+    name: Ährenmulde
+    hin: zur Ährenmulde
+    typ: ort
+    region: kornsaum
+    merkmale:
+      - wildnis
+    text: Verwildertes Getreide knistert im Wind. Unter einem umgekippten Zaun liegt ein leerer Futtertrog. Der Pfad endet hier.
+    kurz: Der Futtertrog liegt noch zwischen den Halmen.
+    wege:
+      - nach: heckenhoehe
+    gegner:
+      - gegner: feldkeiler
+  hammerwacht:
+    name: Hammerwacht
+    hin: nach Hammerwacht
+    typ: ort
+    region: schiefergrat
+    merkmale:
+      - dorf
+    text: Ein Hammerschlag hallt von einer Felswand zurück. Das Bergdorf Hammerwacht liegt auf einer geschützten Talstufe. Aus der Herdstube steigt Rauch. Neben den Werkbänken ist ein Warenstand, vom Glockentor geht es hinauf in die Berge. Am Dorfbrunnen stehen trockene Bänke.
+    kurz: Hammerwacht liegt geschützt unter dem Grat. Herdstube, Stand und Glockentor sind offen.
+    wege:
+      - nach: herdstube
+      - nach: warenstand
+      - nach: glockentor
+    lager: true
+    rast: Du ruhst auf der Bank am Brunnen. Die Felswand hält den Wind ab.
+  herdstube:
+    name: Herdstube
+    hin: zur Herdstube
+    typ: ort
+    region: schiefergrat
+    merkmale:
+      - taverne
+    text: Ein Eintopf blubbert über Feuerholz. Auf den Bänken trocknen nasse Mäntel. Runa schiebt einen Topf zur Seite und nickt dir zu.
+    kurz: Runa hält den Eintopf warm. Die Herdstube riecht nach Holzrauch.
+    wege:
+      - nach: hammerwacht
+  warenstand:
+    name: Warenstand
+    hin: zum Warenstand
+    typ: ort
+    region: schiefergrat
+    merkmale:
+      - markt
+    text: Zwischen zwei Felsblöcken hat Henk seine Ware ausgebreitet. Er hält eine Schale aus Blech gegen das Licht und klopft eine Delle heraus. Leder und Metall liegen ordentlich nebeneinander.
+    kurz: Henk arbeitet am Warenstand.
+    wege:
+      - nach: hammerwacht
+  glockentor:
+    name: Glockentor
+    hin: zum Glockentor
+    typ: ort
+    region: schiefergrat
+    merkmale:
+      - strasse
+    text: Eine Glocke hängt unter einem niedrigen Dach. Der Wind bewegt ihr Seil. Ivo prüft ein Paar Riemen. Durch den offenen Torbogen siehst du die Serpentinen.
+    kurz: Ivo steht am Glockentor. Der Bergweg ist frei.
+    wege:
+      - nach: hammerwacht
+      - nach: felsbogen
+  felsbogen:
+    name: Felsbogen
+    hin: zum Felsbogen
+    typ: ort
+    region: schiefergrat
+    merkmale:
+      - wildnis
+      - strasse
+    text: Der Weg schmiegt sich an hellgrauen Schiefer. Unter einem natürlichen Felsbogen steht ein windgeschützter Unterstand. Du kannst hinab in die Flussebene oder weiter zur Kammwiese gehen.
+    kurz: Der Felsbogen schützt den Unterstand. Der Weg steigt zur Wiese.
+    wege:
+      - nach: glockentor
+      - nach: kammwiese
+      - nach: weidenweg
+    lager: true
+    rast: Du setzt dich unter den Felsbogen. Das Echo der Schritte verstummt.
+  kammwiese:
+    name: Kammwiese
+    hin: zur Kammwiese
+    typ: ort
+    region: schiefergrat
+    merkmale:
+      - wildnis
+      - strasse
+    text: Kleine gelbe Blüten stehen zwischen Steinen. Ein niedriger Pfad zieht nach Westen zum Wald. Nahe der Straße liegen Schieferscherben. Ein Seitenpfad führt zu einer Geröllrinne.
+    kurz: Auf der Kammwiese kräuselt der Wind das Gras.
+    wege:
+      - nach: felsbogen
+      - nach: farnlichtung
+      - nach: geroellrinne
+    lager: true
+    rast: Du ruhst hinter einer Steinmauer mit Blick über die Wiese.
+    optionen:
+      - text: Schieferscherben prüfen
+        antwort:
+          - wenn: gelernt(trittsicher)
+            text: Mit deiner Trittsicherheit bemerkst du eine feste Linie aus Steinen am Rand der Wiese.
+            sonst: Einige Steine liegen erstaunlich regelmäßig. Ob ein früherer Weg hier verlief, bleibt unklar.
+  geroellrinne:
+    name: Geröllrinne
+    hin: zur Geröllrinne
+    typ: ort
+    region: schiefergrat
+    merkmale:
+      - wildnis
+    text: Lockere Steine knirschen unter den Sohlen. Zwischen zwei großen Brocken hängen Reste eines Packsacks. Hier endet der Pfad.
+    kurz: Die Geröllrinne liegt still zwischen den Felsbrocken.
+    wege:
+      - nach: kammwiese
+    gegner:
+      - gegner: felsmarder
+  lindenruh:
+    name: Lindenruh
+    hin: nach Lindenruh
+    typ: ort
+    region: nebelhain
+    merkmale:
+      - dorf
+    text: Regen tropft von einer riesigen Linde. Die Häuser von Lindenruh stehen mit Abstand zwischen ihren Wurzeln. Aus dem Laubhaus klingt eine leise Unterhaltung. Auf dem Tauschplatz duftet es nach Harz. Am Flechtzaun öffnet sich der Weg in den Wald. An der Linde sind trockene Sitzplätze.
+    kurz: Die Linde schützt den Dorfplatz. Die Wege zum Laubhaus, Tauschplatz und Flechtzaun sind offen.
+    wege:
+      - nach: laubhaus
+      - nach: tauschplatz
+      - nach: flechtzaun
+    lager: true
+    rast: Du ruhst unter einem hölzernen Dach an der Linde. Regentropfen fallen vor dir ins Gras.
+  laubhaus:
+    name: Laubhaus
+    hin: zum Laubhaus
+    typ: ort
+    region: nebelhain
+    merkmale:
+      - taverne
+    text: Getrocknete Kräuter hängen von den Balken. Das Laubhaus ist ein warmer Treffpunkt für Reisende und Nachbarn. Fenja gießt einen dunklen Aufguss in kleine Becher.
+    kurz: Fenja gießt Aufguss ein. Im Laubhaus ist es warm.
+    wege:
+      - nach: lindenruh
+  tauschplatz:
+    name: Tauschplatz
+    hin: zum Tauschplatz
+    typ: ort
+    region: nebelhain
+    merkmale:
+      - markt
+    text: Geflochtene Körbe stehen neben aufgerollten Stoffen. Odo hat unter einem Dach Reisebedarf ausgelegt. Er knotet einen Riemen und prüft, ob er hält.
+    kurz: Odo knotet und prüft seine Vorräte.
+    wege:
+      - nach: lindenruh
+  flechtzaun:
+    name: Flechtzaun
+    hin: zum Flechtzaun
+    typ: ort
+    region: nebelhain
+    merkmale:
+      - strasse
+    text: Ein hüfthoher Zaun aus lebenden Zweigen begleitet den Dorfweg. Lio steckt abgestorbene Äste zwischen junge Triebe. Jenseits des Zauns beginnt ein breiter Waldweg.
+    kurz: Lio arbeitet am Flechtzaun. Der Waldweg ist offen.
+    wege:
+      - nach: lindenruh
+      - nach: moorsteg
+  moorsteg:
+    name: Moorsteg
+    hin: zum Moorsteg
+    typ: ort
+    region: nebelhain
+    merkmale:
+      - wildnis
+      - strasse
+    text: Breite Bohlen führen über feuchten Boden. Über einer braunen Wasserfläche kreisen Mücken. Am trockenen Waldrand steht eine Überdachung für Wandernde. Der eine Weg führt ins offene Land, der andere zur Farnlichtung.
+    kurz: Der Moorsteg führt zwischen Wald und offenem Land hindurch.
+    wege:
+      - nach: flechtzaun
+      - nach: farnlichtung
+      - nach: heckenhoehe
+    lager: true
+    rast: Du ruhst unter dem Dach. Aus dem Moor dringt ein einzelner Froschruf.
+  farnlichtung:
+    name: Farnlichtung
+    hin: zur Farnlichtung
+    typ: ort
+    region: nebelhain
+    merkmale:
+      - wildnis
+      - strasse
+    text: Zwischen den Farnen fällt helles Licht auf einen alten, abgesägten Stamm. Von hier verzweigen sich Wege in die Berge und Richtung Küste. Abseits des Weges führt eine Senke zum Wurzelhang.
+    kurz: Farn raschelt um den alten Stamm. Die Reisewege sind offen.
+    wege:
+      - nach: moorsteg
+      - nach: kammwiese
+      - nach: moewenkap
+      - nach: wurzelhang
+    lager: true
+    rast: Du legst deine Sachen auf den Stamm und rastest auf trockenem Moos.
+    optionen:
+      - text: Stamm genauer ansehen
+        antwort:
+          - wenn: gelernt(waldsinn)
+            text: Dein Waldsinn hilft dir, zu erkennen, wo junge Triebe den alten Stamm überwachsen.
+            sonst: In der Rinde ist eine tiefe Spur, längst von Moos umgeben. Sie könnte von einem Werkzeug stammen.
+  wurzelhang:
+    name: Wurzelhang
+    hin: zum Wurzelhang
+    typ: ort
+    region: nebelhain
+    merkmale:
+      - wildnis
+    text: Umgestürzte Bäume legen ihre Wurzeln bloß. In einer Mulde steckt ein alter Reisekorb. Unter den Stämmen ist kein durchgehender Weg.
+    kurz: Zwischen den Wurzeln liegt der alte Reisekorb.
+    wege:
+      - nach: farnlichtung
+    gegner:
+      - gegner: wurzelbeisser
+  ankerwiek:
+    name: Ankerwiek
+    hin: nach Ankerwiek
+    typ: ort
+    region: salzbogen
+    merkmale:
+      - stadt
+    text: Möwen rufen über einem geschützten Hafenbecken. In Ankerwiek trocknen Netze an den Hauswänden. Der Treffpunkt ist die Kajüte. Auf dem Fischplatz stehen Händler, und durch die Dünengasse gelangst du auf die Landwege. Unter den vorstehenden Speichern ist es trocken.
+    kurz: Netze trocknen in Ankerwiek. Kajüte, Fischplatz und Dünengasse sind offen.
+    wege:
+      - nach: kajuete
+      - nach: fischplatz
+      - nach: duenengasse
+    lager: true
+    rast: Du ruhst unter dem Speicher. In der Ferne gluckst Wasser gegen die Pfähle.
+  kajuete:
+    name: Kajüte
+    hin: zur Kajüte
+    typ: ort
+    region: salzbogen
+    merkmale:
+      - taverne
+    text: Die Bretter der Kajüte stammen wohl aus verschiedenen Schiffen. An den Tischen wird Tee getrunken. Nele klopft einen Tropfen vom Zapfhahn.
+    kurz: Nele steht hinter dem Tisch der Kajüte. Ein paar Gäste plaudern.
+    wege:
+      - nach: ankerwiek
+  fischplatz:
+    name: Fischplatz
+    hin: zum Fischplatz
+    typ: ort
+    region: salzbogen
+    merkmale:
+      - markt
+    text: Salz knirscht auf dem Pflaster. Bram schiebt eine Fischkiste zur Seite und öffnet einen Kasten mit Reisebedarf. Auf dem Markt klappern Muschelschalen in einer Schüssel.
+    kurz: Bram hält seinen Warenkasten geöffnet.
+    wege:
+      - nach: ankerwiek
+  duenengasse:
+    name: Dünengasse
+    hin: zur Dünengasse
+    typ: ort
+    region: salzbogen
+    merkmale:
+      - strasse
+    text: Zwischen den Speichern zieht ein schmaler Windstoß hindurch. Ada näht an einem Stück Segeltuch. Hinter dem letzten Haus steigt die Landstraße auf festen Boden.
+    kurz: Ada sitzt in der Dünengasse. Dahinter beginnt der Landweg.
+    wege:
+      - nach: ankerwiek
+      - nach: salzwiesen
+  salzwiesen:
+    name: Salzwiesen
+    hin: zu den Salzwiesen
+    typ: ort
+    region: salzbogen
+    merkmale:
+      - wildnis
+      - strasse
+    text: Kurzes Gras glänzt im Wind. Ein Damm trennt eine flache Wasserfläche vom Weg. Auf der trockenen Seite stehen ein paar Windschutzwände. Hinter dem Damm führt die Straße in die Ebene oder weiter zum Möwenkap.
+    kurz: Der Damm an den Salzwiesen ist trocken.
+    wege:
+      - nach: duenengasse
+      - nach: moewenkap
+      - nach: heckenhoehe
+    lager: true
+    rast: Du machst hinter der Windschutzwand Pause. Kleine Wellen schlagen gegen den Damm.
+  moewenkap:
+    name: Möwenkap
+    hin: zum Möwenkap
+    typ: ort
+    region: salzbogen
+    merkmale:
+      - wildnis
+      - strasse
+    text: Wind streicht über einen flachen Hügel. Weit unten liegt das graue Wasser, und eine Reihe weißer Markierungspfähle begleitet die Straße landeinwärts zum Wald. Ein Pfad führt hinab in eine Muschelbucht.
+    kurz: Über dem Möwenkap kreisen Vögel. Der Waldweg und der Pfad zur Bucht liegen vor dir.
+    wege:
+      - nach: salzwiesen
+      - nach: farnlichtung
+      - nach: muschelbucht
+    lager: true
+    rast: Du ruhst hinter einem niedrigen Wall aus Sandstein.
+    optionen:
+      - text: Markierungspfähle betrachten
+        antwort:
+          - wenn: gelernt(wettersinn)
+            text: Dein Wettersinn verrät dir, dass der Wind gleich drehen wird. Die alten Pfähle stehen so, dass man sie auch im Sprühregen sehen kann.
+            sonst: Die weißen Pfähle sind auf der Wetterseite rau. Manche tragen noch Spuren dunkler Farbe.
+  muschelbucht:
+    name: Muschelbucht
+    hin: zur Muschelbucht
+    typ: ort
+    region: salzbogen
+    merkmale:
+      - wildnis
+    text: Kleine Muscheln knacken unter den Sohlen. Die Bucht ist eine geschützte Senke oberhalb der Wasserlinie. Aus dem Boden ragt ein Stück alter Treibholzplanke. Der Pfad endet hier.
+    kurz: Auf dem trockenen Grund liegen Muscheln und Treibholz.
+    wege:
+      - nach: moewenkap
+    gegner:
+      - gegner: strandkrabbe

@@ -23,6 +23,8 @@ Was sich in mindestens drei Modulen bestätigt hat, übernimmt der Engine-Agent 
 
 | Vorgehen | Wirkung | Beleg | Grenzen | Bestätigt von |
 |---|---|---|---|---|
+| Reisewege offen halten und optionale Kämpfe an Seitenpfaden verorten | Jede Region ist ohne Pflichtkampf erreichbar; selbst schwächere Helden können erkunden. | Gespielt: alle 24 Hin- und Rückwege in der Konsole ohne Begegnung; Werkzeug: 20 Botläufe, alle 12 Heldenkombinationen, 28 von 28 Orten, keine Ohnmacht im Median. | Bei bewusst gefährlichen Abenteuerwegen nicht zwingend passend. | weitgrund |
+| Gespräch mit zwei klar unterscheidbaren Themen und fester Abschiedsoption | Eigene Themen und Abbruch bleiben gut bedienbar; Platz für spätere Erweiterungen. | Gespielt: alle 16 Gespräche mit gesprochen formulierter Konsoleneingabe geöffnet, Themen gewählt und verlassen. | Echte Spracherkennung und Klang auf dem iPhone noch nicht geprüft. | weitgrund |
 
 ## Das hat nicht funktioniert
 
@@ -34,4 +36,5 @@ Was sich in mindestens drei Modulen bestätigt hat, übernimmt der Engine-Agent 
 Damit Schätzungen mit der Zeit genauer werden. Trag dein Modul ein, sobald es fertig ist. Die echte Spielzeit kommt dazu, wenn der Auftraggeber sie nennt.
 
 | Modul | Geschriebene Wörter | Orte | Szenen | Dauer laut Testspieler | Echte Spielzeit |
-|---|---|---|---|---|---|
+|---|---|---|---|---|
+| weitgrund | ca. 2.800 (Erzähltexte, einschließlich Wiederbesuchstexten) | 28 | 16 | keine feste Dauer; Bot meldet für Welten keine Abenteuerspielzeit | offen |

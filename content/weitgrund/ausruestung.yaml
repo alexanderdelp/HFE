@@ -1,0 +1,45 @@
+gegenstaende:
+  heiltrank:
+    name: Heiltrank
+    text: Eine kleine Flasche mit einem würzigen, dunkelroten Sud.
+    heilt: 10
+    wirkung: Wärme zieht durch deine Glieder.
+    preis: 5
+  langklinge:
+    name: Langklinge
+    text: Eine sorgfältig geschliffene Klinge mit festem, griffigem Heft.
+    platz: nahkampf
+    bonus: 2
+    preis: 25
+  eibenbogen:
+    name: Eibenbogen
+    text: Zähes Eibenholz, ruhiger Zug und eine sauber gewachste Sehne.
+    platz: fernkampf
+    bonus: 2
+    preis: 25
+  zeichenstab:
+    name: Zeichenstab
+    text: Ein kurzer, sorgfältig geglätteter Stab mit einem eingelassenen Stein. Er lässt sich beim Formen eines Zeichens gut halten.
+    platz: fokus
+    bonus: 2
+    preis: 25
+  messingschnalle:
+    name: Messingschnalle
+    text: Eine brauchbare Schnalle, die ein Fuhrmann verloren haben könnte.
+    beute: true
+    preis: 5
+  kupferbecher:
+    name: Kupferbecher
+    text: Ein verbeulter Becher aus gutem Kupfer.
+    beute: true
+    preis: 5
+  zinnspange:
+    name: Zinnspange
+    text: Eine Zinnspange mit einem einfachen Flechtmuster.
+    beute: true
+    preis: 5
+  messingring:
+    name: Messingring
+    text: Ein breiter, stumpfer Messingring ohne Schmuckwert, aber gut als Altmetall.
+    beute: true
+    preis: 5
