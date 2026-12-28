@@ -36,5 +36,5 @@ Was sich in mindestens drei Modulen bestätigt hat, übernimmt der Engine-Agent 
 Damit Schätzungen mit der Zeit genauer werden. Trag dein Modul ein, sobald es fertig ist. Die echte Spielzeit kommt dazu, wenn der Auftraggeber sie nennt.
 
 | Modul | Geschriebene Wörter | Orte | Szenen | Dauer laut Testspieler | Echte Spielzeit |
-|---|---|---|---|---|
+|---|---|---|---|---|---|
 | weitgrund | ca. 2.800 (Erzähltexte, einschließlich Wiederbesuchstexten) | 28 | 16 | keine feste Dauer; Bot meldet für Welten keine Abenteuerspielzeit | offen |

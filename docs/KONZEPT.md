@@ -131,7 +131,8 @@ Ein Agent bekommt [MODUL-ANLEITUNG.md](MODUL-ANLEITUNG.md) und schreibt damit ei
 ## 9. Stand
 
 - **Fertig:** Engine, Web-App, Prüfer, Testspieler, Technikmodule, Charaktererstellung und die Anleitungen, einmal unabhängig geprüft ([REVIEW.md](REVIEW.md)).
-- **Als Nächstes:** Test auf dem iPhone und der erste Weltausbau. Danach ein erstes Abenteuer, an dem sich die Richtwerte beweisen müssen.
+- **Fertig:** der erste Weltausbau.
+- **Als Nächstes:** Test auf dem iPhone und ein erstes Abenteuer, an dem sich die Richtwerte beweisen müssen.
 
 ## 10. Risiko
 

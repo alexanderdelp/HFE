@@ -114,6 +114,18 @@ function bisBericht(s, wie) {
   assert.equal(s.z.vars['technik-abenteuer:waechter_weg'], true);
   s.eingabe('drück den Knopf'); s.eingabe('nach oben'); s.eingabe('zum Startplatz'); s.eingabe('Laden'); s.eingabe('Verkäufer'); s.eingabe('vom Knopf berichten');
 }
+test('Kurzformen und gleichbedeutende Wörter werden verstanden', () => {
+  const w = klein(`modul: {id: m, titel: M, typ: welt, start: {ort: a}}
+orte:
+  a: {name: Platz, typ: ort, hin: zum Platz, lager: true, text: Ein Platz., wege: [{nach: b}, {nach: c}], optionen: [{text: nach Neuigkeiten fragen, antwort: Nichts Neues.}, {text: Markierungspfähle betrachten, antwort: Weiße Pfähle.}]}
+  b: {name: Lindenkap, typ: ort, hin: zum Lindenkap, text: Ein Kap., wege: [{nach: a}]}
+  c: {name: Stadttor, typ: ort, hin: zum Stadttor, text: Ein Tor., wege: [{nach: a}]}`), s = new Spiel(w, neuerZustand(w, 1)); s.beginne();
+  s.eingabe('zum Kap'); assert.equal(s.z.ort, 'm:b'); s.eingabe('zurück'); s.eingabe('ich geh zum Tor'); assert.equal(s.z.ort, 'm:c'); s.eingabe('zurück');
+  assert.match(text(s.eingabe('sieh dir die Pfähle an')), /Weiße Pfähle/);
+  for (const x of ['was gibts Neues', 'was gibt es Neues', 'irgendwelche Gerüchte']) assert.match(text(s.eingabe(x)), /Nichts Neues/, x);
+  assert.match(text(s.eingabe('ich will was kaufen')), /niemand, der mit dir handelt/);
+  const h = held(); h.betritt('technik:laden'); h.eingabe('ich möchte etwas kaufen'); assert.ok(h.z.szene);
+});
 test('Startort der Herkunft gilt nur, wenn das Spiel im selben Modul beginnt', () => {
   const eins = MINI.replace('orte:', `herkuenfte:
   nord: {name: Nordkind, text: Kalt., start: {ort: b2, szene: los}}

@@ -11,7 +11,7 @@ export function stamm(w) {
 const FUELL = new Set(('ich du er sie es wir ihr mich mir dich dir uns euch ihn ihm ihnen der die das den dem des ein eine einen einem einer eines ' +
   'zu zum zur in im ins an am ans auf aufs bei beim von vom fuer mit und oder aber doch mal bitte jetzt dann gern gerne moechte moecht will wuerde ' +
   'mag soll sollen kann koennte lass lasse uns einfach also ja aehm aeh hm okay ok nun noch da dort hier wieder ueber unter nach aus um so mein meine meinen ' +
-  'meiner sein seine seinen seiner ihre ihren ihrer dein deine deinen dass ob ist sind bin habe hab als wie').split(' '));
+  'meiner sein seine seinen seiner ihre ihren ihrer dein deine deinen dass ob ist sind bin habe hab als wie was gibt gibts').split(' '));
 
 export function woerter(s) {
   const alle = falte(s).split(' ').filter(Boolean);
@@ -56,6 +56,9 @@ export function abstand(a, b) {
   return z[b.length];
 }
 
+// Verschiedene Wörter, mit denen Spieler dasselbe meinen.
+const GLEICH = new Map([['neuigkeit', 'neues neuigkeiten neuigkeit geruecht geruechte klatsch']].flatMap(([k, l]) => l.split(' ').map((w) => [w, k])));
+
 const aehnlichSpeicher = new Map();
 export function aehnlich(a, b) {
   if (a === b) return 1;
@@ -64,6 +67,11 @@ export function aehnlich(a, b) {
   const x = stamm(a), y = stamm(b);
   let r = 0;
   if (x === y) r = 1;
+  else if (GLEICH.has(a) && GLEICH.get(a) === GLEICH.get(b)) r = 0.95;
+  // "Sieh dir den Stein an" meint die Option "Stein betrachten".
+  else if (verbVon.has(a) && verbVon.get(a) === verbVon.get(b)) r = 0.6;
+  // Kurzform eines zusammengesetzten Wortes: "zum Tor" meint das Stadttor.
+  else if (a.length >= 3 && b.length >= a.length + 3 && b.endsWith(a)) r = 0.8;
   else if (x.length >= 4 && y.length >= 4 && (a.includes(y) || b.includes(x))) r = 0.8;
   else if (a.length >= 5 && b.length >= 5 && (a.includes(b) || b.includes(a))) r = 0.8;
   else if (x.length >= 4 && y.length >= 4 && klang(a).length >= 3 && klang(a) === klang(b)) r = 0.85;

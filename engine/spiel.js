@@ -964,6 +964,12 @@ export class Spiel {
       if (l.length === 1) return { aktion: { typ: 'reden', figur: l[0].id }, punkte: 0.9 };
       if (!l.length) return { aktion: { typ: 'hinweis', text: 'Hier ist niemand, mit dem du reden könntest.' }, punkte: 0.6 };
     }
+    // "Ich will etwas kaufen": zum Händler, der hier steht. Der Handel selbst beginnt im Gespräch.
+    if (/\b(kauf\w*|einkauf\w*|verkauf\w*|handeln?|handle)\b/.test(f) && !(oPunkte[0]?.punkte >= 0.45)) {
+      const l = this.figuren().filter((x) => x.waren);
+      if (l.length === 1) return { aktion: { typ: 'reden', figur: l[0].id }, punkte: 0.8 };
+      if (!l.length) return { aktion: { typ: 'hinweis', text: 'Hier ist niemand, der mit dir handelt.' }, punkte: 0.5 };
+    }
     const r = richtung(f);
     if (r) {
       const w = this.wege().find(({ w }) => w.richtung === r);
