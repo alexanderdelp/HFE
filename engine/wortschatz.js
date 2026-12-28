@@ -65,6 +65,7 @@ export function aehnlich(a, b) {
   let r = 0;
   if (x === y) r = 1;
   else if (x.length >= 4 && y.length >= 4 && (a.includes(y) || b.includes(x))) r = 0.8;
+  else if (a.length >= 5 && b.length >= 5 && (a.includes(b) || b.includes(a))) r = 0.8;
   else if (x.length >= 4 && y.length >= 4 && klang(a).length >= 3 && klang(a) === klang(b)) r = 0.85;
   else if (x.length >= 4 && y.length >= 4) {
     const v = 1 - abstand(x, y) / Math.max(x.length, y.length);
@@ -134,7 +135,7 @@ export const VERBEN = {
   nehmen: 'nimm nehme nehmen hol hole holen heb hebe heben greif greife pack packe einstecken steck sammle sammel aufheben mitnehmen einpacken schnapp',
   oeffnen: 'oeffne oeffnen aufmachen aufschliessen aufbrechen schliess schliesse entriegle entriegeln knack knacke aufschlagen',
   benutzen: 'benutz benutze benutzen verwende verwenden nutze nutzen einsetzen anwenden probier probiere versuch versuche setz setze wende gebrauche leg lege stell stelle entzuende zuende',
-  reden: 'red rede reden sprich spreche sprechen frag frage fragen unterhalte begruess begruesse sag sage ansprechen rufe ruf',
+  reden: 'red rede reden sprich spreche sprechen frag frage fragen unterhalte begruess begruesse sag sage ansprechen rufe ruf erzaehl erzaehle erzaehlen plauder plaudere',
   lesen: 'lies lese lesen vorlesen entziffere', druecken: 'drueck druecke druecken schieb schiebe schieben verschiebe stoss stosse stemm stemme',
   ziehen: 'zieh ziehe ziehen reiss reisse', drehen: 'dreh drehe drehen kurbel kurble kurbeln',
   schlagen: 'schlag schlage schlagen laeute laeuten hau haue klopf klopfe klopfen zerschlag zerschlage zerbrich zerstoere zertruemmere',

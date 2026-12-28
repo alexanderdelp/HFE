@@ -5,9 +5,9 @@ Nachschlagewerk. Wie man damit gute Abenteuer schreibt, steht in [MODUL-ANLEITUN
 ## Grundregeln
 
 - Ein Modul ist ein Ordner unter `content/` mit beliebig vielen `.yaml`-Dateien. Die Aufteilung ist frei, alle Dateien werden zusammengelegt.
-- **IDs:** Kleinbuchstaben, Ziffern, Unterstrich. Keine Umlaute. Verweise suchen zuerst im eigenen Modul, dann in den Modulen unter `braucht`. Eindeutig ist `modul:id`.
+- **IDs:** Kleinbuchstaben, Ziffern, Unterstrich. Keine Umlaute. Nur Modul-IDs haben Bindestriche statt Unterstrichen. Verweise suchen zuerst im eigenen Modul, dann in den Modulen unter `braucht`. Eindeutig ist `modul:id`.
 - **Unbekannte Felder sind Fehler.** Es gibt nur, was hier steht.
-- **YAML-Fallen:** Text mit Komma innerhalb von `{…}` oder mit Doppelpunkt immer in Anführungszeichen setzen. Für längeren Text `|` benutzen.
+- **YAML-Fallen:** Text mit Komma innerhalb von `{…}` oder mit Doppelpunkt immer in Anführungszeichen setzen, sonst wird er am Komma abgeschnitten. Für längeren Text `|` benutzen.
 
 ```yaml
 text: |
@@ -59,7 +59,8 @@ stufe >= 2 oder gelernt(waldsinn)
 | `besucht(ort)` | war schon dort |
 | `besiegt(gegner)` | mindestens einmal besiegt |
 | `auftrag(id)` / `erledigt(id)` | offen / abgeschlossen |
-| `begonnen(modul)` / `fertig(modul)` | Stand eines Abenteuers |
+| `laeuft(modul)` | Abenteuer hat begonnen und ist nicht beendet |
+| `begonnen(modul)` / `fertig(modul)` | hat begonnen, gilt auch nach dem Ende / ist beendet |
 | `folge(modul:variable)` | freigegebene Folge eines anderen Moduls |
 | `herkunft(id)` / `klasse(id)` | Startwahl des Helden |
 
@@ -120,7 +121,7 @@ wege:
     tut: […]
 ```
 
-In Räumen hat jeder Weg `richtung` oder `name`. Rückwege musst du selbst anlegen.
+In Räumen hat jeder Weg `richtung` oder `name`, am besten beides: Mit `richtung: rein` versteht die Engine auch „rein“. Rückwege musst du selbst anlegen.
 
 ### Dinge
 
@@ -142,9 +143,12 @@ dinge:
         sonst: Der Deckel bewegt sich nicht.
         einmal: true          # danach nicht mehr möglich
         geheim: true          # wird nicht vorgeschlagen, der Spieler muss selbst darauf kommen
-      - mit: brecheisen       # Gegenstand oder Fähigkeit
+      - mit: brecheisen       # Gegenstand oder Fähigkeit. Ohne verb gilt es für jede Handlung
+        wenn: nicht truhe_offen
         text: Es knackt, und der Deckel ist offen.
-        sonst: Mit bloßen Händen geht das nicht.
+        tut: [{setze: {truhe_offen: true}}]
+        sonst:                # kommt, wenn das Werkzeug fehlt oder die Bedingung nicht stimmt
+          - {wenn: truhe_offen, text: Die Truhe ist schon offen., sonst: Mit bloßen Händen geht das nicht.}
 ```
 
 - **Verben:** untersuchen nehmen oeffnen benutzen reden lesen druecken ziehen drehen schlagen singen geben trinken essen klettern angreifen gehen. Umgangssprache erkennt die Engine selbst.
@@ -187,6 +191,7 @@ szenen:
       - text: nach dem Keller fragen
         antwort: Seit Wochen traut sich niemand hinunter.
         bleib: true           # Szene bleibt offen, Text wird nicht wiederholt
+        # zuletzt: true       # steht immer hinter allen anderen, auch hinter später angehängten
       - text: über den Zaun klettern
         probe: {wert: geschick, schwer: 8, hilft: trittsicher, gelungen: drueben, misslungen: im_matsch}
       - text: weitergehen
@@ -237,7 +242,7 @@ figuren:
     waren: [heiltrank]        # für den Effekt handel
 ```
 
-Weltfiguren bekommen eine Gesprächsszene mit einer Option zum Gehen, damit Abenteuer weitere Themen anhängen können.
+Weltfiguren bekommen eine Gesprächsszene mit einer Option zum Gehen (`zuletzt: true`), damit Abenteuer weitere Themen anhängen können.
 
 ## gegenstaende
 

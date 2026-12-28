@@ -5,7 +5,7 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "check": "node tools/pruefen.mjs && node tools/dateien.mjs",
+    "check": "node tools/pruefen.mjs",
     "test": "node --test test/*.test.mjs",
     "test:browser": "node test/browser.cjs",
     "play": "node tools/spielen.mjs",

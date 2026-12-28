@@ -73,14 +73,14 @@ faehigkeiten:
     name: Wuchtstoß
     synonyme: [wucht, stoß]
     text: Ein kontrollierter, kräftiger Hieb. Er gelingt dir einmal pro Kampf.
-    kampf: {art: nahkampf, schaden: 4, text: Du gehst in den Stand und legst dein ganzes Gewicht in den Hieb.}
+    kampf: {art: nahkampf, schaden: 4, text: "Du gehst in den Stand und legst dein ganzes Gewicht in den Hieb."}
   zielschuss:
     name: Zielschuss
     synonyme: [gezielter schuss]
     text: Ein sorgfältig gesetzter Schuss. Er gelingt dir einmal pro Kampf.
-    kampf: {art: fernkampf, schaden: 4, text: Du hältst den Atem an, zielst und lässt los.}
+    kampf: {art: fernkampf, schaden: 4, text: "Du hältst den Atem an, zielst und lässt los."}
   druckwelle:
     name: Druckwelle
     synonyme: [druck, welle]
     text: Ein kurzer Stoß aus reiner Kraft. Er gelingt dir einmal pro Kampf.
-    kampf: {art: magie, schaden: 4, text: Du vollendest das Zeichen, und die Luft stößt nach vorn.}
+    kampf: {art: magie, schaden: 4, text: "Du vollendest das Zeichen, und die Luft stößt nach vorn."}

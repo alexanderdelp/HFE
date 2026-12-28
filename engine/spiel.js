@@ -4,10 +4,12 @@ import { auswerten } from './ausdruck.js';
 import { finde } from './lader.js';
 import { P, beuge } from './phrasen.js';
 import * as K from './kampf.js';
-import { falte, vergleiche, zahl, richtung, verb, VERBNAMEN, RICHTUNGSNAMEN } from './wortschatz.js';
+import { falte, woerter, vergleiche, zahl, richtung, verb, VERBNAMEN, RICHTUNGSNAMEN } from './wortschatz.js';
 
 export const STAND_VERSION = 1;
 export const SEITE = 3;
+// So viele Züge ruht ein abgelehnter Aufhänger, bevor er wieder auftaucht.
+const HAKEN_PAUSE = 12;
 const EP_JE_STUFE = 10;
 const WERTE = { kraft: 'Kraft', geschick: 'Geschick', geist: 'Geist' };
 const WERTHILFE = { kraft: 'für den Nahkampf', geschick: 'für Fernkampf und Ausweichen', geist: 'für Magie und Heilung' };
@@ -18,7 +20,7 @@ export function neuerZustand(welt, saat = Date.now() % 2147483647) {
     version: STAND_VERSION, saat, ort: welt.start.ort, vorher: null, lager: welt.start.ort,
     held: { leben: K.START.leben, max: K.START.leben, kraft: 1, geschick: 1, geist: 1, stufe: 1, ep: 0, gold: 10, herkunft: null, klasse: null },
     vars: {}, inventar: {}, ausruestung: {}, kann: [], besuche: {}, boden: {}, besiegt: {}, getan: {}, gesehen: {}, gewarnt: {},
-    auftraege: {}, chronik: [], haken: {}, abenteuer: {}, szene: null, kampf: null, frage: null, handel: null, seite: 0, unklar: 0, zuege: 0, letzte: [],
+    auftraege: {}, chronik: [], haken: {}, hakenZeit: {}, abenteuer: {}, szene: null, kampf: null, frage: null, handel: null, seite: 0, unklar: 0, zuege: 0, letzte: [],
   };
 }
 
@@ -75,6 +77,7 @@ export class Spiel {
       case 'auftrag': return z.auftraege[this.finde('auftraege', a, m)] === 'offen';
       case 'erledigt': return z.auftraege[this.finde('auftraege', a, m)] === 'erledigt';
       case 'begonnen': return Boolean(z.abenteuer[a]);
+      case 'laeuft': return z.abenteuer[a] === 'laeuft';
       case 'fertig': return z.abenteuer[a] === 'fertig';
       case 'herkunft': return z.held.herkunft === this.finde('herkuenfte', a, m);
       // Folge aus einem anderen Abenteuer. Ist das Modul nicht geladen, gilt sie als nicht eingetreten.
@@ -242,7 +245,8 @@ export class Spiel {
 
   // ---------- Möglichkeiten ----------
   sichtbar(liste, praefix) {
-    return (liste || []).filter((o) => this.wahr(o.wenn, o._m) && !(o.einmal && this.z.getan[praefix + '|' + o.text]));
+    return (liste || []).filter((o) => this.wahr(o.wenn, o._m) && !(o.einmal && this.z.getan[praefix + '|' + o.text]))
+      .sort((a, b) => Boolean(a.zuletzt) - Boolean(b.zuletzt));
   }
   wege() { return (this.ort.wege || []).map((w, i) => ({ w, i })).filter(({ w }) => this.wahr(w.sichtbar, w._m)); }
   wegname(w) {
@@ -363,6 +367,7 @@ export class Spiel {
       return;
     }
     if (sicher) z.gewarnt[ziel] = 1;
+    z.szene = null;
     this.sag(w.text, w._m);
     this.effekte(w.tut);
     if (!z.szene && !z.kampf) this.betritt(ziel);
@@ -416,9 +421,11 @@ export class Spiel {
       if ((h.art || 'betreten') !== art || z.haken[h.id] === 'fertig' || z.abenteuer[h._m]) continue;
       const passt = (h.orte || []).some((r) => this.finde('orte', r, h._m) === z.ort) || (h.merkmale || []).some((k) => (o.merkmale || []).includes(k));
       if (!passt || !this.wahr(h.wenn, h._m)) continue;
+      if (h.id in z.hakenZeit && z.zuege - z.hakenZeit[h.id] < HAKEN_PAUSE) continue;
       const n = (z.haken[h.id] = (z.haken[h.id] || 0) + 1);
       if (art === 'betreten' && this.zufall() * 100 > (h.chance ?? 100) * n) continue;
-      if (!h.wiederholen) z.haken[h.id] = 'fertig';
+      z.haken[h.id] = h.wiederholen ? 0 : 'fertig';
+      z.hakenZeit[h.id] = z.zuege;
       this.szene(this.finde('szenen', h.szene, h._m));
       return true;
     }
@@ -564,10 +571,12 @@ export class Spiel {
     const alle = (d.aktionen || []).map((a, n) => ({ a, s: `${z.ort}|${k}|${n}` })).filter(({ a, s }) => !(a.einmal && z.getan[s]));
     const passt = ({ a }) => {
       if (mit) return a.mit && this.werkzeug(a)?.id === mit;
-      const verben = [].concat(a.verb || 'benutzen');
-      return verben.includes(v) && (!a.mit || this.werkzeug(a));
+      // "mit" ohne Verb gilt für jede Handlung, eine Aktion mit genau diesem Verb geht aber vor.
+      if (a.mit && !a.verb) return v !== 'untersuchen' && this.werkzeug(a);
+      return [].concat(a.verb || 'benutzen').includes(v) && (!a.mit || this.werkzeug(a));
     };
-    let wahl = alle.filter(passt);
+    let wahl = alle.filter(passt).sort((x, y) => Boolean(y.a.verb) - Boolean(x.a.verb));
+    const verlangt = !mit && alle.find(({ a }) => a.mit && a.sonst && (!a.verb || [].concat(a.verb).includes(v)));
     if (v === 'untersuchen' && !mit) {
       const erstmals = !z.gesehen[z.ort + '|' + k];
       z.gesehen[z.ort + '|' + k] = 1;
@@ -581,7 +590,7 @@ export class Spiel {
       return;
     }
     // Ungenaue Verben: Hat das Ding nur eine sinnvolle Handlung, ist sie gemeint.
-    if (!wahl.length && !mit && ['benutzen', 'oeffnen', 'druecken', 'ziehen', 'drehen', 'schlagen', 'nehmen', 'klettern', 'gehen', 'lesen', 'geben'].includes(v)) {
+    if (!wahl.length && !mit && !verlangt && ['benutzen', 'oeffnen', 'druecken', 'ziehen', 'drehen', 'schlagen', 'nehmen', 'klettern', 'gehen', 'lesen', 'geben'].includes(v)) {
       const rest = alle.filter(({ a }) => !a.geheim && !a.mit && ![].concat(a.verb).includes('untersuchen'));
       const arten = new Set(rest.map(({ a }) => [].concat(a.verb)[0]));
       if (arten.size === 1) wahl = rest;
@@ -590,7 +599,6 @@ export class Spiel {
     if (gut) return this.fuehreAus(gut);
     const zu = wahl.find(({ a }) => a.sonst);
     if (zu) return this.sag(zu.a.sonst, zu.a._m);
-    const verlangt = !mit && alle.find(({ a }) => a.mit && a.sonst && [].concat(a.verb || 'benutzen').includes(v));
     if (verlangt) return this.sag(verlangt.a.sonst, verlangt.a._m);
     this.sag(v === 'nehmen' ? this.P.nichtMitnehmen : this.eines(this.P.nichts));
   }
@@ -780,7 +788,7 @@ export class Spiel {
     const z = this.z, h = z.held;
     switch (name) {
       case 'nochmal': for (const t of z.letzte) this.aus.push({ art: 'text', text: t }); break;
-      case 'optionen': if (!this.optionen().length || this.ort.typ !== 'ort') this.moeglichkeiten(); break;
+      case 'optionen': this.moeglichkeiten(); break;
       case 'mehr': z.seite++; break;
       case 'wo':
         if (z.kampf) this.sag(beuge(`Du kämpfst: {der} steht vor dir.`, this.welt.gegner[z.kampf.gegner]));
@@ -818,7 +826,7 @@ export class Spiel {
   moeglichkeiten() {
     const t = this.ansicht().tippen.filter((x) => x.gruppe !== 'weg').map((x) => x.label);
     if (t.length) this.sag(`Du kannst zum Beispiel: ${t.slice(0, 5).join(', ')}.`);
-    else if (this.ort.typ !== 'ort') this.sag('Hier fällt dir nichts weiter auf.');
+    else if (!this.optionen().length) this.sag('Hier fällt dir nichts weiter auf.');
   }
 
   // ---------- Verstehen ----------
@@ -850,10 +858,22 @@ export class Spiel {
     if (wahl) return wahl;
     const lose = LOSE.find(([m]) => m.test(f));
     if (lose) return treffer({ typ: 'meta', name: lose[1] }, 0.6);
+    // Wer bei einem Aufhänger einfach weitergehen will, lehnt ihn damit ab.
+    if (z.szene && !z.kampf && !z.frage && this.istAngebot(z.szene)) {
+      const w = vergleiche(v.rest || f, this.wege().map(({ w, i }) => this.alsWeg(w, i)))[0];
+      if (w?.punkte > 0.6) return treffer(w.k.aktion, 0.7);
+    }
     if (!frei) return null;
     if (v.verb === 'rasten') return treffer({ typ: 'rasten' }, 0.7);
     if (v.verb === 'untersuchen' && !v.rest) return treffer({ typ: 'meta', name: 'wo' }, 0.6);
     return null;
+  }
+  istAngebot(szene) { return Object.values(this.welt.aufhaenger).some((h) => !this.z.abenteuer[h._m] && this.finde('szenen', h.szene, h._m) === szene); }
+  // Sind wirklich zwei Sachen genannt? "Öffne den Bogen" meint nicht Steinbogen und Bogen zugleich.
+  beideGenannt(f, a, b) {
+    const ohne = (x) => woerter(f).filter((w) => !(vergleiche(w, [x])[0]?.punkte >= 0.5)).join(' ');
+    const bleibt = (rest, x) => rest !== '' && vergleiche(rest, [x])[0]?.punkte >= 0.45;
+    return bleibt(ohne(a), b) || bleibt(ohne(b), a);
   }
   // Knapp beieinander: nachfragen statt raten.
   eindeutig(p, schwelle) {
@@ -866,6 +886,11 @@ export class Spiel {
   }
   deuteFrei(f, v, oPunkte) {
     const z = this.z, k = [];
+    if (v.verb === 'reden' && !v.rest) {
+      const l = this.figuren();
+      if (l.length === 1) return { aktion: { typ: 'reden', figur: l[0].id }, punkte: 0.9 };
+      if (!l.length) return { aktion: { typ: 'hinweis', text: 'Hier ist niemand, mit dem du reden könntest.' }, punkte: 0.6 };
+    }
     const r = richtung(f);
     if (r) {
       const w = this.wege().find(({ w }) => w.richtung === r);
@@ -885,7 +910,7 @@ export class Spiel {
     const neigung = {
       gehen: { weg: 0.2, ding: -0.05 }, untersuchen: { ding: 0.12, boden: 0.1, inventar: 0.08, weg: -0.3, faehigkeit: -0.2 }, nehmen: { boden: 0.2, ding: 0.1, inventar: -0.2, weg: -0.3 },
       reden: { figur: 0.3 }, trinken: { inventar: 0.2 }, essen: { inventar: 0.2 }, singen: { faehigkeit: 0.3 }, anlegen: { inventar: 0.3 },
-      oeffnen: { ding: 0.15 }, lesen: { ding: 0.1, inventar: 0.08 }, druecken: { ding: 0.15 }, ziehen: { ding: 0.15 }, drehen: { ding: 0.15 }, schlagen: { ding: 0.15 }, benutzen: { faehigkeit: 0.05, inventar: 0.05 },
+      oeffnen: { ding: 0.15, inventar: -0.2 }, lesen: { ding: 0.1, inventar: 0.08 }, druecken: { ding: 0.15, inventar: -0.2 }, ziehen: { ding: 0.15, inventar: -0.2 }, drehen: { ding: 0.15, inventar: -0.2 }, schlagen: { ding: 0.15, inventar: -0.2 }, benutzen: { faehigkeit: 0.05, inventar: 0.05 },
     }[v.verb] || {};
     const p = vergleiche(v.rest || f, k).map((x) => ({ k: x.k, roh: x.punkte, punkte: x.punkte + (x.punkte > 0.4 ? neigung[x.k.art] || 0 : 0) })).sort((a, b) => b.punkte - a.punkte);
     const bester = p[0];
@@ -893,7 +918,7 @@ export class Spiel {
     if (oPunkte[0] && oPunkte[0].punkte > bester.punkte + 0.02 && v.verb !== 'untersuchen') return null;
     // Zwei Dinge genannt: Gegenstand oder Fähigkeit auf ein Ding anwenden.
     const ding = p.find((x) => x.k.art === 'ding' && x.roh >= 0.45), werkzeug = p.find((x) => ['inventar', 'faehigkeit'].includes(x.k.art) && x.roh >= 0.45);
-    if (ding && werkzeug && !['untersuchen', 'nehmen'].includes(v.verb)) return { aktion: { typ: 'ding', ding: ding.k.ding, verb: 'benutzen', mit: werkzeug.k.g }, punkte: 0.92 };
+    if (ding && werkzeug && !['untersuchen', 'nehmen'].includes(v.verb) && this.beideGenannt(v.rest || f, ding.k, werkzeug.k)) return { aktion: { typ: 'ding', ding: ding.k.ding, verb: 'benutzen', mit: werkzeug.k.g }, punkte: 0.92 };
     const zweiter = p[1];
     if (zweiter && zweiter.roh >= 0.5 && bester.punkte - zweiter.punkte < 0.04 && bester.k.label && zweiter.k.label && bester.k.label !== zweiter.k.label && bester.k.art === zweiter.k.art) {
       const o = [bester.k, zweiter.k].map((x) => ({ text: x.label, worte: x.namen, aktion: this.zuAktion(x, v.verb) }));
@@ -920,10 +945,10 @@ const META = [
   [/^(bitte )?(noch ?mal|noch einmal|wiederhol\w*|wie bitte|was hast du gesagt|wie war das)( bitte)?$/, 'nochmal'],
   [/^(nochmal |noch einmal |wiederhole )?(die )?(optionen|auswahl|moeglichkeiten)( bitte)?$/, 'optionen'],
   [/^(was kann ich( hier)?( alles)?( tun| machen)?|was geht hier|was jetzt|was gibt es hier)$/, 'optionen'],
-  [/^(wo bin ich( gerade)?|umsehen|umschauen|(schau|sieh|sehe|schaue|gucke?)( ich)? (dich |mich )?um|ich (sehe|schaue) mich um|umgebung)$/, 'wo'],
+  [/^(wo bin ich( gerade)?|was (sehe|seh) ich( hier| gerade)?|umsehen|umschauen|(schau|sieh|sehe|schaue|gucke?)( ich)? (dich |mich )?um|ich (sehe|schaue) mich um|umgebung)$/, 'wo'],
   [/^(inventar|rucksack|tasche|gepaeck|was habe ich( dabei)?|ausruestung)$/, 'inventar'],
   [/^(charakter|werte|meine werte|status|leben|lebenspunkte|wie geht es mir)$/, 'werte'],
-  [/^(auftrag|auftraege|tagebuch|aufgabe|aufgaben|quest|quests|ziel|was muss ich( tun| machen)?|was ist mein auftrag)$/, 'auftrag'],
+  [/^(auftrag|auftraege|tagebuch|aufgabe|aufgaben|quest|quests|ziel|was (muss|soll) ich( hier| jetzt| eigentlich| denn| nochmal)*( tun| machen)?|was ist mein auftrag)$/, 'auftrag'],
   [/^(tipp|hinweis|gib mir einen (tipp|hinweis)|ich komme nicht weiter|ich haenge fest)$/, 'tipp'],
   [/^(was bisher geschah|was ist bisher (geschehen|passiert)|zusammenfassung|rueckblick)$/, 'rueckblick'],
   [/^(mehr|weitere|mehr optionen|und weiter|was noch|noch mehr)$/, 'mehr'],

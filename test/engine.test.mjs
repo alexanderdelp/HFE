@@ -170,6 +170,49 @@ test('Folgen wirken über Module hinweg, auch wenn das andere Modul fehlt', () =
   assert.match(pruefe(klein(q, n.replace('folgen: {gerettet: x}', 'folgen: {}'))).fehler.join(), /nicht unter "folgen"/);
 });
 
+const HAKEN = (tut) => `
+modul: {id: n, titel: N, typ: abenteuer, braucht: [m], stufen: [1, 1]}
+auftraege: {auf: {name: Auf, text: Tu es., tipp: Los.}}
+figuren: {wirt: {name: Wirt, ort: a, gespraech: plausch, geruechte: true}}
+aufhaenger: {h: {art: geruecht, orte: [a], wiederholen: true, szene: angebot}}
+szenen:
+  plausch: {text: Der Wirt nickt., optionen: [{text: gehen, zuletzt: true}, {text: nach dem Wetter fragen, bleib: true}]}
+  angebot: {text: Hilfst du mir?, optionen: [{text: helfen, tut: ${tut}}, {text: ablehnen}]}
+`;
+test('Abgelehntes Gerücht macht Pause und sperrt die Figur nicht', () => {
+  const s = new Spiel(klein(MINI, HAKEN('[{beginne: n}, {auftrag: auf}]')), null); s.beginne();
+  assert.match(text(s.eingabe('mit dem Wirt reden')), /Hilfst du/); s.eingabe('ablehnen');
+  const aus = s.eingabe('mit dem Wirt reden'); assert.match(text(aus), /nickt/); assert.match(text(aus), /Wetter fragen \| gehen/); s.eingabe('gehen');
+  for (let i = 0; i < 7; i++) { s.eingabe('Norden'); s.eingabe('Süden'); }
+  assert.match(text(s.eingabe('rede')), /Hilfst du/);
+  const weg = text(s.eingabe('in den Turm')); assert.equal(s.z.ort, 'm:b', weg); assert.equal(s.z.szene, null);
+});
+test('Prüfer: Enden, Ablehnen, Rückweg, Komma-Falle, Kennungen, Dinge im Text', () => {
+  const w = (...q) => { const p = pruefe(klein(...q)); return [...p.fehler, ...p.warnungen].join('\n'); };
+  assert.match(w(MINI, HAKEN('[{beginne: n}, {beende: n}]')), /ohne "erledigt"[^]*ohne "chronik"/);
+  assert.match(w(MINI, HAKEN('[{beginne: n}]').replace(', {text: ablehnen}', '')), /nicht ablehnen/);
+  assert.match(w(MINI.replace('nach: a, richtung: sueden', 'nach: b, richtung: sueden')), /kein Weg zurück/);
+  assert.match(w(MINI.replace('text: Eine Halle.', 'text: [{wenn: stufe > 1, text: Groß, hell und leer.}]')), /braucht Anführungszeichen/);
+  assert.match(w(MINI.replace('dinge: {bild', 'dinge: {gemälde')), /Ding/);
+  assert.match(w(MINI), /"Gemälde" kommt im Text des Ortes nicht vor/);
+  assert.match(w(MINI.replace('orte:', 'variablen: {schön: false}\norte:')), /Kennung/);
+});
+test('Gegenstand mit ähnlichem Namen verdeckt kein Ding, "mit" gilt für jedes Verb', () => {
+  const q = MINI.replace('dinge: {bild: {name: Gemälde, text: Ein Bild.}}', 'dinge: {bogen: {name: Steinbogen, text: Alt., aktionen: [{verb: oeffnen, text: Er schwingt auf.}]}, tor: {name: Tor, text: Zu., aktionen: [{mit: stange, text: Offen., sonst: Dir fehlt ein Hebel.}]}}') + 'gegenstaende: {bogen: {name: Einfacher Bogen, synonyme: [bogen], text: Holz., platz: fernkampf}, stange: {name: Eisenstange, text: Schwer.}}\n';
+  const s = new Spiel(klein(q), null); s.beginne();
+  assert.match(text(s.eingabe('öffne das Tor')), /Hebel/);
+  s.erhalte('m:bogen'); s.erhalte('m:stange');
+  assert.match(text(s.eingabe('öffne den Bogen')), /schwingt/);
+  assert.match(text(s.eingabe('öffne das Tor')), /Offen/);
+  assert.match(text(s.eingabe('brich das Tor mit der Eisenstange auf')), /Offen/);
+});
+test('Auskünfte in eigenen Worten', () => {
+  const s = held();
+  assert.match(text(s.eingabe('was soll ich eigentlich machen')), /keinen Auftrag/);
+  assert.match(text(s.eingabe('was sehe ich hier')), /Du bist hier/);
+  assert.match(text(s.eingabe('erzähle')), /niemand/);
+});
+
 for (const s of spiele()) {
   test(`${s.titel}: fehlerfrei und durchspielbar`, () => {
     const w = lade(s.id); assert.deepEqual(pruefe(w).fehler, []);

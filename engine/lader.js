@@ -29,7 +29,10 @@ export function baueWelt(module) {
         } else if (bereich === 'phrasen') {
           for (const [k, v] of Object.entries(wert)) welt.phrasen[k] = Array.isArray(v) || typeof v === 'string' ? v : { ...welt.phrasen[k], ...v };
         } else if (bereich === 'variablen') {
-          for (const [k, v] of Object.entries(wert || {})) welt.variablen[id + ':' + k] = v;
+          for (const [k, v] of Object.entries(wert || {})) {
+            if (id + ':' + k in welt.variablen) welt.fehler.push(`${datei}: Variable "${k}" ist doppelt`);
+            welt.variablen[id + ':' + k] = v;
+          }
         } else if (bereich === 'erweitert') erweiterungen.push({ datei, wert, id });
         else if (ARTEN.includes(bereich)) {
           for (const [k, v] of Object.entries(wert || {})) {

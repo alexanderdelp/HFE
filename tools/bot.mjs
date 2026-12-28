@@ -64,7 +64,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   for (const a of r[0].abenteuer) {
     const fertig = r.filter((x) => x.fertigNach[a]);
     ok &&= fertig.length > 0;
-    console.log(`  ${a}: ${fertig.length} von ${n} geschafft` + (fertig.length ? `, etwa ${Math.round(mitte(fertig.map((x) => (x.fertigNach[a] - x.beginnNach[a]) / 60)))} Minuten vom Beginn bis zum Ende (der Bot irrt mehr umher als ein Mensch)` : ''));
+    console.log(`  ${a}: ${fertig.length} von ${n} geschafft` + (fertig.length ? `, etwa ${Math.round(mitte(fertig.map((x) => (x.fertigNach[a] - x.beginnNach[a]) / 60)))} Minuten Bot-Zeit vom Beginn bis zum Ende, ein Mensch braucht grob ein Drittel` : ''));
   }
   process.exit(ok ? 0 : 1);
 }

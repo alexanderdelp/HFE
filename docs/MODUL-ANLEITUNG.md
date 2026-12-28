@@ -20,12 +20,23 @@ Ein Text-Adventure zum Hören und Sprechen, für unterwegs. Der Spieler hört zu
 
 Ein Abenteuer ändert **nie** Dateien anderer Module. Es hängt sich über `erweitert` und `aufhaenger` in die Welt ein. Fehlt ein gemeinsamer Ort, ist das Weltausbau: ein eigener, vorangehender Arbeitsschritt mit eigenem Commit. Bestehendes wird dabei ergänzt, nicht umgeschrieben.
 
+### So läuft ein Weltausbau
+
+Für Weltorte gelten dieselben Prüfungen und Schreibregeln wie für Abenteuer (Abschnitte 6 und 8), aber keine Stufen, Aufhänger und Enden. Die Schritte:
+
+1. **Orte** mit `merkmale` anlegen, damit Abenteuer sich anhängen können. Mindestens eine Taverne oder ein ähnlicher Treffpunkt je Gebiet.
+2. **Beim ersten Mal:** `start: {ort: …}` in `content/weitgrund/modul.yaml` eintragen. Der Startort ist ein Lagerplatz (`lager: true`). In `content/spiele.yaml` ein Spiel `weitgrund` mit dem Modul `weitgrund` anlegen, vor dem Techniktest.
+3. **Figuren** mit eigener Gesprächsszene. Deren letzte Option führt hinaus und bekommt `zuletzt: true`, damit Themen aus Abenteuern davor erscheinen. Wer Neuigkeiten kennt, bekommt `geruechte: true`.
+4. **Händler** brauchen `waren`, und in ihrem Gespräch eine Option mit dem Effekt `handel`.
+5. **Wege zwischen den Gebieten** in beide Richtungen anlegen. Alle Gebiete bleiben erreichbar.
+6. Alles in [WELTBIBEL.md](WELTBIBEL.md) eintragen.
+
 ## 3. Ablauf
 
 ### Schritt 1: Idee und Bedarf
 
 1. Lies die Unterlagen und die vorhandenen Dateien unter `content/weitgrund/`.
-2. Lege Modul-ID, Stufen und Dauer fest. Die ID besteht aus Kleinbuchstaben und Bindestrichen, ist in der Welt eindeutig und verrät nichts.
+2. Lege Modul-ID, Stufen und Dauer fest (Richtwerte in Abschnitt 5 und 7). Die ID besteht aus Kleinbuchstaben und Bindestrichen, ist in der Welt eindeutig und verrät nichts.
 3. Skizziere das Abenteuer auf höchstens einer Seite.
 4. Vergleiche die Skizze mit [FORMAT.md](FORMAT.md). **Kann die Engine alles, was du brauchst?**
     - **Ja:** weiter mit Schritt 3.
@@ -37,8 +48,8 @@ Du änderst die Engine nie selbst. Auch Notlösungen, die eine Regel der Engine 
 
 1. Kopiere [anfragen/VORLAGE.md](anfragen/VORLAGE.md) nach `docs/anfragen/<modul-id>.md` und fülle Teil A aus. Skizze und Bedarf gehören zusammen in diese Datei.
 2. Committe nur diese Datei und melde dem Auftraggeber: „Engine-Anfrage für `<modul-id>` liegt bereit.“ Mehr nicht.
-3. **Halte an.** Schreibe noch keine Moduldateien, die von der Antwort abhängen.
-4. Der Engine-Agent prüft jeden Punkt und antwortet in Teil B derselben Datei:
+3. **Halte an** und schreibe noch keine Moduldateien. Die Antwort kann die ganze Idee verändern.
+4. Der Engine-Agent prüft jeden Punkt und antwortet in Teil B derselben Datei. Danach startet dich der Auftraggeber neu. Lies dann zuerst Teil B.
 
 | Antwort | Bedeutung für dich |
 |---|---|
@@ -47,7 +58,7 @@ Du änderst die Engine nie selbst. Auch Notlösungen, die eine Regel der Engine 
 | anders lösen | Benutze den vorgeschlagenen Ersatz. Passt er nicht, schreib einen Einwand in Teil C. |
 | nicht möglich | Ändere deine Idee. |
 
-5. Steht der Status auf „beantwortet“, geht es weiter mit Schritt 3.
+5. Steht der Status auf „beantwortet“, geht es weiter mit Schritt 3. Beim Übergeben des fertigen Moduls setzt du ihn auf „erledigt“.
 
 ### Schritt 3: Schreiben
 
@@ -62,7 +73,17 @@ npm run bot -- <spiel>         Testspieler spielt mehrfach durch und schätzt di
 npm test                       alle Tests
 ```
 
-`<spiel>` ist die ID aus `content/spiele.yaml`. Damit dein Modul geladen wird, muss sein Ordner dort in der Liste `module` stehen, nach allen Modulen, die es braucht. Solange das echte Spiel noch keinen Startort hat, trage es zum Probieren in das Spiel `technik` ein und nimm es vor dem Commit wieder heraus.
+`<spiel>` ist die ID aus `content/spiele.yaml`. Damit dein Modul geladen wird, muss sein Ordner dort im Spiel `weitgrund` in der Liste `module` stehen, nach allen Modulen, die es braucht. **Gibt es dieses Spiel noch nicht, fehlt der erste Weltausbau.** Er kommt vor jedem Abenteuer.
+
+Hilfen beim Probespielen:
+
+```
+npm run play -- weitgrund --saat 7                               gleiche Würfel bei jedem Lauf
+npm run play -- weitgrund --held kuestenkind,eisenwacht          Fragen am Anfang überspringen
+npm run play -- weitgrund --held … --stufe 3 --ort modul:ort     direkt an einen Ort
+```
+
+Die Zeitangabe des Testspielers ist hoch, weil er umherirrt. Ein Mensch braucht grob ein Drittel davon. Verlässlicher ist die Wortzahl aus Abschnitt 7.
 
 Fertig ist das Modul, wenn es null Fehler gibt, jede Warnung behoben oder begründet ist, der Testspieler es schafft und du es selbst einmal bis zu jedem Ende gespielt hast.
 
@@ -85,7 +106,7 @@ Regeln:
 
 - **Zwei bis drei Aufhänger** an verschiedenen Orten, die alle in dieselbe Geschichte führen. Sobald das Abenteuer begonnen hat, verstummen die übrigen von selbst.
 - Binde sie lieber an `merkmale` (etwa jede Taverne) als an einen einzelnen Ort.
-- **Ablehnen ist immer möglich.** Mit `wiederholen: true` kommt das Angebot später wieder.
+- **Ablehnen ist immer möglich.** Mit `wiederholen: true` kommt das Angebot nach einer Pause von etwa zwölf Zügen wieder.
 - Ab Stufe 2 aufwärts gehört `wenn: stufe >= 2` dazu, passend zu `modul.stufen`.
 - Keine Ansage wie „Ein neues Abenteuer beginnt“. Erzähle einfach weiter.
 - Beim Annehmen: `beginne: <modul-id>`, dann `auftrag`, dann ein `chronik`-Satz.
@@ -93,7 +114,8 @@ Regeln:
 ### Die Welt mitbenutzen
 
 - Verweise auf Weltinhalte mit kurzem Namen, wenn `weitgrund` unter `braucht` steht, oder voll als `weitgrund:name`.
-- Neue Wege, Dinge oder Zusatztexte an Weltorten kommen über `erweitert`, mit einer Bedingung wie `begonnen(<modul-id>)`. Vorher soll die Welt unverändert wirken.
+- Neue Wege, Dinge oder Zusatztexte an Weltorten kommen über `erweitert`, mit einer Bedingung. Vorher soll die Welt unverändert wirken.
+- **`laeuft(<modul-id>)`** gilt nur während des Abenteuers, **`begonnen(<modul-id>)`** auch danach noch. Szenen, die zu einem Ende führen, sicherst du mit `laeuft`, sonst lassen sie sich nach dem Ende wiederholen. Wege zu eigenen Schauplätzen dürfen mit `begonnen` offen bleiben.
 - Gesprächsthemen für Weltfiguren hängst du als weitere `optionen` an deren Szene an.
 - Eigene Schauplätze sind über mindestens einen Weltort erreichbar und führen dorthin zurück.
 
@@ -125,18 +147,18 @@ Frage für Vorteile besser die Fähigkeit ab (`gelernt(waldsinn)`) als die Herku
 
 ### Wachstum im Rahmen halten
 
-Gib in `modul.stufen` an, mit welcher Stufe der Held kommt und geht. Richtwert: **ein Stufenaufstieg je Stunde Spielzeit**. Ein Abenteuer von zwei Stunden für Anfänger hat also `[1, 3]`.
+Gib in `modul.stufen` an, mit welcher Stufe der Held kommt und geht. Richtwert: **ein Stufenaufstieg je Stunde Spielzeit**. Ein Abenteuer von zwei Stunden für Anfänger hat also `[1, 3]`. Unter 40 Minuten bleibt die Stufe gleich, etwa `[1, 1]`, mit höchstens 10 Erfahrungspunkten.
 
 | Was | Richtwert |
 |---|---|
 | Erfahrung | Von Stufe n zur nächsten braucht es 10 mal n Punkte. Von 1 auf 3 also 10 + 20 = 30. |
 | davon | etwa die Hälfte aus Kämpfen, die Hälfte aus Entdeckungen, Rätseln und guten Lösungen |
-| Gold | höchstens 40 je Stufe im Modul |
+| Gold | höchstens 40 je Stufe, Anfangs- und Endstufe mitgezählt: bei `[1, 3]` also 120. Der Held beginnt mit 10 |
 | Waffen, Rüstung | Bonus höchstens 2 plus halbe Endstufe, abgerundet |
 | Neue Fähigkeiten | ein bis zwei je Abenteuer, die auch danach nützlich sind |
 | Besondere Ausrüstung | ein bis drei Stücke, für verschiedene Kampfarten |
 
-`npm run check -- --alles` rechnet das nach. Kommt der Held stärker als geplant, sind die Kämpfe eben leichter. Das ist in Ordnung.
+`npm run check -- --alles` rechnet das nach. Es zählt alle Wege und Enden zusammen. Schließen sich welche aus, bekommt der Spieler weniger. Achte darauf, dass jeder Weg reicht. Kommt der Held stärker als geplant, sind die Kämpfe eben leichter. Das ist in Ordnung.
 
 - **Nimm nichts weg**, was er mitgebracht hat: weder Fähigkeiten noch Ausrüstung. Muss er sie in der Geschichte kurz abgeben, ist das eine Engine-Anfrage.
 - **Setze nichts voraus**, was er vielleicht nicht hat. Brauchst du ein Werkzeug oder eine Fähigkeit, muss man sie im selben Modul bekommen.
@@ -196,6 +218,8 @@ Richtwerte für zwei Stunden:
 - **Das Wichtige ans Ende.** Was man untersuchen oder tun kann, gehört in den letzten Absatz.
 - **Nenne alles Benutzbare im Text**, mit genau dem Wort aus `name`. Der Spieler sieht es nicht.
 - **Höchstens drei bis vier Dinge** je Raum, höchstens drei neue Optionen je Szene.
+- **Dinge nicht wie Gegenstände nennen**, vor allem nicht wie die Startausrüstung (Schwert, Bogen, Stein). Sonst ist unklar, was der Spieler meint.
+- **An Orten mit `typ: ort`** werden Dinge nicht vorgelesen, nur auf „was kann ich tun“. Was wichtig ist, legst du dort zusätzlich als Option an.
 - **Optionen** sind kurze Handlungen von höchstens acht Wörtern, die verschieden klingen: „den Wächter ablenken“, nicht „Ich versuche, den Wächter irgendwie abzulenken“.
 - **Rätsel** lassen sich im Kopf lösen, ohne Zettel. Höchstens drei Teile merken. Lass den Hinweis wiederholen.
 - **Namen** aus vertrauten deutschen Wörtern, die am selben Ort verschieden klingen. Keine Apostrophe und keine Fantasieschreibweisen.
@@ -208,11 +232,11 @@ Richtwerte für zwei Stunden:
 
 - [ ] `npm run check -- --alles`: null Fehler, Warnungen behoben oder begründet
 - [ ] `npm run bot`: das Abenteuer wird geschafft
-- [ ] jedes Ende selbst gespielt, jedes ruft `beende` auf
+- [ ] jedes Ende selbst gespielt, jedes ruft `erledigt`, `beende` und `chronik` auf
+- [ ] nach dem Ende lässt sich keine Schlussszene wiederholen
 - [ ] zwei bis drei Aufhänger, alle ablehnbar
 - [ ] mit allen drei Klassen schaffbar
 - [ ] mindestens drei Stellen mit Herkunft oder Klasse
 - [ ] nichts vorausgesetzt, nichts weggenommen, Rucksack aufgeräumt
 - [ ] Folgen freigegeben und in der Weltbibel eingetragen
 - [ ] keine Datei eines anderen Moduls und keine Engine-Datei geändert
-- [ ] keine Spoiler in Chat und Commit
