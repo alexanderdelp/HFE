@@ -52,8 +52,7 @@ orte:
     text:
     - wenn: nicht start
       text:
-      - Vor dem Schuppen steht ein langer Tisch auf zwei Böcken. Darauf liegen Werkzeuge, ein dickes Bündel mit Bändern und ein mächtiges Holzrad, dessen Zähne schräg abgenutzt sind.
-      - Eine Frau mit aufgekrempelten Ärmeln drückt eine eiserne Stange zwischen zwei Zähne und hört genau hin. Neben ihr steht ein älterer Mann, auf dessen Mantel helle Salzränder geblieben sind. Ein junger Mann mit einer Kurbel unter dem Arm trägt eine Kiste aus dem Schuppen.
+      - Vor dem Schuppen steht ein langer Tisch auf zwei Böcken. Darauf liegen Werkzeuge, ein dickes Bündel mit Bändern und ein mächtiges Holzrad, dessen Zähne schräg abgenutzt sind. Eine Frau mit aufgekrempelten Ärmeln drückt eine eiserne Stange zwischen zwei Zähne und hört genau hin. Neben ihr steht ein älterer Mann, auf dessen Mantel helle Salzränder geblieben sind. Durch die Tür kommt jemand mit einer Kiste. Unter seinem Arm klemmt eine Kurbel.
       - Von hier oben überblickst du den Anfang einer tiefen, schmalen Kluft. Jenseits davon liegt eine langgezogene Felsplatte. In ihrer Mitte steht eine niedrige Steinhütte. Ein weißes Stück Stoff wird dort kurz über eine Mauer gehoben und verschwindet wieder.
       sonst:
       - wenn: gerettet
@@ -537,6 +536,8 @@ orte:
     - text: Deckstein mit Bent prüfen
       nach: b3
       wenn: nicht seil
+    synonyme:
+    - Werkzeugkammer
   hochstein:
     name: Hochstein
     typ: ort
@@ -592,6 +593,10 @@ orte:
       tut:
       - gehe: arbeitsschuppen
       wenn: zug und ziele > stand
+    synonyme:
+    - Lastplatz
+    - hoher Lastplatz
+    - hohen Lastplatz
   geroellpfad:
     name: Geröllpfad
     typ: ort
@@ -731,7 +736,7 @@ orte:
     - Seitlich öffnet sich der Fels als ein schmaler Spalt zur Kluft. Ein hoch stehender Stein schützt dich vor dem offenen Rand. Durch den Spalt ist nur ein Ausschnitt der Platte zu erkennen. Über den gegenüberliegenden Wänden bewegen sich Wolkenschatten. Die betreffende Öffnung gegenüber ist aus diesem Winkel nicht zweifelsfrei zu bestimmen.
     - wenn: wasser
       text: Du erkennst die Richtung der hellen Steinlinie vom gegenüberliegenden Absatz.
-      sonst: Von hier aus lässt sich nicht erkennen, zu welchem der beiden niedrigen Absätze die Öffnung drüben gehört.
+      sonst: Von hier aus lässt sich nicht erkennen, welche der beiden dunklen Öffnungen zum unteren Absatz führt.
     kurz: Durch die seitliche Öffnung siehst du einen kleinen Ausschnitt der Platte.
     dinge:
       oeffnung:
