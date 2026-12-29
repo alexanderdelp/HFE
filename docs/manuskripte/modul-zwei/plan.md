@@ -1,6 +1,6 @@
 # modul-zwei — Plan
 
-**Stand: Schritt 4 abgeschlossen, nach Runde 3 freigegeben. Weiter mit Schritt 5 auf Branch `modul/modul-zwei`.**
+**Stand: Schritt 5 abgeschlossen. Schritt 6, unabhängiges Probespiel läuft auf `modul/modul-zwei`.**
 
 > Nur für die Arbeitsrollen. Nicht dem Spieler zeigen.
 
