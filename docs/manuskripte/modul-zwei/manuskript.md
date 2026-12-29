@@ -687,7 +687,7 @@ Bent: „Das haben wir damals mit der Winde zusammen gekauft. Noch nie benutzt. 
 
 Er zieht einen langen Abschnitt heraus und biegt ihn. Die Fasern schließen sich wieder, ohne aufzubrechen.
 
-Bent: „Das reicht bis zum jenseitigen Steinauge, auch wenn wir die niedrigeren Führungen nehmen. Aber wir müssen zuerst die Auflager unter Last prüfen.“
+Bent: „Das reicht bis zum jenseitigen Steinauge, auch wenn wir die niedrigeren Führungen nehmen. Aber wir müssen zuerst die Auflager auf ihre Tragfähigkeit prüfen.“
 
 Gemeinsam legt ihr die Spule auf einen kleinen Wagen.
 
@@ -807,7 +807,7 @@ Sie lässt das Holz wieder los.
 
 Hella: „Wir können aber auch die Bretter von ganz oben einzeln abnehmen. Das dauert länger, ist genauso sicher. Oder du schaust dir den Seitengang an. Vielleicht führt er um die ganze Stelle herum.“
 
-Sie hält ihren Werkzeugbeutel geschlossen.
+Sie hält ihren Werkzeugbeutel geschlossen. Wähle zuerst die Möglichkeit, das Werkzeug zu nennen. Danach kannst du Hella deine Antwort geben.
 
 *Auswahl:*
 - das Werkzeug nennen → C3 freie Rätselantwort.
@@ -882,13 +882,13 @@ Hinter der Hallennische wird der Felsgang niedriger. Seine Decke endet unvermitt
 *Wiederbesuch:* Die obere Sprechstelle liegt sicher vor der überhängenden Stufe.
 *Ding Stufe (Absatz, Felskante):* Der ebene Standplatz endet an einer schräg abfallenden Wand. Unten liegt eine schmale Nische mit einem alten Sprachloch. Um dort sicher zu stehen, brauchst du die kurze Sicherungsleine und jemanden, der sie oben hält. Die Nische ist nicht mit der äußeren Felsplatte verbunden.
 *Ding Markierung (Strich, Zeichen):* Zwei kurze, verwitterte Kerben weisen vom flachen oberen Platz zum Rufpunkt unter der Stufe.
-*Aktion „Rufpunkt prüfen“ bis zur Verständigung, auch nach Z3:* Nur Hella steigt zum Rufen hinunter. Sobald alle drei Arbeiten am Schuppen besprochen sind, kannst du am Landanker die Verständigung beginnen.
+*Aktion „Rufpunkt prüfen“ bis zur Verständigung, auch nach Z3:* Nur Hella steigt zum Rufen hinunter. Sobald alle drei Arbeiten am Schuppen als erledigt gemeldet sind, kannst du am Landanker die Verständigung beginnen.
 
 ### Ort 24: Öffnung zur Kluft
 
 *Von oberer Sprechstelle hin und zurück. Seitliche Aussicht, sichere Stelle auf dem ebenen Vorplatz, kein Rufpunkt, kein eigener Weg auf die Platte. Hella begleitet die abschließende C-Szene. Lager nein.*
 
-Seitlich öffnet sich der Fels als ein schmaler Spalt zur Kluft. Ein hoch stehender Stein schützt dich vor dem offenen Rand. Durch den Spalt ist nur ein Ausschnitt der Platte zu erkennen. Über den gegenüberliegenden Wänden bewegen sich Wolkenschatten. Die betreffende Öffnung gegenüber ist aus diesem Winkel nicht zweifelsfrei zu bestimmen.
+Seitlich öffnet sich der Fels als ein schmaler Spalt zur Kluft. Ein hoch stehender Stein schützt dich vor dem offenen Rand. Durch den Spalt ist nur ein Ausschnitt der Platte zu erkennen. Über den gegenüberliegenden Wänden bewegen sich Wolkenschatten. Drüben siehst du zwei dunkle Öffnungen.
 
 *Wenn A bereits abgeschlossen:* Du erkennst die Richtung der hellen Steinlinie vom gegenüberliegenden Absatz.
 *Wenn A noch nicht erledigt:* Von hier aus lässt sich nicht erkennen, welche der beiden dunklen Öffnungen zum unteren Absatz führt.
@@ -1189,7 +1189,7 @@ Hella: „Ich stimme zu.“
 
 Hella prüft erst noch einmal die Wasserlage. Sie wartet, bis das Wasser hinter dem Felsarm ruhig liegt. Dann bringt ihr den Kahn von seinem Lagerplatz zum unteren Ufer. Hella sägt dort die störenden Ränder ab und befestigt die Schutzleisten.
 
-Greta zieht mit der Vorleine das Ersatzlastseil zum unteren Absatz. Dort befestigt sie es am niedrigen Anker; am Landufer wird es ebenfalls festgemacht. Hella legt die Führung des Kahns an dieses Seil und gibt zwei Zugleinen aus. Greta zieht den leeren Kahn auf ihrer Seite heran. Klaus bedient an Land die Rückführung.
+Greta zieht mit der Vorleine das Ersatzlastseil zum unteren Absatz. Dort befestigt sie es am niedrigen Anker; am Landufer wird es ebenfalls festgemacht. Hella legt die Führung des Kahns an dieses Seil und gibt zwei Zugleinen aus. Greta zieht den leeren Kahn auf ihrer Seite heran. Klaus steht an der Kurbel des neuen Seilzugs für die Rückfahrt bereit.
 
 Marten steigt als Erster hinein. Er hält ein Bündel fest an sich gedrückt. An der engsten Stelle kratzt Holz über Stein. Klaus hält die Führung gleichmäßig, bis Marten den flachen Absatz auf eurer Seite erreicht. 
 
@@ -1304,7 +1304,7 @@ Greta: „Danke. Das war genau die richtige Geschwindigkeit.“
 
 Klaus hält die Kurbel noch einen Augenblick fest, dann lässt er sie los. Der Korb bleibt sicher stehen.
 
-Bent legt einen der abgeschnittenen Holzreste zu den anderen. Als ihm Marten die Hand hinhält, ergreift er sie. Die Helfer holen den Korb ein und bauen den Bock ab. Das Gestell war nur für diese drei Fahrten verspannt. Beim nächsten Sturm würde es über die Kante gehen.
+Bent legt einen der abgeschnittenen Holzreste zu den anderen. Als ihm Marten die Hand hinhält, ergreift er sie. Die Helfer nehmen den Korb vom Seil und bauen den Bock ab. Das Gestell war nur für diese drei Fahrten verspannt. Beim nächsten Sturm würde es über die Kante gehen.
 
 Bent: „Gut. Dann sind wir wieder vollständig.“
 
@@ -1353,7 +1353,7 @@ Greta: „Schreib, dass Marten und Suse unmittelbar vor der Vorderkante standen.
 
 Klaus schreibt langsam.
 
-Greta: „Schreib auch, dass sie nach dem Kappen der Leine zurück in die Kluft geschwenkt ist. Das ist alles, was ich selbst gesehen habe.“
+Greta: „Schreib auch, dass sie mit einem Ruck zurück in die Kluft geschwenkt ist. Das ist alles, was ich selbst gesehen habe.“
 
 Klaus: „Ich möchte ergänzen, dass ich zweimal am Hebel gezogen habe, um die Winde zu stoppen. Die Klinke hielt trotzdem nicht.“
 
@@ -1522,7 +1522,7 @@ Suse: „Momentan benutzt ihn keiner. Das ist die gute Nachricht.“
 - Bei gewähltem, nicht vorbereitetem Weg: Bereite den vorgeschlagenen Übergang am Rettungsplatz vor. Tipp: Du kannst jederzeit die Arbeit unterbrechen und am Schuppen den anderen Weg beraten.
 - Vorbereitung erledigt: Bestätige gemeinsam den Übergang. Tipp: Die eigentliche Rettung beginnt erst nach letzter Sicherheitskontrolle; eine erneute Beratung bleibt möglich.
 - Nach Rettung: Triff die drei am langen Strand. Tipp: Der sichere untere Pfad führt vom Rettungsplatz am Wasser entlang.
-- Nach F8: Hilf mit, das Zeugnis von Greta und Klaus festzuhalten. Tipp: Sie warten am Schuppenhof mit dem Arbeitsbuch.
+- Nach F8: Hör dir das Zeugnis von Greta und Klaus an und berate sie bei der Weitergabe. Tipp: Sie warten am Schuppenhof mit dem Arbeitsbuch.
 - Nach interner Eintragung: Berate, wie die Beschäftigten über den Unfall informiert werden. Tipp: Greta und Klaus erklären am Hof beide einvernehmlichen Formen.
 - Nach Entscheidung: Höre den Abschluss am Schuppenhof. Tipp: Hella und Bent erzählen, was nach der Rettung für die Arbeit bleibt.
 - Nach F13: Auftrag ist erledigt; keine weitere offene Aufgabe oder erneute Rettung.
