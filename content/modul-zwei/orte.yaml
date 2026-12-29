@@ -52,7 +52,8 @@ orte:
     text:
     - wenn: nicht start
       text:
-      - Vor dem Schuppen steht ein langer Tisch auf zwei Böcken. Darauf liegen Werkzeuge, ein dickes Bündel mit Bändern und ein mächtiges Holzrad, dessen Zähne schräg abgenutzt sind. Eine Frau mit aufgekrempelten Ärmeln drückt eine eiserne Stange zwischen zwei Zähne und hört genau hin. Neben ihr steht ein älterer Mann, auf dessen Mantel helle Salzränder geblieben sind. Der junge Mann mit der Kurbel trägt inzwischen eine Kiste aus dem Schuppen.
+      - Vor dem Schuppen steht ein langer Tisch auf zwei Böcken. Darauf liegen Werkzeuge, ein dickes Bündel mit Bändern und ein mächtiges Holzrad, dessen Zähne schräg abgenutzt sind.
+      - Eine Frau mit aufgekrempelten Ärmeln drückt eine eiserne Stange zwischen zwei Zähne und hört genau hin. Neben ihr steht ein älterer Mann, auf dessen Mantel helle Salzränder geblieben sind. Ein junger Mann mit einer Kurbel unter dem Arm trägt eine Kiste aus dem Schuppen.
       - Von hier oben überblickst du den Anfang einer tiefen, schmalen Kluft. Jenseits davon liegt eine langgezogene Felsplatte. In ihrer Mitte steht eine niedrige Steinhütte. Ein weißes Stück Stoff wird dort kurz über eine Mauer gehoben und verschwindet wieder.
       sonst:
       - wenn: gerettet
@@ -316,7 +317,7 @@ orte:
       wenn: nicht wasser und nicht unten
     zusatz:
     - wenn: nicht wasser und nicht unten und nicht gesichert
-      text: Der obere Pfad endet an einer nassen Felsstufe; der untere Strandweg ist länger, hat aber festen Boden.
+      text: Der obere Pfad endet an einer nassen Felsstufe; der untere Strandweg hat festen Boden.
   felsschulter:
     name: Felsschulter
     typ: ort
@@ -404,6 +405,11 @@ orte:
     - text: Wasserweg mit Hella prüfen
       nach: a8
       wenn: nicht wasser
+    - text: direkt zum Schuppen zurück
+      antwort: Auf dem vertrauten Weg kehrst du zum Arbeitsschuppen zurück.
+      tut:
+      - gehe: arbeitsschuppen
+      wenn: wasser und ziele > stand
   strandhuette:
     name: Strandhütte
     typ: ort
@@ -581,6 +587,11 @@ orte:
     - text: Auflager ansehen
       antwort: Die Auflager sind erreichbar, aber die benötigte Ersatzleine liegt noch in der Kammer am Seilboden.
       wenn: nicht seil
+    - text: direkt zum Schuppen zurück
+      antwort: Auf dem vertrauten Weg kehrst du zum Arbeitsschuppen zurück.
+      tut:
+      - gehe: arbeitsschuppen
+      wenn: zug und ziele > stand
   geroellpfad:
     name: Geröllpfad
     typ: ort
@@ -707,14 +718,9 @@ orte:
         - Strich
         - Zeichen
     optionen:
-    - text: hinabsteigen
-      antwort:
-      - wenn: ruf
-        text:
-        - wenn: gerettet
-          text: Die Sprechstelle wird nicht mehr gebraucht.
-          sonst: Die Leute sind bereits verständigt. Die vorbereitete Rettung beginnt am Arbeitsschuppen.
-        sonst: Erst wenn die drei Arbeiten erledigt sind, kann Hella den Abstieg sichern und die Menschen auf der anderen Seite an den passenden Rufpunkt weisen.
+    - text: Rufpunkt prüfen
+      antwort: Nur Hella steigt zum Rufen hinunter. Sobald alle drei Arbeiten am Schuppen besprochen sind, kannst du am Landanker die Verständigung beginnen.
+      wenn: nicht ruf
   oeffnung_zur_kluft:
     name: Öffnung zur Kluft
     typ: ort
@@ -737,6 +743,11 @@ orte:
     - text: Sprechstelle mit Hella prüfen
       nach: c6
       wenn: nicht sprache
+    - text: direkt zum Schuppen zurück
+      antwort: Auf dem vertrauten Weg kehrst du zum Arbeitsschuppen zurück.
+      tut:
+      - gehe: arbeitsschuppen
+      wenn: sprache und ziele > stand
   landanker:
     name: Landanker
     typ: ort
