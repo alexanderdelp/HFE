@@ -724,7 +724,7 @@ orte:
         - Zeichen
     optionen:
     - text: Rufpunkt prüfen
-      antwort: Nur Hella steigt zum Rufen hinunter. Sobald alle drei Arbeiten am Schuppen besprochen sind, kannst du am Landanker die Verständigung beginnen.
+      antwort: Nur Hella steigt zum Rufen hinunter. Sobald alle drei Arbeiten am Schuppen als erledigt gemeldet sind, kannst du am Landanker die Verständigung beginnen.
       wenn: nicht ruf
   oeffnung_zur_kluft:
     name: Öffnung zur Kluft
@@ -733,7 +733,7 @@ orte:
     - nach: obere_sprechstelle
     hin: zur Öffnung zur Kluft
     text:
-    - Seitlich öffnet sich der Fels als ein schmaler Spalt zur Kluft. Ein hoch stehender Stein schützt dich vor dem offenen Rand. Durch den Spalt ist nur ein Ausschnitt der Platte zu erkennen. Über den gegenüberliegenden Wänden bewegen sich Wolkenschatten. Die betreffende Öffnung gegenüber ist aus diesem Winkel nicht zweifelsfrei zu bestimmen.
+    - Seitlich öffnet sich der Fels als ein schmaler Spalt zur Kluft. Ein hoch stehender Stein schützt dich vor dem offenen Rand. Durch den Spalt ist nur ein Ausschnitt der Platte zu erkennen. Über den gegenüberliegenden Wänden bewegen sich Wolkenschatten. Drüben siehst du zwei dunkle Öffnungen.
     - wenn: wasser
       text: Du erkennst die Richtung der hellen Steinlinie vom gegenüberliegenden Absatz.
       sonst: Von hier aus lässt sich nicht erkennen, welche der beiden dunklen Öffnungen zum unteren Absatz führt.
