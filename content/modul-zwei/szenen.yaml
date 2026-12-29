@@ -1,0 +1,1031 @@
+szenen:
+  e1:
+    text:
+    - Nele schiebt einen Krug über den Tisch und hält ihn zurück, noch bevor du danach greifen könntest.
+    - „@nele Kennst du den Damm draußen bei den Salzarbeitern? Da ist ein Übergang kaputtgegangen. Drei Leute sitzen auf einer Felsplatte fest.“
+    - Sie lässt den Krug los und streicht mit dem Handrücken eine nasse Stelle auf dem Holz trocken.
+    - „@nele Die beiden Fährleute waren gestern hier. Vom Meer aus kommen sie nicht an die Stelle heran. Einer hat sich den Kiel fast aufgerissen. Auf der Landseite versuchen es jetzt eine Bootsmeisterin und ein Salzarbeiter. Die können ein paar Hände mehr gebrauchen.“
+    - Sie erklärt dir den kleinen Pfad bei den Salzwiesen. Der beginnt noch auf dem festen Damm, da, wo inzwischen eine niedrige Steinpyramide steht. Wenn du ihnen helfen willst, findest du sie dort.
+    optionen:
+    - text: Hilfe anbieten
+      nach: e4
+    - text: jetzt weiterziehen
+  e2:
+    text:
+    - Ada hält ihr Tuch mit beiden Händen fest. Der Wind ist schwach, aber er kommt schräg durch die Häusergasse und zieht an einem losen Ende.
+    - „@ada Am Damm ist seit dem Sturm eine helle Steinpyramide aufgeschichtet. Früher gingen dort Leute zur Arbeit. Heute gehen sie hin, um über die Kluft zu schauen.“
+    - Sie hebt einen Finger.
+    - „@ada Auf der anderen Seite bewegt sich ein weißes Tuch. Es leben noch Menschen da drüben. Nele sucht in der Kajüte nach Helfern, aber du musst nicht erst zu ihr. Am Anfang des Seitenpfads trifft man einen jungen Mann mit einer Kurbel unter dem Arm. Er wird dir erklären, worum es geht.“
+    - Der Wind legt das Tuch wieder auf ihre Schultern.
+    optionen:
+    - text: Hilfe anbieten
+      nach: e4
+    - text: den Weg fortsetzen
+  e3:
+    text:
+    - Der junge Mann legt die Kurbel auf die Mauer neben sich. Sie hat einen langen Griff aus dunklem Holz, glatt von vielen Händen. Er wischt sich die Finger am Ärmel ab und sieht zur Senke hinunter.
+    - „@klaus Du möchtest da runter? Da sind drei Leute drüben, auf der Platte. Seit dem Sturm. Wir haben keine Brücke mehr.“
+    - Er hebt die Kurbel wieder auf und setzt sie mit dem Ende auf einen Stein.
+    - '„@klaus Entschuldige, ich wollte sagen: Wir brauchen Hilfe. Hella und Bent sind unten beim Arbeitsschuppen. Wir wollten die Winde wieder richten, aber es ist nicht geklärt, was überhaupt noch trägt. Wenn du mit anpackst, ist das gut. Wenn nicht, ist es auch gut.“'
+    - Er wartet, ohne dir die Kurbel entgegenzustrecken.
+    optionen:
+    - text: Hilfe anbieten
+      nach: e4
+      tut:
+      - setze:
+          direkt: true
+    - text: jetzt weiterziehen
+  e4:
+    text:
+    - Es gibt Arbeit zu tun, bevor jemand die Menschen sicher nach Hause bringen kann. Der Weg zum Arbeitsplatz beginnt an der hellen Steinpyramide bei den Salzwiesen.
+    - wenn: direkt
+      text: Klaus steckt die Kurbel unter den Arm und geht voraus. An der Wegbiegung hebt er noch einmal die Hand. Dann ist er hinter der Mauer verschwunden.
+    tut:
+    - beginne: modul-zwei
+    - auftrag: hilfe
+    - chronik: Du hast den Menschen an der abgebrochenen Verbindung deine Hilfe angeboten.
+  e5:
+    text:
+    - Hella legt die Stange in ein Tuch und deutet mit dem Daumen auf die weiße Stoffbahn.
+    - '„@hella Das heißt bei uns: Wir sind hier und brauchen Hilfe. Mehr kann man daraus nicht lesen. Drüben sind Wasser und Vorräte. Die drei sollten zurechtkommen, aber am liebsten würde ich sie heute noch in ihren eigenen Betten sehen.“'
+    - Bent kommt um den Tisch herum. Unter dem Mantel trägt er eine dicke Lederschürze.
+    - „@bent Hella. Wir sollten zuerst erklären, warum wir sie nicht einfach mit der Fähre holen.“
+    - Hella zieht ein Stück Kreide heran und macht zwei Striche auf die Tischplatte.
+    - „@hella Der Zugang vom Meer ist unterspült. Zwei Fährleute haben es schon versucht. Unter der Kluft führt allerdings ein schmaler Wasserweg herum. Vielleicht bekomme ich meinen kleinen Kahn hindurch. Bent?“
+    - „@bent Oder wir bauen einen neuen Lastzug über die Kluft. Ich habe dafür Holz. Das wir uns eigentlich für die nächste Salzernte zurückgelegt haben.“
+    - Ein dumpfes Knacken kommt von der Seeseite. Klaus schaut sofort zur Kluft hin.
+    - „@klaus Da hängt noch ein Stück von der alten Bühne. Vielleicht taugt uns der Haken noch für einen neuen Übergang.“
+    - Hella reibt sich die Kreide von den Fingern.
+    - '„@hella Wir schauen erst, was sicher ist. Und dann entscheiden wir. Aber eines sage ich dir: Wir gehen nicht mit guten Vorsätzen und schlechten Seilen da rüber.“'
+    - Du kannst mit Klaus über den Unfall sprechen oder ihm zunächst bei der Vorbereitung helfen.
+    optionen:
+    - text: Klaus anhören
+      nach: e6
+    - text: gemeinsam arbeiten
+      nach: e7
+    - text: erst die Bucht ansehen
+      nach: e7a
+  e6:
+    text:
+    - Klaus nimmt die eiserne Kurbel zwischen beide Hände. Er sieht dabei nicht von den Holzgriffen auf.
+    - „@klaus Die Winde hielt nicht. Ich hab den Hebel gezogen. Dann nochmals. Ich hab von hier nicht mehr sehen können, ob die drei schon weg waren. Die Vorderkante ging weiter nach außen. Ich wollte nicht warten.“
+    - Er hebt die Hand so weit, als würde er den Hebel noch einmal führen, und lässt sie sinken.
+    - „@klaus Deshalb habe ich die Leine gekappt.“
+    - Bent holt aus der Truhe hinter dem Tisch einen trockenen Mantel. Er legt ihn Klaus neben die Kurbel.
+    - „@bent Zieh dir den an. Du zitterst beim Arbeiten. Über den Hebel reden wir noch, wenn wir wissen, wo die anderen standen.“
+    - Klaus streicht einmal mit dem Daumen über das steife Leder. Hella wartet, bis er den Mantel angezogen hat.
+    - „@hella Die alte Leine ist fort. Das Ersatzseil liegt in der Werkzeugkammer. Wenn wir da wieder drankommen, haben wir einen Anfang.“
+    tut:
+    - setze:
+        e6: true
+    nach: e8
+  e7:
+    text:
+    - Klaus schiebt ein dickes Brett unter die Kiste.
+    - „@klaus Fass hier mit an. Die wird auf den Tisch müssen. Vorsicht, der Griff ist ausgerissen.“
+    - Gemeinsam setzt ihr sie auf die Böcke. Darin liegen dünne Seile, Metallringe und mehrere hölzerne Teile, die nach langer Benutzung glatt geworden sind. Beim Sortieren schiebt er die alte, beschädigte Klinke von dem brauchbaren Eisen weg.
+    - „@klaus Ich hab die alte Leine gekappt. Die Winde hielt nicht. Die Vorderkante der Bühne ging weiter nach außen. Ich wusste nicht, ob die Leute noch auf dem Absatz standen.“
+    - Bent legt einen trockenen Mantel neben die Kiste.
+    - „@bent Erst ordentlich warm werden. Wir werden feststellen, was der Hebel noch hätte tun können. Ohne zu raten.“
+    - Klaus nickt dir zu und legt die brauchbaren Metallteile in eine Reihe.
+    tut:
+    - setze:
+        e7: true
+    nach: e8
+  e7a:
+    text:
+    - Von hier oben kannst du den steinernen Absatz der gegenüberliegenden Platte erkennen. Eine Kluft liegt dazwischen; sie ist zu breit, um hinüberzuspringen. Über eine helle Felskante kommt regelmäßig eine kleine Welle, die an der Wand in Schaum zerfällt.
+    - Klaus steht neben dir.
+    - „@klaus Ich konnte von hier unten nicht sehen, wo die Leute standen. Als die Winde nicht hielt, hab ich die alte Leine gekappt. Sonst wäre die Vorderkante weiter nach außen geschwenkt.“
+    - Bent reicht ihm einen Mantel.
+    - „@bent Wir reden später über den Hebel. Jetzt musst du erst warm werden.“
+    - Hella hebt ihre Kreide über den Tisch.
+    tut:
+    - setze:
+        e7a: true
+    nach: e8
+  e8:
+    text:
+    - Hella verlängert einen der Kreidestriche am Tisch, bis er wie der Rand einer ausgefransten Insel aussieht.
+    - „@hella Da unten, am Fuß der Kluft, muss jemand schauen, wie der Wasserweg verläuft. Und zwar von irgendwo, wo man festen Boden unter den Füßen hat.“
+    - Bent deutet mit dem Arbeitsbuch in Richtung der steinernen Treppe.
+    - „@bent Die Werkzeugkammer ist nach dem Sturm verschlossen. Dort liegt das Ersatzseil. Dazu müssen wir den hohen Lastplatz untersuchen.“
+    - Klaus legt den Kopf schief.
+    - „@klaus Da war doch noch das Loch im Fels.“
+    - Hella dreht sich ihm zu.
+    - „@hella Stimmt. Hinter der alten Nische. Als Lehrling konnte ich von dort manchmal die Leute auf der Platte rufen. Die Trümmer haben den Zugang versperrt.“
+    - Bent zeigt auf die Felsplatte.
+    - „@bent Ich frage mich noch, ob ein weiterer Versuch mit der Klinke gereicht hätte. Von hier aus konnte keiner sehen, wie nah die Menschen vor der Bühne standen.“
+    - „@hella Das finden wir heraus, wenn wir sie hören können.“
+    - 'Sie zieht drei Kreise auf den Tisch und nennt die Arbeiten: Wasserweg, Zugweg, Sprechstelle. Du kannst in beliebiger Reihenfolge anfangen.'
+    tut:
+    - setze:
+        start: true
+    - ep: 2
+  h1:
+    text:
+    - Hella zeigt auf ein flachbodiges Boot unter dem Dachvorsprung. Seine Kanten sind abgegriffen, aber der Boden ist dicht. Auf der vorderen Bank stehen zwei Paar sorgfältig zusammengelegte Arbeitshandschuhe.
+    - „@hella Freitags bringe ich den Fischern draußen die leeren Körbe. Die großen Schiffe können nicht nah genug an die Anleger ran. Mit dem hier komme ich hin. Meine beiden Gehilfen leben auch von diesen Aufträgen.“
+    - Sie hebt eine Ecke des Tuchs an.
+    - „@hella Drei Tage haben wir seit dem Sturm schon keine Ladung gefahren. Wenn ich ihn für den Übergang umbauen muss, wird er nicht mehr fahren. Das weiß ich.“
+    - Sie zieht das Tuch wieder glatt und gibt dir die andere Ecke zu halten.
+    tut:
+    - setze:
+        h1: true
+  h2:
+    text:
+    - Bent kommt mit drei kleinen Holzklötzen aus dem Schuppen und schiebt einen davon zwischen zwei lange Bretter. Du kannst ihm beim Ausrichten helfen. Er zählt die Stücke an der Stirnseite, während er mit zwei Fingern über die Markierungen fährt.
+    - „@bent Zwölf lange Stücke. Bei uns am Salzrand braucht man genau diese Länge. Das nächste Holz kommt erst hin, wenn die großen Kähne wieder die angeschwemmten Rinnen passieren können.“
+    - Er markiert einen kurzen Strich.
+    - „@bent Wir würden nicht verhungern, wenn wir das Holz hergeben. Aber die Ernte fällt dann klein aus, und sieben Haushalte müssten sich andere Arbeit suchen. Ich möchte nicht, dass man im nächsten Winter behauptet, niemand hätte es vorher gewusst.“
+    - Er legt dir den Bleistift in die Hand.
+    tut:
+    - setze:
+        h2: true
+    - gehe: arbeitsschuppen
+  z1:
+    text:
+    - Ein Geräusch wie ein hoher einzelner Hammerschlag kommt von der Kluft. Klaus lässt seine Kiste sinken.
+    - „@klaus Weg vom Rand!“
+    - Er greift den langen Werkzeugbeutel neben dem Tisch und zieht ihn weiter vom Ufer weg. Hella hat eben noch die Kante des alten Brettes mit dem Blick verfolgt. Jetzt richtet sie sich auf. Der eiserne Haken an der Uferkante hängt schief.
+    - Mit einem trockenen Krachen löst sich das Brett. Es fällt erst ein Stück senkrecht und schlägt dann gegen die untere Felswand. Das Wasser spritzt hoch. Ein rostiges Stück Metall kommt hinterher.
+    - Bent tritt erst wieder an die Brüstung, als unten alles ruhig ist.
+    - „@bent Das war unser letztes brauchbares Stück Brücke.“
+    - Hella kniet sich neben den abgebrochenen Hakenrest, ohne ihn zu berühren.
+    - „@hella Nicht mal ein Auflager mehr. Also bauen wir nicht aus dem Alten. Wir brauchen eine ganz andere Verbindung.“
+    - Klaus legt den Werkzeugbeutel sorgfältig unter das Vordach. Seine Hände sind voller Holzstaub. Bent schiebt ihm ein Stück Brot zu.
+    - Hella bricht das Brot in Stücke.
+    - „@hella Marten da drüben schnitzt immer irgendetwas, wenn er auf seinen Einsatz wartet. Einmal hat er mir einen Löffel gemacht, der um die Ecke löffelt. Hängt hinten am Hof. Er behauptet immer noch, das sei eine Erfindung.“
+    - Sie gibt Klaus auch eine Scheibe.
+    - „@hella Wenn er wieder hier ist, soll er mir eine passende Schüssel dazu schnitzen.“
+    - Der junge Mann betrachtet sein Brot. Zum ersten Mal hebt sich ein Mundwinkel.
+    tut:
+    - setze:
+        eins: true
+        stand: 1
+    - chronik: Du hast bei der ersten Vorbereitung erlebt, dass auch der letzte Rest der alten Brücke verloren ging.
+  z2:
+    text:
+    - Bent hat das Arbeitsbuch geöffnet. Die Seite mit Klaus' Notiz ist umgeblättert. Auf der nächsten hat jemand in kleinen Ziffern gerechnet. Klaus steht daneben und hält die Hände so, dass die Knöchel weiß hervortreten.
+    - „@klaus Ich hab ihm gesagt, er kann den Lohn behalten.“
+    - Bent klopft mit einem Finger auf die Zahlen.
+    - „@bent Selbst wenn ich den Lohn für ein Jahr einziehen würde, könnte man davon keinen neuen Übergang bezahlen. Und ich lasse niemanden umsonst arbeiten. Erst recht nicht, solange wir gar nicht wissen, ob er etwas falsch gemacht hat.“
+    - Klaus schiebt ihm die Kurbel hin.
+    - „@klaus Lasst mich die Sachen tragen. Die Winde soll jemand anderes bedienen.“
+    - Hella hebt die Kurbel an und setzt sie auf das Rad.
+    - „@hella Du kennst die Art der Zähne. Mir wäre lieber, du würdest mithelfen, sobald die neue Bremse eingebaut und geprüft ist. Ich brauche jemanden, der merkt, wenn das Rad falsch läuft.“
+    - Klaus zieht den Arm zurück. Bent beendet die Rechnung nicht. Er macht das Buch zu.
+    - „@bent Wir hören erst, was die Leute gesehen haben. Dann entscheiden wir, wer wo anpackt.“
+    - Oben auf der Platte schwingt das helle Tuch noch einmal. Es lässt sich erkennen, aber aus der Bewegung allein nicht mehr erfahren.
+    - Bent schenkt warmes Wasser aus einer Kanne ein.
+    - „@bent Greta hat da drüben immer eine eigene Flasche bei sich. Nicht für sich. Sie gibt zuerst den anderen etwas.“
+    - Hella schüttelt den Kopf.
+    - „@hella Suse würde ihr erzählen, dass Wasser besser schmeckt, wenn man es nicht mit Bents Salz würzt.“
+    - „@bent Das hat sie erzählt. Dreimal. Beim Essen, bei der Arbeit und einmal auf einer Rechnung.“
+    - Er stellt die Kanne auf den Tisch, lächelt kurz und schaut dann wieder zur Platte.
+    - „@bent Wir holen sie herüber. Aber wir müssen wissen, was trägt.“
+    tut:
+    - setze:
+        zwei: true
+        stand: 2
+  a1:
+    text:
+    - Hella, die ein Stück weiter unten den Sand mit einem Stock prüft, bleibt neben der Stufe stehen.
+    - „@hella Von oben können wir den Verlauf der Felsen auf einmal sehen. Aber da ist es glatt. Ich habe eine kurze Sicherung und eine Ersatzklammer hier. Du kannst versuchen, dich an der Stufe nach oben zu ziehen. Wenn das nicht gelingt, ist das Werkzeug vielleicht beschädigt. Wir gehen dann unten herum. Der sichere Strandpfad kostet mehr Zeit und einige Schritte zurück, ich zeig dir dort auch die alte Ausladung.“
+    - Sie legt ein Stück Tau neben einen breiten Stein. Die Wahl ist eine Frage des Weges, nicht des Mutes.
+    optionen:
+    - text: Felsstufe mit Wettersinn erklimmen
+      probe:
+        wert: geschick
+        schwer: 9
+        gelungen: a2
+        misslungen: abrutsch
+        hilft: wettersinn
+      wenn: gelernt(wettersinn)
+    - text: Felsstufe gesichert erklimmen
+      probe:
+        wert: geschick
+        schwer: 9
+        gelungen: a2
+        misslungen: abrutsch
+        hilft: trittsicher
+      wenn: nicht gelernt(wettersinn)
+    - text: den Strandpfad nehmen
+      nach: a4
+  a2:
+    text: Du legst die Sicherung um den breiten Stein und prüfst ihren Halt. Auf der glatten Stelle passen gerade deine Fußspitzen neben die längste Rinne. Eine kleine Bewegung nach links bringt dich auf festen Boden. Erst jetzt schiebst du die Klammer zurück in Hellas Tasche.
+    tut:
+    - setze:
+        gesichert: true
+    - gehe: felsschulter
+  a3:
+    text:
+    - Hella steigt nicht hinterher. Sie bleibt am unteren Ende der Stufe und wartet, bis du wieder sichtbar bist.
+    - Von der Schulter aus siehst du nun die ganze Bucht. Der helle Felsarm hält das bewegte Wasser draußen. Am seewärtigen Rand zeichnet sich eine Linie aus kleinen Blasen ab, wo sich die Wellen teilen. Ganz hinten ist der Wasserweg von zwei dunklen Felszungen eingefasst.
+    - Neben dem tieferen Absatz drüben führt eine glatte, helle Steinfläche seitlich zu der Öffnung im Fels. Von deiner Position aus kannst du die gedachte Linie zwischen der Öffnung und der oberen Kante verfolgen.
+    - In einer natürlichen Schale unter dir liegt eine Schnalle im Sand. Hella ruft herauf, dass du sie mitnehmen darfst. Sie gehört offensichtlich zu keiner laufenden Arbeit.
+    tut:
+    - gib: strandschnalle
+  a4:
+    text:
+    - Hella geht zuerst. Sie setzt jeden Fuß auf die runden Steine, die flach auf dem Boden liegen, und wartet, bis du die Stelle hinter ihr erreicht hast. Dann bleibt sie an einer tiefen, halbrunden Kerbe im Fels stehen. In ihrem Grund sitzt noch ein Rest einer hölzernen Walze.
+    - „@hella Hier haben die Leute früher Lasten über den Strand gezogen, bevor die Arbeitsbühne gebaut wurde. Hat lange gedauert. Deshalb steht oben jetzt der Schuppen.“
+    - Sie tritt einen Schritt zurück. Eine kleine Welle läuft unter der Felsnase vorbei, ohne euch zu erreichen. Auf der gegenüberliegenden Seite wird eine helle Steinfläche sichtbar.
+    - „@hella Da. Von unten sehen wir den Absatz auch. Merke dir die helle Linie neben der dunklen Öffnung.“
+    tut:
+    - setze:
+        unten: true
+    - gehe: geschuetzte_bucht
+  a5:
+    text:
+    - Ein helles Stück Schale ragt aus der Spalte. Als du näher kommst, schiebt sich eine breite Krabbe seitlich über den Kies. Ihre vordere Schere ist fast so lang wie dein Unterarm.
+    - Sie richtet sich auf, hebt die Scheren und schiebt sich in den schmalen Raum vor dem Felsloch. Hinter ihrem Panzer glänzt der Sand, auf dem sie ihre Beine abstützt. Wenn sie sich bewegt, sind die weicheren Gelenke unter der Schale kurz frei.
+    - Die Krabbe zieht ihr Revier nicht über den trockenen Strandrand hinaus. Du kannst dich zurückziehen, ohne ihr den sicheren Weg zu versperren.
+    optionen:
+    - text: Krabbe vertreiben
+      tut:
+      - kampf:
+          gegner: felskrabbe
+          sieg: krabbe_sieg
+          flucht: krabbe_flucht
+    - text: Felsloch in Ruhe lassen
+  a8:
+    text:
+    - Hella stellt eine kleine Messlatte auf die flache Stufe.
+    - „@hella Von hier aus können die Leute drüben uns sehen. Da drüben ist der Absatz. Die Treppe ist noch ganz. Wenn ich später mein Boot bis dorthin ziehe, können sie hineinsteigen.“
+    - Sie hält ihre Hand so, dass zwei ausgestreckte Finger die dunkle Öffnung am gegenüberliegenden Fels einrahmen.
+    - „@hella Und das ist die richtige Öffnung für die Sprechstelle. Siehst du den hellen Strich im Stein? Der läuft vom Absatz fast genau darauf zu. Die andere Öffnung führt zur rauen Seite. Wenn wir die Leute bitten, zu der richtigen zu gehen, können wir uns dort vielleicht endlich verständigen.“
+    - Sie senkt die Hand.
+    - „@hella Wenn wir von oben eine Vorleine werfen, stehen sie auf diesem Stück Platte sicher aus dem Weg. Auch wenn wir statt des Kahns später den hohen Lastzug bauen.“
+    - Der Wasserweg und der richtige Absatz sind jetzt bekannt. Wie das Wasser beim eigentlichen Übergang steht, wird Hella erst dann beurteilen.
+    tut:
+    - setze:
+        wasser: true
+    - plus:
+        ziele: 1
+    - ep: 6
+    - wenn: gesichert
+      dann:
+      - gold: 3
+  b1:
+    text:
+    - Zwischen zwei Steinen liegt ein flaches Nest aus trockenem Gras. Ein langer, grauer Marder schlüpft zwischen den Halmen hindurch. Er hebt den Kopf und richtet sich auf, gerade als du in seinen geschützten Winkel trittst. Seine kleinen Zähne sind sichtbar. Das Tier ist wendig; wenn es seitlich in die Nische schlüpft, schützt es der Stein, im offenen Abschnitt ist es leichter zu treffen.
+    - Du kannst den schmalen Zugang zur Nische ohne Weiteres verlassen. Der feste Weg zum Hochstein bleibt frei.
+    optionen:
+    - text: Marder vertreiben
+      tut:
+      - kampf:
+          gegner: felsmarder
+          sieg: marder_sieg
+          flucht: marder_flucht
+    - text: die Nische verlassen
+  b3:
+    text:
+    - Bent steht neben dem schrägen Stein und hält drei kurze Holzstützen unter dem Arm.
+    - „@bent Hundert Hände hätten wir gebraucht, wenn er flach aufläge. So reicht ein Hebel. Oder du hältst ihn an der oberen Kante fest, während ich eine Klammer schließe. Dann sparen wir eine zweite Stütze, und ich kann dir zeigen, was noch in der alten Arbeitsnische liegt. Wenn die Klammer sich verbiegt, müssen wir den Hebel eben doch benutzen.“
+    - Er legt die Holzstützen in eine Reihe.
+    - „@bent Wir stehen dabei seitlich. Nicht unter dem Stein.“
+    optionen:
+    - text: Stein gemeinsam sichern
+      probe:
+        wert: kraft
+        schwer: 9
+        gelungen: b4
+        misslungen: kippen
+    - text: Hebel und Stützen nutzen
+      nach: b5
+  b4:
+    text:
+    - Du setzt die Hände an die schräg aufliegende Kante und drückst so lange, bis Bent die Klammer daneben geschoben hat. Für einen Augenblick bewegt sich der Stein kaum merklich nach links. Dann sitzt die Klammer fest und Bent kann eine Stütze unter dem freien Rand platzieren. Der Stein kommt zum Stillstand.
+    - „@bent Hat gehalten. Jetzt lässt er sich an der Seite vorbeiziehen.“
+    - Er zeigt auf eine kleine Nische.
+    - „@bent Die Schnalle da hat keiner gebraucht. Nimm sie mit, wenn du willst.“
+    tut:
+    - gib: schnalle
+    nach: b6
+  b5:
+    text:
+    - Bent legt die Stützen fächerförmig an die Schwelle. Du reichst sie ihm nacheinander, während er den langen Hebel in eine Lücke setzt. Bei jedem kleinen Hub schiebt er einen weiteren Klotz unter den Stein. Langsam wird der Rand des Decksteins so weit angehoben, dass ihr ihn gefahrlos zur Seite bewegen könnt.
+    - „@bent Da. Man braucht nur genug kleine Schritte.“
+    - Auf der Innenseite des Eingangs finden sich eingekerbte Striche. Bent fährt mit dem Finger darüber.
+    - „@bent Das sind alte Maße für Spulendurchmesser. Die beiden größten verwenden wir noch heute. Bei den kleinen weiß keiner mehr, wofür sie waren.“
+    tut:
+    - setze:
+        hebel: true
+    nach: b6
+  b6:
+    text:
+    - In der Werkzeugkammer riecht es nach trockenem Hanf und Holzteer. Von zwei leeren Haken hängt ein Rest einer Lederhülle herab. Gegenüber steht die volle Spule. Bent setzt beide Hände an das runde Holz und dreht es ein Stück. Ein dickes, gleichmäßig geschlagenes Seil kommt zum Vorschein.
+    - „@bent Das haben wir damals mit der Winde zusammen gekauft. Noch nie benutzt. Die alte Windenleine war eine andere; die ist samt der Bühne unten in der Kluft.“
+    - Er zieht einen langen Abschnitt heraus und biegt ihn. Die Fasern schließen sich wieder, ohne aufzubrechen.
+    - „@bent Das reicht bis zum jenseitigen Steinauge, auch wenn wir die niedrigeren Führungen nehmen. Aber wir müssen zuerst sehen, welche Auflager noch heil sind.“
+    - Gemeinsam legt ihr die Spule auf einen kleinen Wagen.
+    tut:
+    - setze:
+        seil: true
+  b7:
+    text:
+    - Bent zeigt auf das alte Scharnier unten am hohen Landufer und auf die Rolle hoch drüben an der Felsnase.
+    - „@bent Schau, die alte Leine lief erst nach drüben zur Rolle und dann zurück zum freien Ende der Bühne. Wenn die Winde zog, drehte sich die schräg hängende Bühne um das Scharnier nach oben. Der freie Rand schwenkte also auf die Platte zu. Auf dem Fels siehst du die frische Schleifspur. Beim Absenken ging der Rand wieder in die Kluft.“
+    - Bent wendet sich den neuen Auflagern zu. Er setzt den kurzen Balken in die beiden unbeschädigten Aussparungen. Er drückt erst mit dem Knie dagegen, dann seitlich mit beiden Händen. Der Balken bewegt sich nicht. Klaus hat aus dem Schuppen die neue geschlossene Bremse gebracht und stellt sie daneben. Bent schiebt die volle Ersatzspule an einen geschützten Platz.
+    - „@bent Das Auge drüben gehört zur selben alten Anlage. Wir bleiben bei diesem Paar. Hella prüft den eigentlichen Zug erst, wenn wir wissen, wo die anderen stehen.“
+    - Klaus zieht eine dünnere Leine aus dem Bündel und rollt sie getrennt auf.
+    - „@klaus Die Vorleine werfen wir später rüber. Die da ist lang genug, damit sie am anderen Ende über sicherem Boden ankommt.“
+    - Bent legt eine weitere kurze Leine mit zwei geschlossenen Schlingen an die Seite.
+    - „@bent Und die brauchen wir am Sprechloch. Hella hat davon erzählt. Da kommt man ohne Sicherung nicht an den Rufpunkt.“
+    - Das Ersatzseil und die Sicherungsleinen sind bereit. Der alte Brückenzug wird nicht wieder benutzt.
+    tut:
+    - setze:
+        zug: true
+    - plus:
+        ziele: 1
+    - ep: 6
+  c1:
+    text:
+    - Hella wartet hinter dem Bogen und setzt ihren Werkzeugbeutel neben die Ablage.
+    - „@hella Ein paar Bretter haben sich in den Gang geschoben. Ich möchte nicht, dass wir die ganze Wand lockern, bevor wir wissen, wie sie sitzt. Ein Keil hält uns einen schmalen Spalt offen. Ein Haken zieht etwas aus einem Winkel heraus. Und mit dem Hebel heben wir etwas Schweres an.“
+    - Sie zieht die drei Stücke einzeln aus ihrer Tasche, legt sie nebeneinander und steckt sie wieder ein.
+    - „@hella Drei einfache Werkzeuge. Für die Hälfte meiner Arbeit brauche ich nichts anderes. Sag Bescheid, wenn du eins davon benötigst.“
+    - Sie rückt den Beutel unter die trockene Bank.
+    tut:
+    - setze:
+        werkzeug: true
+  c2:
+    text:
+    - Hella hält die Hand seitlich an das untere Brett und drückt es ganz leicht. Das darüberliegende bewegt sich sofort mit.
+    - „@hella Das bleibt nur in dieser Stellung, solange das untere Brett hier aufliegt. Wenn wir es herausziehen, klappt das andere herunter. Wir brauchen etwas, das wir in den kleinen Spalt dazwischen schieben können, bis es fest sitzt und das obere Brett sicher hält.“
+    - Sie lässt das Holz wieder los.
+    - „@hella Wir können aber auch die Bretter von ganz oben einzeln abnehmen. Das dauert länger, ist genauso sicher. Oder du schaust dir den Seitengang an. Vielleicht führt er um die ganze Stelle herum.“
+    - Sie hält ihren Werkzeugbeutel geschlossen.
+    optionen:
+    - text: das Werkzeug nennen
+      nach: c3
+    - text: Bretter einzeln abnehmen
+      nach: c4
+    - text: den Seitengang nehmen
+      tut:
+      - gehe: seitengang
+  c3:
+    text:
+    - Hella hält das Brett ruhig. Welches Werkzeug soll sie dir aus dem Beutel reichen, damit der schmale Spalt zwischen den Brettern offen bleibt?
+    raetsel:
+      loesung:
+      - Keil
+      - Holzkeil
+      - Spaltkeil
+      - ein Keil
+      - hölzerner Keil
+      - das dreieckige Holzstück
+      - der Keil
+      - den Keil
+      - einen Keil
+      - ein Holzkeil
+      - den Holzkeil
+      richtig: c3a
+      falsch: Hella schüttelt den Kopf. Das Werkzeug soll im Spalt selbst halten, auch wenn sie ihre Hand wegnimmt.
+      irrtuemer:
+      - worte:
+        - Haken
+        text: Damit könnten wir ein Brett seitlich herausziehen. Aber das andere würde herunterklappen.
+      - worte:
+        - Hebel
+        text: Damit könnten wir die Bretter auseinanderdrücken. Wir wollen jedoch etwas zwischen ihnen liegen lassen, ohne es festhalten zu müssen.
+      hilfen:
+      - Das Stück war aus Holz und kleiner als eine Hand.
+      - An einem Ende ist es breit, am anderen sehr schmal.
+      - Je weiter das schmale Ende in den Spalt rutscht, desto weiter hält das Stück die Bretter auseinander.
+    optionen:
+    - text: Bretter einzeln abnehmen
+      nach: c4
+    - text: zurück zur Halle
+  c3a:
+    text:
+    - Hella holt das passende Stück Holz aus ihrem Beutel und drückt es mit dem Handballen in die Lücke. Danach nimmt sie die Hand vom Brett. Das obere bleibt an seiner Stelle. Gemeinsam zieht ihr das lose untere Brett nach vorn, bis es nicht mehr zwischen den Felsrippen steckt. Ein ganzes Stück der Wand lässt sich nun seitlich verschieben.
+    - „@hella So ist es mir lieber. Das Werkzeug geht zurück in meinen Beutel. Und wir haben noch alle Finger.“
+    - Sie pustet die Holzsplitter von der Handfläche und betrachtet den nun offenen Gang.
+    tut:
+    - setze:
+        wand: true
+        keil: true
+  c4:
+    text:
+    - Hella stellt sich auf die Seite, an der die Bretter am wenigsten unter Spannung stehen. Du reichst ihr zunächst das kurze Brett oben, dann das zweite. Ihr legt die Teile nicht irgendwo hin, sondern stapelt sie flach am trockenen Rand. Ein alter Metallnagel hat zwei Stücke verbunden; als ihr sie löst, scheppert er auf den Stein.
+    - „@hella Das hätte ich dir auch ohne Werkzeug zeigen können. Manchmal ist es einfacher, etwas auseinanderzubauen, statt eine schnelle Lösung zu suchen.“
+    - Als das letzte schräge Stück auf dem Boden liegt, kommt aus dem offenen Gang kühlere Luft.
+    tut:
+    - setze:
+        wand: true
+        bretter: true
+  c5:
+    text:
+    - Der schmale Gang macht noch eine Biegung. An der Wand sind kleine ovale Vertiefungen. In manchen steckt noch heller Sand, andere sind leer. Hella fährt mit zwei Fingern über eine davon.
+    - „@hella Da haben die Leute früher kleine Lampen reingestellt. Sonst hätte man den Gang im Dunkeln wahrscheinlich nie gefunden.“
+    - Kurz darauf wird das Geräusch des Meeres klarer. Du erreichst einen ebenen kleinen Vorplatz. Auf der dir zugewandten Seite siehst du die Rückseite der verkeilten Brettwand. Von hier könnte man sie gefahrlos lösen, ohne zwischen die belasteten Teile zu greifen.
+    - Ihr legt die Bretter in eine leere Mulde.
+    tut:
+    - setze:
+        wand: true
+        gang: true
+  c6:
+    text:
+    - Hella steht am Spalt und dreht erst den Kopf zur Halle, dann zur darunterliegenden Stufe.
+    - „@hella Hier oben hat man mich früher drüben nicht gehört. Weiter unten in der Nische schon. Wir brauchen eine kurze Sicherung, damit wir den kleinen Rufpunkt erreichen können. Dann muss jemand am Absatz drüben den anderen mit unserem Zeichen zeigen, zu welcher Öffnung sie gehen sollen.“
+    - wenn: wasser
+      text: Hella hebt einen Arm in Richtung der hellen Steinlinie. „@hella Den richtigen Absatz kennen wir jetzt.“
+      sonst: Sie zeigt auf den schmalen Ausschnitt. „@hella Welcher Absatz das ist, lässt sich von hier nicht sicher bestimmen. Das finden wir am Wasserweg heraus.“
+    - wenn: zug
+      text: „@hella Bent hat die kurze Sicherungsleine bereitgelegt.“
+      sonst: „@hella Am Zugweg gibt es die Leinen. Ohne die geht hier niemand hinunter.“
+    - wenn: keil
+      text: „@hella Gut, dass du das passende Werkzeug erkannt hast.“
+    - wenn: bretter
+      text: „@hella Danke fürs Anreichen. Wir haben die Bretter heil abgetragen.“
+    - wenn: gang
+      text: „@hella Der alte Gang hat uns Arbeit erspart. Gut, dass du ihn gefunden hast.“
+    - Hella wendet sich um. Der Zugang durch die Halle ist frei, und ihr könnt den oberen Platz später erreichen.
+    tut:
+    - setze:
+        sprache: true
+    - plus:
+        ziele: 1
+    - ep: 6
+    - wenn: keil
+      dann:
+      - gold: 2
+  z3:
+    text:
+    - Hella schaut auf die drei Kreidestriche am Tisch und zieht mit dem Handballen den letzten durch.
+    - „@hella Den Wasserweg kennen wir. Das Ersatzseil ist bereit. Und der Zugang zur Sprechstelle ist frei.“
+    - Bent schließt das Arbeitsbuch.
+    - „@bent Dann geht jetzt jemand hinunter zu dem Loch. Aber jemand muss von der Bucht aus den Leuten zeigen, wohin sie gehen sollen.“
+    - Klaus nimmt die kurze Sicherungsleine auf.
+    - „@klaus Ich halte sie. Hella kann sprechen.“
+    - 'Bent nickt und holt ein breites, helles Tuch aus dem Schuppen. Hella erläutert den alten Arbeitsgruß: Wer die Arme ausgestreckt zur Öffnung bewegt, bittet die Arbeiter, sich dort aufzustellen. Alles andere wird mit Worten geklärt.'
+    tut:
+    - setze:
+        bereit: true
+        stand: 3
+  z3a:
+    text:
+    - Bent ist mit dem hellen Tuch hinunter zum Wasserabsatz gegangen. Durch die seitliche Öffnung der Felswand könnt ihr ihn von oben sehen. Er hebt das Tuch und zeigt mit ausgestreckten Armen zur dunklen Öffnung auf der Platte, die Hella am Wasserweg bestimmt hat.
+    - Drüben erscheinen drei Menschen. Einer hebt kurz die Hand. Die anderen gehen hinter der Felswand entlang, dorthin, wo die helle Linie im Stein endet.
+    - Hella legt sich die Sicherung an. Klaus hält das kurze Tau von der oberen Stufe aus fest und Bent kommt über den sicheren Pfad zurück. Der Standplatz für die Sicherung liegt oben auf festem Stein.
+    - Hella steigt hinab, bis ihre Stimme durch das Loch dringen kann. Du bleibst neben Klaus auf dem ebenen Platz und hörst ihre Worte durch die Öffnung.
+    nach: z3b
+  z3b:
+    text:
+    - Hella ruft zuerst nur einen Namen.
+    - „@hella Greta!“
+    - Es dauert einen Moment. Von der anderen Seite ertönt eine tiefe Frauenstimme, deren Worte überraschend klar zu verstehen sind.
+    - „@greta Hella? Was machst du denn unter der Erde?“
+    - Hella lacht einmal kurz auf.
+    - „@hella Dich suchen. Wie geht es euch?“
+    - „@greta Alle drei heil. Marten hat einen neuen Holzlöffel angefangen. Suse droht, ihn ins Meer zu werfen, wenn er wieder krumm wird. Wasser haben wir genug. Aber schön, dass du dich meldest.“
+    - Hella fasst die vorbereiteten Möglichkeiten zusammen. Sie erklärt, dass die alte Bühne vollständig verloren ist. Greta wird die anderen zum richtigen Absatz und später zur höheren Wurfstelle führen.
+    - Klaus hat das Tau ein wenig straffer gefasst. Hella blickt zu ihm hinauf.
+    - „@hella Greta, eines müssen wir noch wissen. Wo habt ihr gestanden, als die Winde versagte?“
+    - Die Antwort kommt ohne langes Zögern.
+    nach: z3c
+  z3c:
+    text:
+    - „@greta Ich war auf der Treppe. Die anderen hatten gerade die Truhe zwischen sich. Auf dem engen Absatz, direkt vor dem freien Ende der Bühne.“
+    - Du siehst, wie Klaus den Kopf zu dem Schlitz wendet.
+    - „@greta Der Rand kam auf sie zu. Weiter und weiter. Sie konnten den Kasten nicht einfach fallen lassen und seitlich weg, dafür war kein Platz.“
+    - Hella hält ihre Hand ruhig am Fels.
+    - „@greta Dann kam der Ruck. Die Vorderkante ging zurück. Weg von ihnen, nach unten in die Kluft. Die Truhe war noch zwischen ihnen, als das Holz schon unter der Kante verschwunden war.“
+    - „@klaus Ich hab die Leine gekappt.“
+    - „@greta Das weiß ich jetzt. Wenn du es nicht getan hättest, wäre Marten vielleicht zwischen der Bühne und der Mauer eingeklemmt worden. Suse gleich daneben.“
+    - Klaus gibt keine Antwort.
+    - „@greta Und jetzt sag mir, ob du uns später die Kurbel halten kannst. Deine Hände kennen die Winde.“
+    - An der Sicherung rutscht kein Finger mehr. Klaus nickt, obwohl Greta ihn von dort nicht sehen kann.
+    - „@klaus Ich kann das. Mit der neuen Bremse.“
+    - Hella beendet den Ruf erst, nachdem ihr alle verstanden habt, wo die Leute beim Übergang stehen sollen. Klaus hilft ihr wieder hinauf auf den festen Platz.
+    tut:
+    - setze:
+        ruf: true
+    - ep: 3
+    - chronik: Du hast mit den Menschen auf der Platte gesprochen und erfahren, dass Klaus die alte Leine gekappt hatte, um sie vor der heranschwenkenden Bühne zu schützen.
+  z3d:
+    text:
+    - Bent hat die dünne Vorleine bereitgelegt. Klaus nimmt das beschwerte Ende und setzt sich an der breiten, hohen Kante des Landufers in Stellung. Drüben hebt Greta beide Arme; die beiden anderen stehen weit entfernt vom Platz, an dem das Ende landen soll.
+    - Der erste Wurf fällt zu kurz. Klaus zieht die Leine langsam wieder ein. Beim nächsten Mal erreicht das Ende die weite Fläche drüben. Greta wartet, bis es still liegt, holt es zu sich und bindet es am sicheren Platz fest. Sie hebt die Hand.
+    - Bent winkt zurück.
+    - „@bent Jetzt haben wir eine Verbindung für die Vorbereitung. Oben für den Lastzug, unten für das Boot. Bevor wir Menschen bewegen, prüfen wir alles.“
+    - Klaus rollt den Teil der Vorleine zusammen, der hier auf dem Boden liegt. Dann tritt er mit Bent vom Rand weg. Niemand hängt an einer Leine. Das große Ersatzseil ist noch unbenutzt.
+    tut:
+    - setze:
+        vorleine: true
+  f1:
+    text:
+    - 'Hella hat zwei Modelle auf den Tisch gestellt: einen flachen Kahn und einen Bock mit einem Lastkorb.'
+    - „@hella Wir könnten jetzt das Ersatzlastseil am unteren Absatz drüben befestigen. Meinen flachen Kahn ziehen wir daran entlang. Ich muss die Bordwände abschneiden, sonst bleibt er zwischen den Felsvorsprüngen hängen. Drei Fahrten. Danach ist der Rumpf zu beschädigt für weitere Ladungen.“
+    - Hella hebt das Bootsmodell an. „@hella An den flachen Anlegern verdienen meine beiden Gehilfen und ich unser Brot. Mit einem anderen Boot kommen wir dort nicht hin.“
+    - wenn: h1
+      text: Hella blickt zu dir. „@hella Du hast die Handschuhe der beiden gesehen. Ich muss ihnen sagen, wenn wir die nächsten Aufträge nicht mehr fahren können.“
+    - Bent zieht das Bockmodell zu sich. „@bent Mit einem Lastkorb holen wir jeweils einen Menschen herüber. Dafür müssen wir unsere langen Rinnenhölzer kürzen und bohren. Sie stehen danach für die Salzrinnen nicht mehr zur Verfügung.“
+    - wenn: h2
+      text: Bent hält die Hand genau in der Länge des Modells. „@bent Du kennst meine zwölf Hölzer. Das sind die Stücke, von denen wir gesprochen haben.“
+    - „@bent Sieben Haushalte werden dann für die nächste Saison weniger Salz gewinnen. Es gibt hier andere Arbeit, aber die bringt weniger ein.“
+    - Hella setzt das Boot wieder ab.
+    - „@hella Ein anderer Kahn ist nicht bald aufzutreiben. Und selbst einer, der genauso flach gebaut wäre, müsste die scharfen Felsen passieren. Der würde denselben Schaden nehmen.“
+    - „@bent Auch Ersatz für diese langen Hölzer kommt erst später über das Meer. Wenn wir hier auf andere Balken warten, verlieren wir ebenfalls einen Teil der Salzarbeit und die drei müssen auf der Platte bleiben. Wir können mit diesen Mitteln beginnen.“
+    - „@hella Bent hat die Vollmacht der Familien. Über mein Boot entscheide ich selbst.“
+    - Bent schaut Hella an, dann dich.
+    - „@bent Du warst bei allen drei Arbeiten dabei. Wir bitten dich um einen Vorschlag von außen. Wir stimmen dem Vorschlag zu, wenn er sicher ausführbar ist.“
+    - Klaus steht mit der neuen Bremse neben dem Tisch.
+    - „@klaus Ich arbeite mit. Vielen Dank, dass ihr euch die Zeit genommen habt, genau hinzuhören.“
+    - wenn: e6
+      text: „@klaus Auch du. Ich hab gedacht, ich könnte das mit dem Hebel nicht mehr erklären.“
+    - wenn: e7
+      text: „@klaus Beim Kistentragen war ich froh, dass ich nicht alles gleich noch mal erzählen musste.“
+    - Die beiden Modelle stehen nebeneinander. Beide sind ein gangbarer Weg; jedes verlangt einen wirklichen Verlust.
+    tut:
+    - setze:
+        beratung: true
+    optionen:
+    - text: Hellas Kahn verwenden
+      tut:
+      - setze:
+          plan: 1
+      nach: f2
+    - text: Bents Rinnenholz verwenden
+      tut:
+      - setze:
+          plan: 2
+      nach: f5
+    - text: weiter überlegen
+      tut:
+      - setze:
+          plan: 0
+  f1a:
+    text:
+    - Hella berührt das Bootsmodell.
+    - „@hella Mit meinem Kahn retten wir die drei, aber meine Gehilfen und ich verlieren unsere Arbeit vorerst. Ein anderer Kahn würde am Fels ebenso beschädigt.“
+    - Bent berührt das andere Modell.
+    - „@bent Mit dem Holzlastzug bleibt der Kahn. Uns fehlt das lange Rinnenholz; sieben Haushalte merken das nächste Saison, weil Ersatz nicht rechtzeitig kommt.“
+    - Beide warten auf deinen Vorschlag.
+    optionen:
+    - text: Hellas Kahn verwenden
+      tut:
+      - setze:
+          plan: 1
+      nach: f2
+    - text: Bents Rinnenholz verwenden
+      tut:
+      - setze:
+          plan: 2
+      nach: f5
+    - text: weiter überlegen
+      tut:
+      - setze:
+          plan: 0
+  f2:
+    text:
+    - wenn: leisten == 0
+      text:
+      - Hella deckt den Kahn am Schuppenhof auf. Er verbleibt hier auf seinen Stützen bis zur endgültigen Bestätigung. Klaus kommt mit dem Bündel kurzer Leinen. Er hat die Kurbel daneben gelegt, aber noch nichts befestigt.
+      - „@hella Das sind die Stellen, an denen ich hinterher sägen muss.“
+      - Sie zieht mit Kreide mehrere Striche entlang der oberen Bordwand und markiert die Stellen, die an den Felsvorsprüngen hängen bleiben würden.
+      - „@hella Wir schneiden erst, wenn wir sicher sind. Die Seiten bleiben so hoch, dass jede einzelne Person trocken hineinkommt. Der schmale Boden passt zwischen die Felsen. An die Stellen, wo das Holz reibt, kommen feste Leisten.“
+      - Sie legt zwei dünne, flexible Holzleisten auf die Bank.
+      - „@hella Die Leisten können wir vorab anhalten, noch ohne einen Nagel einzuschlagen. Wenn sie dabei wegrutschen und brechen, nehmen wir die kürzeren Ersatzstücke. Kein Mensch muss wegen eines Brettchens etwas riskieren.“
+    - wenn: leisten == 1
+      text: „@hella Die lange Leiste ist gebrochen. Wir haben die kurzen Stücke noch.“
+    - wenn: leisten == 2
+      text: „@hella Die langen Leisten passen, wir haben sie bereitgelegt.“
+    - wenn: leisten == 3
+      text: „@hella Die kurzen Stücke sind vorbereitet.“
+    optionen:
+    - text: die Leisten anpassen
+      probe:
+        wert: geschick
+        schwer: 9
+        gelungen: f3
+        misslungen: f3_bruch
+      wenn: leisten == 0
+    - text: gemeinsam ausrichten
+      nach: f3a
+      wenn: leisten < 2
+    - text: Übergang bestätigen
+      nach: f4
+      wenn: leisten >= 2
+    - text: anderen Weg beraten
+      tut:
+      - setze:
+          plan: 0
+      nach: f1a
+  f3:
+    text:
+    - Du schiebst die dünne Leiste entlang der vom Fels gefährdeten Ecke. Ihre Biegung passt sich genau der unteren Kante an. Hella hält das andere Ende hoch, und als du es absetzt, bleiben beide Holzstücke unversehrt. Sie legt sie neben die Kreidestriche.
+    - „@hella Sauber. Wenn wir sie anbringen, nehmen sie den ersten Stoß auf. Die Ersatzstücke bleiben im Schuppen. Das ist gutes Material.“
+    tut:
+    - setze:
+        leisten: 2
+    nach: f4
+  f3a:
+    text:
+    - Hella legt die Holzstücke in eine Reihe. Statt einer langen Leiste werden zwei kürzere Stücke an den beiden Stellen verwendet, an denen der Fels den größten Druck ausübt. Du hältst das eine Stück flach an den Bootsboden, während Hella die Form des anderen abzeichnet.
+    - „@hella So passt es. Dauert nur etwas länger, wenn wir es anbringen. Und wir brauchen eine Verbindung mehr.“
+    - Klaus steckt einige Nägel in seine Tasche, ohne sie einzuschlagen. Der Kahn bleibt unberührt, nur Kreidestriche kennzeichnen die geplanten Schnitte und Stellen für die Leisten.
+    tut:
+    - setze:
+        leisten: 3
+    nach: f4
+  f4:
+    text:
+    - wenn: gesehen_boot
+      text: „@hella Mein Ja gilt. Wir holen sie einzeln im Kahn herüber. Danach kann ich mit ihm nie wieder Ladung fahren. Die langen Hölzer bleiben ganz.“
+      sonst:
+      - Hella steht am Kahn beim Schuppenhof, schaut über die Bordwände und dann hinunter zur Bucht.
+      - „@hella Die drei werden unten einzeln einsteigen. Wir ziehen den Kahn zwischen den beiden Absätzen am Lastseil. Die alte Winde und die verlorene Leine brauchen wir nicht. Klaus hat die neue Bremse geprüft. Wir befestigen die Leinen erst, wenn der Stand des Wassers ruhig genug ist.“
+      - Sie fährt mit der flachen Hand über einen der Kreidestriche.
+      - „@hella Wenn wir hier sägen, verliere ich meinen Kahn. Kein späteres Ausbessern wird ihn wieder zu unserem Arbeitsboot machen. Bent behält seine langen Hölzer. Das ist der Preis.“
+      - Bent nimmt ihre Hand für einen Moment mit beiden Händen.
+      - „@bent Wenn du zustimmst, teilen wir hinterher so viel Arbeit mit dir, wie wir können. Einen Ersatz kann ich dir heute nicht versprechen.“
+      - Hella nickt.
+      - „@hella Ich stimme zu.“
+    tut:
+    - setze:
+        gesehen_boot: true
+    optionen:
+    - text: Boot endgültig verwenden
+      nach: f4b
+    - text: noch einmal beraten
+      tut:
+      - setze:
+          plan: 0
+      nach: f1a
+  f4b:
+    text:
+    - Hella prüft erst noch einmal die Wasserlage. Sie wartet, bis das Wasser hinter dem Felsarm ruhig liegt. Dann bringt ihr den Kahn von seinem Lagerplatz zum unteren Ufer. Hella sägt dort die störenden Ränder ab und befestigt die Schutzleisten.
+    - Greta zieht mit der Vorleine das Ersatzlastseil zum unteren Absatz. Dort befestigt sie es am niedrigen Anker; am Landufer wird es ebenfalls festgemacht. Hella legt die Führung des Kahns an dieses Seil und gibt zwei Zugleinen aus. Greta zieht den leeren Kahn auf ihrer Seite heran. Klaus bedient an Land die Rückführung.
+    - Marten steigt als Erster hinein. Er hält ein Bündel fest an sich gedrückt. An der engsten Stelle kratzt Holz über Stein. Klaus hält die Führung gleichmäßig, bis Marten den flachen Absatz auf eurer Seite erreicht.
+    - Greta zieht den leeren Kahn wieder zu sich. Suse kommt als Nächste. Beim Aussteigen sieht sie auf Hellas Hand.
+    - „@suse Die machen wir morgen wieder sauber.“
+    - Greta zieht den leeren Kahn zum letzten Mal heran. Greta steigt zuletzt ein. Der Kahn hat zwischen den Felsen inzwischen tiefe Scharten im Holz; die Leisten halten gerade noch. Gemeinsam zieht ihr ihn bis auf den trockenen Strand. Greta setzt beide Füße auf die Steine und stellt eine Flasche aus braunem Leder darauf.
+    - Hella streicht einmal über die gerissene Kante des alten Boots. Dann legt sie Greta die Hand auf die Schulter.
+    - „@hella Da bist du ja.“
+    tut:
+    - setze:
+        gerettet: true
+        boot: true
+    - ep: 4
+    - gehe: rettungsplatz
+  f5:
+    text:
+    - wenn: stuetzen == 0
+      text:
+      - Bent zeigt im Materiallager die Balken. Sie liegen in ihrer gesamten Länge auf den Stützen, hier bleiben sie bis zur endgültigen Bestätigung. Zwei kurze lose Bretter dienen als Unterlage für das kleine Modell des Lastzugs.
+      - „@bent Hier sind die Markierungen für die Salzrinnen. Den Bock müssen wir niedriger machen, sonst würde er bei einem seitlichen Zug nach außen kippen. Dafür gehen diese langen Strecken verloren.“
+      - Er legt ein Richtscheit quer über den ersten Balken.
+      - „@bent Noch wird nicht gesägt. Wir sehen nur nach, wie der Bock in die alten Aussparungen passt. Die neue Bremse soll das Gewicht halten, auch wenn jemand die Kurbel loslässt.“
+      - Klaus stellt die Kurbel neben das Modell.
+      - „@klaus Und den Korb prüfen wir leer. Kein Mensch hängt am Seil, solange wir es ausprobieren.“
+      - Bent richtet das Modell auf und zeigt dir die kurzen Abstandshalter.
+    - wenn: stuetzen == 1
+      text: „@bent Der dünne Abstandshalter ist gesplittert. Die Klötze liegen bereit.“
+    - wenn: stuetzen == 2
+      text: „@bent Die Abstandshalter passen, die Balken sind angezeichnet.“
+    - wenn: stuetzen == 3
+      text: „@bent Die Klötze sind ausgerichtet, das Holz bleibt bis zur Entscheidung ungekürzt.“
+    optionen:
+    - text: Abstandshalter prüfen
+      probe:
+        wert: kraft
+        schwer: 9
+        gelungen: f6
+        misslungen: f6_bruch
+      wenn: stuetzen == 0
+    - text: die Stützen ausrichten
+      nach: f6a
+      wenn: stuetzen < 2
+    - text: Übergang bestätigen
+      nach: f7
+      wenn: stuetzen >= 2
+    - text: anderen Weg beraten
+      tut:
+      - setze:
+          plan: 0
+      nach: f1a
+  f6:
+    text:
+    - Du drückst die quer liegenden Stützen so lange gleichmäßig auf die beiden Markierungen, bis Bent den Abstandshalter einschieben kann. Er setzt das kleine Bockmodell zunächst ohne Last auf die eingezeichneten Positionen, die den Abständen der alten Aussparungen entsprechen. Als er die Hände wegnimmt, steht das Modell ruhig.
+    - „@bent Das passt. Die zusätzlichen Stützen brauchen wir dann nicht zu kürzen. Das ist ein Stück Holz, das der Werkstatt erhalten bleibt.“
+    tut:
+    - setze:
+        stuetzen: 2
+    nach: f7
+  f6a:
+    text:
+    - Bent setzt vier kleine Holzklötze an die markierten Positionen auf der Modellunterlage. Mit der Hand prüft er, welche Seite besonders fest gegen den Fels liegt. Du hilfst ihm, die beiden vorhandenen Stützen nacheinander an den passenden Stellen anzusetzen.
+    - „@bent Zuerst muss der Stand stimmen. Das Seil zieht hinterher gerade, die Stützen dürfen sich seitlich nicht bewegen.“
+    - Klaus prüft das Modell mit einem kleinen Sandsack. Der Sack bewegt sich nur, wenn er die Kurbel bewusst dreht. Bent nickt.
+    - Die wichtigsten Schnittstellen sind jetzt angezeichnet. Die langen Balken liegen noch ungekürzt auf den Böcken.
+    tut:
+    - setze:
+        stuetzen: 3
+    nach: f7
+  f7:
+    text:
+    - wenn: gesehen_holz
+      text: „@bent Ich bin einverstanden. Wir nehmen den Korb. Was wir dafür kürzen, fehlt uns für die Salzrinnen. Das kostet uns einen Teil der Ernte. Hellas Boot bleibt heil.“
+      sonst:
+      - Bent steht im Materiallager neben den langen Balken, auf denen die alten Maße für die Salzrinnen zu sehen sind.
+      - „@bent Wenn wir sie jetzt kürzen und bohren, können wir aus diesen langen Stücken keinen neuen Rinnenstrang bauen. Das Holz gehört den Leuten, für die ich die Vorräte verwalte. Ich habe sie gefragt. Sie wollten die Arbeiter wieder zu Hause haben. Ich darf es dafür verwenden.“
+      - Hella stellt sich auf die andere Seite des Bocks.
+      - „@hella Mein Kahn bleibt dann heil. Ich kann die Familien auf den abgelegenen Wegen weiter bedienen. Wenn wir nach dem Übergang anderes Holz heranbringen, stelle ich einen Teil der Fahrten zur Verfügung.“
+      - Bent streicht über die letzte durchgehende Markierung auf dem Balken.
+      - „@bent Danke. Die Ernte wird kleiner. Aber wir haben noch Hände und andere Arbeit.“
+      - Klaus setzt die Kurbel probeweise an die neue Bremse.
+      - „@klaus Wir holen immer nur einen Menschen herüber. Vorher prüfe ich die Führung und die Bremse noch einmal zusammen mit Hella.“
+      - Bent nickt.
+      - „@bent Ich stimme zu.“
+    tut:
+    - setze:
+        gesehen_holz: true
+    optionen:
+    - text: Holz endgültig verwenden
+      nach: f7b
+    - text: noch einmal beraten
+      tut:
+      - setze:
+          plan: 0
+      nach: f1a
+  f7b:
+    text:
+    - Hella prüft das Wetter und die Lage in der Kluft. Erst als beide Ufer ruhig und alle am sicheren Platz sind, beginnen die Arbeiten. Ihr bringt die Hölzer zum Zugplatz. Bent kürzt sie und setzt die Teile in die vorbereiteten Aussparungen. Wo zuvor die Markierung für eine Salzrinne war, entsteht eine Bohrung für den Bock.
+    - Greta zieht mit der Vorleine das Lastseil zum hohen Steinauge und befestigt es dort. Bent sichert das andere Ende am neuen Bock und dem Landauge. Hella hängt den Korb mit seiner Führung an das gespannte Seil. Klaus lässt ihn leer hinüber und zurückfahren, dann prüft er die neue Bremse.
+    - Als Marten darin sitzt, dreht Klaus langsam die Kurbel. Der Korb reicht knapp an den Rand des oberen Felsens. Hella hält die Seitenführung gerade, bis Marten aussteigen kann.
+    - 'Suse folgt. Ihr erster Satz auf festem Boden gilt Greta: „@suse Jetzt du.“'
+    - Greta steigt zuletzt ein. Am Ende des Weges nimmt sie ihre braune Wasserflasche aus dem Korb und setzt sie auf den Stein neben Klaus.
+    - „@greta Danke. Das war genau die richtige Geschwindigkeit.“
+    - Klaus hält die Kurbel noch einen Augenblick fest, dann lässt er sie los. Der Korb bleibt sicher stehen.
+    - Bent legt einen der abgeschnittenen Holzreste zu den anderen. Als ihm Marten die Hand hinhält, ergreift er sie.
+    - „@bent Gut. Dann sind wir wieder vollständig.“
+    tut:
+    - setze:
+        gerettet: true
+        holz: true
+    - ep: 4
+    - gehe: rettungsplatz
+  f8:
+    text:
+    - Marten hat sich auf einen flachen Stein gesetzt. Aus dem Bündel holt er einen fast fertigen hölzernen Löffel. Diesmal verläuft der Stiel tatsächlich gerade.
+    - „@marten Drei Tage hatte ich Zeit für den hier. Hella wird eine Schüssel dazu brauchen.“
+    - Suse nimmt den Löffel, hält ihn probeweise über die Hand und reicht ihn ihm dann wieder.
+    - „@suse Du hast nur den Stiel gerade gemacht. Die Schale ist schief.“
+    - Marten lacht und betrachtet das Holz noch einmal.
+    - Greta setzt ihre Flasche neben die beiden und holt von einem zweiten Stein drei kleine Stoffbeutel.
+    - „@greta Einer für jeden. Trockenes Brot. Das haben wir oben übrig behalten. Wir können es im Schuppen teilen.“
+    - Sie schaut den Pfad entlang, wo Klaus die Werkzeuge trägt. Dann wendet sie sich an dich.
+    - „@greta Es ist gut, dass wir alle heil herübergekommen sind. Jetzt möchte ich, dass im Arbeitsbuch steht, was wir auf der Platte gesehen haben. Klaus hat es verdient, dass man genau aufschreibt, was passiert ist.“
+    - Die drei gehen gemeinsam zum Schuppenhof. Marten trägt den Löffel aufrecht vor sich, damit er keinen Sand daran bekommt.
+    tut:
+    - setze:
+        strand: true
+  f9:
+    text:
+    - Greta hat das Arbeitsbuch auf die Bank gelegt. Klaus sitzt daneben. Er hält den Stift, wartet aber, bis Greta den ersten Satz gesprochen hat.
+    - „@greta Schreib, dass Marten und Suse unmittelbar vor der Vorderkante standen. Die Bühne kam beim Anheben auf sie zu.“
+    - Klaus schreibt langsam.
+    - „@greta Schreib auch, dass sie nach dem Kappen der Leine zurück in die Kluft geschwenkt ist. Das ist alles, was ich selbst gesehen habe.“
+    - „@klaus Ich möchte ergänzen, dass ich zweimal am Hebel gezogen habe, um die Winde zu stoppen. Die Klinke hielt trotzdem nicht.“
+    - „@greta Dann schreib das als deine Aussage dazu. Das hast du gesehen, ich nicht.“
+    - Er setzt eine weitere Zeile darunter. Beide lesen den Eintrag für sich durch und unterschreiben. Klaus blättert nicht zurück zu den Zahlen der Lohnrechnung. Er schließt das Buch und bringt es zurück auf den Tisch im Arbeitsschuppen.
+    - „@klaus Das können die Verantwortlichen nachsehen. Wenn sie noch einmal nach dem Unfall fragen. Nicht jeder muss deshalb das ganze Buch lesen.“
+    tut:
+    - setze:
+        eintrag: true
+    nach: f10
+  f10:
+    text:
+    - Auf dem Hof sind Menschen aus den umliegenden Arbeitsstätten zusammengekommen. Einige haben die Werkzeuge weggeräumt. Andere stehen in kleinen Gruppen und schauen zu dem Tisch, an dem Bent die alte Klinke abgelegt hat.
+    - Klaus bleibt neben Greta stehen.
+    - „@klaus Ich würde gern wissen, was die anderen hören werden.“
+    - „@greta Ich könnte ihnen erzählen, was ich gesehen habe. Dann müssen wir beide vor allen sprechen. Oder wir hängen einen kurzen Text aus, auf dem steht, warum die Leine gekappt werden musste. Ohne unsere Namen und ohne die persönlichen Einzelheiten.“
+    - Klaus schaut auf den Boden.
+    - „@klaus Ich würde es vor allen erzählen, wenn es hilft. Aber ich würde auch gern mal einen Abend haben, an dem niemand fragt, ob ich am Hebel etwas falsch gemacht habe.“
+    - „@greta Der Aushang räumt bestimmt nicht jede Geschichte aus. Das Gespräch könnte das eher. Es reicht, eine Form für heute zu wählen. Bis zur nächsten regulären Arbeitsversammlung belassen wir es bei dieser Form.“
+    - Klaus richtet den Kragen seines Mantels.
+    - „@klaus Ich bin mit beidem einverstanden.“
+    - Beide bitten dich um einen Vorschlag, wie die Beschäftigten informiert werden sollen.
+    optionen:
+    - text: persönliche Aussprache vorschlagen
+      nach: f11
+    - text: sachlichen Aushang vorschlagen
+      nach: f12
+    - text: später entscheiden
+  f10a:
+    text:
+    - Greta deutet zum Arbeitsschuppen hinüber.
+    - „@greta Das Zeugnis steht darin, egal welche Form wir wählen. Ein persönliches Gespräch räumt Gerüchte besser aus, aber Klaus muss vor vielen Leuten darüber reden. Ein Aushang nennt die Fakten ohne Namen. Wir belassen es für heute bei der gemeinsam gewählten Form.“
+    optionen:
+    - text: persönliche Aussprache vorschlagen
+      nach: f11
+    - text: sachlichen Aushang vorschlagen
+      nach: f12
+    - text: später entscheiden
+  f11:
+    text:
+    - Greta und Klaus treten zu der Gruppe auf dem Hof. Greta legt ihre Flasche auf den Tisch und wartet, bis die anderen still sind.
+    - „@greta Ich erzähle euch, wo wir standen. Nicht, was Klaus gedacht hat. Das kann ich nicht wissen.“
+    - Sie zeigt mit beiden Armen, wie die Vorderkante der Bühne auf den Absatz zu schwenkte und sich nach dem Schnitt wieder davon entfernte. Klaus erläutert, was er am Hebel versucht hat. Als er zum gescheiterten zweiten Versuch kommt, bleibt er kurz mitten im Satz stehen.
+    - Greta wartet. Dann beendet er die Schilderung mit wenigen Worten.
+    - „@klaus Das habe ich selbst gesehen.“
+    - Eine Weile kommt nur das Geräusch von einer losen Latte am Dach. Bent nimmt die alte beschädigte Klinke und legt sie auf den Tisch. Er schlägt nicht vor, gleich festzustellen, wann sie gebrochen ist.
+    - Die Leute wenden sich nach und nach wieder ihrer Arbeit zu. Einer der Männer reicht Klaus die Kurbel.
+    - „@klaus Jetzt haben sie es von uns gehört.“
+    tut:
+    - setze:
+        oeffentlich: true
+    nach: f13
+  f12:
+    text:
+    - 'Greta legt ein größeres Stück Papier auf den Tisch. Klaus schreibt einen kurzen Text: Beim Versagen der alten Winde musste die gespannte Leine gekappt werden, damit die beschädigte Bühne von den Menschen am Absatz wegschwenkte. Die drei Arbeiter sind nun wieder an Land.'
+    - Greta liest die Worte noch einmal und setzt einen kleinen Strich unter die letzte Zeile.
+    - „@greta So ist es richtig.“
+    - Gemeinsam bringen sie das Blatt am Schuppentor an. Zwei Arbeiter bleiben vor dem Aushang stehen. Einer liest langsam vor. Der andere blickt kurz zu Klaus, sagt aber nichts.
+    - Klaus zieht den Mantel enger und setzt sich auf die Bank neben dir.
+    - „@klaus Wenn jemand genau nachlesen muss, steht alles im Buch. Es wird bestimmt noch Fragen geben. Aber heute ist das genug.“
+    - Greta stellt die Wasserflasche zwischen euch.
+    tut:
+    - setze:
+        buch: true
+    nach: f13
+  f13:
+    text:
+    - wenn: boot
+      text:
+      - Hella steht am Rand des Hofs und rollt das feuchte Segeltuch zusammen. Auf dem Strand liegt ihr alter Kahn, nur ein leerer flacher Rumpf. Einer ihrer Gehilfen wird ihr morgen helfen, die noch brauchbaren Teile zu bergen; sie kann ihre üblichen Fahrten damit nicht mehr aufnehmen.
+      - Bent legt ein kleines Stück Rinnenholz auf die Bank, nur ein Modell, kein neu gewonnenes Material.
+      - „@bent Die langen Hölzer bleiben für die Salzarbeit. Und ich werde Hella morgen mit den Beschäftigten zusammensetzen. Ein Teil der Arbeit kann verteilt werden, bis sie einen anderen Kahn hat.“
+      - Hella zieht das Tuch glatt.
+      - „@hella Ich bin froh, dass sie wieder zu Hause sind. Und ich werde das Ding da unten vermissen.“
+      sonst:
+      - Bent steht am Rand des Hofs und zählt die kurzen Holzreste, die von den langen Balken geblieben sind. Ein Teil wird noch brauchbar sein. Die langen Rinnenmaße lassen sich damit nicht mehr erreichen.
+      - Hella schlägt das Segeltuch ihres unbeschädigten Kahns auf. Die beiden zusammengelegten Paar Handschuhe liegen noch auf der vorderen Bank.
+      - „@hella Meine Fahrten kann ich wieder aufnehmen. Wenn ihr bei der Ersatzbeschaffung später Hilfe braucht, kommen wir mit dem Kahn so weit, wie er fahren kann.“
+      - Bent legt das Rechenblatt aus dem Arbeitsbuch neben die Reste.
+      - „@bent Das wird eine kleinere Ernte. Wir finden vor dem Winter andere Arbeit für die Leute. Leicht wird das nicht.“
+    - Klaus trägt seine vertraute Kurbel unter das Vordach. Er hängt sie an einen Haken, dessen Sitz er vorher mit beiden Händen prüft. Martens Löffel liegt auf der Bank. Suse schaut ein letztes Mal darauf, nimmt die braune Wasserflasche und füllt sie am Fass. Greta wartet an der Tür, bis alle bereit sind, zum Damm zu gehen.
+    - „@hella Jetzt gibt es erst einmal etwas Warmes. Das gehört auch zur Arbeit.“
+    - Der Weg zur äußeren Platte bleibt gesperrt. Am Hof stehen aber wieder alle Menschen, die dort hingehören.
+    - wenn: buch
+      text: Klaus bleibt beim Vorbeigehen stehen. „@klaus Heute muss ich es nicht noch einmal vor allen erzählen.“
+      sonst: Klaus bleibt beim Vorbeigehen stehen. „@klaus Heute hat keiner zu Ende geraten, was ich angeblich gemacht habe.“
+    tut:
+    - ep: 3
+    - gold: 28
+    - wenn: (boot und leisten == 2) oder (holz und stuetzen == 2)
+      dann:
+      - gold: 3
+    - erledigt: hilfe
+    - wenn: boot und oeffentlich
+      dann:
+      - chronik: Du hast die drei Arbeiter mithilfe von Hellas aufgegebenem Kahn gerettet, das Rinnenholz erhalten und Greta und Klaus zu einer persönlichen Aussprache ermutigt.
+    - wenn: boot und buch
+      dann:
+      - chronik: Du hast die drei Arbeiter mithilfe von Hellas aufgegebenem Kahn gerettet, das Rinnenholz erhalten und die sachliche Mitteilung ohne persönliche Einzelheiten gewählt.
+    - wenn: holz und oeffentlich
+      dann:
+      - chronik: Du hast die drei Arbeiter mithilfe von Bents verbrauchtem Rinnenholz gerettet, Hellas Kahn erhalten und Greta und Klaus zu einer persönlichen Aussprache ermutigt.
+    - wenn: holz und buch
+      dann:
+      - chronik: Du hast die drei Arbeiter mithilfe von Bents verbrauchtem Rinnenholz gerettet, Hellas Kahn erhalten und die sachliche Mitteilung ohne persönliche Einzelheiten gewählt.
+    - beende: modul-zwei
+  abrutsch:
+    text:
+    - Der Fuß findet zwischen den nassen Rinnen keinen Halt. Die Sicherung hält dich; dabei verbiegt sich die Ersatzklammer. Hella zieht das Tau wieder ein und legt das beschädigte Stück daneben.
+    - „@hella Du warst gesichert, das ist gut. Die Klammer kann ich nicht wieder benutzen. Wir nehmen den Weg unten.“
+    tut:
+    - setze:
+        klammer: true
+    nach: a4
+  krabbe_sieg:
+    text: Die Krabbe zieht ihre Scheren an den Leib und weicht in die tiefe Spalte zurück. Der Kies kommt zur Ruhe. Du lässt sie in ihrem Versteck.
+    tut:
+    - setze:
+        krabbe: true
+    - gib: schalen
+  krabbe_flucht:
+    text: Du hältst Abstand zum Felsloch und gehst auf dem trockenen Rand weiter. Das Kratzen hinter dir bleibt in der Spalte.
+  marder_sieg:
+    text: Der Marder verschwindet mit einem letzten Satz in einer tieferen Spalte. Dort kommst du ihm nicht mehr in die Quere.
+    tut:
+    - setze:
+        marder: true
+    - gib: ring
+  marder_flucht:
+    text: Du trittst auf den breiten Weg zurück. Der Marder bleibt im Gras am Eingang der Nische.
+  kippen:
+    text:
+    - Der Stein kippt ein wenig weiter, als Bent erwartet hatte. Die Klammer verbiegt sich, bleibt aber zwischen Stein und Stütze, bis ihr beide wieder Abstand genommen habt. Bent hebt die Klammer auf, nachdem der Stein sich gesetzt hat.
+    - „@bent Zu weich. Zum Glück haben wir den Hebel.“
+    - Er legt die drei Holzstützen neu zurecht.
+    tut:
+    - setze:
+        versuch: true
+    nach: b5
+  f3_bruch:
+    text:
+    - Die dünne Leiste löst sich aus der provisorischen Halterung und der schmale Holzstreifen bricht an einer Stelle. Hella hält das andere Ende fest.
+    - „@hella Kein Problem. Das ist gerade der Grund, warum wir kein Boot ins Wasser setzen, bevor wir die Teile geprüft haben.“
+    - Sie legt zwei kürzere, bereits zugeschnittene Stücke an die markierten Stellen.
+    tut:
+    - setze:
+        leisten: 1
+    optionen:
+    - text: gemeinsam ausrichten
+      nach: f3a
+      wenn: leisten < 2
+    - text: anderen Weg beraten
+      tut:
+      - setze:
+          plan: 0
+      nach: f1a
+  f6_bruch:
+    text:
+    - Eine der provisorischen Stützen verrutscht auf dem ebenen Platz und der dünne Abstandshalter splittert. Bent nimmt die Stützen weg, bevor das Modell kippen kann.
+    - „@bent Gut, dass wir hier ohne Gewicht prüfen. Wir nehmen die vorbereiteten kleinen Klötze. Die passen zwar nicht so schnell, aber genauer.“
+    tut:
+    - setze:
+        stuetzen: 1
+    optionen:
+    - text: die Stützen ausrichten
+      nach: f6a
+      wenn: stuetzen < 2
+    - text: anderen Weg beraten
+      tut:
+      - setze:
+          plan: 0
+      nach: f1a
+  hof:
+    text: Mit wem möchtest du sprechen?
+    optionen:
+    - text: mit Greta reden
+      antwort: „@greta Die Flasche fülle ich heute am Fass. Das ist mir lieber als oben an der Zisterne.“
+    - text: mit Marten reden
+      antwort: „@marten Der Löffel ist fertig. Welche Schale dazu passt, finden wir noch heraus.“
+    - text: mit Suse reden
+      antwort: „@suse Momentan benutzt ihn keiner. Das ist die gute Nachricht.“
+    - text: zurück zum Hof
+  reden:
+    text: Mit wem möchtest du sprechen?
+    optionen:
+    - text: mit Hella reden
+      antwort:
+      - wenn: nicht wasser
+        text: „@hella Am Wasserweg brauchen wir einen sicheren Platz zum Anlegen.“
+      - wenn: nicht zug
+        text: „@hella Für den Zugweg brauchen wir die Ersatzleine.“
+      - wenn: nicht sprache
+        text: „@hella An der Sprechstelle müssen wir einander hören können.“
+      - wenn: bereit und nicht ruf
+        text: „@hella Jetzt müssen wir hören, was die drei uns von drüben zu sagen haben.“
+      - wenn: ruf und nicht vorleine
+        text: „@hella Erst die dünne Leine hinüber. Mit der holen sie sich die dicke nach.“
+      - wenn: vorleine und nicht gerettet
+        text: „@hella Noch können wir wählen, was wir entbehren können. Den Kahn oder die langen Hölzer.“
+      - wenn: gerettet
+        text: „@hella Jetzt müssen wir klären, wie die anderen davon erfahren.“
+      wenn: laeuft(modul-zwei)
+    - text: mit Klaus reden
+      antwort:
+      - wenn: gerettet
+        text: „@klaus Ich bleib hier. Wenn einer fragt, sag ich ihm, was ich getan habe.“
+        sonst:
+        - wenn: ruf
+          text: „@klaus An die neue Bremse gehen wir zusammen. Einer prüft nach, was der andere macht.“
+          sonst:
+          - wenn: zwei
+            text: „@klaus Wenn ich jetzt an die Winde müsste … Mir zittern schon die Finger, wenn ich nur daran denke.“
+            sonst:
+            - wenn: eins
+              text: „@klaus Der Haken ist weg. Ich sehe immer noch die Stelle, wo er saß.“
+              sonst: „@klaus Ich hab immer noch das Geräusch von der Winde im Ohr.“
+      wenn: laeuft(modul-zwei)
+    - text: mit Bent reden
+      antwort:
+      - wenn: nicht gerettet
+        text: „@bent Leg die Hände ruhig auf den Tisch. Hier können wir in Ruhe beraten.“
+        sonst:
+        - wenn: eintrag
+          text: „@bent Wir können vor allen sprechen oder das Blatt am Tor anschlagen.“
+          sonst: „@bent Die Arbeit kann warten. Heute sind wir wieder vollständig.“
+    - text: nach Marten fragen
+      antwort: Er schnitzt im Schuppenhof schiefe Löffel; Hella hofft, ihn bald wiederzusehen.
+      wenn: eins und nicht gerettet
+    - text: zurück zum Schuppen
+  wege:
+    text: Vom Schuppen aus kommst du zum Hof, zum Lager und zur Uferkante.
+    optionen:
+    - text: zum Schuppenhof
+      tut:
+      - gehe: schuppenhof
+    - text: zum Materiallager
+      tut:
+      - gehe: materiallager
+    - text: zur Uferkante
+      tut:
+      - gehe: uferkante
+    - text: zurück zum Schuppen
