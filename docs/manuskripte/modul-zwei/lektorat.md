@@ -225,3 +225,18 @@ Geprüfte Fassung: Manuskript-Blob `dad2ed1d3e46e11a4834630ba995027d29e62302`, 1
 7. **Fürs Ohr:** Geänderte kurze Weg- und Zustandstexte sprechen die Sachlage ohne zusätzliche Entscheidung aus; die vorhandenen Optionen bleiben knapp und verständlich. Keine neue Niederlagenszene oder erzwungene Wiederholung. 
 
 **Übergabe:** Trägt. Die früheren Befunde sind durch die tatsächlich gelesenen Bedingungen und Texte behoben. Manuskript in der geprüften Fassung aus lektorischer Sicht zum Setzen freigegeben; tatsächliche Spielbarkeit, Übergänge, Einmaligkeit von Szenen und belohnungsfreie Wiederbesuche bleiben Gegenstand der Setzprüfung und des anschließend unabhängigen Probespiels.
+
+### Runde 8, Lektor, Manuskript ab Zeile 1536 und abhängige Wege, Urteil: überarbeiten
+
+| Nr. | Schwere | Stelle | Was stimmt nicht | Woran man es merkt | Antwort des Autors | Nachgeprüft |
+|---|---|---|---|---|---|---|
+| 8.1 | schwer | Z. 1553, Ort 3 und Ort 5 | Bent bietet am Ziel selbst den Rückweg dorthin an. | Nach der Einleitung oder nach H2 sitzt Bent frei ansprechbar am Arbeitsschuppen. Sein einziger neuer Satz vor Rettung lautet dort „Zurück zum Arbeitsschuppen? Ich zeig dir den Weg.“ Das Angebot braucht eine Ortsbedingung und Bent am Tisch eine dort passende Auskunft. | Nach Ort getrennt, Z. 1553 und 1562. | behoben, Runde 9 |
+| 8.2 | mittel | Z. 1555–1557, Z3 bis Z3c | Bei Klaus ist der Wechsel zwischen Vorbereitung und tatsächlicher Zusage unklar. | Nach Z3 kann man vor Z3a am Schuppen bleiben. „An die neue Bremse gehen wir zusammen“ nimmt dann Klaus' Entscheidung aus dem Gespräch mit Greta vorweg. Z3 nennt den Meilenstein vorbereitet, erst Z3c abgeschlossen. Den Wechsel ausdrücklich an Z3c binden und jeweils nur die jüngste Auskunft verwenden. | Wechsel erst nach Z3c, Z. 1556–57. | behoben, Runde 9 |
+
+**Hörerweg und Gegenproben.** A → B → C, nach Z3 noch einmal am Tisch, nach dem Ruf weg und zurück, Boot vorbereitet, mit Holz gerettet, Aushang. Bei den übrigen fünf Reihenfolgen ändern sich nur Hellas offene Arbeiten. H1 vor und nach Vorwahl, beide Kampfauftakte erst bei Angriff einschließlich erneutem Versuch nach Flucht, Landanker vor dem Wurf sowie F4 und F7 nach Probe, Ersatzweg und Umwahl passen. Die kurze Bestätigung wahrt jeweils den Preis und die Möglichkeit zur Umkehr. Nach beiden Rettungen die neuen drei Auskünfte zur Weitergabe nur bei offener Beratung F10/F10a einsetzen. Nach F11 oder F12 bleiben die vier Abschlusskombinationen unberührt. Die in Runde 7 geprüften Korrekturen bleiben im betroffenen Bereich erhalten.
+
+### Runde 9, Lektor, Nachprüfung 8.1 und 8.2, Urteil: trägt
+
+**8.1 behoben.** Am Tisch und nach der Rückkehr aus H2 bietet Bent eine Beratung an. Den Rückweg bietet er ausschließlich im Materiallager an, wenn er dort anwesend ist. Ort 5 bleibt maßgeblich für seine Anwesenheit.
+
+**8.2 behoben.** Bei Unterbrechung zwischen Z3 und Z3a gilt weiter die Auskunft aus Z2. Erst nach dem abgeschlossenen Gespräch Z3c hört man die Zusage, auch bei sofortiger Rückkehr vor Z3d. Die Beschränkung auf den jüngsten Stand schließt frühere Auskünfte aus. Keine neuen Befunde auf den betroffenen Wegen.
