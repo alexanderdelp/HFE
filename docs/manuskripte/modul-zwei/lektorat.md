@@ -279,3 +279,24 @@ Prüfer ohne Fehler und Warnungen. 42 Tests bestanden. Bot 18 von 20 Läufen bee
 
 **Nachtrag zur laufenden Runde 10.** Z. 435 nennt nun den festen Strandpfad und die Ausladung, damit ist 10.1 behoben. Die freiwillige direkte Rückkehr in Z. 1566 führt nach A8, B7 oder C6 jeweils über den bekannten Weg zum Eintritt in Ort 3. In allen sechs Reihenfolgen löst derselbe Eintritt den noch offenen Rückkehrmoment aus. Wer vorerst weiter erkundet, behält die bisherigen Ausgänge. Weder erneute Zielzählung noch eine Abkürzung vor Zielabschluss. Urteil bleibt **trägt**.
 Z. 739 nach dem Lektorat in die neutrale Erzählperspektive zurückgesetzt.
+
+### Blindspiel 2 · Auswertung des Autors
+
+- Schwer. Reichweite bei A2 und Fund A3, räumliche Zuordnung vor C6 und wiederholtes Ablegen der Klinke korrigiert. Der Abbau des Provisoriums wird im Ablauf gezeigt.
+- Mittel. Bremsfunktion, Prüfung der Auflager, Wiedererkennen, Kreidemarkierungen, Wortwahl und Dank präzisiert. Synonyme für Wege beim Setzen ergänzen. Freie Eingaben außerhalb der Auswahl können in der Engine weiterhin anders verstanden werden.
+- Leicht. Der Zeitverlauf bei der Rückkehr bleibt gerafft. Die kürzere Aussage beim gemeinsamen Arbeiten verrät absichtlich nicht jedes Detail. Der erste Abbruch trat in beiden Durchgängen nicht mehr auf.
+
+### Runde 11, Lektor, Manuskript nach Blindspiel 2 gegenüber 4bbaa95, Urteil: überarbeiten
+
+| Nr. | Schwere | Stelle | Was stimmt nicht | Woran man es merkt | Antwort des Autors | Nachgeprüft |
+|---|---|---|---|---|---|---|
+| 11.1 | schwer | C6, Z3a | „Wir zeigen von hier mit dem Tuch“ verlegt das Zeichen an den oberen Spalt. | Hella steht direkt am Spalt. In Z3a steigt Bent zum deutlich getrennten Wasserabsatz hinunter, um das Tuch zu heben. Bei C vor A folgt zudem „Welcher Absatz“, obwohl Ort 24 jetzt die Öffnung offenlässt und Ort 11 einen Absatz mit zwei Öffnungen zeigt. | | behoben, Runde 12 |
+| 11.2 | mittel | Ort 3, Z. 113 | „Der junge Mann mit der Kurbel“ passt bei direktem Einstieg E3, setzt bei E1 aber Bekanntheit voraus. | Wer nur Nele hört und sofort annimmt, hat weder von dem jungen Mann noch von seiner Kurbel gehört und trifft unterwegs niemanden. | | behoben, Runde 12 |
+
+**Gegenprobe.** C vor A in BCA, CAB und CBA, C nach A in ABC, ACB und BAC. Die Wahl der Sicherungsleine bleibt unabhängig vom Signalort schlüssig. Bei A2 und A3 braucht Hella jetzt weder Sicht auf die Schnalle noch unmittelbare Reichweite. Nach Misserfolg bleibt die Klammer verbogen, auf dem direkten Strandweg wird keine verbraucht. Hochstein vor oder nach der Bergung erlaubt die Sichtprüfung vor der Belastung in B7. Kreidestriche und Klaus’ Dank sind in E6, E7 und E7a nachvollziehbar. Beide Vorbereitungen mit Umwahl bis F4 bzw. F7, beide Rettungen, F10 sofort oder vertagt und beide Sozialfolgen geprüft. Die Bremse am Seilzug, der Abbau des Bocks und das Umdrehen der Klinke passen jeweils zur vorangegangenen Handlung. Keine weitere schwere Auffälligkeit.
+
+### Runde 12, Lektor, Nachprüfung 11.1 und 11.2, Urteil: trägt
+
+**11.1 behoben.** In C6 benennt Hella jetzt Bent und den Wasserabsatz. Z3a löst genau das ein. Vor A fehlt die Zuordnung der Öffnung, nach A ist sie über die Steinlinie bekannt. Der Satz zur Sicherung passt weiterhin vor und nach B.
+
+**11.2 behoben.** Tür, Kiste und Kurbel ergeben eine erste Beobachtung für E1, das angekündigte Erkennungszeichen für E2 und eine Fortsetzung der Bewegung aus E3. Die Formulierung legt auf keinem Weg fest, ob der Held Klaus bereits kennt. Keine weiteren Befunde zu den Änderungen.
