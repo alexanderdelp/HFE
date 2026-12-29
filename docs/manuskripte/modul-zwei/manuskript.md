@@ -1560,3 +1560,5 @@ Hella: „Jetzt müssen wir klären, wie die anderen davon erfahren.“
 Bent: „Wir können vor allen sprechen oder das Blatt am Tor anschlagen.“
 Klaus: „Ich bleib hier. Wenn einer fragt, sag ich ihm, was ich getan habe.“
 *Bent am Arbeitsschuppen vor Rettung.* Bent: „Leg die Hände ruhig auf den Tisch. Hier können wir in Ruhe beraten.“
+*Am Schuppen reden.* Mit wem möchtest du sprechen?
+*Weitere Wege.* Vom Schuppen aus kommst du zum Hof, zum Lager und zur Uferkante.
