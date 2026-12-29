@@ -240,3 +240,20 @@ Geprüfte Fassung: Manuskript-Blob `dad2ed1d3e46e11a4834630ba995027d29e62302`, 1
 **8.1 behoben.** Am Tisch und nach der Rückkehr aus H2 bietet Bent eine Beratung an. Den Rückweg bietet er ausschließlich im Materiallager an, wenn er dort anwesend ist. Ort 5 bleibt maßgeblich für seine Anwesenheit.
 
 **8.2 behoben.** Bei Unterbrechung zwischen Z3 und Z3a gilt weiter die Auskunft aus Z2. Erst nach dem abgeschlossenen Gespräch Z3c hört man die Zusage, auch bei sofortiger Rückkehr vor Z3d. Die Beschränkung auf den jüngsten Stand schließt frühere Auskünfte aus. Keine neuen Befunde auf den betroffenen Wegen.
+
+## Setzprüfung – Schritte 5 und 6
+
+Die Häkchen beziehen sich auf die Zustands- und Bedingungsanweisungen im Manuskript, einschließlich der Wiederbesuche.
+
+- [x] E1–E4. Drei getrennte Einstiege, Ablehnung und spätere Annahme, direkter Zusatz bei E3, Auftrag und erster Chroniksatz. In der Kajüte kann das Gerücht des älteren Moduls zuerst erscheinen. Für den Blindtest wurden die beiden anderen Zugänge geprüft.
+- [x] E5–E8, H1 und H2. Einmaliger Einstieg, drei Reaktionen, beide getrennten Hilfen, Erinnerungen, Wegsperre am Seitenpfad und Auskunft an der Uferkante. Nebenwege und Gespräche am Schuppen sind gebündelt.
+- [x] Z1, Z2 und Z3. Einmalige Ereignisse am Schuppen mit Zielzahl und verarbeitetem Stand, beide Ruhegespräche, angepasste Buch-, Haken- und Figurenbeschreibungen. In der Konsole alle sechs Zielreihenfolgen mit Startstufe 1 und 3 durchlaufen. Auftrag, Tipp und Chronik auch nach Abstecher in die Welt geprüft.
+- [x] A1–A8. Beide Wege, Erfolg und Verlust der Klammer, bedingter Zugang zur Schulter, optionale Begegnung, einmalige Beute und Zielabschluss. Die Zusatzbeute der Kampfwege gibt keine zusätzlichen Ziel-EP.
+- [x] B1–B7. Freie Umgehung, Kraft oder Hebel, Fehlschlag und sichere Fortsetzung. B4/B5 gehen unmittelbar in B6 über. Auflager erst mit Leine abschließbar.
+- [x] C1–C6. Freie Lösung, Brettarbeit und Seitengang, einmalige Öffnung, drei bedingte Reaktionen und gesperrter Abstieg. Die Konsole akzeptiert auch „den Keil“. Im letzten Botlauf keine eigene Lösung des Bots, die Lösung mit gesprochen formulierter Eingabe ist separat geprüft.
+- [x] Z3a–d. Abstieg und Rückkehr in einer Folge, danach freie Handlung, eigener Auftragstext und Chroniksatz. Stand vor und nach dem Wurf unterschieden.
+- [x] F1–F7b. Beide Vorbereitungsstände getrennt gespeichert. Preise vor der Wahl, Zustimmung vor der Rettung, kein zweiter Verbrauch. Beide Arbeitsplätze sind innerhalb der Szenen erzählerisch angebunden. Rückkehr aus der Beratung am Schuppen möglich. Für alle vier Proben Fehlschläge in der Konsole ausgelöst. Beide freiwilligen Kämpfe mit Flucht geprüft, kein Pflichtkampf.
+- [x] F8–F13. Ortswechsel der Geretteten, einmaliger Eintrag, spätere Entscheidung möglich, vier Schlusschroniken, zwei exklusive Folgenpaare, gemeinsamer Abschluss. Alle vier Kombinationen in der Konsole erreicht. Ein vollständiger Rundgang nach Abschluss bis zurück in die Welt mit erneutem Auftragsabruf. Kein Auftragsgegenstand verbleibt. Kernbelohnung 30 EP.
+- [x] Dynamische Auftragstexte, Kurzantworten und Herkunftstexte, Sprecherzuordnungen und Wiederbesuche übertragen. Lange Absätze an Satzgrenzen für die Wiedergabe geteilt.
+
+Prüfer ohne Fehler und Warnungen. 42 Tests bestanden. Bot 18 von 20 Läufen beendet, alle drei Klassen, gemeinsame Endszene F13. 67 neue Wörter je Entscheidung und geschätzt 147 Minuten. Die Messung schließt Umwege ein. Die vier Ausgänge wurden anhand der jeweiligen Schlusschronik im Konsolenspiel unterschieden. Keine Hörprobe auf einem Gerät und keine gezielte Niederlage. Unabhängiges Probespiel und Übergabe folgen getrennt.
