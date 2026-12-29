@@ -318,7 +318,7 @@ szenen:
     - In der Werkzeugkammer riecht es nach trockenem Hanf und Holzteer. Von zwei leeren Haken hängt ein Rest einer Lederhülle herab. Gegenüber steht die volle Spule. Bent setzt beide Hände an das runde Holz und dreht es ein Stück. Ein dickes, gleichmäßig geschlagenes Seil kommt zum Vorschein.
     - „@bent Das haben wir damals mit der Winde zusammen gekauft. Noch nie benutzt. Die alte Windenleine war eine andere; die ist samt der Bühne unten in der Kluft.“
     - Er zieht einen langen Abschnitt heraus und biegt ihn. Die Fasern schließen sich wieder, ohne aufzubrechen.
-    - „@bent Das reicht bis zum jenseitigen Steinauge, auch wenn wir die niedrigeren Führungen nehmen. Aber wir müssen zuerst die Auflager unter Last prüfen.“
+    - „@bent Das reicht bis zum jenseitigen Steinauge, auch wenn wir die niedrigeren Führungen nehmen. Aber wir müssen zuerst die Auflager auf ihre Tragfähigkeit prüfen.“
     - Gemeinsam legt ihr die Spule auf einen kleinen Wagen.
     tut:
     - setze:
@@ -356,7 +356,7 @@ szenen:
     - „@hella Das bleibt nur in dieser Stellung, solange das untere Brett hier aufliegt. Wenn wir es herausziehen, klappt das andere herunter. Wir brauchen etwas, das wir in den kleinen Spalt dazwischen schieben können, bis es fest sitzt und das obere Brett sicher hält.“
     - Sie lässt das Holz wieder los.
     - „@hella Wir können aber auch die Bretter von ganz oben einzeln abnehmen. Das dauert länger, ist genauso sicher. Oder du schaust dir den Seitengang an. Vielleicht führt er um die ganze Stelle herum.“
-    - Sie hält ihren Werkzeugbeutel geschlossen.
+    - Sie hält ihren Werkzeugbeutel geschlossen. Wähle zuerst die Möglichkeit, das Werkzeug zu nennen. Danach kannst du Hella deine Antwort geben.
     optionen:
     - text: das Werkzeug nennen
       nach: c3
@@ -554,6 +554,9 @@ szenen:
       - setze:
           plan: 2
       nach: f5
+      worte:
+      - Lastzug
+      - Korb
     - text: weiter überlegen
       tut:
       - setze:
@@ -576,6 +579,9 @@ szenen:
       - setze:
           plan: 2
       nach: f5
+      worte:
+      - Lastzug
+      - Korb
     - text: weiter überlegen
       tut:
       - setze:
@@ -659,7 +665,7 @@ szenen:
   f4b:
     text:
     - Hella prüft erst noch einmal die Wasserlage. Sie wartet, bis das Wasser hinter dem Felsarm ruhig liegt. Dann bringt ihr den Kahn von seinem Lagerplatz zum unteren Ufer. Hella sägt dort die störenden Ränder ab und befestigt die Schutzleisten.
-    - Greta zieht mit der Vorleine das Ersatzlastseil zum unteren Absatz. Dort befestigt sie es am niedrigen Anker; am Landufer wird es ebenfalls festgemacht. Hella legt die Führung des Kahns an dieses Seil und gibt zwei Zugleinen aus. Greta zieht den leeren Kahn auf ihrer Seite heran. Klaus bedient an Land die Rückführung.
+    - Greta zieht mit der Vorleine das Ersatzlastseil zum unteren Absatz. Dort befestigt sie es am niedrigen Anker; am Landufer wird es ebenfalls festgemacht. Hella legt die Führung des Kahns an dieses Seil und gibt zwei Zugleinen aus. Greta zieht den leeren Kahn auf ihrer Seite heran. Klaus steht an der Kurbel des neuen Seilzugs für die Rückfahrt bereit.
     - Marten steigt als Erster hinein. Er hält ein Bündel fest an sich gedrückt. An der engsten Stelle kratzt Holz über Stein. Klaus hält die Führung gleichmäßig, bis Marten den flachen Absatz auf eurer Seite erreicht.
     - Greta zieht den leeren Kahn wieder zu sich. Suse kommt als Nächste. Beim Aussteigen sieht sie auf Hellas Hand, die vom Teer am Bootsrand ganz schwarz ist.
     - „@suse Die machen wir morgen wieder sauber.“
@@ -761,7 +767,7 @@ szenen:
     - Greta steigt zuletzt ein. Am Ende des Weges nimmt sie ihre braune Wasserflasche aus dem Korb und setzt sie auf den Stein neben Klaus.
     - „@greta Danke. Das war genau die richtige Geschwindigkeit.“
     - Klaus hält die Kurbel noch einen Augenblick fest, dann lässt er sie los. Der Korb bleibt sicher stehen.
-    - Bent legt einen der abgeschnittenen Holzreste zu den anderen. Als ihm Marten die Hand hinhält, ergreift er sie. Die Helfer holen den Korb ein und bauen den Bock ab. Das Gestell war nur für diese drei Fahrten verspannt. Beim nächsten Sturm würde es über die Kante gehen.
+    - Bent legt einen der abgeschnittenen Holzreste zu den anderen. Als ihm Marten die Hand hinhält, ergreift er sie. Die Helfer nehmen den Korb vom Seil und bauen den Bock ab. Das Gestell war nur für diese drei Fahrten verspannt. Beim nächsten Sturm würde es über die Kante gehen.
     - „@bent Gut. Dann sind wir wieder vollständig.“
     tut:
     - setze:
@@ -789,7 +795,7 @@ szenen:
     - Greta hat das Arbeitsbuch auf die Bank gelegt. Klaus sitzt daneben. Er hält den Stift, wartet aber, bis Greta den ersten Satz gesprochen hat.
     - „@greta Schreib, dass Marten und Suse unmittelbar vor der Vorderkante standen. Die Bühne kam beim Anheben auf sie zu.“
     - Klaus schreibt langsam.
-    - „@greta Schreib auch, dass sie nach dem Kappen der Leine zurück in die Kluft geschwenkt ist. Das ist alles, was ich selbst gesehen habe.“
+    - „@greta Schreib auch, dass sie mit einem Ruck zurück in die Kluft geschwenkt ist. Das ist alles, was ich selbst gesehen habe.“
     - „@klaus Ich möchte ergänzen, dass ich zweimal am Hebel gezogen habe, um die Winde zu stoppen. Die Klinke hielt trotzdem nicht.“
     - „@greta Dann schreib das als deine Aussage dazu. Das hast du gesehen, ich nicht.“
     - Er setzt eine weitere Zeile darunter. Beide lesen den Eintrag für sich durch und unterschreiben. Klaus blättert nicht zurück zu den Zahlen der Lohnrechnung. Er schließt das Buch und bringt es zurück auf den Tisch im Arbeitsschuppen.
