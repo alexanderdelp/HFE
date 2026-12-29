@@ -83,7 +83,7 @@ Passt eine Antwort nicht oder fehlt später noch etwas, füge in Teil A einen ne
 
 Fang erst an, wenn der Lektor das Manuskript mit „trägt“ beurteilt hat.
 
-**Arbeite ab hier auf dem Branch `modul/<modul-id>`**, angelegt vom neuesten `main`. Was auf `main` liegt, bekommt der Spieler sofort. Bis Schritt 7 darfst du IDs und Optionstexte noch ändern.
+**Arbeite ab hier auf dem Branch `modul/<modul-id>`**, angelegt vom neuesten `main`. Was auf `main` liegt, bekommt der Spieler sofort. Bis zur Übergabe darfst du IDs und Optionstexte noch ändern.
 
 Bewährte Reihenfolge: `modul.yaml` mit Variablen und Aufträgen, dann Orte und Wege, dann Szenen, dann Gegner und Belohnungen, zuletzt Aufhänger. Trag dein Modul früh in `content/spiele.yaml` ein, im Spiel `weitgrund`, hinter allen Modulen, die es braucht. Prüfe nach jedem Abschnitt.
 
@@ -130,7 +130,7 @@ Ab jetzt wird jede Änderung zuerst im Manuskript gemacht. Du überträgst sie u
 1. [WELTBIBEL.md](WELTBIBEL.md) ergänzen (Abschnitt 6), in [ERFAHRUNGEN.md](ERFAHRUNGEN.md) Messwerte und Technisches eintragen, Engine-Anfrage auf „erledigt“ setzen.
 2. Neuesten Stand von `main` holen und den Branch `modul/<modul-id>` darauf setzen. Danach `npm run check` und `npm test` noch einmal. Gibt es Konflikte in `dateien.js`, erzeugt `npm run check` die Datei neu.
 3. `git status` ansehen: Nur Dateien aus Abschnitt 2 dürfen dabei sein.
-4. Vergleich Manuskript und Modul mit einem kleinen Skript außerhalb des Repositorys, Absatz für Absatz, ohne Kursives und Sprecherangaben. Dann committen mit spoilerfreier Nachricht, etwa „Modul `<modul-id>` hinzugefügt“, auf `main` pushen und den Branch löschen. Ohne Schreibzugriff gibst du deine Dateien als Archiv zurück.
+4. Vergleich Manuskript und Modul mit einem kleinen Skript außerhalb des Repositorys, Absatz für Absatz, ohne Kursives und Sprecherangaben. Dann committen mit spoilerfreier Nachricht, etwa „Modul `<modul-id>` hinzugefügt“ und den **Branch** pushen, nicht auf `main`. Im Stand von `plan.md` steht jetzt „fertig, wartet auf Stimmen“. Der Engine-Agent nimmt sie auf und veröffentlicht das Modul. Ohne Schreibzugriff gibst du deine Dateien als Archiv zurück.
 5. Melde dem Autor die geschätzte Dauer und was offen blieb. Der Auftraggeber erfährt nur das und dass es fertig ist.
 
 ## 4. Das Abenteuer in die Welt einbauen

@@ -87,6 +87,8 @@ npm run ton -- --aufraeumen                    trägt die Aufnahmen ein und lös
 npm run check
 ```
 
+**Ein neues Abenteuer veröffentlichen:** Es liegt fertig auf dem Branch `modul/<modul-id>`, im Stand von `plan.md` steht „fertig, wartet auf Stimmen“. Hol den Branch, setz ihn auf den neuesten Stand von `main`, prüf ihn, nimm die Stimmen auf und bring dann alles zusammen auf `main`. Danach löschst du den Branch. So hört der Spieler nie zwei Stimmen durcheinander.
+
 - `app/tonteile.js` legt fest, wie Text in Aufnahmen zerfällt. App und Werkzeug benutzen dieselben Regeln: erst der ganze Absatz, sonst einzelne Sätze, bei wechselnden Zahlen Satzteile an Komma und Doppelpunkt. Sätze der Engine haben deshalb höchstens **eine Zahl je Satzteil**.
 - Der Name einer Aufnahme ergibt sich aus Text und Stimme. Unverändertes wird nie neu aufgenommen.
 - `ton/<spiel>.json` teilt die Aufnahmen auf: `laden` gehört zur Welt, `pakete` enthält je Abenteuer, was nur dort zu hören ist. Texte aller Abenteuer sind immer auf dem Gerät. **Die Stimmen eines Abenteuers lädt die App, sobald es beginnt**, und löscht sie beim nächsten Start, wenn es beendet ist. Was davor oder danach zu hören ist, etwa das Angebot, holt sie einzeln.

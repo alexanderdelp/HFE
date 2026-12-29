@@ -41,13 +41,13 @@ Alles liegt in `docs/manuskripte/<modul-id>/`. Die ID besteht aus Kleinbuchstabe
     - Du änderst **zuerst das Manuskript**, dann überträgt der Setzer.
     - Der Lektor liest die geänderten Stellen und alle Wege, die durch sie führen. Gerade späte Änderungen erzeugen Widersprüche.
     - Dann spielt ein **neuer** Testspieler. Ändert sich danach noch etwas Schweres, spielt wieder jemand.
-7. **Übergeben.** Der Setzer liefert ab. Du trägst höchstens zwei Erfahrungen zum Erzählen in [ERFAHRUNGEN.md](ERFAHRUNGEN.md) ein und beschreibst dein Abenteuer in der Modultabelle der Weltbibel: Konflikt, Auflösung, Stimmung, Besonderheit. Dem Auftraggeber sagst du nur: „Fertig, etwa … Minuten. Der Engine-Agent muss noch die Stimmen aufnehmen.“ Dazu, was offen blieb.
+7. **Übergeben.** Der Setzer liefert ab. Du trägst höchstens zwei Erfahrungen zum Erzählen in [ERFAHRUNGEN.md](ERFAHRUNGEN.md) ein und beschreibst dein Abenteuer in der Modultabelle der Weltbibel: Konflikt, Auflösung, Stimmung, Besonderheit. Dem Auftraggeber sagst du nur: „Fertig, etwa … Minuten. Sag jetzt dem Engine-Agenten Bescheid, er nimmt die Stimmen auf und veröffentlicht es.“ Dazu, was offen blieb.
 
 **Höchstens drei Runden je Prüfung.** Danach streichst oder ersetzt du, was noch schwer ist, und der Lektor prüft nur noch diese Stellen und was von ihnen abhängt. Trägt es immer noch nicht, fällt der ganze Strang weg. Fertig ist, was ein anderer für gut befunden hat, nicht, was du selbst für gelungen hältst.
 
 **Nach jedem Schritt** schreibst du oben in `plan.md` den Stand („Schritt 3 fertig, weiter mit Schritt 4“), committest und pushst. Vielleicht macht ein Agent weiter, der sich an nichts erinnert.
 
-**Der Spieler darf nichts Halbfertiges bekommen.** Alles auf `main` ist sofort in seiner App. Plan und Manuskript dürfen dort liegen, das Spiel lädt sie nicht. **Ab Schritt 5 arbeiten alle auf dem Branch `modul/<modul-id>`**, das steht dann auch im Stand. Schreib auf `main` in `plan.md` einen Hinweis darauf. Erst in Schritt 7 kommt das Modul auf `main` und gilt als veröffentlicht.
+**Der Spieler darf nichts Halbfertiges bekommen.** Alles auf `main` ist sofort in seiner App. Plan und Manuskript dürfen dort liegen, das Spiel lädt sie nicht. **Ab Schritt 5 arbeiten alle auf dem Branch `modul/<modul-id>`**, das steht dann auch im Stand. Schreib auf `main` in `plan.md` einen Hinweis darauf. Dort bleibt es auch nach Schritt 7. Der Engine-Agent nimmt die Stimmen auf und bringt es dann auf `main`. Erst damit ist es veröffentlicht.
 
 **Wenn ihr anhaltet**, sag dem Auftraggeber: „Für `<modul-id>` ist der Engine-Agent dran. Starte mich danach neu mit: Mach als Autor mit `<modul-id>` weiter, nach docs/AUTOR.md.“
 

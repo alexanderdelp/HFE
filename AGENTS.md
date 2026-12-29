@@ -19,7 +19,7 @@ Welt und Abenteuer schreibt nie der Engine-Agent. Wer Module schreibt, ändert n
 
 **Was verbindlich ist:** FORMAT.md für das Dateiformat, WELTBAU.md Teil B und danach WELTBIBEL.md für die Welt, AUTOR.md für Ablauf und Text, MODUL-ANLEITUNG.md für die Umsetzung, GESCHMACK.md für die Wünsche des Spielers. KONZEPT.md erklärt Ziele und Gründe, verspricht aber keine Funktionen.
 
-Node ab Version 20, keine Installation nötig. Gearbeitet wird auf `main`, und was dort liegt, hat der Spieler sofort in der App. **Ein neues Abenteuer entsteht deshalb auf dem Branch `modul/<modul-id>`** und kommt erst fertig geprüft auf `main`. Vor dem Pushen den neuesten Stand holen, nur die eigenen Dateien committen.
+Node ab Version 20, keine Installation nötig. Gearbeitet wird auf `main`, und was dort liegt, hat der Spieler sofort in der App. **Ein neues Abenteuer entsteht deshalb auf dem Branch `modul/<modul-id>`** und kommt erst mit fertigen Stimmen auf `main`, das macht der Engine-Agent. Vor dem Pushen den neuesten Stand holen, nur die eigenen Dateien committen.
 
 ```
 npm run check     prüft alle Module und aktualisiert dateien.js (vor jedem Commit, der `content/`, `engine/` oder `app/` ändert)
