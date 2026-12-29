@@ -99,7 +99,7 @@ auftraege:
     - wenn: ziele == stand und ziele > 0 und nicht wasser
       text: Der Kreidespur am Schuppen folgen; der trockene Strandpfad bleibt offen.
     - wenn: ziele == stand und ziele > 0 und nicht zug
-      text: Am Seilboden führt ein Weg zur Werkzeugkammer, Bent hat Hebel und Stützen.
+      text: Am Seilboden führt ein Weg zur Werkzeugnische, Bent hat Hebel und Stützen.
     - wenn: ziele == stand und ziele > 0 und nicht sprache
       text: Hinter dem Steintor blockiert eine Brettwand den Zugang, dir stehen Werkzeuge und der Seitengang zur Verfügung.
     - wenn: ziele > stand
