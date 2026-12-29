@@ -44,7 +44,7 @@ Ada: „Am Damm ist seit dem Sturm eine helle Steinpyramide aufgeschichtet. Frü
 
 Sie hebt einen Finger.
 
-Ada: „Auf der anderen Seite bewegt sich ein weißes Tuch. Es leben noch Menschen da drüben. Nele sucht in der Kajüte nach Helfern, aber du musst nicht erst zu ihr. Am Anfang des Seitenpfads trifft man einen jungen Mann mit einer Kurbel unter dem Arm. Er wird dir erklären, worum es geht.“
+Ada: „Auf der anderen Seite bewegt sich ein weißes Tuch. Es leben noch Menschen da drüben. Nele sucht in der Kajüte nach Helfern, aber du musst nicht erst zu ihr. Folg dem Seitenpfad zum Schuppen. Unterwegs oder dort triffst du einen jungen Mann mit einer Kurbel unter dem Arm. Er wird dir erklären, worum es geht.“
 
 Der Wind legt das Tuch wieder auf ihre Schultern.
 
@@ -110,7 +110,7 @@ Der Pfad biegt zwischen zwei Felsblöcken ab, deren Flanken von Salz weiß gespr
 
 *Zentrale, Rast möglich. Von Wegbiegung bzw. zurück; offene Wege zum Schuppenhof, Materiallager, Uferkante; nach E5 und abgearbeitetem jeweiligem Rückkehrmoment die Zielwege A (Kreidespur), B (Lasttreppe) und C (Geröllpfad). Nach Meilenstein 3 zusätzlich Landanker. Die Rückkehrereignisse Z1/Z2/Z3 geschehen unabhängig davon, aus welchem Ziel man zurückkommt; je einmal beim nächsten Eintritt. Vor B/E5 keine Gegenstände, die Wissen voraussetzen. Figuren bei Bedarf erst nach der gemeinsamen Einleitung frei ansprechbar. Beim Wiederbesuch nach Rettung siehe Ende.*
 
-Vor dem Schuppen steht ein langer Tisch auf zwei Böcken. Darauf liegen Werkzeuge, ein dickes Bündel mit Bändern und ein mächtiges Holzrad, dessen Zähne schräg abgenutzt sind. Eine Frau mit aufgekrempelten Ärmeln drückt eine eiserne Stange zwischen zwei Zähne und hört genau hin. Neben ihr steht ein älterer Mann, auf dessen Mantel helle Salzränder geblieben sind. Der junge Mann mit der Kurbel trägt inzwischen eine Kiste aus dem Schuppen.
+Vor dem Schuppen steht ein langer Tisch auf zwei Böcken. Darauf liegen Werkzeuge, ein dickes Bündel mit Bändern und ein mächtiges Holzrad, dessen Zähne schräg abgenutzt sind. Eine Frau mit aufgekrempelten Ärmeln drückt eine eiserne Stange zwischen zwei Zähne und hört genau hin. Neben ihr steht ein älterer Mann, auf dessen Mantel helle Salzränder geblieben sind. Ein junger Mann mit einer Kurbel unter dem Arm trägt eine Kiste aus dem Schuppen.
 
 Von hier oben überblickst du den Anfang einer tiefen, schmalen Kluft. Jenseits davon liegt eine langgezogene Felsplatte. In ihrer Mitte steht eine niedrige Steinhütte. Ein weißes Stück Stoff wird dort kurz über eine Mauer gehoben und verschwindet wieder.
 
@@ -334,7 +334,7 @@ Bent: „Das war unser letztes brauchbares Stück Brücke.“
 
 Hella kniet sich neben den abgebrochenen Hakenrest, ohne ihn zu berühren.
 
-Hella: „Nicht mal ein Auflager mehr. Also bauen wir nicht aus dem Alten. Wir brauchen eine ganz andere Verbindung.“
+Hella: „Nicht mal ein Auflager mehr. Nicht einmal der alte Haken kann uns noch helfen. Wir brauchen eine ganz andere Verbindung.“
 
 Klaus legt den Werkzeugbeutel sorgfältig unter das Vordach. Seine Hände sind voller Holzstaub. Bent schiebt ihm ein Stück Brot zu.
 
@@ -358,9 +358,9 @@ Der junge Mann betrachtet sein Brot. Zum ersten Mal hebt sich ein Mundwinkel.
 
 *Beim nächsten Eintritt nach genau zwei Zielabschlüssen, einmalig; unabhängig von Reihenfolge.*
 
-Bent hat das Arbeitsbuch geöffnet. Die Seite mit Klaus' Notiz ist umgeblättert. Auf der nächsten hat jemand in kleinen Ziffern gerechnet. Klaus steht daneben und hält die Hände so, dass die Knöchel weiß hervortreten.
+Bent hat das Arbeitsbuch geöffnet. Unter Klaus’ Eintrag über die gekappte Leine steht eine Rechnung. Bent fährt mit dem Finger eine lange Spalte von Wochenlöhnen hinunter. Klaus steht daneben und hält die Hände so, dass die Knöchel weiß hervortreten.
 
-Klaus: „Ich hab ihm gesagt, er kann den Lohn behalten.“
+Klaus: „Ich hab ihm gesagt, er kann meinen Lohn behalten. Für den Schaden.“
 
 Bent klopft mit einem Finger auf die Zahlen.
 
@@ -372,7 +372,7 @@ Klaus: „Lasst mich die Sachen tragen. Die Winde soll jemand anderes bedienen.�
 
 Hella hebt die Kurbel an und setzt sie auf das Rad.
 
-Hella: „Du kennst die Art der Zähne. Mir wäre lieber, du würdest mithelfen, sobald die neue Bremse eingebaut und geprüft ist. Ich brauche jemanden, der merkt, wenn das Rad falsch läuft.“
+Hella: „Du kennst die Art der Zähne. Mir wäre lieber, du würdest mithelfen, sobald die Ersatzbremse aus unserem Vorrat eingebaut und geprüft ist. Ich brauche jemanden, der merkt, wenn das Rad falsch läuft.“
 
 Klaus zieht den Arm zurück. Bent beendet die Rechnung nicht. Er macht das Buch zu.
 
@@ -420,7 +420,7 @@ Auf der niedrigen Mauer hat Hella eine Reihe weißer Striche hinterlassen. Sie e
 
 ### Ort 8: Strandpfad
 
-*Vom Kreidestrich; Rückweg dorthin. Nur bei offenem A führt der erste untere Weg durch A4. Nach A8 auch beim allerersten unteren Durchgang direkt zur Bucht ohne Hella, mit dem Satz „Der Strandpfad führt an der alten Walzenmulde vorbei.“; nach Wahl des Felswegs und Erfolg A3 ebenfalls zur Bucht. Nach A4/A3 ist der besuchte Weg frei. Abzweig zur Felsschulter. Warnung vor Gefahr auf Schulter:* Der obere Pfad endet an einer nassen Felsstufe; der untere Strandweg ist länger, hat aber festen Boden.
+*Vom Kreidestrich; Rückweg dorthin. Nur bei offenem A führt der erste untere Weg durch A4. Nach A8 auch beim allerersten unteren Durchgang direkt zur Bucht ohne Hella, mit dem Satz „Der Strandpfad führt an der alten Walzenmulde vorbei.“; nach Wahl des Felswegs und Erfolg A3 ebenfalls zur Bucht. Nach A4/A3 ist der besuchte Weg frei. Abzweig zur Felsschulter. Warnung vor Gefahr auf Schulter:* Der obere Pfad endet an einer nassen Felsstufe; der untere Strandweg hat festen Boden.
 
 Der Strandpfad verläuft hinter einem schrägen Felsrücken. Er ist so schmal, dass zwei Menschen hier nur an manchen Stellen aneinander vorbeikommen würden. Unten liegt eine langgezogene Kiesspur zwischen Fels und Wasser. Rechts macht der Rücken einen Bogen. Von dort oben könnte man den ganzen Verlauf der Bucht sehen; eine steile, nasse Stufe trennt dich von diesem Aussichtspunkt.
 
@@ -432,7 +432,7 @@ Der Strandpfad verläuft hinter einem schrägen Felsrücken. Er ist so schmal, d
 
 Hella, die ein Stück weiter unten den Sand mit einem Stock prüft, bleibt neben der Stufe stehen.
 
-Hella: „Von oben können wir den Verlauf der Felsen auf einmal sehen. Aber da ist es glatt. Ich habe eine kurze Sicherung und eine Ersatzklammer hier. Du kannst versuchen, dich an der Stufe nach oben zu ziehen. Wenn das nicht gelingt, ist das Werkzeug vielleicht beschädigt. Wir gehen dann unten herum. Der sichere Strandpfad kostet mehr Zeit und einige Schritte zurück, ich zeig dir dort auch die alte Ausladung.“
+Hella: „Von oben können wir den Verlauf der Felsen auf einmal sehen. Aber da ist es glatt. Ich habe eine kurze Sicherung und eine Ersatzklammer hier. Du kannst versuchen, dich an der Stufe nach oben zu ziehen. Wenn das nicht gelingt, ist das Werkzeug vielleicht beschädigt. Wir gehen dann unten herum. Auf dem festen Strandpfad zeig ich dir auch die alte Ausladung.“
 
 Sie legt ein Stück Tau neben einen breiten Stein. Die Wahl ist eine Frage des Weges, nicht des Mutes.
 
@@ -734,9 +734,9 @@ Klaus: „Die Vorleine werfen wir später rüber. Die da ist lang genug, damit s
 
 Bent legt eine weitere kurze Leine mit zwei geschlossenen Schlingen an die Seite.
 
-Bent: „Und die brauchen wir am Sprechloch. Hella hat davon erzählt. Da kommt man ohne Sicherung nicht an den Rufpunkt.“
+Bent: „Und die brauchen wir am Sprechloch. Ich kenne den Absatz. Da kommt man ohne Sicherung nicht an den Rufpunkt.“
 
-Das Ersatzseil und die Sicherungsleinen sind bereit. Der alte Brückenzug wird nicht wieder benutzt.
+Das Ersatzseil und die Sicherungsleinen sind bereit. Die alte Windenleine ist verloren.
 
 *Danach gilt: B erledigt, Zielzahl +1; einmalige angemessene Zielbelohnung. Rückkehr zur Zentrale, kein erneuter Abschluss. Hella und Klaus können danach an ihrer Zentrale wieder angetroffen werden; Bent ebenfalls.*
 
@@ -766,7 +766,7 @@ Ein alter Torbogen steht am Eingang des Felsens. Seine Form ist nicht symmetrisc
 
 *Einmalig beim ersten Durchgang zur Hallennische, sofern C noch offen. Hella trifft den Helden hier unabhängig von A/B; wo sie vorher war, ist kein Thema.*
 
-Hella wartet hinter dem Bogen und setzt ihren Werkzeugbeutel neben die Ablage.
+Hella begleitet dich durch den Bogen und setzt ihren Werkzeugbeutel neben die Ablage.
 
 Hella: „Ein paar Bretter haben sich in den Gang geschoben. Ich möchte nicht, dass wir die ganze Wand lockern, bevor wir wissen, wie sie sitzt. Ein Keil hält uns einen schmalen Spalt offen. Ein Haken zieht etwas aus einem Winkel heraus. Und mit dem Hebel heben wir etwas Schweres an.“
 
@@ -774,7 +774,7 @@ Sie zieht die drei Stücke einzeln aus ihrer Tasche, legt sie nebeneinander und 
 
 Hella: „Drei einfache Werkzeuge. Für die Hälfte meiner Arbeit brauche ich nichts anderes. Sag Bescheid, wenn du eins davon benötigst.“
 
-Sie rückt den Beutel unter die trockene Bank.
+Sie zieht den Riemen ihres Beutels fest und hängt ihn sich um.
 
 *Danach gilt: Werkzeuge erklärt; wiederholbarer Kurzdialog Hella: „Keil, Haken, Hebel. Das Werkzeug zum Offenhalten einer Spalte ist das dreieckige Stück, das ich dir gezeigt habe.“ Nur im Gespräch vor dem Rätsel und nach Verlassen des Rätsels; nicht als vorgelesene Rätseloption oder -hinweis.*
  
@@ -882,7 +882,7 @@ Hinter der Hallennische wird der Felsgang niedriger. Seine Decke endet unvermitt
 *Wiederbesuch:* Die obere Sprechstelle liegt sicher vor der überhängenden Stufe.
 *Ding Stufe (Absatz, Felskante):* Der ebene Standplatz endet an einer schräg abfallenden Wand. Unten liegt eine schmale Nische mit einem alten Sprachloch. Um dort sicher zu stehen, brauchst du die kurze Sicherungsleine und jemanden, der sie oben hält. Die Nische ist nicht mit der äußeren Felsplatte verbunden.
 *Ding Markierung (Strich, Zeichen):* Zwei kurze, verwitterte Kerben weisen vom flachen oberen Platz zum Rufpunkt unter der Stufe.
-*Gesperrter Weg „hinabsteigen“ vor Z3:* Erst wenn die drei Arbeiten erledigt sind, kann Hella den Abstieg sichern und die Menschen auf der anderen Seite an den passenden Rufpunkt weisen. / Nach Z3 und vor Rettung: Die Leute sind bereits verständigt. Die vorbereitete Rettung beginnt am Arbeitsschuppen. / Nach Rettung: Die Sprechstelle wird nicht mehr gebraucht.
+*Aktion „Rufpunkt prüfen“ bis zur Verständigung, auch nach Z3:* Nur Hella steigt zum Rufen hinunter. Sobald alle drei Arbeiten am Schuppen besprochen sind, kannst du am Landanker die Verständigung beginnen.
 
 ### Ort 24: Öffnung zur Kluft
 
@@ -1000,7 +1000,7 @@ Hella hält ihre Hand ruhig am Fels.
 
 Greta: „Dann kam der Ruck. Die Vorderkante ging zurück. Weg von ihnen, nach unten in die Kluft. Die Truhe war noch zwischen ihnen, als das Holz schon unter der Kante verschwunden war.“
 
-Klaus: „Ich hab die Leine gekappt.“
+Klaus: „Ich hab die Leine gekappt.“ *Erzähler:* Hella ruft seine Worte durch den Schlitz zu Greta hinüber.
 
 Greta: „Das weiß ich jetzt. Wenn du es nicht getan hättest, wäre Marten vielleicht zwischen der Bühne und der Mauer eingeklemmt worden. Suse gleich daneben.“
 
@@ -1012,7 +1012,7 @@ An der Sicherung rutscht kein Finger mehr. Klaus nickt, obwohl Greta ihn von dor
 
 Klaus: „Ich kann das. Mit der neuen Bremse.“
 
-Hella beendet den Ruf erst, nachdem ihr alle verstanden habt, wo die Leute beim Übergang stehen sollen. Klaus hilft ihr wieder hinauf auf den festen Platz.
+Hella gibt Klaus’ Zusage weiter. Sie beendet den Ruf erst, nachdem ihr alle verstanden habt, wo die Leute beim Übergang stehen sollen. Klaus hilft ihr wieder hinauf auf den festen Platz.
 
 *Danach gilt: Verständigung erfolgreich, Meilenstein 3 abgeschlossen, alle drei auf der Platte heil laut Greta. Klaus wird später an der neuen Winde arbeiten. Die Zeugenaussage und der sichere Abstieg werden nicht erneut gespielt. Zurück am sicheren Landanker; Auftrag: die Vorleine übersetzen. Dort Handlung „Vorleine übersetzen“ → Z3d; der Rückweg bleibt offen. Chroniksatz: Du hast mit den Menschen auf der Platte gesprochen und erfahren, dass Klaus die alte Leine gekappt hatte, um sie vor der heranschwenkenden Bühne zu schützen.*
 
@@ -1193,7 +1193,7 @@ Greta zieht mit der Vorleine das Ersatzlastseil zum unteren Absatz. Dort befesti
 
 Marten steigt als Erster hinein. Er hält ein Bündel fest an sich gedrückt. An der engsten Stelle kratzt Holz über Stein. Klaus hält die Führung gleichmäßig, bis Marten den flachen Absatz auf eurer Seite erreicht. 
 
-Greta zieht den leeren Kahn wieder zu sich. Suse kommt als Nächste. Beim Aussteigen sieht sie auf Hellas Hand.
+Greta zieht den leeren Kahn wieder zu sich. Suse kommt als Nächste. Beim Aussteigen sieht sie auf Hellas Hand, die vom Teer am Bootsrand ganz schwarz ist.
 
 Suse: „Die machen wir morgen wieder sauber.“
 
@@ -1321,7 +1321,7 @@ Der Strand verläuft in einem sanften Bogen vor dem Schuppen. An seinem oberen R
 
 ### F8: Wieder am Land
 
-Marten hat sich auf einen flachen Stein gesetzt. Aus dem Bündel holt er einen fast fertigen hölzernen Löffel. Diesmal verläuft der Stiel tatsächlich gerade.
+Marten hat sich auf einen flachen Stein gesetzt. Er wickelt ein Bündel auf. Zwischen zwei Hemden kommt ein fast fertiger hölzerner Löffel zum Vorschein. Diesmal verläuft der Stiel tatsächlich gerade.
 
 Marten: „Drei Tage hatte ich Zeit für den hier. Hella wird eine Schüssel dazu brauchen.“
 
@@ -1460,7 +1460,7 @@ Hella: „Ich bin froh, dass sie wieder zu Hause sind. Und ich werde das Ding da
 
 Bent steht am Rand des Hofs und zählt die kurzen Holzreste, die von den langen Balken geblieben sind. Ein Teil wird noch brauchbar sein. Die langen Rinnenmaße lassen sich damit nicht mehr erreichen.
 
-Hella schlägt das Segeltuch ihres unbeschädigten Kahns auf. Die beiden zusammengelegten Paar Handschuhe liegen noch auf der vorderen Bank.
+Hella schlägt das Segeltuch ihres unbeschädigten Kahns auf. Auf der vorderen Bank liegen zwei Paar Handschuhe, sorgfältig zusammengelegt.
 
 Hella: „Meine Fahrten kann ich wieder aufnehmen. Wenn ihr bei der Ersatzbeschaffung später Hilfe braucht, kommen wir mit dem Kahn so weit, wie er fahren kann.“
 
@@ -1562,3 +1562,5 @@ Klaus: „Ich bleib hier. Wenn einer fragt, sag ich ihm, was ich getan habe.“
 *Bent am Arbeitsschuppen vor Rettung.* Bent: „Leg die Hände ruhig auf den Tisch. Hier können wir in Ruhe beraten.“
 *Am Schuppen reden.* Mit wem möchtest du sprechen?
 *Weitere Wege.* Vom Schuppen aus kommst du zum Hof, zum Lager und zur Uferkante.
+*F13 unmittelbar vor Auszahlung, nur bei Bonus für erfolgreich geleistete Arbeit am gewählten Übergang.* Bent: „Für deine Hilfe bekommst du achtundzwanzig Goldstücke. Und drei extra für deine Arbeit am Übergang.“
+*Nach Zielabschluss A, B oder C am jeweiligen Zielort vor der Rückkehr zur Zentrale zusätzlich „direkt zum Schuppen zurück“. Freiwillig, kein neuer Pfad. Alle übrigen Ausgänge bleiben.* Auf dem vertrauten Weg kehrst du zum Arbeitsschuppen zurück.
