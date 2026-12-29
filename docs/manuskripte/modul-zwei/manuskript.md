@@ -110,7 +110,7 @@ Der Pfad biegt zwischen zwei Felsblöcken ab, deren Flanken von Salz weiß gespr
 
 *Zentrale, Rast möglich. Von Wegbiegung bzw. zurück; offene Wege zum Schuppenhof, Materiallager, Uferkante; nach E5 und abgearbeitetem jeweiligem Rückkehrmoment die Zielwege A (Kreidespur), B (Lasttreppe) und C (Geröllpfad). Nach Meilenstein 3 zusätzlich Landanker. Die Rückkehrereignisse Z1/Z2/Z3 geschehen unabhängig davon, aus welchem Ziel man zurückkommt; je einmal beim nächsten Eintritt. Vor B/E5 keine Gegenstände, die Wissen voraussetzen. Figuren bei Bedarf erst nach der gemeinsamen Einleitung frei ansprechbar. Beim Wiederbesuch nach Rettung siehe Ende.*
 
-Vor dem Schuppen steht ein langer Tisch auf zwei Böcken. Darauf liegen Werkzeuge, ein dickes Bündel mit Bändern und ein mächtiges Holzrad, dessen Zähne schräg abgenutzt sind. Eine Frau mit aufgekrempelten Ärmeln drückt eine eiserne Stange zwischen zwei Zähne und hört genau hin. Neben ihr steht ein älterer Mann, auf dessen Mantel helle Salzränder geblieben sind. Ein junger Mann mit einer Kurbel unter dem Arm trägt eine Kiste aus dem Schuppen.
+Vor dem Schuppen steht ein langer Tisch auf zwei Böcken. Darauf liegen Werkzeuge, ein dickes Bündel mit Bändern und ein mächtiges Holzrad, dessen Zähne schräg abgenutzt sind. Eine Frau mit aufgekrempelten Ärmeln drückt eine eiserne Stange zwischen zwei Zähne und hört genau hin. Neben ihr steht ein älterer Mann, auf dessen Mantel helle Salzränder geblieben sind. Durch die Tür kommt jemand mit einer Kiste. Unter seinem Arm klemmt eine Kurbel.
 
 Von hier oben überblickst du den Anfang einer tiefen, schmalen Kluft. Jenseits davon liegt eine langgezogene Felsplatte. In ihrer Mitte steht eine niedrige Steinhütte. Ein weißes Stück Stoff wird dort kurz über eine Mauer gehoben und verschwindet wieder.
 
@@ -227,7 +227,7 @@ Hella: „Da unten, am Fuß der Kluft, muss jemand schauen, wie der Wasserweg ve
 
 Bent deutet mit dem Arbeitsbuch in Richtung der steinernen Treppe.
 
-Bent: „Die Werkzeugkammer ist nach dem Sturm verschlossen. Dort liegt das Ersatzseil. Dazu müssen wir den hohen Lastplatz untersuchen.“
+Bent: „Die Kammer an der Werkzeugnische ist nach dem Sturm verschlossen. Dort liegt das Ersatzseil. Dazu müssen wir den oberen Zugplatz untersuchen.“
 
 Klaus legt den Kopf schief.
 
@@ -243,7 +243,7 @@ Bent: „Ich frage mich noch, ob ein weiterer Versuch mit der Klinke gereicht h�
 
 Hella: „Das finden wir heraus, wenn wir sie hören können.“
 
-Sie zieht drei Kreise auf den Tisch und nennt die Arbeiten: Wasserweg, Zugweg, Sprechstelle. Du kannst in beliebiger Reihenfolge anfangen.
+Sie zeichnet für jede Arbeit einen Kreis mit einem kurzen Kreidestrich darin auf den Tisch und nennt die Arbeiten: Wasserweg, Zugweg, Sprechstelle. Du kannst in beliebiger Reihenfolge anfangen.
 
 *Danach gilt: Zentrale frei; Zielwege nach jedem Rückkehrereignis wieder offen. Auftrag und Tipp wechseln abhängig vom Stand.*
 
@@ -455,7 +455,7 @@ Von hier oben erkennst du den Verlauf des Felsrückens besonders gut. Auf der di
 
 *Geschickprobe mittels Sicherung, nicht wiederholbar; nach Misserfolg nur sichere Alternative. Keine Kampfgefahr.*
 
-*Gelungen → A3:* Du legst die Sicherung um den breiten Stein und prüfst ihren Halt. Auf der glatten Stelle passen gerade deine Fußspitzen neben die längste Rinne. Eine kleine Bewegung nach links bringt dich auf festen Boden. Erst jetzt schiebst du die Klammer zurück in Hellas Tasche.
+*Gelungen → A3:* Du legst die Sicherung um den breiten Stein und prüfst ihren Halt. Auf der glatten Stelle passen gerade deine Fußspitzen neben die längste Rinne. Eine kleine Bewegung nach links bringt dich auf festen Boden. Du steckst die Klammer ein, um sie Hella später zurückzugeben.
 
 *Misslungen → A4:* Der Fuß findet zwischen den nassen Rinnen keinen Halt. Die Sicherung hält dich; dabei verbiegt sich die Ersatzklammer. Hella zieht das Tau wieder ein und legt das beschädigte Stück daneben.
 
@@ -471,7 +471,7 @@ Hella steigt nicht hinterher. Sie bleibt am unteren Ende der Stufe und wartet, b
 
 Von der Schulter aus siehst du nun die ganze Bucht. Der helle Felsarm hält das bewegte Wasser draußen. Am seewärtigen Rand zeichnet sich eine Linie aus kleinen Blasen ab, wo sich die Wellen teilen. Ganz hinten ist der Wasserweg von zwei dunklen Felszungen eingefasst. Neben dem tieferen Absatz drüben führt eine glatte, helle Steinfläche seitlich zu der Öffnung im Fels. Von deiner Position aus kannst du die gedachte Linie zwischen der Öffnung und der oberen Kante verfolgen.
 
-In einer natürlichen Schale unter dir liegt eine Schnalle im Sand. Hella ruft herauf, dass du sie mitnehmen darfst. Sie gehört offensichtlich zu keiner laufenden Arbeit.
+In einer natürlichen Schale unter dir liegt eine Schnalle im Sand. Du beschreibst Hella deinen Fund. Sie ruft herauf, dass du sie mitnehmen darfst. Sie gehört offensichtlich zu keiner laufenden Arbeit.
 
 *Danach gilt: Zusatzfund bei gelungenem Weg (einmalig, gewöhnliche kleine verkäufliche Beute). Die Kenntnis allein zählt A noch nicht als erledigt, der sichere Absatz und die Bucht werden gemeinsam bestätigt. Weiter zur Bucht oder zurück zum Strandpfad.*
 
@@ -687,7 +687,7 @@ Bent: „Das haben wir damals mit der Winde zusammen gekauft. Noch nie benutzt. 
 
 Er zieht einen langen Abschnitt heraus und biegt ihn. Die Fasern schließen sich wieder, ohne aufzubrechen.
 
-Bent: „Das reicht bis zum jenseitigen Steinauge, auch wenn wir die niedrigeren Führungen nehmen. Aber wir müssen zuerst sehen, welche Auflager noch heil sind.“
+Bent: „Das reicht bis zum jenseitigen Steinauge, auch wenn wir die niedrigeren Führungen nehmen. Aber wir müssen zuerst die Auflager unter Last prüfen.“
 
 Gemeinsam legt ihr die Spule auf einen kleinen Wagen.
 
@@ -891,7 +891,7 @@ Hinter der Hallennische wird der Felsgang niedriger. Seine Decke endet unvermitt
 Seitlich öffnet sich der Fels als ein schmaler Spalt zur Kluft. Ein hoch stehender Stein schützt dich vor dem offenen Rand. Durch den Spalt ist nur ein Ausschnitt der Platte zu erkennen. Über den gegenüberliegenden Wänden bewegen sich Wolkenschatten. Die betreffende Öffnung gegenüber ist aus diesem Winkel nicht zweifelsfrei zu bestimmen.
 
 *Wenn A bereits abgeschlossen:* Du erkennst die Richtung der hellen Steinlinie vom gegenüberliegenden Absatz.
-*Wenn A noch nicht erledigt:* Von hier aus lässt sich nicht erkennen, zu welchem der beiden niedrigen Absätze die Öffnung drüben gehört.
+*Wenn A noch nicht erledigt:* Von hier aus lässt sich nicht erkennen, welche der beiden dunklen Öffnungen zum unteren Absatz führt.
 
 *Wiederbesuch:* Durch die seitliche Öffnung siehst du einen kleinen Ausschnitt der Platte.
 *Ding Öffnung (Spalt):* Sie reicht bis zum Wind, ist aber für einen Menschen zu eng. Der eigentliche Rufpunkt liegt unten an der Stufe bei der oberen Sprechstelle.
@@ -901,10 +901,10 @@ Seitlich öffnet sich der Fels als ein schmaler Spalt zur Kluft. Ein hoch stehen
 
 Hella steht am Spalt und dreht erst den Kopf zur Halle, dann zur darunterliegenden Stufe.
 
-Hella: „Hier oben hat man mich früher drüben nicht gehört. Weiter unten in der Nische schon. Wir brauchen eine kurze Sicherung, damit wir den kleinen Rufpunkt erreichen können. Dann muss jemand am Absatz drüben den anderen mit unserem Zeichen zeigen, zu welcher Öffnung sie gehen sollen.“
+Hella: „Hier oben hat man mich früher drüben nicht gehört. Weiter unten in der Nische schon. Wir brauchen eine kurze Sicherung, damit wir den kleinen Rufpunkt erreichen können. Bent zeigt vom Wasserabsatz aus mit dem Tuch, welche Öffnung wir meinen. Drüben führt dann einer die anderen hin.“
 
-*Falls A abgeschlossen:* Hella hebt einen Arm in Richtung der hellen Steinlinie. „Den richtigen Absatz kennen wir jetzt.“
-*Falls A noch offen:* Sie zeigt auf den schmalen Ausschnitt. „Welcher Absatz das ist, lässt sich von hier nicht sicher bestimmen. Das finden wir am Wasserweg heraus.“
+*Falls A abgeschlossen:* Hella hebt einen Arm in Richtung der hellen Steinlinie. „Die richtige Öffnung kennen wir jetzt.“
+*Falls A noch offen:* Sie zeigt auf den schmalen Ausschnitt. „Welche Öffnung zum Absatz führt, lässt sich von hier nicht sicher bestimmen. Das finden wir am Wasserweg heraus.“
 
 *Falls B abgeschlossen:* „Bent hat die kurze Sicherungsleine bereitgelegt.“
 *Falls B noch offen:* „Am Zugweg gibt es die Leinen. Ohne die geht hier niemand hinunter.“
@@ -1069,7 +1069,7 @@ Klaus steht mit der neuen Bremse neben dem Tisch.
 
 Klaus: „Ich arbeite mit. Vielen Dank, dass ihr euch die Zeit genommen habt, genau hinzuhören.“
 
-*Falls E6:* „Auch du. Ich hab gedacht, ich könnte das mit dem Hebel nicht mehr erklären.“
+*Falls E6:* „Und dir danke ich fürs Zuhören. Ich hab gedacht, ich könnte das mit dem Hebel nicht mehr erklären.“
 *Falls E7:* „Beim Kistentragen war ich froh, dass ich nicht alles gleich noch mal erzählen musste.“
 
 Die beiden Modelle stehen nebeneinander. Beide sind ein gangbarer Weg; jedes verlangt einen wirklichen Verlust.
@@ -1165,7 +1165,7 @@ Klaus steckt einige Nägel in seine Tasche, ohne sie einzuschlagen. Der Kahn ble
 
 Hella steht am Kahn beim Schuppenhof, schaut über die Bordwände und dann hinunter zur Bucht.
 
-Hella: „Die drei werden unten einzeln einsteigen. Wir ziehen den Kahn zwischen den beiden Absätzen am Lastseil. Die alte Winde und die verlorene Leine brauchen wir nicht. Klaus hat die neue Bremse geprüft. Wir befestigen die Leinen erst, wenn der Stand des Wassers ruhig genug ist.“
+Hella: „Die drei werden unten einzeln einsteigen. Wir ziehen den Kahn zwischen den beiden Absätzen am Lastseil. Die alte Winde und die verlorene Leine brauchen wir nicht. Klaus hat die neue Bremse für den Seilzug geprüft. Sie hält den Kahn, wenn wir beim Ziehen anhalten. Wir befestigen die Leinen erst, wenn der Stand des Wassers ruhig genug ist.“
 
 Sie fährt mit der flachen Hand über einen der Kreidestriche.
 
@@ -1304,7 +1304,7 @@ Greta: „Danke. Das war genau die richtige Geschwindigkeit.“
 
 Klaus hält die Kurbel noch einen Augenblick fest, dann lässt er sie los. Der Korb bleibt sicher stehen.
 
-Bent legt einen der abgeschnittenen Holzreste zu den anderen. Als ihm Marten die Hand hinhält, ergreift er sie.
+Bent legt einen der abgeschnittenen Holzreste zu den anderen. Als ihm Marten die Hand hinhält, ergreift er sie. Die Helfer holen den Korb ein und bauen den Bock ab. Das Gestell war nur für diese drei Fahrten verspannt. Beim nächsten Sturm würde es über die Kante gehen.
 
 Bent: „Gut. Dann sind wir wieder vollständig.“
 
@@ -1414,7 +1414,7 @@ Greta wartet. Dann beendet er die Schilderung mit wenigen Worten.
 
 Klaus: „Das habe ich selbst gesehen.“
 
-Eine Weile kommt nur das Geräusch von einer losen Latte am Dach. Bent nimmt die alte beschädigte Klinke und legt sie auf den Tisch. Er schlägt nicht vor, gleich festzustellen, wann sie gebrochen ist.
+Eine Weile kommt nur das Geräusch von einer losen Latte am Dach. Bent dreht die beschädigte Klinke auf dem Tisch um. Er schlägt nicht vor, gleich festzustellen, wann sie gebrochen ist.
 
 Die Leute wenden sich nach und nach wieder ihrer Arbeit zu. Einer der Männer reicht Klaus die Kurbel.
 
@@ -1513,7 +1513,7 @@ Suse: „Momentan benutzt ihn keiner. Das ist die gute Nachricht.“
 - Vor erster Ankunft am Schuppen: Hilf den Arbeitern an der abgebrochenen Verbindung. Tipp: Der Seitenpfad beginnt bei der hellen Steinpyramide auf den Salzwiesen.
 - Nach E8, alle offen: Bereite Wasserweg, Zugweg und Sprechstelle vor. Tipp: Der Arbeitsschuppen ist der Ausgangspunkt für alle drei Strecken.
 - A offen: Prüfe die Felslinien, die Bucht und den gegenüberliegenden Absatz. Tipp: Der Kreidespur am Schuppen folgen; der trockene Strandpfad bleibt offen.
-- B offen: Berge das Ersatzseil und prüfe die Auflager am Hochstein. Tipp: Am Seilboden führt ein Weg zur Werkzeugkammer, Bent hat Hebel und Stützen.
+- B offen: Berge das Ersatzseil und prüfe die Auflager am Hochstein. Tipp: Am Seilboden führt ein Weg zur Werkzeugnische, Bent hat Hebel und Stützen.
 - C offen: Erschließe den sicheren Vorplatz der Sprechstelle. Tipp: Hinter dem Steintor blockiert eine Brettwand den Zugang, dir stehen Werkzeuge und der Seitengang zur Verfügung.
 - Nach einem nicht verarbeiteten Zielabschluss: Berichte am Arbeitsschuppen von deiner Vorbereitung. Tipp: Kehre über deinen sicheren Zugangsweg zurück.
 - Nach Z3: Verständige die Menschen auf der Felsplatte. Tipp: Am Landanker bereiten Hella, Bent und Klaus das Zeichen und den abgesicherten Ruf vor.
