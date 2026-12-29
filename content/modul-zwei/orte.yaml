@@ -1,0 +1,837 @@
+orte:
+  seitenpfad:
+    name: Seitenpfad
+    typ: ort
+    wege:
+    - nach: weitgrund:salzwiesen
+      richtung: osten
+    - nach: wegbiegung
+      wenn: begonnen(modul-zwei)
+      sonst: Das Gelände gehört zu einem Arbeitsplatz. Der junge Mann bei der Steinpyramide kann dir sagen, ob du dort gebraucht wirst.
+    hin: zum Seitenpfad
+    text:
+    - Der Damm besteht hier aus großen, grauen Basaltsteinen. Auf einem davon liegt eine kleine, sorgfältig gestapelte Pyramide aus helleren Steinen. Gleich dahinter zweigt ein Weg ab.
+    - Drei Schritte weit liegt er zwischen niedrigen Mauern, dann verliert er sich in einer flachen Senke. Aus der Senke weht ein Geruch nach Seetang und nassem Tau herauf. Über den Mauern ist das Meer kaum zu sehen, nur der hohe Schaum einer brechenden Welle blitzt gelegentlich auf.
+    kurz: Der Seitenpfad führt vom Damm in die windgeschützte Senke.
+    zusatz:
+    - wenn: nicht begonnen(modul-zwei)
+      text: Klaus steht bei der Steinpyramide und hält mit beiden Händen eine eiserne Kurbel.
+  wegbiegung:
+    name: Wegbiegung
+    typ: ort
+    wege:
+    - nach: seitenpfad
+    - nach: arbeitsschuppen
+    hin: zur Wegbiegung
+    text:
+    - Der Pfad biegt zwischen zwei Felsblöcken ab, deren Flanken von Salz weiß gesprenkelt sind. Hinter einer kurzen Mauer liegt eine kleine Arbeitsbucht. Links, oberhalb einer mit Muschelsplittern übersäten Böschung, steht ein niedriger Schuppen.
+    - Vor ihm hängen ineinander gedrehte Seilstücke an einer Latte. Du hörst Holz auf Holz schlagen, ganz unregelmäßig. Weiter hinten, höher als der Schuppen, ragt eine Felsklippe in die Luft. Von ihrem Rand hängen die abgebrochenen Enden einiger Bretter. Das Wasser unter ihnen ist tiefblau.
+    kurz: An der Wegbiegung tauchen der Arbeitsschuppen und die Felsklippe auf.
+    dinge:
+      kurze_mauer:
+        name: Mauer
+        text: Die Mauer schützt den Weg vor Wind und hält losen Kies zurück. Frische helle Schrammen zeigen, wie kürzlich hier etwas Schweres vorbeigeschleift wurde.
+        synonyme:
+        - Kurze Mauer
+        - Steinsetzung
+  arbeitsschuppen:
+    name: Arbeitsschuppen
+    typ: ort
+    wege:
+    - nach: wegbiegung
+    - nach: kreidespur
+    - nach: alte_lasttreppe
+    - nach: geroellpfad
+    - nach: landanker
+      sichtbar: bereit
+    - nach: rettungsplatz
+      sichtbar: vorleine
+    - nach: langer_strand
+      sichtbar: gerettet
+    hin: zum Arbeitsschuppen
+    text:
+    - wenn: nicht start
+      text:
+      - Vor dem Schuppen steht ein langer Tisch auf zwei Böcken. Darauf liegen Werkzeuge, ein dickes Bündel mit Bändern und ein mächtiges Holzrad, dessen Zähne schräg abgenutzt sind. Eine Frau mit aufgekrempelten Ärmeln drückt eine eiserne Stange zwischen zwei Zähne und hört genau hin. Neben ihr steht ein älterer Mann, auf dessen Mantel helle Salzränder geblieben sind. Der junge Mann mit der Kurbel trägt inzwischen eine Kiste aus dem Schuppen.
+      - Von hier oben überblickst du den Anfang einer tiefen, schmalen Kluft. Jenseits davon liegt eine langgezogene Felsplatte. In ihrer Mitte steht eine niedrige Steinhütte. Ein weißes Stück Stoff wird dort kurz über eine Mauer gehoben und verschwindet wieder.
+      sonst:
+      - wenn: gerettet
+        text: Vor dem Schuppen liegen die benutzten Werkzeuge zum Trocknen aus.
+        sonst: Am Tisch vor dem Schuppen werden die Rettungswege vorbereitet.
+      - Von hier oben überblickst du den Anfang einer tiefen, schmalen Kluft. Jenseits davon liegt eine langgezogene Felsplatte. In ihrer Mitte steht eine niedrige Steinhütte. Ein weißes Stück Stoff wird dort kurz über eine Mauer gehoben und verschwindet wieder.
+    kurz:
+    - wenn: gerettet
+      text: Vor dem Schuppen liegen die benutzten Werkzeuge zum Trocknen aus.
+      sonst: Am Tisch vor dem Schuppen werden die Rettungswege vorbereitet.
+    lager: true
+    ereignisse:
+    - name: e5
+      tut:
+      - szene: e5
+      wenn: laeuft(modul-zwei)
+    - name: z1
+      tut:
+      - szene: z1
+      wenn: ziele == 1 und laeuft(modul-zwei)
+    - name: z2
+      tut:
+      - szene: z2
+      wenn: ziele == 2 und laeuft(modul-zwei)
+    - name: z3
+      tut:
+      - szene: z3
+      wenn: ziele == 3 und laeuft(modul-zwei)
+    - name: f1
+      tut:
+      - szene: f1
+      wenn: vorleine und nicht gerettet
+    zusatz:
+    - wenn: fertig(modul-zwei)
+      text:
+      - wenn: boot
+        text: Neben dem Schuppen ist das unbenutzte Rinnenholz sauber gestapelt.
+        sonst: Neben dem Schuppen steht der erhaltene flache Kahn unter seinem Segeltuch.
+    - wenn: start und nicht gerettet
+      text: Hella arbeitet am Windenrad; Bent sitzt mit dem Arbeitsbuch am Tisch; Klaus sortiert Metallteile.
+    - wenn: gerettet und nicht strand
+      text: Hella und Bent hängen Werkzeuge zum Trocknen auf, Klaus reinigt die Kurbel; die drei Geretteten warten am langen Strand.
+    - wenn: strand und nicht fertig(modul-zwei)
+      text: Die drei Geretteten sind am Schuppenhof.
+    dinge:
+      arbeitsbuch:
+        name: Arbeitsbuch
+        text:
+        - wenn: eintrag
+          text: 'Zum Unfall steht jetzt eine unterschriebene Erklärung: Greta hat die Arbeiter unmittelbar vor der heranschwenkenden Vorderkante gesehen. Klaus hat seinen Versuch, die Winde zu stoppen, selbst beschrieben. Die frühere Lohnrechnung steht weiterhin auf ihrer eigenen Seite.'
+          sonst:
+          - wenn: zwei
+            text: Unter der Notiz über die gekappte Windenleine steht eine Lohnrechnung. Der Betrag reicht bei weitem nicht für einen neuen Übergang.
+            sonst: 'Das in festes Leder gebundene Buch enthält die tägliche Arbeitsteilung. Unter dem Tag des Unfalls steht: Windenleine gekappt. Winde hielt nicht.'
+        wenn: start
+        synonyme:
+        - Buch
+        - Heft
+      werkzeuge:
+        name: Werkzeuge
+        text: Eine Reihe eiserner Haken, ein hölzerner Keil mit einer breiten und einer schmalen Seite, ein kurzer Hebel mit einem lederumwickelten Griff. Die Werkzeuge sind sorgfältig in Reichweite gelegt.
+        wenn: start
+        synonyme:
+        - Werkzeugbank
+      windenrad:
+        name: Windenrad
+        text: An einer Stelle fehlen die Zähne des Rades. Daneben sitzt ein Teil der alten Klinke, die eigentlich das Zurücklaufen verhindert. Sie ist beschädigt. Wann das geschehen ist, lässt sich an dem Metall nicht erkennen.
+        wenn: start
+        synonyme:
+        - Rad
+        - Klinke
+    optionen:
+    - text: anderen Rettungsweg beraten
+      nach: f1a
+      wenn: beratung und nicht gerettet
+    - text: mit Klaus reden
+      antwort:
+      - wenn: oeffentlich
+        text: „@klaus Die Leute sprechen mit mir über die neue Bremse. Über den alten Hebel haben wir schon vor allen geredet.“
+        sonst: „@klaus Manche haben noch Fragen. Ich zeige ihnen den Aushang. Wer es beruflich wissen muss, kann im Buch nachsehen.“
+      wenn: fertig(modul-zwei)
+    - text: am Schuppen reden
+      nach: reden
+      wenn: laeuft(modul-zwei)
+    - text: weitere Wege
+      worte:
+      - Hof
+      - Lager
+      - Uferkante
+      - Schuppenhof
+      - Materiallager
+      nach: wege
+  schuppenhof:
+    name: Schuppenhof
+    typ: ort
+    wege:
+    - nach: arbeitsschuppen
+    - nach: langer_strand
+      sichtbar: gerettet
+    hin: zum Schuppenhof
+    text:
+    - Auf der Rückseite des Schuppens liegt ein Hof aus unebenen, hellen Steinen. An der Wand hat jemand eine niedrige Bank aus zwei alten Schiffsplanken gebaut. Unter ihren Enden wachsen winzige salzverkrustete Gräser. In einem Fass stehen drei Holzschöpfer, und am Dach hängt ein kleiner geschnitzter Löffel, dessen Stiel völlig krumm ist.
+    kurz: Auf dem Hof stehen eine niedrige Bank und das Wasserfass.
+    dinge:
+      loeffel:
+        name: Löffel
+        text: Der Stiel windet sich wie eine dünne Wurzel. Er stammt von Marten, einem der drei Arbeiter. Er hat behauptet, damit könne man den Grund einer gebogenen Schüssel sauber auskratzen. Offenbar besitzen die anderen keine solche Schüssel.
+        synonyme:
+        - Schnitzlöffel
+        - krummer Löffel
+    optionen:
+    - text: Hella am Kahn helfen
+      nach: h1
+      wenn: nicht h1 und nicht gerettet
+    - text: Weitergabe beraten
+      nach: f10a
+      wenn: eintrag und laeuft(modul-zwei)
+    - text: mit Hella reden
+      antwort:
+      - wenn: gerettet
+        text:
+        - wenn: boot
+          text: „@hella Ich habe angefangen, die kommenden Fahrten mit den anderen zu verteilen. Wo die großen Kähne nicht hinpassen, fehlt mir der alte.“
+          sonst: „@hella Ich fahre wieder. Wenn neues Holz kommen kann, will ich bei den kleinen Anlegestellen helfen.“
+        sonst: „@hella Mit diesem Kahn verdienen wir zu dritt unser Brot. Wenn wir ihn zersägen, stehen wir alle drei ohne Boot da.“
+      wenn: (h1 und nicht gerettet) oder fertig(modul-zwei)
+    - text: mit den Geretteten reden
+      nach: hof
+      wenn: strand
+    ereignisse:
+    - name: f9
+      tut:
+      - szene: f9
+      wenn: strand und nicht eintrag
+  materiallager:
+    name: Materiallager
+    typ: ort
+    wege:
+    - nach: arbeitsschuppen
+    hin: zum Materiallager
+    text:
+    - wenn: holz
+      text: Unter dem schrägen Dach liegen kurze Holzreste zwischen den Abstandsklötzen. Die Stirnseiten tragen teils noch die alten Markierungen, andere sind von frischen Sägeschnitten unterbrochen. Auf dem Tisch stehen die beiden Holzmodelle, eines für Rinnen, das andere für einen Lastbock. Die langen Rinnenstücke fehlen.
+      sonst: Unter einem schrägen Dach liegen lange gerade Hölzer in geordneten Reihen. Zwischen den Reihen sind dünne Klötze eingeschoben, damit die Luft zirkulieren kann. An den Stirnseiten finden sich eingeritzte Zeichen. Auf einem Tisch liegen zwei kleine Holzmodelle, eines hat eine flache Rinne, das andere bildet einen Bock mit einem Rad nach. Der Boden riecht nach frischem Holz, obwohl das Dach voller alter Salzkrusten ist.
+    kurz:
+    - wenn: holz
+      text: Zwischen den übrig gebliebenen Klötzen liegen kurze Reste der Hölzer.
+      sonst: Die langen Hölzer liegen trocken unter dem Dach.
+    dinge:
+      modelle:
+        name: Modelle
+        text:
+        - Bent hat ein Modell einer Salzrinne und eines der alten Lastzüge gebaut.
+        - wenn: nicht gerettet
+          text: Mit den großen Teilen aus dem Vorrat ließe sich der Bock bauen.
+        - wenn: holz
+          text: Das Bockmodell erinnert an die Rettung. Die langen Hölzer sind verbraucht.
+        - wenn: boot
+          text: Das Rinnenholz ist erhalten.
+        synonyme:
+        - Holzmodell
+        - Rinnenmodell
+      rinnenholz:
+        name: Rinnenholz
+        text:
+        - wenn: holz
+          text: Die Reste sind zu kurz für die Rinnen. Die frischen Bohrungen und Schnittflächen stammen vom Lastbock.
+          sonst: Die Hölzer sind lang und an den Enden mit Kerben für passende Verbindungen gekennzeichnet. Sie sind für die nächste Salzernte bestimmt.
+        synonyme:
+        - Holz
+        - Bretter
+    optionen:
+    - text: Bent beim Lagern helfen
+      nach: h2
+      wenn: nicht h2 und nicht gerettet
+    - text: mit Bent reden
+      antwort:
+      - wenn: boot
+        text: „@bent Die langen Stücke sind noch trocken im Lager. Die Salzrinnen kommen wieder hin.“
+        sonst: „@bent Die Stücke für den Bock sind zu kurz für die Rinnen. Wir überlegen, wer über den Winter andere Arbeit übernehmen kann.“
+      wenn: fertig(modul-zwei)
+    - text: mit Bent zurückgehen
+      antwort: „@bent Zurück zum Arbeitsschuppen? Ich zeig dir den Weg.“
+      tut:
+      - gehe: arbeitsschuppen
+      wenn: nicht gerettet
+  uferkante:
+    name: Uferkante
+    typ: ort
+    wege:
+    - nach: arbeitsschuppen
+    hin: zur Uferkante
+    text:
+    - Eine niedrige Brüstung trennt die Uferkante von der Kluft. Gegenüber liegt die Felsplatte ein Stück tiefer. Dort sind ein grober Trageplatz, eine schmale Treppe und eine Steinhütte zu erkennen. Über den Absatz ragt eine ziemlich hoch gelegene Felsnase, an der noch eine alte Umlenkrolle hängt. Am landseitigen Rand befinden sich die Reste des Scharniers.
+    kurz: Die Kluft trennt den hohen Rand des Festlands von der tiefer liegenden Platte.
+    dinge:
+      umlenkrolle:
+        name: Umlenkrolle
+        text: Die Rolle liegt auf der jenseitigen hohen Felsnase. Ein Seil von der Winde auf dem Festland verlief darüber zurück zum äußeren Brückenende.
+        synonyme:
+        - Rolle
+        - Seilrolle
+      scharnier:
+        name: Scharnier
+        text: Der eiserne Bolzen hielt die Bühne am höheren Landufer. Ihr äußeres Ende konnte darunter nach unten schwenken.
+        synonyme:
+        - Gelenk
+        - Brückengelenk
+    zusatz:
+    - wenn: eins
+      text: An der Kante ist die helle Bruchstelle des alten Hakens zu erkennen; in der Kluft hängt kein Brettstück mehr.
+      sonst: Ein abgebrochenes Brettstück hängt seitlich noch an einem großen eisernen Haken. Es bewegt sich bei jeder Welle ein wenig.
+    optionen:
+    - text: hinübergehen
+      antwort: Der Spalt ist hier nicht zu überwinden. Die früheren Brückenbretter sind weg. Die alte Bühne wird nicht wieder tragfähig. Am Schuppen wird ein neuer Übergang vorbereitet.
+      wenn: nicht gerettet
+  kreidespur:
+    name: Kreidespur
+    typ: ort
+    wege:
+    - nach: arbeitsschuppen
+    - nach: strandpfad
+    hin: zur Kreidespur
+    text:
+    - Auf der niedrigen Mauer hat Hella eine Reihe weißer Striche hinterlassen. Sie enden an einem Gesteinsbrocken, in dessen runder Vertiefung Wasser steht. Vor dir wird der Boden sandig und fällt allmählich ab. Zwischen dem Sand liegen einzelne schwarze Steine, scharfe, splitterige Stücke, die unversehrt aussehen, obwohl der Wind sie längst blank gerieben hat.
+    - wenn: herkunft(kuestenkind)
+      text: An den windgeschützten Vertiefungen liegt deutlich weniger Schaum als am offenen Ufer. Du erkennst, dass der von der offenen See abgewandte Felsarm das Wasser hinter ihm schützt.
+      sonst: Die Vertiefungen hier sind vor direkter Brandung geschützt. Die Schaumsäume liegen auf der dem Meer zugewandten Seite.
+    kurz: Die Kreidespur weist vom Arbeitsschuppen hinunter zum Strandpfad.
+    dinge:
+      kreidestriche:
+        name: Kreidestriche
+        text: Sie markieren keinen gemessenen Wasserstand. Hella hat mit ihnen nur den Beginn des festen Pfads gekennzeichnet.
+        synonyme:
+        - Spur
+        - Kreide
+  strandpfad:
+    name: Strandpfad
+    typ: ort
+    wege:
+    - nach: kreidespur
+    - nach: felsschulter
+      wenn: gesichert
+      sonst: Die glatte Stufe ist noch nicht sicher überwunden. Du kannst über den Strandpfad gehen.
+    - nach: geschuetzte_bucht
+      text:
+      - wenn: unten
+        text: Der untere Strandpfad führt an der alten Walzenmulde zur Bucht.
+        sonst: Der Strandpfad führt an der alten Walzenmulde vorbei.
+      sichtbar: unten oder wasser
+    hin: zum Strandpfad
+    text:
+    - Der Strandpfad verläuft hinter einem schrägen Felsrücken. Er ist so schmal, dass zwei Menschen hier nur an manchen Stellen aneinander vorbeikommen würden. Unten liegt eine langgezogene Kiesspur zwischen Fels und Wasser. Rechts macht der Rücken einen Bogen. Von dort oben könnte man den ganzen Verlauf der Bucht sehen; eine steile, nasse Stufe trennt dich von diesem Aussichtspunkt.
+    kurz: Am Strandpfad verzweigen sich der sichere untere Weg und die steile Felsschulter.
+    optionen:
+    - text: Hella nach der Stufe fragen
+      nach: a1
+      wenn: nicht wasser und nicht unten und nicht gesichert
+    - text: den Strandpfad nehmen
+      nach: a4
+      wenn: nicht wasser und nicht unten
+    zusatz:
+    - wenn: nicht wasser und nicht unten und nicht gesichert
+      text: Der obere Pfad endet an einer nassen Felsstufe; der untere Strandweg ist länger, hat aber festen Boden.
+  felsschulter:
+    name: Felsschulter
+    typ: ort
+    wege:
+    - nach: strandpfad
+    - nach: geschuetzte_bucht
+      sichtbar: gesichert
+    hin: zur Felsschulter
+    text:
+    - Von hier oben erkennst du den Verlauf des Felsrückens besonders gut. Auf der dir zugewandten Seite läuft der Wasserweg in zwei kurzen Bögen. Er wird von einer beinahe senkrechten Wand begrenzt. Gegenüber endet er am Fuß der großen Felsplatte. Unterhalb des Vorsprungs liegt ein flacher Absatz, auf den ein Mensch ohne Klettern hinuntergehen kann. Daneben sitzt eine dunkle Öffnung im Gestein. Eine helle Steinlinie zieht sich bis zu ihr hin.
+    kurz: Die Felsschulter bietet einen Überblick über den geschützten Wasserweg.
+    dinge:
+      steinlinie:
+        name: Steinlinie
+        text: Sie zieht sich waagerecht bis zu der Öffnung gegenüber. Von hier lässt sich erkennen, welche der Öffnungen zur Landseite weist.
+        synonyme:
+        - Felslinie
+    ereignisse:
+    - name: a3
+      tut:
+      - szene: a3
+      wenn: gesichert
+  geschuetzte_bucht:
+    name: Geschützte Bucht
+    typ: ort
+    wege:
+    - nach: wasserabsatz
+    - nach: felsschulter
+      sichtbar: gesichert
+    - nach: strandpfad
+      sichtbar: unten oder wasser
+    hin: zur geschützten Bucht
+    text:
+    - Vor dir öffnet sich die Bucht wie ein quer ins Land geschnittener Keil. Links und rechts steigen helle Gesteinswände auf. Ihre unteren Teile sind dunkel und voller schmaler waagerechter Linien, weiter oben wachsen zwischen den Sprüngen kleine gelbe Pflanzen. Im hintersten Bogen ragt eine Felszunge über das Wasser, und dahinter führt der schmale Wasserweg weiter.
+    - Du stehst auf einer Spur aus feinem Muschelkies. Jeder Schritt knirscht. Aus einer der Felsspalten riecht es nach Tang, der schon länger hier liegt. Die offene See kannst du nicht sehen, aber du hörst das tiefe Rollen der Wellen. In der Bucht dagegen schlägt nur ab und zu eine kleine Wasserkante gegen den Kies.
+    - An den steilen Wänden im hinteren Bogen verlaufen mehrere tiefe Kratzscharten, teils unter der Wasserkante, teils deutlich darüber. Ein schmales, flach gebautes Boot könnte durchpassen. Für einen breiten Kiel wäre es zu eng. Und jeder vorspringende Teil am oberen Rand eines Boots würde sich im Stein verhaken.
+    kurz: Zwischen den scharfkantigen Felsen führt der Wasserweg zur Platte.
+    dinge:
+      scharten:
+        name: Scharten
+        text: Die Kratzspuren stammen von Holz und Metall, die zwischen diesen schmalen Felsen gerieben haben. Einige enden in Fasersplittern. Hella kann hier die nötige Breite abschätzen.
+        synonyme:
+        - Kratzspuren
+        - Rillen
+      felsloch:
+        name: Felsloch
+        text: Ein seitliches kleines Loch führt ins Dunkel. Das Kratzen kommt von dort, nicht vom sicheren Strandweg. Nur freiwillige Annäherung.
+        synonyme:
+        - Spalte
+        wenn: nicht krabbe
+    zusatz:
+    - wenn: nicht krabbe und laeuft(modul-zwei)
+      text: Zwischen den Steinen des Felslochs kratzt etwas Hartes über den Kies. Wenn du ihm aus dem Weg gehst, hält es den Strandpfad nicht auf.
+    gefahr: 1
+    warnung: Zwischen den Steinen des Felslochs kratzt etwas Hartes über den Kies. Wenn du ihm aus dem Weg gehst, hält es den Strandpfad nicht auf.
+    optionen:
+    - text: Felsloch erkunden
+      nach: a5
+      wenn: nicht krabbe und laeuft(modul-zwei)
+  wasserabsatz:
+    name: Wasserabsatz
+    typ: ort
+    wege:
+    - nach: geschuetzte_bucht
+    - nach: strandhuette
+    - nach: landanker
+      sichtbar: bereit
+    hin: zum Wasserabsatz
+    text:
+    - Ein flacher Stein reicht hier wie eine breite Stufe bis ans Wasser. Auf seiner Oberfläche sind zwei kurze Striche eingeritzt. Gegenüber liegt ein ähnlicher Absatz deutlich höher als die Wellenlinie. Eine Treppe verbindet ihn mit der Platte. Dahinter steht eine niedrige Felswand mit zwei dunklen Öffnungen. An der einen endet die helle Steinlinie, die bis zum Wasserabsatz herüberweist. Die andere liegt seitlich davon und weist ins offene Meer.
+    kurz: Vom Wasserabsatz aus sind die niedrige Treppe und die beiden Öffnungen gegenüber sichtbar.
+    dinge:
+      striche:
+        name: Striche
+        text: Die zwei Striche kennzeichnen den Platz, an dem die alten Arbeiter einen Fuß neben den anderen auf festen Stein setzen konnten. Von dort gegenüber lässt sich die sichere Liegestelle erreichen.
+        synonyme:
+        - Marken
+        - Kratzer
+      oeffnungen:
+        name: Öffnungen
+        text: Die eine dunkle Öffnung liegt auf der gedachten Linie zur Landseite, die zweite weiter außen. Nur die erste ist mit der alten Sprechstelle auf dieser Seite ausgerichtet.
+        synonyme:
+        - Felsöffnungen
+    optionen:
+    - text: Wasserweg mit Hella prüfen
+      nach: a8
+      wenn: nicht wasser
+  strandhuette:
+    name: Strandhütte
+    typ: ort
+    wege:
+    - nach: wasserabsatz
+    hin: zur Strandhütte
+    text:
+    - Ein windschiefes Dach schützt eine niedrige Bank vor dem Wind. Darunter hängen trockene Taustücke. An der Wand steht eine mit Steinen beschwerte Wasserkaraffe, sodass sie nicht umfallen kann, selbst wenn eine Böe durch die Tür fährt. Von dem kleinen Fenster aus ist nicht die Kluft zu sehen, sondern lediglich ein schmaler Streifen grauen Himmels. Das Rauschen draußen klingt hier ganz weich.
+    kurz: In der Strandhütte kannst du geschützt rasten.
+    lager: true
+    dinge:
+      tauwerk:
+        name: Tauwerk
+        text: Die Taue sind kurz und trocken. Sie reichen für leichte Sicherungen innerhalb der Bucht, aber nicht für einen Übergang bis zur Platte. Nichts davon ist ein benötigter Inventargegenstand.
+        synonyme:
+        - Tau
+        - Seilstücke
+  alte_lasttreppe:
+    name: Alte Lasttreppe
+    typ: ort
+    wege:
+    - nach: arbeitsschuppen
+    - nach: seilboden
+    - nach: hakensteg
+    hin: zur alten Lasttreppe
+    text:
+    - Die unteren Stufen sitzen tief im Fels, die oberen sind direkt aus dem Stein geschlagen. An manchen Stellen glänzen die Kanten, glatt poliert von zahllosen Sohlen. Wenn du nach hinten schaust, liegt das Dach des Schuppens schon deutlich unter dir. Vor dir verschwindet die Stufe in einem kleinen überdachten Vorraum, und seitlich führt ein Weg an einer Reihe eiserner Haken vorbei.
+    - wenn: herkunft(berggeboren)
+      text: An der höheren Seite ist jeder Tritt im Fels besser als auf den glatt getretenen Außenkanten.
+    kurz: Die Lasttreppe führt zum Seilboden und zum Hakensteg.
+  seilboden:
+    name: Seilboden
+    typ: ort
+    wege:
+    - nach: alte_lasttreppe
+    - nach: werkzeugnische
+    hin: zum Seilboden
+    text:
+    - wenn: seil
+      text: Der Seilboden ist fast ganz unter einem Felsüberhang gebaut. Große hölzerne Spulen hängen an zwei Balken, wo sie ruhig und fest in ihren Haltern liegen. Zwischen den Brettern verteilt liegt feiner Kies. Das gewöhnliche kurze Tau hängt in zwei Bündeln an einer sauberen Stelle.
+      sonst: Der Seilboden ist fast ganz unter einem Felsüberhang gebaut. Große hölzerne Spulen hängen an zwei Balken, wo sie ruhig und fest in ihren Haltern liegen. Zwischen den Brettern verteilt liegt feiner Kies. Das gewöhnliche kurze Tau hängt in zwei Bündeln an einer sauberen Stelle. In der Rückwand endet der Boden an einer Nische, deren Tür von einem flachen Deckstein versperrt wird.
+    kurz: Am Seilboden liegen die kurzen Sicherungsleinen bereit.
+    lager: true
+    dinge:
+      kurze_leinen:
+        name: Kurze Leinen
+        text: Für die Sicherung einzelner Menschen und für das spätere Anreichen der Vorleine geeignet. Keine ist lang genug, um die Kluft selbst zu überbrücken.
+        synonyme:
+        - Stricke
+        - Taue
+      spulen:
+        name: Spulen
+        text: Die großen Spulen haben Wellen für gewöhnliche Lastseile. Eine ist leer. Ein letztes Stück Fasern am Rand erinnert an die verlorene alte Windenleine.
+        synonyme:
+        - Seilspulen
+  hakensteg:
+    name: Hakensteg
+    typ: ort
+    wege:
+    - nach: alte_lasttreppe
+    - nach: hochstein
+    hin: zum Hakensteg
+    text:
+    - Der Hakensteg verläuft seitlich über einem niedrigen Einschnitt. In regelmäßigen Abständen stecken eiserne Haken oberhalb des Weges in der Wand, fest im Stein verankert. Auf der anderen Seite der Kluft erkennst du oben auf der Felsnase eine Rolle. Unter ihr führt eine schräge Rinne im Fels nach unten. Ihre glatte Fläche ist heller als der übrige Stein.
+    - wenn: herkunft(feldlaeufer)
+      text: An der alten Rinne erkennst du, dass die jüngsten Scharten am oberen Ende nach außen weisen, im unteren Abschnitt zur Kluft zurück.
+    kurz: Am Hakensteg führt der sichere Weg hoch zum alten Lastplatz.
+    dinge:
+      schleifspur:
+        name: Schleifspur
+        text: Die Rinne verläuft von einem etwa waagerechten Punkt des Plattenrandes schräg nach unten und zurück in die Kluft. Sie stammt von der früheren Vorderkante der beweglichen Bühne. Die Rolle saß darüber und zog die Kante beim Anheben nach außen.
+        synonyme:
+        - Rinne
+        - Spur
+      haken:
+        name: Haken
+        text: Mehrere intakte Wandhaken sind fest im Fels verschraubt. Sie gehören zum älteren Laststeg, nicht zum später abgebrochenen Brückenrest an der Uferkante.
+        synonyme:
+        - Wandhaken
+    zusatz:
+    - wenn: nicht marder und laeuft(modul-zwei)
+      text: In der trockenen Felsnische am Rand hat sich ein Tier verkrochen. Der Weg zum Hochstein bleibt abseits der Nische frei.
+    gefahr: 1
+    warnung: In der trockenen Felsnische am Rand hat sich ein Tier verkrochen. Der Weg zum Hochstein bleibt abseits der Nische frei.
+    optionen:
+    - text: Trockene Felsnische erkunden
+      nach: b1
+      wenn: nicht marder und laeuft(modul-zwei)
+  werkzeugnische:
+    name: Werkzeugnische
+    typ: ort
+    wege:
+    - nach: seilboden
+    - nach: hochstein
+      sichtbar: seil
+    hin: zur Werkzeugnische
+    text:
+    - wenn: seil
+      text: Die Werkzeugkammer ist frei und das Ersatzlastseil geborgen.
+      sonst: 'Der Eingang zur Werkzeugkammer ist niedrig und mit einem flachen Stein überspannt. Direkt davor liegt ein zweiter Stein schräg auf der Schwelle. Durch den verbleibenden Spalt erkennst du Holz und den hellen Rand einer großen Seilrolle. Die Schwere des Steins ist sichtbar: Er hat eine Markierung in den Boden gedrückt, die so breit ist wie deine Hand.'
+    kurz:
+    - wenn: seil
+      text: Die Werkzeugkammer ist frei und das Ersatzlastseil geborgen.
+      sonst: Der schräg liegende Deckstein versperrt die Werkzeugkammer.
+    dinge:
+      deckstein:
+        name: Deckstein
+        text:
+        - wenn: seil
+          text: Der Stein ruht flach neben dem freien Eingang.
+          sonst: Er liegt nicht fest auf, sondern kippt ein wenig, wenn man ihn an der oberen Ecke bewegt. Ein direkter Versuch braucht eine gute Sicherung.
+        synonyme:
+        - Stein
+        - Abdeckung
+      seilrolle:
+        name: Seilrolle
+        text:
+        - wenn: seil
+          text: Die Ersatzleine ist geborgen, geprüft und an dem dafür vorgesehenen trockenen Platz bereitgelegt worden.
+          sonst: Die Ersatzleine liegt trocken in der Kammer. Der Deckstein versperrt den Zugriff.
+        synonyme:
+        - Ersatzseil
+        - Lastseil
+    optionen:
+    - text: Deckstein mit Bent prüfen
+      nach: b3
+      wenn: nicht seil
+  hochstein:
+    name: Hochstein
+    typ: ort
+    wege:
+    - nach: hakensteg
+    - nach: zugplatz
+    - nach: werkzeugnische
+      sichtbar: seil
+    hin: zum Hochstein
+    text:
+    - Der Hochstein ist eine schmale Plattform aus gewachsenem Fels. Die letzten Schritte der Treppe liegen fast unter dem offenen Himmel. Erst hier oben öffnet sich die Kluft ganz. Du kannst ihren Verlauf vom seewärtigen Ende bis zu der kleinen geschützten Bucht verfolgen, während das Wasser weit unter dir nur noch in einzelnen hellen Streifen auftaucht.
+    - Der Fels auf deiner Seite steht deutlich höher als der große flache Teil gegenüber. Auf jener Seite sitzt über dem Absatz die alte Umlenkrolle, deren Bronze stumpf geworden ist.
+    - An der Plattform ist ein rundes Loch in den Fels getrieben. Es ist an seinem oberen Rand sorgfältig gerundet; daneben sind einige dunkle Metallreste in kleine Mauerlöcher eingelassen. Der Wind bringt die Reste zum Summen. Sie klingen leise und unregelmäßig, wie Saiten, die nicht ganz gestimmt sind.
+    - Drüben sitzt, in ähnlicher Höhe, ein zweites rundes Loch im Fels. Niemand hat es freigelegt oder neu geschaffen. Die Steinaugen waren schon da, bevor die heutige Bühne gebaut wurde. Unterhalb der gegenüberliegenden Wand steht der kleine Steinabsatz.
+    - wenn: herkunft(feldlaeufer) oder herkunft(berggeboren)
+      text: Von der sicheren Stufe erkennst du, wie die neue Leitung neben der alten Rinne am Fels geführt werden kann, ohne die beschädigte Rolle zu berühren.
+    kurz: Die beiden Steinaugen sitzen hoch über der schmalen Kluft.
+    dinge:
+      steinauge:
+        name: Steinauge
+        text: Seine gerundeten Ränder und die tiefe Lage im gewachsenen Fels lassen es für eine neue Leinenführung geeignet erscheinen. Hella und Bent müssen es noch prüfen, bevor jemand es belastet.
+        synonyme:
+        - Auge
+        - Loch im Stein
+      umlenkrolle:
+        name: Umlenkrolle
+        text: Sie gehört zur früheren aufklappbaren Bühne und wird nicht für die neue Rettung verwendet.
+  zugplatz:
+    name: Zugplatz
+    typ: ort
+    wege:
+    - nach: hochstein
+    hin: zum Zugplatz
+    text:
+    - Auf einer ebenen, breiten Stelle hinter dem Felsauge ist das Gestein mit vier unterschiedlich tiefen Aussparungen versehen. Ein kurzer Balken liegt quer darüber. Er passt genau in zwei der Aussparungen. Die übrigen sind frei. Du erkennst von hier die Richtung des gegenüberliegenden Steinauges und die offene Fläche der Platte. Der sichere Standplatz am Rand ist breit genug, um Werkzeug und Seil nebeneinander zu legen.
+    kurz: Vom Zugplatz aus lassen sich das Seil und die Auflager überprüfen.
+    dinge:
+      aussparungen:
+        name: Aussparungen
+        text: Sie halten einen Balken quer zur Zugrichtung. Zwei sind unversehrt, die anderen vermutlich älter. Für den neuen Lastzug kommt nur das unbeschädigte Paar in Frage.
+        synonyme:
+        - Auflager
+        - Steinlöcher
+    optionen:
+    - text: Auflager mit Bent prüfen
+      nach: b7
+      wenn: seil und nicht zug
+    - text: Auflager ansehen
+      antwort: Die Auflager sind erreichbar, aber die benötigte Ersatzleine liegt noch in der Kammer am Seilboden.
+      wenn: nicht seil
+  geroellpfad:
+    name: Geröllpfad
+    typ: ort
+    wege:
+    - nach: arbeitsschuppen
+    - nach: steintor
+    hin: zum Geröllpfad
+    text:
+    - Der Pfad steigt ein kleines Stück an und verläuft dann unter einem langen Felsüberhang. Hier hat das Meer alte, rundgeschliffene Steine zurückgelassen. Zwischen ihnen stehen einzelne dicke Holzstücke, deren Oberflächen vom Wasser beinahe weiß geworden sind. Das Gestrüpp am Rand des Pfades wächst in dichten, flachen Polstern. Dort, wo die Zweige nicht dem Wind ausgesetzt sind, sind sie überraschend grün.
+    - wenn: herkunft(hainwanderer)
+      text: Ein Durchgang im Strauchwerk folgt der natürlichen Linie des Felses; später könnte er dir helfen, den Seitengang wiederzufinden.
+    kurz: Der Geröllpfad führt unter dem Felsüberhang zum Steintor.
+  steintor:
+    name: Steintor
+    typ: ort
+    wege:
+    - nach: geroellpfad
+    - nach: hallennische
+    hin: zum Steintor
+    text:
+    - Ein alter Torbogen steht am Eingang des Felsens. Seine Form ist nicht symmetrisch. Eine Seite scheint aus einzelnen Steinen gebaut, die andere geht fast ohne Fugen in den natürlichen Fels über. Unter dem Bogen ist der Boden trocken.
+    - Auf einer schmalen Ablage steht eine Tasse, daneben liegen Holzstücke zum Feuermachen. Jemand hat in einer Ecke einen Platz zum Sitzen mit trockenem Gras ausgelegt. Das Dröhnen des Meeres erreicht ihn nur als tiefes Murmeln.
+    kurz: Unter dem Steintor kannst du trocken rasten.
+    lager: true
+    dinge:
+      ablage:
+        name: Ablage
+        text: Ein einfacher Platz für Menschen, die bei der Arbeit dem Wetter ausweichen wollen. Kein neuer Auftragsgegenstand.
+        synonyme:
+        - Tasse
+        - Sitzplatz
+    ereignisse:
+    - name: c1
+      tut:
+      - szene: c1
+      wenn: nicht sprache
+  hallennische:
+    name: Hallennische
+    typ: ort
+    wege:
+    - nach: steintor
+    - nach: seitengang
+    - nach: obere_sprechstelle
+      sichtbar: wand
+    hin: zur Hallennische
+    text:
+    - Durch die niedrige Öffnung des Torbogens kommst du in einen Raum, der höher ist, als du von draußen erwarten würdest. Der Boden läuft zunächst geradeaus und hebt sich zur gegenüberliegenden Wand ein Stück an. An den Seiten steigen breite Steinrippen auf, erst einzeln, dann stehen sie dicht nebeneinander. Sie treffen sich hoch oben in einer glatten, länglichen Wölbung. Der ganze Raum erinnert an die Innenseite einer großen Muschel.
+    - An der linken Wand liegt eine Reihe dunkler Flecken, dort, wo die Feuchtigkeit sich immer an der gleichen Stelle sammelt. Es riecht nach feuchtem Gestein. Wenn du über den Boden gehst, kommen deine Schritte einmal von der Wand zurück, dann hörst du sie fast im gleichen Moment noch einmal etwas näher zur Decke hin.
+    - wenn: nicht wand
+      text:
+      - Hella spricht auf der anderen Seite der Halle. Sie muss ihre Stimme kaum heben.
+      - „@hella Seltsamer Ort, oder? Mein Meister sagte, hier stecke noch etwas Altertümliches in den Wänden. Vielleicht ist es auch einfach nur die Form.“
+      - Am Ende der Nische steckt eine Wand aus Treibholz zwischen zwei Steinrippen. Durch eine Lücke darin kommt kühle Luft.
+      sonst: Die losen Bretter liegen ordentlich am sicheren Rand des Ganges.
+    kurz: Die Steinrippen der hohen Hallennische tragen jedes Geräusch ein Stück weiter.
+    dinge:
+      steinrippen:
+        name: Steinrippen
+        text: Von unten nach oben werden sie schmaler. Ihre Form bündelt einzelne Geräusche an bestimmten Stellen, andere verschwinden beinahe vollständig.
+        synonyme:
+        - Rippen
+        - Wand
+      brettwand:
+        name: Brettwand
+        text:
+        - wenn: wand
+          text: Die losen Bretter liegen ordentlich am sicheren Rand des Ganges.
+          sonst: Zwei Bretter sind ineinander verkeilt. Ein drittes, schräges Stück hält sie unter Spannung. Der kleine Spalt muss sicher offen gehalten werden, ehe sich die Wand bewegen lässt.
+        synonyme:
+        - Treibholz
+        - Hindernis
+    optionen:
+    - text: Hella nach Werkzeugen fragen
+      antwort: „@hella Keil, Haken, Hebel. Das Werkzeug zum Offenhalten einer Spalte ist das dreieckige Stück, das ich dir gezeigt habe.“
+      wenn: nicht wand
+    - text: Brettwand untersuchen
+      nach: c2
+      wenn: nicht wand
+  seitengang:
+    name: Seitengang
+    typ: ort
+    wege:
+    - nach: hallennische
+    - nach: obere_sprechstelle
+      text: Der Seitengang führt hinter die Stelle, an der die Bretter lagen.
+      sichtbar: wand
+    hin: zum Seitengang
+    text:
+    - Links zwischen zwei Steinrippen öffnet sich ein schmaler Seitengang. In der Mitte ist der Boden mit Sand bedeckt, an seinen Rändern liegen wenige runde Kiesel. Der Gang zieht zunächst vom Meer weg und biegt dann hinter einer niedrigen Steinrippe wieder nach rechts. Weiter hinten ist es hell genug, um die Umrisse der Wände zu sehen. Etwas kühle Luft kommt dir entgegen.
+    - wenn: herkunft(hainwanderer)
+      text: Der schmale Streifen trockenen Sandes verläuft genau in die Richtung des Luftzugs. Du kannst ihm folgen, ohne den dunklen Seitenwinkel zu betreten.
+      sonst: Wenn du den trockenen Sandstreifen und danach den Luftzug verfolgst, erreichst du das andere Ende.
+    kurz: Der Seitengang führt im Bogen hinter die Steinrippen.
+    optionen:
+    - text: dem Seitengang folgen
+      nach: c5
+      wenn: nicht wand
+  obere_sprechstelle:
+    name: Obere Sprechstelle
+    typ: ort
+    wege:
+    - nach: oeffnung_zur_kluft
+    - nach: hallennische
+      sichtbar: wand
+    - nach: seitengang
+      sichtbar: wand
+    - nach: landanker
+      sichtbar: bereit
+    hin: zur oberen Sprechstelle
+    text:
+    - Hinter der Hallennische wird der Felsgang niedriger. Seine Decke endet unvermittelt. Du stehst auf einem ebenen Vorsprung. Es zieht hier deutlich kälter als in der Halle. Vor dir befindet sich ein Absatz aus blank geriebenem Stein. Darunter fällt die Wand schräg weg, und einen Teil der darunterliegenden Nische kannst du von oben gerade noch erkennen. Am Rand des Absatzes entdeckst du eine Markierung.
+    kurz: Die obere Sprechstelle liegt sicher vor der überhängenden Stufe.
+    dinge:
+      stufe:
+        name: Stufe
+        text: Der ebene Standplatz endet an einer schräg abfallenden Wand. Unten liegt eine schmale Nische mit einem alten Sprachloch. Um dort sicher zu stehen, brauchst du die kurze Sicherungsleine und jemanden, der sie oben hält. Die Nische ist nicht mit der äußeren Felsplatte verbunden.
+        synonyme:
+        - Absatz
+        - Felskante
+      markierung:
+        name: Markierung
+        text: Zwei kurze, verwitterte Kerben weisen vom flachen oberen Platz zum Rufpunkt unter der Stufe.
+        synonyme:
+        - Strich
+        - Zeichen
+    optionen:
+    - text: hinabsteigen
+      antwort:
+      - wenn: ruf
+        text:
+        - wenn: gerettet
+          text: Die Sprechstelle wird nicht mehr gebraucht.
+          sonst: Die Leute sind bereits verständigt. Die vorbereitete Rettung beginnt am Arbeitsschuppen.
+        sonst: Erst wenn die drei Arbeiten erledigt sind, kann Hella den Abstieg sichern und die Menschen auf der anderen Seite an den passenden Rufpunkt weisen.
+  oeffnung_zur_kluft:
+    name: Öffnung zur Kluft
+    typ: ort
+    wege:
+    - nach: obere_sprechstelle
+    hin: zur Öffnung zur Kluft
+    text:
+    - Seitlich öffnet sich der Fels als ein schmaler Spalt zur Kluft. Ein hoch stehender Stein schützt dich vor dem offenen Rand. Durch den Spalt ist nur ein Ausschnitt der Platte zu erkennen. Über den gegenüberliegenden Wänden bewegen sich Wolkenschatten. Die betreffende Öffnung gegenüber ist aus diesem Winkel nicht zweifelsfrei zu bestimmen.
+    - wenn: wasser
+      text: Du erkennst die Richtung der hellen Steinlinie vom gegenüberliegenden Absatz.
+      sonst: Von hier aus lässt sich nicht erkennen, zu welchem der beiden niedrigen Absätze die Öffnung drüben gehört.
+    kurz: Durch die seitliche Öffnung siehst du einen kleinen Ausschnitt der Platte.
+    dinge:
+      oeffnung:
+        name: Öffnung
+        text: Sie reicht bis zum Wind, ist aber für einen Menschen zu eng. Der eigentliche Rufpunkt liegt unten an der Stufe bei der oberen Sprechstelle.
+        synonyme:
+        - Spalt
+    optionen:
+    - text: Sprechstelle mit Hella prüfen
+      nach: c6
+      wenn: nicht sprache
+  landanker:
+    name: Landanker
+    typ: ort
+    wege:
+    - nach: arbeitsschuppen
+    - nach: rettungsplatz
+      sichtbar: vorleine
+    - nach: wasserabsatz
+      sichtbar: bereit
+    - nach: obere_sprechstelle
+      sichtbar: bereit
+    hin: zum Landanker
+    text:
+    - Der Landanker liegt auf einer kleinen ebenen Fläche oberhalb der geschützten Bucht. Ein schmaler Pfad führt von hier zur oberen Sprechstelle, ein anderer zum Wasserabsatz. Das steinerne Auge des Hochsteins sitzt oberhalb und etwas seitlich davon. Die unterschiedlichen Höhen sind von hier besonders gut zu erkennen. Zwischen den unteren Absätzen gluckst das Wasser, und über der Kluft spannt sich nur der freie Himmel.
+    kurz:
+    - wenn: vorleine
+      text: Am Landanker ist die Vorleine für die Rettung vorbereitet.
+      sonst:
+      - wenn: ruf
+        text: Die Stimmen von drüben sind verstummt. Noch hängt keine Leine über der Kluft.
+        sonst: Am Landanker lassen sich die beiden Ufer und der abgesicherte Rufpunkt aufeinander beziehen.
+    dinge:
+      sicherungsplatz:
+        name: Sicherungsplatz
+        text: Die kurze Sicherungsleine für die Sprechstelle wird an einem fest sitzenden alten Ring auf der sicheren Seite gehalten. Die lange Ersatzleine bleibt bis zum gewählten Übergang bereit.
+        synonyme:
+        - Standplatz
+        - Anker
+    optionen:
+    - text: Verständigung beginnen
+      nach: z3a
+      wenn: nicht ruf
+    - text: Vorleine übersetzen
+      nach: z3d
+      wenn: ruf und nicht vorleine
+  rettungsplatz:
+    name: Rettungsplatz
+    typ: ort
+    wege:
+    - nach: landanker
+      sichtbar: vorleine
+    - nach: arbeitsschuppen
+    - nach: langer_strand
+      sichtbar: gerettet
+    hin: zum Rettungsplatz
+    text:
+    - Am unteren Ende des Platzes liegen flache Steine wie breite Stufen über dem Wasser. Von hier führt der Wind um einen Felsarm herum und verliert einen Teil seiner Kraft. Weiter oben beginnt eine trockene Rampe, die zum alten Zugplatz hinaufführt. Das hohe Steinauge und die beiden Aussparungen im Fels sitzen am oberen Rand. Vom festen Standplatz aus lässt sich die Kluft überblicken, ohne an die Uferkante zu treten.
+    kurz:
+    - wenn: nicht gerettet
+      text:
+      - wenn: plan == 0
+        text: Die beiden Arbeitsflächen liegen frei.
+        sonst: Am Rettungsplatz liegen die Werkzeuge für den gewählten Übergang bereit.
+    dinge:
+      arbeitsflaechen:
+        name: Arbeitsflächen
+        text:
+        - wenn: gerettet
+          text:
+          - wenn: strand
+            text: Die drei Arbeiter sind am Schuppenhof; die Vorrichtung wird nicht mehr benutzt.
+            sonst: Alle drei Arbeiter sind sicher an Land; sie sammeln sich am langen Strand. Die Vorrichtung wird nicht mehr benutzt.
+          sonst: Beide Plätze sind sicher erreichbar. Keiner bietet für sich allein einen Übergang; erst die bestätigte gemeinsame Vorbereitung bringt Menschen von der Platte herüber.
+        synonyme:
+        - Bootsplatz
+        - Lastplatz
+    zusatz:
+    - wenn: boot
+      text: Auf dem unteren Strand liegen der beschädigte Kahn und die eingerollten Führungsleinen.
+    - wenn: holz
+      text: Der obere Lastplatz ist abgebaut; gekürzte Holzstücke liegen unter einem Tuch.
+    optionen:
+    - text: Kahn vorbereiten
+      nach: f2
+      wenn: plan == 1 und nicht gerettet
+    - text: Lastkorb vorbereiten
+      antwort: Der Weg führt dich zu Bent ins Materiallager.
+      nach: f5
+      wenn: plan == 2 und nicht gerettet
+  langer_strand:
+    name: Langer Strand
+    typ: ort
+    wege:
+    - nach: rettungsplatz
+      sichtbar: gerettet
+    - nach: schuppenhof
+      sichtbar: gerettet
+    - nach: arbeitsschuppen
+    hin: zum langen Strand
+    text:
+    - Der Strand verläuft in einem sanften Bogen vor dem Schuppen. An seinem oberen Rand wachsen kleine Gräser, die fast flach auf dem Sand liegen. Die Felswand wirft einen breiten Schatten, aber dort, wo die Sonne zwischen ihr und den Wolken hindurchscheint, sieht der Sand beinahe weiß aus. Die Kluft liegt ein Stück entfernt. Von hier hörst du nur, wie Wasser in kleinen Wellen gegen den unteren Strand läuft.
+    kurz: Der lange Strand bietet einen ruhigen Platz abseits der Kluft.
+    lager: true
+    ereignisse:
+    - name: f8
+      tut:
+      - szene: f8
+      wenn: nicht strand
