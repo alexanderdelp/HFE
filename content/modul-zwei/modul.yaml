@@ -1,0 +1,234 @@
+modul:
+  id: modul-zwei
+  titel: Modul zwei
+  typ: abenteuer
+  braucht:
+  - weitgrund
+  stufen:
+  - 1
+  - 3
+  dauer: 120
+  folgen:
+    boot: Hellas Boot wurde für die Rettung aufgegeben, der Holzvorrat blieb erhalten.
+    holz: Das Rinnenholz wurde für die Rettung aufgegeben, das Boot blieb erhalten.
+    oeffentlich: Gretas Aussage wurde öffentlich vernommen.
+    buch: Die Beschäftigten wurden per sachlichem Aushang ohne Namen informiert.
+variablen:
+  gesehen_boot: false
+  gesehen_holz: false
+  boot: false
+  holz: false
+  buch: false
+  oeffentlich: false
+  start: false
+  eins: false
+  zwei: false
+  bereit: false
+  wasser: false
+  zug: false
+  sprache: false
+  gesichert: false
+  unten: false
+  seil: false
+  wand: false
+  keil: false
+  bretter: false
+  gang: false
+  direkt: false
+  e6: false
+  e7: false
+  e7a: false
+  h1: false
+  h2: false
+  ruf: false
+  vorleine: false
+  beratung: false
+  gerettet: false
+  strand: false
+  eintrag: false
+  krabbe: false
+  marder: false
+  klammer: false
+  versuch: false
+  hebel: false
+  werkzeug: false
+  ziele: 0
+  stand: 0
+  plan: 0
+  leisten: 0
+  stuetzen: 0
+auftraege:
+  hilfe:
+    name: Die abgebrochene Verbindung
+    text:
+    - wenn: nicht start
+      text: Hilf den Arbeitern an der abgebrochenen Verbindung.
+    - wenn: start und ziele == 0
+      text: Bereite Wasserweg, Zugweg und Sprechstelle vor.
+    - wenn: ziele == stand und ziele > 0 und nicht wasser
+      text: Prüfe die Felslinien, die Bucht und den gegenüberliegenden Absatz.
+    - wenn: ziele == stand und ziele > 0 und nicht zug
+      text: Berge das Ersatzseil und prüfe die Auflager am Hochstein.
+    - wenn: ziele == stand und ziele > 0 und nicht sprache
+      text: Erschließe den sicheren Vorplatz der Sprechstelle.
+    - wenn: ziele > stand
+      text: Berichte am Arbeitsschuppen von deiner Vorbereitung.
+    - wenn: bereit und nicht ruf
+      text: Verständige die Menschen auf der Felsplatte.
+    - wenn: ruf und nicht vorleine
+      text: Übersetze mit Klaus die Vorleine.
+    - wenn: vorleine und plan == 0 und nicht gerettet
+      text: Entscheide gemeinsam, welcher Übergang genutzt wird.
+    - wenn: nicht gerettet und ((plan == 1 und leisten < 2) oder (plan == 2 und stuetzen < 2))
+      text: Bereite den vorgeschlagenen Übergang am Rettungsplatz vor.
+    - wenn: nicht gerettet und ((plan == 1 und leisten >= 2) oder (plan == 2 und stuetzen >= 2))
+      text: Bestätige gemeinsam den Übergang.
+    - wenn: gerettet und nicht strand
+      text: Triff die drei am langen Strand.
+    - wenn: strand und nicht eintrag
+      text: Hilf mit, das Zeugnis von Greta und Klaus festzuhalten.
+    - wenn: eintrag und nicht buch und nicht oeffentlich
+      text: Berate, wie die Beschäftigten über den Unfall informiert werden.
+    - wenn: buch oder oeffentlich
+      text: Höre den Abschluss am Schuppenhof.
+    tipp:
+    - wenn: nicht start
+      text: Der Seitenpfad beginnt bei der hellen Steinpyramide auf den Salzwiesen.
+    - wenn: start und ziele == 0
+      text: Der Arbeitsschuppen ist der Ausgangspunkt für alle drei Strecken.
+    - wenn: ziele == stand und ziele > 0 und nicht wasser
+      text: Der Kreidespur am Schuppen folgen; der trockene Strandpfad bleibt offen.
+    - wenn: ziele == stand und ziele > 0 und nicht zug
+      text: Am Seilboden führt ein Weg zur Werkzeugkammer, Bent hat Hebel und Stützen.
+    - wenn: ziele == stand und ziele > 0 und nicht sprache
+      text: Hinter dem Steintor blockiert eine Brettwand den Zugang, dir stehen Werkzeuge und der Seitengang zur Verfügung.
+    - wenn: ziele > stand
+      text: Kehre über deinen sicheren Zugangsweg zurück.
+    - wenn: bereit und nicht ruf
+      text: Am Landanker bereiten Hella, Bent und Klaus das Zeichen und den abgesicherten Ruf vor.
+    - wenn: ruf und nicht vorleine
+      text: Am sicheren Landanker beginnt der gemeinsame Wurf; du kannst vorher rasten.
+    - wenn: vorleine und plan == 0 und nicht gerettet
+      text: Am Schuppen stehen die zwei Modelle bereit; beide Wege sind sicher vorbereitet, haben aber einen Preis.
+    - wenn: nicht gerettet und ((plan == 1 und leisten < 2) oder (plan == 2 und stuetzen < 2))
+      text: Du kannst jederzeit die Arbeit unterbrechen und am Schuppen den anderen Weg beraten.
+    - wenn: nicht gerettet und ((plan == 1 und leisten >= 2) oder (plan == 2 und stuetzen >= 2))
+      text: Die eigentliche Rettung beginnt erst nach letzter Sicherheitskontrolle; eine erneute Beratung bleibt möglich.
+    - wenn: gerettet und nicht strand
+      text: Der sichere untere Pfad führt vom Rettungsplatz am Wasser entlang.
+    - wenn: strand und nicht eintrag
+      text: Sie warten am Schuppenhof mit dem Arbeitsbuch.
+    - wenn: eintrag und nicht buch und nicht oeffentlich
+      text: Greta und Klaus erklären am Hof beide einvernehmlichen Formen.
+    - wenn: buch oder oeffentlich
+      text: Hella und Bent erzählen, was nach der Rettung für die Arbeit bleibt.
+figuren:
+  hella:
+    name: Hella
+    stimme:
+      geschlecht: weiblich
+      alter: erwachsen
+      klang: tief
+      tempo: lebhaft
+  bent:
+    name: Bent
+    stimme:
+      geschlecht: maennlich
+      alter: alt
+      klang: tief
+      tempo: ruhig
+  klaus:
+    name: Klaus
+    stimme:
+      geschlecht: maennlich
+      alter: jung
+      klang: mittel
+      tempo: ruhig
+    ort: seitenpfad
+    wenn: nicht begonnen(modul-zwei)
+    gespraech: e3
+    hier: Klaus steht bei der Steinpyramide und hält mit beiden Händen eine eiserne Kurbel.
+  greta:
+    name: Greta
+    stimme:
+      geschlecht: weiblich
+      alter: erwachsen
+      klang: mittel
+      tempo: ruhig
+  marten:
+    name: Marten
+    stimme:
+      geschlecht: maennlich
+      alter: erwachsen
+      klang: mittel
+      tempo: lebhaft
+  suse:
+    name: Suse
+    stimme:
+      geschlecht: weiblich
+      alter: jung
+      klang: hoch
+      tempo: mittel
+aufhaenger:
+  e1:
+    art: geruecht
+    orte:
+    - kajuete
+    szene: e1
+    wiederholen: true
+  e2:
+    art: geruecht
+    orte:
+    - duenengasse
+    szene: e2
+    wiederholen: true
+erweitert:
+  orte:
+    weitgrund:salzwiesen:
+      wege:
+      - nach: seitenpfad
+        name: zum Seitenpfad
+gegner:
+  felskrabbe:
+    name: Felskrabbe
+    artikel: die
+    stufe: 1
+    rang: anfang
+    leben: 10
+    staerke: 1
+    text: Die Schere klappt dicht vor deiner Stiefelspitze zu. Kies spritzt dir ans Bein.
+    angriff:
+    - Eine Schere schnappt seitlich nach dir.
+    - Die Krabbe fegt einen Regen aus kleinen Kieseln über den Boden und drückt ihren Panzer vor.
+    - Ihre beiden Scheren kommen kurz gleichzeitig nach vorn.
+    ep: 0
+  felsmarder:
+    name: Felsmarder
+    artikel: der
+    stufe: 1
+    rang: anfang
+    leben: 10
+    staerke: 1
+    text: Der Marder duckt sich. Einen Atemzug lang siehst du nur seine Augen im Schatten. Dann schnellt er vor.
+    angriff:
+    - Der Marder schießt aus der Felsspalte und schnappt schnell nach dir.
+    - Mit einem kurzen Satz springt das Tier über den Stein. Sein Angriff kommt von der Seite.
+    - Der Marder fährt seine Krallen aus und drückt sich wieder unter den Vorsprung.
+    ep: 0
+gegenstaende:
+  strandschnalle:
+    name: Strandschnalle
+    beute: true
+    preis: 6
+  schnalle:
+    name: Alte Schnalle
+    beute: true
+    preis: 6
+  schalen:
+    name: Schalenfragmente
+    beute: true
+    preis: 6
+  ring:
+    name: Kupferring
+    beute: true
+    preis: 6
