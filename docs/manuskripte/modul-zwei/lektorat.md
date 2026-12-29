@@ -257,3 +257,25 @@ Die Häkchen beziehen sich auf die Zustands- und Bedingungsanweisungen im Manusk
 - [x] Dynamische Auftragstexte, Kurzantworten und Herkunftstexte, Sprecherzuordnungen und Wiederbesuche übertragen. Lange Absätze an Satzgrenzen für die Wiedergabe geteilt.
 
 Prüfer ohne Fehler und Warnungen. 42 Tests bestanden. Bot 18 von 20 Läufen beendet, alle drei Klassen, gemeinsame Endszene F13. 67 neue Wörter je Entscheidung und geschätzt 147 Minuten. Die Messung schließt Umwege ein. Die vier Ausgänge wurden anhand der jeweiligen Schlusschronik im Konsolenspiel unterschieden. Keine Hörprobe auf einem Gerät und keine gezielte Niederlage. Unabhängiges Probespiel und Übergabe folgen getrennt.
+
+### Blindspiel 1 · Auswertung des Autors
+
+- Schwer. Ada versprach einen festen Treffpunkt, der bei früher Annahme entfiel. Z. 47 und 113 nennen beide Möglichkeiten. Der Beutel wechselte ohne Übergang den Ort. Z. 769 und 777 führen ihn mit. Der Abstieg gab nach Z3 eine überholte Sperre aus. Z. 885 ersetzt ihn durch Orientierung. Z. 1003 und 1015 machen die Weitergabe hörbar.
+- Mittel. Z. 337, 361–363, 375, 737 und 739 unterscheiden verlorene Teile, machen Buch, Lohn und Ersatzbremse ohne optionales Vorwissen verständlich. Z. 1196, 1324, 1463 und F13 verankern Gegenstände und Zusatzlohn.
+- Leicht. Unterer Weg ohne Längenvergleich. Die Rückwege bleiben für freie Erkundung erhalten. Die Zahl der Hebelversuche darf bei der späteren Aussage neu sein.
+- Technisch schwer. Abbruch in Zug 14 während der Umsetzung. Bei identischer Eingabe mehrfach ohne Fehler, alle 67 Wegziele gültig. Ursache ungeklärt. Beide langen Botläufe mit erhöhtem Limit beendet.
+- Schwer für den Spielfluss. Das Blindspiel nennt lange Rückwege als Abbruchgrund. Zusätzlich freiwillige direkte Rückkehr nach jeder Zielarbeit, weiterhin freie Erkundung.
+
+### Runde 10, Lektor, Manuskript nach Blindspiel 1 gegenüber ab43f90, Urteil: trägt
+
+| Nr. | Schwere | Stelle | Was stimmt nicht | Woran man es merkt | Antwort des Autors | Nachgeprüft |
+|---|---|---|---|---|---|---|
+| 10.1 | klein | A1, Z. 435 | Der Zeitvergleich aus Blindspiel 1 ist in der Warnung entfernt, in Hellas Rede noch enthalten. | „Der sichere Strandpfad kostet mehr Zeit und einige Schritte zurück“ weckt weiter die Erwartung eines spielbaren Mehraufwands. Der direkte untere Weg führt ohne Probe zu A4. | | behoben, Nachtrag |
+| 10.2 | klein | B7, Z. 739 | Die Erzählerstimme wechselt in die Gruppe. | „Die alte Windenleine können wir nicht mehr benutzen“ steht außerhalb von Bents Rede. Der Sachverhalt stimmt auch vor Z1. | | |
+
+**Hörerweg.** Ada, frühe Annahme, E7a, B vor C und A, Seitengang, Rückkehr zur oberen Sprechstelle zwischen Z3 und Z3a, Holz ohne H1, Aushang. Klaus wird am Schuppen eingeführt und erklärt den Schnitt. Bents Ortskenntnis genügt ohne Besuch bei Hella. Die verlorene Windenleine lässt bis Z1 die Hoffnung auf den Haken offen. Der Hinweis am Rufpunkt verweist vor der Verständigung zum Landanker. Hella übermittelt beide Antworten. Bündel und Handschuhe sind auch bei ihrem ersten Auftreten verständlich.
+
+**Gegenwege.** Bei Nele oder direkter Begegnung mit Klaus und E6/E7 bleiben die Kerninformationen dieselben. In ABC, ACB, BAC, BCA, CAB und CBA kann die Ersatzbremse vor oder nach Z2 aus dem Vorrat geholt werden. Der Eintrag mit Lohnrechnung passt zu den Buchbesuchen vor und nach Z2 und zur späteren gesonderten Aussage F9. C1 führt den Beutel auch für C3a und C4 mit. Nach Z3c entfällt die Aktion am Rufpunkt. Im Kahn erklärt der Teer Suses Bemerkung. Beide sozialen Ausgänge lassen den Bonus an der erfolgreichen Vorbereitung des tatsächlich verwendeten Mittels hängen, auch nach Umwahl. Keine neuen schweren Befunde. Der technische Abbruch aus Blindspiel 1 lässt sich anhand des Manuskripts nicht beurteilen.
+
+**Nachtrag zur laufenden Runde 10.** Z. 435 nennt nun den festen Strandpfad und die Ausladung, damit ist 10.1 behoben. Die freiwillige direkte Rückkehr in Z. 1566 führt nach A8, B7 oder C6 jeweils über den bekannten Weg zum Eintritt in Ort 3. In allen sechs Reihenfolgen löst derselbe Eintritt den noch offenen Rückkehrmoment aus. Wer vorerst weiter erkundet, behält die bisherigen Ausgänge. Weder erneute Zielzählung noch eine Abkürzung vor Zielabschluss. Urteil bleibt **trägt**.
+Z. 739 nach dem Lektorat in die neutrale Erzählperspektive zurückgesetzt.
