@@ -1,6 +1,6 @@
 # modul-zwei — Plan
 
-**Stand: Schritt 4; Manuskriptlektorat Runde 1 abgeschlossen, Befunde überarbeitet; weiter mit Runde 2.**
+**Stand: Schritt 4 abgeschlossen, nach Runde 3 freigegeben. Weiter mit Schritt 5 auf Branch `modul/modul-zwei`.**
 
 > Nur für die Arbeitsrollen. Nicht dem Spieler zeigen.
 
