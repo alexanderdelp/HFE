@@ -109,7 +109,7 @@ szenen:
     - Hella verlängert einen der Kreidestriche am Tisch, bis er wie der Rand einer ausgefransten Insel aussieht.
     - „@hella Da unten, am Fuß der Kluft, muss jemand schauen, wie der Wasserweg verläuft. Und zwar von irgendwo, wo man festen Boden unter den Füßen hat.“
     - Bent deutet mit dem Arbeitsbuch in Richtung der steinernen Treppe.
-    - „@bent Die Werkzeugkammer ist nach dem Sturm verschlossen. Dort liegt das Ersatzseil. Dazu müssen wir den hohen Lastplatz untersuchen.“
+    - „@bent Die Kammer an der Werkzeugnische ist nach dem Sturm verschlossen. Dort liegt das Ersatzseil. Dazu müssen wir den oberen Zugplatz untersuchen.“
     - Klaus legt den Kopf schief.
     - „@klaus Da war doch noch das Loch im Fels.“
     - Hella dreht sich ihm zu.
@@ -117,7 +117,7 @@ szenen:
     - Bent zeigt auf die Felsplatte.
     - „@bent Ich frage mich noch, ob ein weiterer Versuch mit der Klinke gereicht hätte. Von hier aus konnte keiner sehen, wie nah die Menschen vor der Bühne standen.“
     - „@hella Das finden wir heraus, wenn wir sie hören können.“
-    - 'Sie zieht drei Kreise auf den Tisch und nennt die Arbeiten: Wasserweg, Zugweg, Sprechstelle. Du kannst in beliebiger Reihenfolge anfangen.'
+    - 'Sie zeichnet für jede Arbeit einen Kreis mit einem kurzen Kreidestrich darin auf den Tisch und nennt die Arbeiten: Wasserweg, Zugweg, Sprechstelle. Du kannst in beliebiger Reihenfolge anfangen.'
     tut:
     - setze:
         start: true
@@ -213,7 +213,7 @@ szenen:
     - text: den Strandpfad nehmen
       nach: a4
   a2:
-    text: Du legst die Sicherung um den breiten Stein und prüfst ihren Halt. Auf der glatten Stelle passen gerade deine Fußspitzen neben die längste Rinne. Eine kleine Bewegung nach links bringt dich auf festen Boden. Erst jetzt schiebst du die Klammer zurück in Hellas Tasche.
+    text: Du legst die Sicherung um den breiten Stein und prüfst ihren Halt. Auf der glatten Stelle passen gerade deine Fußspitzen neben die längste Rinne. Eine kleine Bewegung nach links bringt dich auf festen Boden. Du steckst die Klammer ein, um sie Hella später zurückzugeben.
     tut:
     - setze:
         gesichert: true
@@ -223,7 +223,7 @@ szenen:
     - Hella steigt nicht hinterher. Sie bleibt am unteren Ende der Stufe und wartet, bis du wieder sichtbar bist.
     - Von der Schulter aus siehst du nun die ganze Bucht. Der helle Felsarm hält das bewegte Wasser draußen. Am seewärtigen Rand zeichnet sich eine Linie aus kleinen Blasen ab, wo sich die Wellen teilen. Ganz hinten ist der Wasserweg von zwei dunklen Felszungen eingefasst.
     - Neben dem tieferen Absatz drüben führt eine glatte, helle Steinfläche seitlich zu der Öffnung im Fels. Von deiner Position aus kannst du die gedachte Linie zwischen der Öffnung und der oberen Kante verfolgen.
-    - In einer natürlichen Schale unter dir liegt eine Schnalle im Sand. Hella ruft herauf, dass du sie mitnehmen darfst. Sie gehört offensichtlich zu keiner laufenden Arbeit.
+    - In einer natürlichen Schale unter dir liegt eine Schnalle im Sand. Du beschreibst Hella deinen Fund. Sie ruft herauf, dass du sie mitnehmen darfst. Sie gehört offensichtlich zu keiner laufenden Arbeit.
     tut:
     - gib: strandschnalle
   a4:
@@ -318,7 +318,7 @@ szenen:
     - In der Werkzeugkammer riecht es nach trockenem Hanf und Holzteer. Von zwei leeren Haken hängt ein Rest einer Lederhülle herab. Gegenüber steht die volle Spule. Bent setzt beide Hände an das runde Holz und dreht es ein Stück. Ein dickes, gleichmäßig geschlagenes Seil kommt zum Vorschein.
     - „@bent Das haben wir damals mit der Winde zusammen gekauft. Noch nie benutzt. Die alte Windenleine war eine andere; die ist samt der Bühne unten in der Kluft.“
     - Er zieht einen langen Abschnitt heraus und biegt ihn. Die Fasern schließen sich wieder, ohne aufzubrechen.
-    - „@bent Das reicht bis zum jenseitigen Steinauge, auch wenn wir die niedrigeren Führungen nehmen. Aber wir müssen zuerst sehen, welche Auflager noch heil sind.“
+    - „@bent Das reicht bis zum jenseitigen Steinauge, auch wenn wir die niedrigeren Führungen nehmen. Aber wir müssen zuerst die Auflager unter Last prüfen.“
     - Gemeinsam legt ihr die Spule auf einen kleinen Wagen.
     tut:
     - setze:
@@ -429,10 +429,10 @@ szenen:
   c6:
     text:
     - Hella steht am Spalt und dreht erst den Kopf zur Halle, dann zur darunterliegenden Stufe.
-    - „@hella Hier oben hat man mich früher drüben nicht gehört. Weiter unten in der Nische schon. Wir brauchen eine kurze Sicherung, damit wir den kleinen Rufpunkt erreichen können. Dann muss jemand am Absatz drüben den anderen mit unserem Zeichen zeigen, zu welcher Öffnung sie gehen sollen.“
+    - „@hella Hier oben hat man mich früher drüben nicht gehört. Weiter unten in der Nische schon. Wir brauchen eine kurze Sicherung, damit wir den kleinen Rufpunkt erreichen können. Bent zeigt vom Wasserabsatz aus mit dem Tuch, welche Öffnung wir meinen. Drüben führt dann einer die anderen hin.“
     - wenn: wasser
-      text: Hella hebt einen Arm in Richtung der hellen Steinlinie. „@hella Den richtigen Absatz kennen wir jetzt.“
-      sonst: Sie zeigt auf den schmalen Ausschnitt. „@hella Welcher Absatz das ist, lässt sich von hier nicht sicher bestimmen. Das finden wir am Wasserweg heraus.“
+      text: Hella hebt einen Arm in Richtung der hellen Steinlinie. „@hella Die richtige Öffnung kennen wir jetzt.“
+      sonst: Sie zeigt auf den schmalen Ausschnitt. „@hella Welche Öffnung zum Absatz führt, lässt sich von hier nicht sicher bestimmen. Das finden wir am Wasserweg heraus.“
     - wenn: zug
       text: „@hella Bent hat die kurze Sicherungsleine bereitgelegt.“
       sonst: „@hella Am Zugweg gibt es die Leinen. Ohne die geht hier niemand hinunter.“
@@ -536,7 +536,7 @@ szenen:
     - Klaus steht mit der neuen Bremse neben dem Tisch.
     - „@klaus Ich arbeite mit. Vielen Dank, dass ihr euch die Zeit genommen habt, genau hinzuhören.“
     - wenn: e6
-      text: „@klaus Auch du. Ich hab gedacht, ich könnte das mit dem Hebel nicht mehr erklären.“
+      text: „@klaus Und dir danke ich fürs Zuhören. Ich hab gedacht, ich könnte das mit dem Hebel nicht mehr erklären.“
     - wenn: e7
       text: „@klaus Beim Kistentragen war ich froh, dass ich nicht alles gleich noch mal erzählen musste.“
     - Die beiden Modelle stehen nebeneinander. Beide sind ein gangbarer Weg; jedes verlangt einen wirklichen Verlust.
@@ -638,7 +638,7 @@ szenen:
       text: „@hella Mein Ja gilt. Wir holen sie einzeln im Kahn herüber. Danach kann ich mit ihm nie wieder Ladung fahren. Die langen Hölzer bleiben ganz.“
       sonst:
       - Hella steht am Kahn beim Schuppenhof, schaut über die Bordwände und dann hinunter zur Bucht.
-      - „@hella Die drei werden unten einzeln einsteigen. Wir ziehen den Kahn zwischen den beiden Absätzen am Lastseil. Die alte Winde und die verlorene Leine brauchen wir nicht. Klaus hat die neue Bremse geprüft. Wir befestigen die Leinen erst, wenn der Stand des Wassers ruhig genug ist.“
+      - „@hella Die drei werden unten einzeln einsteigen. Wir ziehen den Kahn zwischen den beiden Absätzen am Lastseil. Die alte Winde und die verlorene Leine brauchen wir nicht. Klaus hat die neue Bremse für den Seilzug geprüft. Sie hält den Kahn, wenn wir beim Ziehen anhalten. Wir befestigen die Leinen erst, wenn der Stand des Wassers ruhig genug ist.“
       - Sie fährt mit der flachen Hand über einen der Kreidestriche.
       - „@hella Wenn wir hier sägen, verliere ich meinen Kahn. Kein späteres Ausbessern wird ihn wieder zu unserem Arbeitsboot machen. Bent behält seine langen Hölzer. Das ist der Preis.“
       - Bent nimmt ihre Hand für einen Moment mit beiden Händen.
@@ -761,7 +761,7 @@ szenen:
     - Greta steigt zuletzt ein. Am Ende des Weges nimmt sie ihre braune Wasserflasche aus dem Korb und setzt sie auf den Stein neben Klaus.
     - „@greta Danke. Das war genau die richtige Geschwindigkeit.“
     - Klaus hält die Kurbel noch einen Augenblick fest, dann lässt er sie los. Der Korb bleibt sicher stehen.
-    - Bent legt einen der abgeschnittenen Holzreste zu den anderen. Als ihm Marten die Hand hinhält, ergreift er sie.
+    - Bent legt einen der abgeschnittenen Holzreste zu den anderen. Als ihm Marten die Hand hinhält, ergreift er sie. Die Helfer holen den Korb ein und bauen den Bock ab. Das Gestell war nur für diese drei Fahrten verspannt. Beim nächsten Sturm würde es über die Kante gehen.
     - „@bent Gut. Dann sind wir wieder vollständig.“
     tut:
     - setze:
@@ -833,7 +833,7 @@ szenen:
     - Sie zeigt mit beiden Armen, wie die Vorderkante der Bühne auf den Absatz zu schwenkte und sich nach dem Schnitt wieder davon entfernte. Klaus erläutert, was er am Hebel versucht hat. Als er zum gescheiterten zweiten Versuch kommt, bleibt er kurz mitten im Satz stehen.
     - Greta wartet. Dann beendet er die Schilderung mit wenigen Worten.
     - „@klaus Das habe ich selbst gesehen.“
-    - Eine Weile kommt nur das Geräusch von einer losen Latte am Dach. Bent nimmt die alte beschädigte Klinke und legt sie auf den Tisch. Er schlägt nicht vor, gleich festzustellen, wann sie gebrochen ist.
+    - Eine Weile kommt nur das Geräusch von einer losen Latte am Dach. Bent dreht die beschädigte Klinke auf dem Tisch um. Er schlägt nicht vor, gleich festzustellen, wann sie gebrochen ist.
     - Die Leute wenden sich nach und nach wieder ihrer Arbeit zu. Einer der Männer reicht Klaus die Kurbel.
     - „@klaus Jetzt haben sie es von uns gehört.“
     tut:
