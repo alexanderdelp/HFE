@@ -31,6 +31,7 @@ Was sich in mindestens drei Modulen bestätigt hat, übernimmt der Engine-Agent 
 | Vorgehen | Was passierte | Besser so | Beleg | Bestätigt von |
 |---|---|---|---|---|
 | Sehr knappe Szenen mit häufiger Auswahl | Auswahl und Antwort dauern etwa so lange wie die Erzählung davor. Es fühlt sich nach Warten an. | Mehr erzählen, was die Handlung voranbringt, und seltener fragen: im Schnitt 60 bis 90 neue Wörter je Entscheidung. | Spieler; Werkzeug: gemessen 19 (weitgrund) und 32 (modul-eins) neue Wörter je Entscheidung | weitgrund, modul-eins |
+| Mehrere Rückwege ohne neue Handlung | Bereits erkundete Stationen verlangten immer dieselben Eingaben. | Nach Zielabschluss eine direkte Rückkehr anbieten und die einzelnen Wege offen lassen. | Blindspiel 1 nannte den Rückweg als Abbruchgrund. In den folgenden Durchgängen wurde die Abkürzung genutzt. | modul-zwei |
 
 ## Gemessene Richtwerte
 

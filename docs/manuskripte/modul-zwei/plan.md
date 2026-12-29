@@ -1,6 +1,6 @@
 # modul-zwei — Plan
 
-**Stand: Schritt 5 abgeschlossen. Schritt 6, unabhängiges Probespiel läuft auf `modul/modul-zwei`.**
+**Stand: Schritt 7. Vier Blindspiele abgeschlossen, geprüfte Fassung zur Veröffentlichung auf main freigegeben. Stimmen durch den Engine-Agenten offen.**
 
 > Nur für die Arbeitsrollen. Nicht dem Spieler zeigen.
 

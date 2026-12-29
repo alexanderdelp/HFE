@@ -18,6 +18,7 @@ Das gemeinsame Register aller Module. Grundlage ist Teil B von [WELTBAU.md](WELT
 |---|---|---|---|---|---|---|---|---|
 | weitgrund | Welt | alle | alle | gemeinsame Welt | | | | |
 | modul-eins | Abenteuer | 1–3 | Kornsaum, Rand des Nebelhains | Ermittlung um einen alten Mauthof | Anspruch auf vermutete Werte gegen Verantwortung für einen Schutzraum | Offene Zuflucht oder handwerklich beaufsichtigter Betrieb | Bodenständig, rätselhaft, gastlich | Drei Ermittlungswege, freie Rätselantworten und alte Wegtafeln |
+| modul-zwei | Abenteuer | 1–3 | Salzbogen | Rettung nach einem Sturm | Heimkehr der Eingeschlossenen gegen den Verlust einer Erwerbsgrundlage | Arbeitsboot oder Rinnenholz opfern, danach Aussprache oder Aushang | Rau, fürsorglich, gespannt | Drei frei geordnete Arbeiten und zwei voneinander unabhängige Entscheidungen |
 
 ## Karte
 
@@ -192,3 +193,19 @@ Nach Abschluss gilt genau eine Folge.
 - `modul-eins:hut` stellt den Betrieb unter Rikes Aufsicht.
 
 Dauerhaft sind Drahtkunst (`drahtkunst`, Geschick +1), Federspange (`spange`, Schmuck, Ausweichen +5 Prozentpunkte) und Trägerwams (`wams`, Rüstung +2), jeweils aus modul-eins.
+
+## modul-zwei
+
+Tatsachen im Salzbogen. Von den Salzwiesen führt ein Seitenpfad zur Arbeitsbucht. Dort arbeiten die Bootsmeisterin Hella und der Salzarbeiter Bent. Hella, Bent, Klaus, Greta, Marten, Suse und die Schauplätze ab dem Seitenpfad gehören dem Abenteuer.
+
+Nach Abschluss gilt je eine Folge aus beiden Paaren. Ohne abgeschlossenen Auftrag bleibt die Darstellung neutral.
+
+- `modul-zwei:boot` bedeutet, dass Hella ihr Boot für die Rettung aufgegeben hat. Das Rinnenholz blieb erhalten.
+- `modul-zwei:holz` bedeutet, dass die Gemeinschaft das Rinnenholz für die Rettung aufgebraucht hat. Hella behielt ihr Boot.
+
+Gretas Aussage steht in beiden Fällen im internen Arbeitsbuch. Wie die Beschäftigten davon erfuhren, ist unabhängig vom Rettungsweg.
+
+- Bei `modul-zwei:oeffentlich` wurde Gretas Aussage öffentlich vernommen.
+- Bei `modul-zwei:buch` informierte ein Aushang die Beschäftigten ohne Namensnennung.
+
+Keine neuen dauerhaften Fähigkeiten oder Ausrüstungsstücke. Strandschnalle, Alte Schnalle, Schalenfragmente und Kupferring sind verkäufliche Beute.

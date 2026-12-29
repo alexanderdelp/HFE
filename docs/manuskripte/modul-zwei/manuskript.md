@@ -439,7 +439,7 @@ Sie legt ein Stück Tau neben einen breiten Stein. Die Wahl ist eine Frage des W
 *Auswahl vor erstem Versuch:*
 - Felsstufe gesichert erklimmen → A2 (Geschick, mäßig; mit Wettersinn oder Trittsicherheit leichter falls vorhanden).
 - den Strandpfad nehmen → A4.
-*Nach Fehlversuch und noch offenem A:* Hella: „Die Klammer ist verbogen. Wir nehmen den Weg unten.“ → A4 bzw. bei bereits besuchtem A4 direkter Buchtweg. *Nach Erfolg:* Die Felsstufe ist gesichert; Felsweg ist offen. *Nach A-Abschluss:* Kein neuer Probe-/Ertragswahlpunkt.
+*Nach Fehlversuch führt der gesprochene Hinweis direkt nach A4 bzw. zur Bucht. Nach Erfolg ist der Felsweg offen. Nach Abschluss keine erneute Probe oder Belohnung.*
 
 ### Ort 9: Felsschulter
 
@@ -641,7 +641,7 @@ Bent: „Wir stehen dabei seitlich. Nicht unter dem Stein.“
 *Auswahl, falls unversucht und Stein nicht gelöst:*
 - Stein gemeinsam sichern → B4 Kraftprobe, mäßig.
 - Hebel und Stützen nutzen → B5.
-*Nach Fehlversuch:* Bent: „Die Klammer ist verbogen. Der Hebel liegt bereit.“ → B5. *Bei bereits gelöstem Stein:* Bent: „Der Deckstein ist weg.“ → B6 nur wenn Seil noch nicht geborgen, sonst weiter Hochstein. Kein neuer Versuch.
+*Nach Fehlversuch direkt zu B5. Nach gelöstem Stein unmittelbar B6, anschließend weiter zum Hochstein. Kein neuer Versuch oder gesonderter Wiederholungsdialog.*
 
 ### B4: Die obere Kante
 
@@ -1546,7 +1546,7 @@ Suse: „Momentan benutzt ihn keiner. Das ist die gute Nachricht.“
 Hella: „Am Wasserweg brauchen wir einen sicheren Platz zum Anlegen.“
 Hella: „Für den Zugweg brauchen wir die Ersatzleine.“
 Hella: „An der Sprechstelle müssen wir einander hören können.“
-*Hella bei ausstehendem Rückkehrmoment.* Hella: „Komm zum Schuppen. Dort legen wir alles nebeneinander.“
+*Beim Eintritt in den Schuppen hat der ausstehende Rückkehrmoment Vorrang vor allen frei wählbaren Gesprächen. Kein eigener Zwischendialog.*
 *Hella ab Z3 vor Verständigung.* Hella: „Jetzt müssen wir hören, was die drei uns von drüben zu sagen haben.“
 *Hella nach Verständigung vor Vorleine.* Hella: „Erst die dünne Leine hinüber. Mit der holen sie sich die dicke nach.“
 *Hella nach Vorleine vor Rettung.* Hella: „Noch können wir wählen, was wir entbehren können. Den Kahn oder die langen Hölzer.“
