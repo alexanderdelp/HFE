@@ -1,6 +1,6 @@
 # modul-zwei — Manuskript
 
-**Arbeitsstand: Schritt 4, nach Manuskriptlektorat Runde 1 überarbeitet. Zur erneuten Prüfung, noch nicht zur Umsetzung freigegeben.**
+**Arbeitsstand: Schritt 5. Stammtext und Ergänzungen nach Nachprüfung freigegeben.**
 
 > Nur für Autor, Lektor und Setzer. Vorlesen ausschließlich unkursiv gesetzter Spieltext.
 
@@ -100,7 +100,7 @@ Es gibt Arbeit zu tun, bevor jemand die Menschen sicher nach Hause bringen kann.
 
 *Nur nach Auftragsannahme. Zurück Seitenpfad; weiter Arbeitsschuppen. Lager nein.*
 
-Der Pfad biegt zwischen zwei Felsblöcken ab, deren Flanken von Salz weiß gesprenkelt sind. Dahinter liegt eine kleine Arbeitsbucht. Links, oberhalb einer mit Muschelsplittern übersäten Böschung, steht ein niedriger Schuppen. Vor ihm hängen ineinander gedrehte Seilstücke an einer Latte. Du hörst Holz auf Holz schlagen, ganz unregelmäßig. Weiter hinten, höher als der Schuppen, ragt eine Felsklippe in die Luft. Von ihrem Rand hängen die abgebrochenen Enden einiger Bretter. Das Wasser unter ihnen ist tiefblau.
+Der Pfad biegt zwischen zwei Felsblöcken ab, deren Flanken von Salz weiß gesprenkelt sind. Hinter einer kurzen Mauer liegt eine kleine Arbeitsbucht. Links, oberhalb einer mit Muschelsplittern übersäten Böschung, steht ein niedriger Schuppen. Vor ihm hängen ineinander gedrehte Seilstücke an einer Latte. Du hörst Holz auf Holz schlagen, ganz unregelmäßig. Weiter hinten, höher als der Schuppen, ragt eine Felsklippe in die Luft. Von ihrem Rand hängen die abgebrochenen Enden einiger Bretter. Das Wasser unter ihnen ist tiefblau.
 
 *Wiederbesuch:* An der Wegbiegung tauchen der Arbeitsschuppen und die Felsklippe auf.
 
@@ -445,7 +445,7 @@ Sie legt ein Stück Tau neben einen breiten Stein. Die Wahl ist eine Frage des W
 
 *Zugang nach gelungenen A2, ansonsten gesperrt mit „Die glatte Stufe ist noch nicht sicher überwunden. Du kannst über den Strandpfad gehen.“ Rückweg über Strandpfad. Sichere Schulter selbst, kein weiterer Abstieg ins Wasser; kein Lager. Aussicht und Durchgang zum trockenen Wasserabsatz über den zurückführenden Pfad oder direkt Bucht. Nach A-Ziel Zugang nur bei erstmalig gesichertem Felsweg.*
 
-Von hier oben erkennst du den Verlauf des Felsrückens besonders gut. Auf der dir zugewandten Seite läuft der Wasserweg in zwei kurzen Bögen. Er wird von einer beinahe senkrechten Wand begrenzt. Gegenüber endet er am Fuß der großen Felsplatte. Unterhalb des Vorsprungs liegt ein flacher Absatz, auf den ein Mensch ohne Klettern hinuntergehen kann. Daneben sitzt eine dunkle Öffnung im Gestein.
+Von hier oben erkennst du den Verlauf des Felsrückens besonders gut. Auf der dir zugewandten Seite läuft der Wasserweg in zwei kurzen Bögen. Er wird von einer beinahe senkrechten Wand begrenzt. Gegenüber endet er am Fuß der großen Felsplatte. Unterhalb des Vorsprungs liegt ein flacher Absatz, auf den ein Mensch ohne Klettern hinuntergehen kann. Daneben sitzt eine dunkle Öffnung im Gestein. Eine helle Steinlinie zieht sich bis zu ihr hin.
 
 *Wiederbesuch:* Die Felsschulter bietet einen Überblick über den geschützten Wasserweg.
 
@@ -877,7 +877,7 @@ Ihr legt die Bretter in eine leere Mulde.
 
 *Zugang nach C3a/C4/C5 aus Halle, auch Seitengang. Zurück Hallennische oder Seitengang, weiter Öffnung zur Kluft. Die obere Sprechstelle ist ein ebener Vorplatz VOR der Stufe, nicht der Rufpunkt. Niemand darf vor Abschluss aller Arbeiten hinab. Sicherheitsregel auch nach B allein.*
 
-Hinter der Hallennische wird der Felsgang niedriger. Seine Decke endet unvermittelt. Du stehst auf einem ebenen Vorsprung. Es zieht hier deutlich kälter als in der Halle. Vor dir befindet sich ein Absatz aus blank geriebenem Stein. Darunter fällt die Wand schräg weg, und einen Teil der darunterliegenden Nische kannst du von oben gerade noch erkennen.
+Hinter der Hallennische wird der Felsgang niedriger. Seine Decke endet unvermittelt. Du stehst auf einem ebenen Vorsprung. Es zieht hier deutlich kälter als in der Halle. Vor dir befindet sich ein Absatz aus blank geriebenem Stein. Darunter fällt die Wand schräg weg, und einen Teil der darunterliegenden Nische kannst du von oben gerade noch erkennen. Am Rand des Absatzes entdeckst du eine Markierung.
 
 *Wiederbesuch:* Die obere Sprechstelle liegt sicher vor der überhängenden Stufe.
 *Ding Stufe (Absatz, Felskante):* Der ebene Standplatz endet an einer schräg abfallenden Wand. Unten liegt eine schmale Nische mit einem alten Sprachloch. Um dort sicher zu stehen, brauchst du die kurze Sicherungsleine und jemanden, der sie oben hält. Die Nische ist nicht mit der äußeren Felsplatte verbunden.
@@ -1533,3 +1533,30 @@ Suse: „Momentan benutzt ihn keiner. Das ist die gute Nachricht.“
 
 *Alle sechs Permutationen A/B/C, jede Alternative und die beiden Probenfehlschläge, Kampfvermeidung und Flucht, Weggehen vor jedem der drei Rückkehrereignisse, vor Bestätigung beider Wege und nach Rettung vor Zeugnis/Sozialwahl, alle vier Enden einschließlich unverändertem Rückweg. Der Text der wichtigen Ereignisse setzt nie eine Reihenfolge voraus; bedingte Beobachtungen separat setzen. Die alte Windenleine ist stets verloren, die Ersatzleine von ihr unabhängig. Die drei Arbeiten liefern ausschließlich die bekannten bleibenden Voraussetzungen, nicht einen aktuellen Wetterbericht. Die drei Personen stehen am Schluss immer an Land. Keine eigene Niederlagenszene.*
 
+## Ergänzungen zum Setzen
+
+*H1 erneut vor Rettung.* Hella: „Mit diesem Kahn verdienen wir zu dritt unser Brot. Wenn wir ihn zersägen, stehen wir alle drei ohne Boot da.“
+*A5 Kampfauftakt.* Die Schere klappt dicht vor deiner Stiefelspitze zu. Kies spritzt dir ans Bein.
+*B1 Kampfauftakt.* Der Marder duckt sich. Einen Atemzug lang siehst du nur seine Augen im Schatten. Dann schnellt er vor.
+*Ort 25 nach Verständigung, vor Z3d.* Die Stimmen von drüben sind verstummt. Noch hängt keine Leine über der Kluft.
+*F4 erneut, danach dieselbe Auswahl.* Hella: „Mein Ja gilt. Wir holen sie einzeln im Kahn herüber. Danach kann ich mit ihm nie wieder Ladung fahren. Die langen Hölzer bleiben ganz.“
+*F7 erneut, danach dieselbe Auswahl.* Bent: „Ich bin einverstanden. Wir nehmen den Korb. Was wir dafür kürzen, fehlt uns für die Salzrinnen. Das kostet uns einen Teil der Ernte. Hellas Boot bleibt heil.“
+
+*Hella vor Z3, nur offene Arbeiten, einzeln kombinierbar.*
+Hella: „Am Wasserweg brauchen wir einen sicheren Platz zum Anlegen.“
+Hella: „Für den Zugweg brauchen wir die Ersatzleine.“
+Hella: „An der Sprechstelle müssen wir einander hören können.“
+*Hella bei ausstehendem Rückkehrmoment.* Hella: „Komm zum Schuppen. Dort legen wir alles nebeneinander.“
+*Hella ab Z3 vor Verständigung.* Hella: „Jetzt müssen wir hören, was die drei uns von drüben zu sagen haben.“
+*Hella nach Verständigung vor Vorleine.* Hella: „Erst die dünne Leine hinüber. Mit der holen sie sich die dicke nach.“
+*Hella nach Vorleine vor Rettung.* Hella: „Noch können wir wählen, was wir entbehren können. Den Kahn oder die langen Hölzer.“
+*Bent nur im Materiallager vor Rettung.* Bent: „Zurück zum Arbeitsschuppen? Ich zeig dir den Weg.“
+*Klaus vor Z1.* Klaus: „Ich hab immer noch das Geräusch von der Winde im Ohr.“
+*Klaus ab Z1.* Klaus: „Der Haken ist weg. Ich sehe immer noch die Stelle, wo er saß.“
+*Klaus ab Z2 bis vor Abschluss von Z3c.* Klaus: „Wenn ich jetzt an die Winde müsste … Mir zittern schon die Finger, wenn ich nur daran denke.“
+*Klaus erst nach Z3c, stets nur jüngste Auskunft.* Klaus: „An die neue Bremse gehen wir zusammen. Einer prüft nach, was der andere macht.“
+*Nach Rettung vor Abschlussentscheidung, nur solange die Beratung offen ist.*
+Hella: „Jetzt müssen wir klären, wie die anderen davon erfahren.“
+Bent: „Wir können vor allen sprechen oder das Blatt am Tor anschlagen.“
+Klaus: „Ich bleib hier. Wenn einer fragt, sag ich ihm, was ich getan habe.“
+*Bent am Arbeitsschuppen vor Rettung.* Bent: „Leg die Hände ruhig auf den Tisch. Hier können wir in Ruhe beraten.“
