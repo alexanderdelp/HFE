@@ -86,7 +86,7 @@ auftraege:
     - wenn: gerettet und nicht strand
       text: Triff die drei am langen Strand.
     - wenn: strand und nicht eintrag
-      text: Hilf mit, das Zeugnis von Greta und Klaus festzuhalten.
+      text: Hör dir das Zeugnis von Greta und Klaus an und berate sie bei der Weitergabe.
     - wenn: eintrag und nicht buch und nicht oeffentlich
       text: Berate, wie die Beschäftigten über den Unfall informiert werden.
     - wenn: buch oder oeffentlich
